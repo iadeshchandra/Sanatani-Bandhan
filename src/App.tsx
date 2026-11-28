@@ -90,6 +90,7 @@ import { AskAiPage } from './pages/AskAiPage';
 import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PortalLogin } from './components/public/PortalLogin';
+import AuthActionPage from './components/public/AuthActionPage';
 import { PreviewFrame } from './components/common/PreviewFrame';
 import { useToast } from './context/ToastContext';
 import { useData } from './context/DataContext';
@@ -1422,6 +1423,7 @@ const AppRoutes: React.FC = () => {
               />
             }
           />
+          <Route path="/auth/action" element={<AuthActionPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/ask-ai" element={<AskAiPage />} />
           {/* Margdarshan J1 — the public web mirror. The owner's
