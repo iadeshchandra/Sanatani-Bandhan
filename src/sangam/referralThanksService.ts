@@ -88,7 +88,8 @@ const THANKED_KEY_PREFIX = 'sb.referralThanks.thanked.v1.';
 const LEDGER_PRUNE_MS = REFERRAL_THANKS_RECENCY_MS + 7 * 24 * 60 * 60 * 1000;
 
 /* ------------------------------------------------------------------ */
-/* SAN-ID ⇄ uid resolution (sanataniProfiles is public-read)           */
+/* SAN-ID ⇄ uid resolution (via the public devoteeProfiles projection; */
+/* sanataniProfiles is self-read since Batch-0 F1)                     */
 /* ------------------------------------------------------------------ */
 
 /** Resolve a sharer's Sanatani ID to their uid. Null when unresolvable. */
@@ -97,7 +98,7 @@ export async function resolveSharerUid(sanId: string): Promise<string | null> {
   if (!/^SAN-[A-Z0-9]{6}$/.test(clean)) return null;
   try {
     const snap = await getDocs(
-      query(collection(db, PROFILES), where('id', '==', clean), limit(1)),
+      query(collection(db, DEVOTEE_PROFILES), where('sanId', '==', clean), limit(1)),
     );
     if (snap.empty) return null;
     const uid = snap.docs[0].id;

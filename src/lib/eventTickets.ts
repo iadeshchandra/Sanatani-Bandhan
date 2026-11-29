@@ -838,19 +838,21 @@ export async function lookupDevoteeForTransfer(
     if (!aliasSnap.exists()) return null;
     uid = String((aliasSnap.data() as { uid?: string }).uid || '');
   } else {
+    // Batch-0: SAN-ID resolution via the public projection —
+    // sanataniProfiles is self-read since F1.
     const snap = await getDocs(
-      query(collection(db, 'sanataniProfiles'), where('id', '==', q.toUpperCase()), limit(1))
+      query(collection(db, 'devoteeProfiles'), where('sanId', '==', q.toUpperCase()), limit(1))
     );
     if (snap.empty) return null;
     uid = snap.docs[0].id;
-    const d = snap.docs[0].data() as { displayName?: string; id?: string };
-    return { uid, displayName: d.displayName || '', sanId: d.id || q.toUpperCase() };
+    const d = snap.docs[0].data() as { displayName?: string; sanId?: string };
+    return { uid, displayName: d.displayName || '', sanId: d.sanId || q.toUpperCase() };
   }
   if (!uid) return null;
-  const prof = await getDoc(doc(db, 'sanataniProfiles', uid));
+  const prof = await getDoc(doc(db, 'devoteeProfiles', uid));
   if (!prof.exists()) return null;
-  const d = prof.data() as { displayName?: string; id?: string };
-  return { uid, displayName: d.displayName || '', sanId: d.id || '' };
+  const d = prof.data() as { displayName?: string; sanId?: string };
+  return { uid, displayName: d.displayName || '', sanId: d.sanId || '' };
 }
 
 export async function offerTransfer(

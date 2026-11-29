@@ -366,7 +366,7 @@ export const MasterSettingsDesk: React.FC = () => {
 
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (passwordData.newPassword.length < 6) return showToast(localSafeTranslate('err_pass_length', "Password must be at least 6 characters."), "error");
+    if (passwordData.newPassword.length < 12) return showToast(localSafeTranslate('err_pass_length', "Password must be at least 12 characters."), "error");
     if (passwordData.newPassword !== passwordData.confirmPassword) return showToast(localSafeTranslate('err_pass_match', "Passwords do not match."), "error");
 
     setConfirmDialog({
@@ -834,7 +834,7 @@ export const MasterSettingsDesk: React.FC = () => {
                <form onSubmit={handleChangePassword} className="space-y-5">
                   <div>
                     <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-1.5">{localSafeTranslate('new_master_pass', 'New Master Password')}</label>
-                    <input type="password" required placeholder={localSafeTranslate('min_6_char', "Min 6 characters")} value={passwordData.newPassword} onChange={e=>setPasswordData({...passwordData, newPassword:e.target.value})} className="w-full p-4 bg-stone-50 border border-stone-200 rounded-xl text-sm font-bold text-stone-900 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 outline-none transition-all shadow-sm" />
+                    <input type="password" required placeholder={localSafeTranslate('min_6_char', "Min 12 characters")} value={passwordData.newPassword} onChange={e=>setPasswordData({...passwordData, newPassword:e.target.value})} className="w-full p-4 bg-stone-50 border border-stone-200 rounded-xl text-sm font-bold text-stone-900 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 outline-none transition-all shadow-sm" />
                   </div>
                   <div>
                     <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-1.5">{localSafeTranslate('confirm_pass', 'Confirm Password')}</label>

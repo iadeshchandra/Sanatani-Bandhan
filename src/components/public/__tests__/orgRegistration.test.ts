@@ -44,8 +44,18 @@ describe('complete forms pass — every org type', () => {
   });
 
   it('complete fresh-signup form (password given, no linked identity) passes', () => {
-    const form = { ...completeForm(), hasLinkedIdentity: false, password: 'secret1' };
+    const form = { ...completeForm(), hasLinkedIdentity: false, password: 'secret123456' };
     expect(validateOrgRegistration(form)).toEqual([]);
+  });
+
+  it('short password without a linked identity fails the 12-char floor (Batch-0 F8)', () => {
+    const form = { ...completeForm(), hasLinkedIdentity: false, password: 'secret1' };
+    const errors = validateOrgRegistration(form);
+    expect(errors.map((e) => e.field)).toEqual(['password']);
+    expect(errors[0].message).toContain('12');
+    // A linked identity never needs a password, short or otherwise.
+    const linked = { ...completeForm(), hasLinkedIdentity: true, password: 'x' };
+    expect(validateOrgRegistration(linked)).toEqual([]);
   });
 });
 

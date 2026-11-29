@@ -152,13 +152,17 @@ export async function loadSenderSnapshot(uid: string): Promise<SenderSnapshot> {
     orgId: null,
   };
   try {
-    const q = query(collection(db, 'sanataniProfiles'), where('id', '==', uid), limit(1));
-    const res = await getDocs(q);
-    if (!res.empty) {
-      const p = res.docs[0].data() as Record<string, unknown>;
+    // Batch-0 fix: read the caller's OWN doc directly. The old query
+    // matched the `id` FIELD (which holds the SAN-ID, not the uid), so
+    // it silently matched nobody; a doc get is also the only shape
+    // that stays legal now that sanataniProfiles is self-read (F1).
+    const res = await getDoc(doc(db, 'sanataniProfiles', uid));
+    if (res.exists()) {
+      const p = res.data() as Record<string, unknown>;
       if (typeof p.displayName === 'string' && p.displayName) snap.name = p.displayName;
       if (typeof p.name === 'string' && p.name) snap.name = p.name;
       if (typeof p.photoURL === 'string') snap.photo = p.photoURL;
+      if (typeof p.id === 'string' && p.id.startsWith('SAN-')) snap.sanId = p.id;
       if (typeof p.sanId === 'string') snap.sanId = p.sanId;
       if (typeof p.bloodGroup === 'string') snap.bloodGroup = p.bloodGroup;
       if (Array.isArray(p.allergies)) snap.allergies = p.allergies.filter((a): a is string => typeof a === 'string');
@@ -559,6 +563,13 @@ function boundingBox(lat: number, lng: number, radiusKm: number) {
  * crisis_events/{eventId}/notified/{uid}. Listeners (Phase 2+) turn these
  * into push/in-app alerts. If the profile fields don't exist, the query
  * simply matches nobody — the SOS itself is unaffected.
+ *
+ * BATCH-0 GUARD (F10): NEVER store location on the profile. No writer may
+ * stamp lat/lng (or any last-known location) onto sanataniProfiles — the
+ * doc is self-read since F1 precisely because it carries private identity
+ * data, and a location field would turn this dormant fan-out into a
+ * tracking surface. This query stays denied (→ 0 notified) until a
+ * consent-shaped, owner-only location store exists by design.
  */
 export async function fanOutToNearby(eventId: string, location: SOSLocation): Promise<number> {
   if (location.lat == null || location.lng == null) return 0;

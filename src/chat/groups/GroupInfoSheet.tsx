@@ -101,7 +101,8 @@ export const GroupInfoSheet: React.FC<{
       return;
     }
     await run(async () => {
-      const q = query(collection(db, 'sanataniProfiles'), where('id', '==', clean), limit(1));
+      // Batch-0: resolve via the public projection — sanataniProfiles is self-read since F1.
+      const q = query(collection(db, 'devoteeProfiles'), where('sanId', '==', clean), limit(1));
       const snap = await getDocs(q);
       if (snap.empty) throw new Error('not found');
       const d = snap.docs[0].data();

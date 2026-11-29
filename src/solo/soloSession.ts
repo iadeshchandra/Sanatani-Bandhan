@@ -1,6 +1,7 @@
 import { doc, getDoc, getDocs, limit, query, collection, setDoc, serverTimestamp, where } from 'firebase/firestore';
 import { auth, db } from '../firebase';
 import { generateSanataniId, SanataniProfile } from './types';
+import { syncPublicProjection } from '../social/devoteeService';
 
 /* soloSession — standalone (hook-free) Sanatani profile get-or-mint.
  * =====================================================================
@@ -113,6 +114,14 @@ export async function fetchSanataniProfile(uid: string): Promise<SanataniProfile
     } catch {
       /* private doc unreadable offline — public profile still usable */
     }
+    // Batch-0 write-through (organic backfill): every successful self
+    // fetch refreshes the public devoteeProfiles projection, so the
+    // installed base gains one without a migration script. Best-effort.
+    void syncPublicProjection(uid, {
+      displayName: profile.displayName,
+      sanId: profile.id,
+      verificationTier: profile.verificationTier,
+    });
     return profile;
   } catch {
     return null; // offline or denied — caller falls back to local mint
@@ -253,6 +262,11 @@ export async function mintOrFetchSanataniProfile(
           );
           updated.synced = true;
           writeCachedProfile(uid, updated);
+          void syncPublicProjection(uid, {
+            displayName: trimmedFallback,
+            sanId: existing.id,
+            verificationTier: existing.verificationTier,
+          });
         } catch {
           /* offline — cached copy carries the name for this session */
         }
@@ -282,6 +296,11 @@ export async function mintOrFetchSanataniProfile(
         });
         cached.synced = true;
         writeCachedProfile(uid, cached);
+        void syncPublicProjection(uid, {
+          displayName: cached.displayName,
+          sanId: cached.id,
+          verificationTier: cached.verificationTier,
+        });
       } catch {
         /* still offline — keep using the cached ID */
       }
@@ -307,12 +326,15 @@ export async function mintOrFetchSanataniProfile(
     };
 
     // Best-effort cloud mint with uniqueness loop on the SAN id.
+    // Batch-0: the probe queries the PUBLIC projection (devoteeProfiles
+    // .sanId) — sanataniProfiles is self-read since F1, so probing it
+    // would always be denied; the projection is the public registry.
     let sanataniId = minted.id;
     try {
       for (let attempt = 0; attempt < 8; attempt++) {
         const candidate = generateSanataniId();
         const probe = await getDocs(
-          query(collection(db, 'sanataniProfiles'), where('id', '==', candidate), limit(1))
+          query(collection(db, 'devoteeProfiles'), where('sanId', '==', candidate), limit(1))
         );
         if (probe.empty) {
           sanataniId = candidate;
@@ -346,6 +368,13 @@ export async function mintOrFetchSanataniProfile(
       }
       minted.synced = true;
       writeCachedProfile(uid, minted);
+      // Batch-0 write-through: a fresh mint publishes its public
+      // projection in the same breath (chat/referral lookups read it).
+      void syncPublicProjection(uid, {
+        displayName: minted.displayName,
+        sanId: minted.id,
+        verificationTier: minted.verificationTier,
+      });
     } catch (e: any) {
       // Visible error logging with Firestore error code — not just warn.
       console.error('[soloSession] Firestore setDoc FAILED:', {

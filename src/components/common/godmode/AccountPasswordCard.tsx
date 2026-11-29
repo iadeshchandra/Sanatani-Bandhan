@@ -36,7 +36,7 @@ function passwordErrorText(err: any): string {
   const code = typeof err?.code === 'string' ? err.code : '';
   switch (code) {
     case 'auth/weak-password':
-      return 'Firebase refused that password as too weak. Choose a longer one — at least 6 characters, more is better.';
+      return 'Firebase refused that password as too weak. Choose a longer one — at least 12 characters, more is better.';
     case 'auth/wrong-password':
     case 'auth/invalid-credential':
       return 'That current password did not match. Check it and try again — nothing was changed.';
@@ -72,8 +72,8 @@ export const AccountPasswordCard: React.FC = () => {
       setNotice({ kind: 'error', text: 'No account is signed in right now. Sign in again, then set the password.' });
       return;
     }
-    if (newPassword.length < 6) {
-      setNotice({ kind: 'error', text: 'The new password must be at least 6 characters.' });
+    if (newPassword.length < 12) {
+      setNotice({ kind: 'error', text: 'The new password must be at least 12 characters.' });
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -165,7 +165,7 @@ export const AccountPasswordCard: React.FC = () => {
           autoComplete="new-password"
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
-          placeholder="New password (at least 6 characters)"
+          placeholder="New password (at least 12 characters)"
           className={inputCls}
         />
         <input

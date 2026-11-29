@@ -582,15 +582,38 @@ export async function lookupProfileBySanIdOrPhone(
 ): Promise<LinkedProfile | null> {
   const needle = input.trim().toUpperCase();
   if (!needle) return null;
-  const col = collection(db, 'sanataniProfiles');
-  // Try Sanatani ID first, then phone.
-  const attempts = [
-    query(col, where('id', '==', needle)),
-    query(col, where('id', '==', input.trim())),
-    query(col, where('phone', '==', input.trim())),
+  // Batch-0: SAN-ID resolution runs on the PUBLIC projection
+  // (devoteeProfiles.sanId) — sanataniProfiles is self-read since F1.
+  const pub = collection(db, 'devoteeProfiles');
+  const sanAttempts = [
+    query(pub, where('sanId', '==', needle)),
+    query(pub, where('sanId', '==', input.trim())),
   ];
-  for (const q of attempts) {
-    const snap = await getDocs(q);
+  for (const q of sanAttempts) {
+    try {
+      const snap = await getDocs(q);
+      if (!snap.empty) {
+        const d = snap.docs[0];
+        const data = d.data();
+        return {
+          uid: d.id,
+          sanId: (data.sanId as string) ?? null,
+          displayName: String(data.displayName ?? 'Sanatani'),
+        };
+      }
+    } catch {
+      /* denied / offline — fall through to "not found" */
+    }
+  }
+  // Phone resolution intentionally stays on sanataniProfiles: a phone
+  // number must never be copied into the public projection. Since F1
+  // that query is denied for other people's numbers, so this branch
+  // fails soft to "not found" — family-link-by-phone returns with the
+  // Phase-2 phoneRegistry design. It must never throw.
+  try {
+    const snap = await getDocs(
+      query(collection(db, 'sanataniProfiles'), where('phone', '==', input.trim())),
+    );
     if (!snap.empty) {
       const d = snap.docs[0];
       const data = d.data();
@@ -600,6 +623,8 @@ export async function lookupProfileBySanIdOrPhone(
         displayName: String(data.displayName ?? 'Sanatani'),
       };
     }
+  } catch {
+    /* denied since F1 — "not found" is the honest answer for now */
   }
   return null;
 }

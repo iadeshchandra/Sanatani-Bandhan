@@ -203,7 +203,8 @@ const NewChatModal: React.FC<{
     setBusy(true);
     setError('');
     try {
-      const q = query(collection(db, 'sanataniProfiles'), where('id', '==', clean), limit(1));
+      // Batch-0: resolve via the public projection — sanataniProfiles is self-read since F1.
+      const q = query(collection(db, 'devoteeProfiles'), where('sanId', '==', clean), limit(1));
       const snap = await getDocs(q);
       if (snap.empty) {
         setError(tr('chat.new.notfound', 'No Sanatani found with this ID', 'এই আইডিতে কোনো সনাতনী পাওয়া যায়নি', 'इस ID से कोई सनातनी नहीं मिला'));

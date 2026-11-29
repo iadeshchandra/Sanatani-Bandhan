@@ -64,7 +64,7 @@ export const SignupCredentialsStep: React.FC<SignupCredentialsStepProps> = ({ on
       setError(t('cred_name_required'));
       return;
     }
-    if (password.length < 6) {
+    if (password.length < 12) {
       setError(t('cred_password_min'));
       return;
     }

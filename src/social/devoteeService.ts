@@ -10,7 +10,7 @@ import {
   increment, runTransaction,
 } from 'firebase/firestore';
 import { db } from '../lib/firebase';
-import { toDevoteeProfile, profileDoc, type DevoteeProfile } from './types';
+import { toDevoteeProfile, profileDoc, projectionPatch, type DevoteeProfile } from './types';
 
 const profilesCol = 'devoteeProfiles';
 
@@ -40,6 +40,45 @@ export async function ensureDevoteeProfile(
       followerCount: 0, followingCount: 0,
     });
   } catch { /* best-effort */ }
+}
+
+/**
+ * Batch-0 write-through: mirror the identity fields of the caller's own
+ * private `sanataniProfiles` doc onto this public projection. Since F1
+ * closed the private doc to self-read, every cross-user surface (chat
+ * SAN-ID lookup, referrals, family views, ticket transfer) reads the
+ * projection instead — so it must be written wherever the private doc
+ * is written (mint, fetch backfill, profile edits). Creates the doc in
+ * the full `profileDoc` shape when absent; when present, merges ONLY
+ * the identity patch so `isPublic` / `bio` / follow counts are never
+ * clobbered. Best-effort: never throws, never blocks the caller.
+ */
+export async function syncPublicProjection(
+  uid: string,
+  input: { displayName: string; sanId: string; avatarUrl?: string; verificationTier?: string },
+): Promise<void> {
+  try {
+    if (!uid || uid === 'anon') return;
+    const patch = projectionPatch({ uid, ...input });
+    if (!patch) return; // no usable name yet — the pin requires 1–80 chars
+    const ref = doc(db, profilesCol, uid);
+    const existing = await getDoc(ref);
+    if (existing.exists()) {
+      await setDoc(ref, patch, { merge: true });
+    } else {
+      await setDoc(ref, {
+        ...profileDoc({
+          uid,
+          displayName: patch.displayName as string,
+          sanId: patch.sanId as string,
+          avatarUrl: input.avatarUrl,
+          isPublic: true,
+          verificationTier: input.verificationTier,
+        }),
+        followerCount: 0, followingCount: 0,
+      });
+    }
+  } catch { /* best-effort — the private doc remains the source of truth */ }
 }
 
 // --- Follows (asymmetric) ---

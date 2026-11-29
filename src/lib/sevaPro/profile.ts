@@ -127,13 +127,17 @@ async function fetchSanIdentity(
   uid: string
 ): Promise<{ sanId?: string; photoURL?: string; displayName?: string }> {
   try {
-    const snap = await getDoc(doc(db, 'sanataniProfiles', uid));
+    // Batch-0: read the public projection — sanataniProfiles is
+    // self-read since F1. (This also fixes the sanId: the private
+    // doc's id is the auth uid, never a SAN-ID; the projection's
+    // `sanId` field is the real one. The projection's avatar field is
+    // `avatarUrl`, surfaced here as photoURL for the unified shape.)
+    const snap = await getDoc(doc(db, 'devoteeProfiles', uid));
     if (!snap.exists()) return {};
     const data = snap.data() as Record<string, unknown>;
     const out: { sanId?: string; photoURL?: string; displayName?: string } = {};
-    const id = snap.id;
-    if (typeof id === 'string' && id.startsWith('SAN-')) out.sanId = id;
-    if (typeof data.photoURL === 'string' && data.photoURL) out.photoURL = data.photoURL;
+    if (typeof data.sanId === 'string' && data.sanId.startsWith('SAN-')) out.sanId = data.sanId;
+    if (typeof data.avatarUrl === 'string' && data.avatarUrl) out.photoURL = data.avatarUrl;
     if (typeof data.displayName === 'string' && data.displayName.trim())
       out.displayName = data.displayName.trim();
     return out;

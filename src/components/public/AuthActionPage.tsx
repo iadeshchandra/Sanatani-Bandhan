@@ -21,10 +21,10 @@ const translations = {
   en: {
     checking: 'Checking your link…',
     reset_title: 'Set a new password',
-    reset_sub: 'Choose a new password for your Sanatani Bandhan account — at least 6 characters.',
+    reset_sub: 'Choose a new password for your Sanatani Bandhan account — at least 12 characters.',
     new_password: 'New password',
-    password_ph: 'Min 6 characters',
-    password_min: 'Password must be at least 6 characters.',
+    password_ph: 'Min 12 characters',
+    password_min: 'Password must be at least 12 characters.',
     set_btn: 'Set password',
     setting: 'Setting…',
     reset_done_t: 'Password set',
@@ -46,10 +46,10 @@ const translations = {
   hi: {
     checking: 'आपका लिंक जांचा जा रहा है…',
     reset_title: 'नया पासवर्ड सेट करें',
-    reset_sub: 'अपने Sanatani Bandhan खाते के लिए नया पासवर्ड चुनें — कम से कम 6 अक्षर।',
+    reset_sub: 'अपने Sanatani Bandhan खाते के लिए नया पासवर्ड चुनें — कम से कम 12 अक्षर।',
     new_password: 'नया पासवर्ड',
-    password_ph: 'कम से कम 6 अक्षर',
-    password_min: 'पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।',
+    password_ph: 'कम से कम 12 अक्षर',
+    password_min: 'पासवर्ड कम से कम 12 अक्षरों का होना चाहिए।',
     set_btn: 'पासवर्ड सेट करें',
     setting: 'सेट हो रहा है…',
     reset_done_t: 'पासवर्ड सेट हो गया',
@@ -71,10 +71,10 @@ const translations = {
   bn: {
     checking: 'আপনার লিংক যাচাই করা হচ্ছে…',
     reset_title: 'নতুন পাসওয়ার্ড সেট করুন',
-    reset_sub: 'আপনার Sanatani Bandhan অ্যাকাউন্টের জন্য নতুন পাসওয়ার্ড বেছে নিন — কমপক্ষে ৬ অক্ষর।',
+    reset_sub: 'আপনার Sanatani Bandhan অ্যাকাউন্টের জন্য নতুন পাসওয়ার্ড বেছে নিন — কমপক্ষে ১২ অক্ষর।',
     new_password: 'নতুন পাসওয়ার্ড',
-    password_ph: 'কমপক্ষে ৬ অক্ষর',
-    password_min: 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।',
+    password_ph: 'কমপক্ষে ১২ অক্ষর',
+    password_min: 'পাসওয়ার্ড কমপক্ষে ১২ অক্ষরের হতে হবে।',
     set_btn: 'পাসওয়ার্ড সেট করুন',
     setting: 'সেট হচ্ছে…',
     reset_done_t: 'পাসওয়ার্ড সেট হয়েছে',
@@ -148,7 +148,7 @@ const AuthActionPage: React.FC = () => {
   const submitReset = async (e: FormEvent) => {
     e.preventDefault();
     if (phase.kind !== 'reset-form' || busy) return;
-    if (password.length < 6) {
+    if (password.length < 12) {
       setFormError(t('password_min'));
       return;
     }

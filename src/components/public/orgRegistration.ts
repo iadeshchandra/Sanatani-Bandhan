@@ -109,7 +109,19 @@ export function validateOrgRegistration(input: OrgRegistrationInput): OrgRegistr
   need('adminName', input.adminName);
   need('email', input.email);
   need('phone', input.phone);
-  if (!input.hasLinkedIdentity) need('password', input.password);
+  if (!input.hasLinkedIdentity) {
+    need('password', input.password);
+    // Batch-0 (F8): the org admin password gets the same 12-char floor
+    // as every other set-password surface — this form previously had
+    // NO length check at all (presence only).
+    if (!isBlank(input.password) && input.password.length < 12) {
+      errors.push({
+        field: 'password',
+        label: ORG_REGISTRATION_LABELS.password,
+        message: 'Password must be at least 12 characters.',
+      });
+    }
+  }
   need('country', input.country);
   need('state', input.state);
   need('city', input.city);

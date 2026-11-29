@@ -8,6 +8,7 @@ import {
   getCachedSanataniProfile,
   MintDetails,
 } from './soloSession';
+import { syncPublicProjection } from '../social/devoteeService';
 
 /* SoloContext — the Universal Sanatani ID spine.
  * =====================================================================
@@ -117,6 +118,14 @@ export const SoloProvider: React.FC<{ uid: string | null; children: React.ReactN
           );
         }
         setProfile((p) => (p ? { ...p, synced: true } : p));
+        // Batch-0 write-through: profile edits refresh the public
+        // projection too (identity fields only — never clobbers the
+        // social fields). Uses the post-patch profile for name/ID.
+        void syncPublicProjection(uid, {
+          displayName: next.displayName,
+          sanId: next.id,
+          verificationTier: next.verificationTier,
+        });
       } catch {
         /* offline — local copy is authoritative for the session */
       }

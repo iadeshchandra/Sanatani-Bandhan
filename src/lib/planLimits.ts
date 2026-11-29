@@ -157,8 +157,17 @@ export function clearPlanCache(): void {
 // ---- Usage counting (index-safe: single-field where clauses only) ----
 
 async function countDevotees(workspaceId: string): Promise<number> {
-  const s = await getCountFromServer(query(collection(db, 'devotees'), where('workspaceId', '==', workspaceId)));
-  return s.data().count;
+  try {
+    const s = await getCountFromServer(query(collection(db, 'devotees'), where('workspaceId', '==', workspaceId)));
+    return s.data().count;
+  } catch (e) {
+    // Batch-0 (F4): devotee reads are staff‖self now — a non-staff
+    // caller's count is denied. Fail soft exactly like the transaction
+    // counter below: warn + 0 (treated as under limit), never reject.
+    const msg = e instanceof Error ? e.message : String(e);
+    console.warn('[planLimits] devotee count failed, failing open:', msg);
+    return 0; // fail open → treated as under limit
+  }
 }
 
 async function countSeats(workspaceId: string): Promise<number> {

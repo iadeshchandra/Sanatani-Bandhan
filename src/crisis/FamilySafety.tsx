@@ -94,12 +94,14 @@ export const FamilySafety: React.FC = () => {
       const views = await Promise.all(
         l.linkedUids.map(async (mUid): Promise<MemberView> => {
           try {
-            const snap = await getDoc(doc(db, 'sanataniProfiles', mUid));
+            // Batch-0: family member cards read the public projection —
+            // sanataniProfiles is self-read since F1. Fails soft below.
+            const snap = await getDoc(doc(db, 'devoteeProfiles', mUid));
             const d = snap.exists() ? snap.data() : undefined;
             return {
               uid: mUid,
               name: String(d?.displayName ?? 'Sanatani'),
-              sanId: (d?.id as string) ?? null,
+              sanId: (d?.sanId as string) ?? null,
             };
           } catch {
             return { uid: mUid, name: 'Sanatani', sanId: null };

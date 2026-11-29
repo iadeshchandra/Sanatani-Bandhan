@@ -18,6 +18,10 @@ export interface DevoteeProfile {
   followerCount: number;
   followingCount: number;
   updatedAt: number;
+  /** Mirrored from the private sanataniProfiles doc by the Batch-0
+   *  write-through, so cross-user surfaces (chat lookup) can show the
+   *  tier without reading the private doc. Absent on legacy docs. */
+  verificationTier?: string;
 }
 
 export interface FollowDoc {
@@ -55,6 +59,7 @@ export function toDevoteeProfile(uid: string, data: Record<string, unknown>): De
     followerCount: typeof data.followerCount === 'number' && data.followerCount >= 0 ? Math.floor(data.followerCount) : 0,
     followingCount: typeof data.followingCount === 'number' && data.followingCount >= 0 ? Math.floor(data.followingCount) : 0,
     updatedAt: typeof data.updatedAt === 'number' ? data.updatedAt : 0,
+    verificationTier: typeof data.verificationTier === 'string' ? data.verificationTier.slice(0, 40) : undefined,
   };
 }
 
@@ -66,6 +71,7 @@ export function profileDoc(input: {
   avatarUrl?: string;
   bio?: string;
   isPublic: boolean;
+  verificationTier?: string;
 }): Record<string, unknown> {
   return {
     uid: input.uid,
@@ -74,6 +80,37 @@ export function profileDoc(input: {
     ...(input.avatarUrl ? { avatarUrl: input.avatarUrl.slice(0, 500) } : {}),
     ...(input.bio && input.bio.trim() ? { bio: input.bio.trim().slice(0, 160) } : {}),
     isPublic: input.isPublic,
+    ...(input.verificationTier ? { verificationTier: input.verificationTier.slice(0, 40) } : {}),
+    updatedAt: Date.now(),
+  };
+}
+
+/**
+ * Batch-0 write-through: the identity-only merge patch mirrored from the
+ * private `sanataniProfiles/{uid}` doc onto the public projection.
+ * Deliberately carries NO `isPublic` / `bio` / counts, so merging it can
+ * never clobber the social choices a user already made on their public
+ * profile — it only refreshes who they are (name, SAN-ID, avatar, tier).
+ * Returns null when there is no usable display name (the projection's
+ * rules pin requires 1–80 chars), so callers skip the write entirely.
+ * NEVER add email / phone / city / gotra here — the projection is
+ * public-read by design.
+ */
+export function projectionPatch(input: {
+  uid: string;
+  displayName: string;
+  sanId: string;
+  avatarUrl?: string;
+  verificationTier?: string;
+}): Record<string, unknown> | null {
+  const displayName = (input.displayName || '').trim().slice(0, 80);
+  if (!displayName) return null;
+  return {
+    uid: input.uid,
+    displayName,
+    sanId: (input.sanId || '').slice(0, 20),
+    ...(input.avatarUrl ? { avatarUrl: input.avatarUrl.slice(0, 500) } : {}),
+    ...(input.verificationTier ? { verificationTier: input.verificationTier.slice(0, 40) } : {}),
     updatedAt: Date.now(),
   };
 }

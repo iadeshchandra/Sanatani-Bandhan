@@ -58,7 +58,7 @@ const InnerForm: React.FC = () => {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    if (!googleUser && form.password.length < 6) {
+    if (!googleUser && form.password.length < 12) {
       setError(t('solo.signup.passwordTooShort'));
       return;
     }
