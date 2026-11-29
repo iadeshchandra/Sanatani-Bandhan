@@ -260,7 +260,7 @@ export const professional: ProfessionalFragment = {
       googleLinked: "Google જોડાયું ({email}) — પાસવર્ડની જરૂર નથી.",
       creatingIdentity: "પુરોહિત ઓળખ બની રહી છે…",
       joinAs: "પુરોહિત તરીકે જોડાઓ",
-      passwordTooShort: "પાસવર્ડ ઓછામાં ઓછો 6 અક્ષરનો હોવો જોઈએ.",
+      passwordTooShort: "પાસવર્ડ ઓછામાં ઓછો 12 અક્ષરનો હોવો જોઈએ.",
       },
     },
     jyotish: {
@@ -337,7 +337,7 @@ export const professional: ProfessionalFragment = {
         googleLinked: "Google જોડાયું ({email}) — પાસવર્ડની જરૂર નથી.",
         creatingIdentity: "જ્યોતિષી ઓળખ બની રહી છે…",
         joinAs: "જ્યોતિષી તરીકે જોડાઓ",
-        passwordTooShort: "પાસવર્ડ ઓછામાં ઓછો 6 અક્ષરનો.",
+        passwordTooShort: "પાસવર્ડ ઓછામાં ઓછો 12 અક્ષરનો.",
       },
 
       myConsultations: "મારા પરામર્શ",

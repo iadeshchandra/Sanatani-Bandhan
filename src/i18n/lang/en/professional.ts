@@ -260,7 +260,7 @@ export const professional: ProfessionalFragment = {
       googleLinked: "Google linked ({email}) — no password needed. Complete your details below.",
       creatingIdentity: "Creating your purohit identity…",
       joinAs: "Join as Purohit",
-      passwordTooShort: "Password must be at least 6 characters.",
+      passwordTooShort: "Password must be at least 12 characters.",
       },
     },
     jyotish: {
@@ -337,7 +337,7 @@ export const professional: ProfessionalFragment = {
         googleLinked: "Google linked ({email}) — no password needed. Complete your details below.",
         creatingIdentity: "Creating your jyotishi identity…",
         joinAs: "Join as Jyotishi",
-        passwordTooShort: "Password must be at least 6 characters.",
+        passwordTooShort: "Password must be at least 12 characters.",
       },
 
       myConsultations: "My consultations",
