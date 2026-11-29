@@ -959,7 +959,26 @@ service cloud.firestore {
     }
 
     match /platform_leads/{leadId} {
-      allow create: if true;
+      allow create: if reqKeys().hasOnly([
+          'name', 'institution', 'orgType', 'email', 'phone',
+          'message', 'source', 'status', 'createdAt'
+        ])
+        && tkNewGet('name', '') is string
+        && tkNewGet('name', '').size() >= 1
+        && tkNewGet('name', '').size() <= 120
+        && tkNewGet('institution', '') is string
+        && tkNewGet('institution', '').size() <= 160
+        && tkNewGet('orgType', '') is string
+        && tkNewGet('orgType', '').size() <= 40
+        && tkNewGet('email', '') is string
+        && tkNewGet('email', '').size() <= 254
+        && tkNewGet('phone', '') is string
+        && tkNewGet('phone', '').size() <= 32
+        && tkNewGet('message', '') is string
+        && tkNewGet('message', '').size() <= 4000
+        && tkNewGet('source', '') == 'contact-page'
+        && tkNewGet('status', '') == 'new'
+        && tkNewGet('createdAt', null) == request.time;
       allow read, update: if saOrOwner();
       allow delete: if isSuperAdmin();
     }
@@ -1041,7 +1060,7 @@ service cloud.firestore {
       }
 
       match /devotees/{docId} {
-        allow read: if demoPublicRead(tenantId) || isTenantMember(tenantId);
+        allow read: if demoPublicRead(tenantId) || hrT(tenantId, R_STAFF());
         allow create, update: if demoWriteOk(tenantId) || hrT(tenantId, R_STAFF());
         allow delete: if hrT(tenantId, R_TRUSTEE());
       }
@@ -1122,7 +1141,7 @@ service cloud.firestore {
     }
 
     match /devotees/{devoteeId} {
-      allow read: if dpDoc() || tmDoc()
+      allow read: if dpDoc() || hrDoc(R_STAFF())
         || uidIs(tkOldGet('userId', '')) || uidIs(devoteeId);
       allow create: if (dwNew(R_STAFF())
         || (tmNew() && uidIs(tkNewGet('userId', ''))));
@@ -1834,14 +1853,34 @@ service cloud.firestore {
     }
 
     match /commissionRules/{ruleId} {
-      allow read: if true;
+      allow read: if isLoggedIn();
       allow create, update, delete: if isOwner();
     }
 
     match /platformConfig/{configId} {
-      allow read: if configId != 'public';
+      allow read: if saOrOwner();
       allow create, update: if isOwner();
       allow delete: if false;
+    }
+
+    match /platformConfig/main {
+      allow read: if true;
+    }
+
+    match /platformConfig/commission {
+      allow read: if isLoggedIn();
+    }
+
+    match /platformConfig/ranking {
+      allow read: if isLoggedIn();
+    }
+
+    match /platformConfig/sevaReferralConfig {
+      allow read: if isLoggedIn();
+    }
+
+    match /platformConfig/panjikaIntelligence {
+      allow read: if isLoggedIn();
     }
 
     match /platformConfig/apiKeys/entries/{keyId} {
@@ -1883,13 +1922,16 @@ service cloud.firestore {
       allow read: if saOrOwner()
         || (loggedUidIs(resProviderUid()));
       allow create: if isOwner()
-        || (loggedUidIs(reqProviderUid())
+        || (!isAnonymous()
+          && loggedUidIs(reqProviderUid())
           && reqStatus() == 'requested'
           && payoutHomeOk());
       allow update: if (isOwner()
           && reqStatus() in ['requested', 'approved', 'rejected', 'paid', 'settlement_failed', 'released'])
         || (loggedUidIs(resProviderUid())
-          && reqStatus() == 'requested');
+          && resStatus() == 'requested'
+          && reqStatus() == 'requested'
+          && tkDiff(['accountDetails', 'updatedAt']));
       allow delete: if false;
     }
 
@@ -1915,7 +1957,8 @@ service cloud.firestore {
 
     match /marketplaceGigs/{gigId} {
       allow read: if true;
-      allow create: if loggedUidIs(reqProviderUid())
+      allow create: if !isAnonymous()
+        && loggedUidIs(reqProviderUid())
         && tkNewGet('active', true) == true;
       allow update: if isOwner()
         || (loggedUidIs(resProviderUid())
@@ -1950,7 +1993,8 @@ service cloud.firestore {
         || (isLoggedIn() && (
           uidIs(resClientUid())
           || uidIs(resProviderUid())));
-      allow create: if loggedUidIs(tkNewGet('clientUid', ''))
+      allow create: if !isAnonymous()
+        && loggedUidIs(tkNewGet('clientUid', ''))
         && reqStatus() == 'pending_payment';
       allow update: if isOwner()
         || (isLoggedIn()
@@ -2032,9 +2076,15 @@ service cloud.firestore {
 
     match /rail2Sequences/{providerUid} {
       allow read: if isLoggedIn();
-      allow write: if isLoggedIn()
+      allow create: if isLoggedIn()
         && reqKeys().hasOnly(['seq', 'updatedAt'])
-        && tkNewGet('seq', 0) is int;
+        && tkNewGet('seq', 0) is int
+        && tkNewGet('seq', 0) >= 0;
+      allow update: if isLoggedIn()
+        && reqKeys().hasOnly(['seq', 'updatedAt'])
+        && tkNewGet('seq', 0) is int
+        && tkNewGet('seq', 0) > tkOldGet('seq', 0);
+      allow delete: if false;
     }
 
     match /marketplaceDisputes/{disputeId} {
@@ -2050,7 +2100,7 @@ service cloud.firestore {
     }
 
     match /commissionOverrides/{overrideId} {
-      allow read: if true;
+      allow read: if isLoggedIn();
       allow create, update, delete: if isOwner();
     }
 
@@ -2380,13 +2430,14 @@ service cloud.firestore {
       allow read: if ownerOrSa()
         || (loggedUidIs(uid));
       allow create: if isOwner()
-        || (loggedUidIs(uid)
+        || (!isAnonymous()
+          && loggedUidIs(uid)
           && tkNewGet('balance', -1) == 0
           && tkNewGet('totalToppedUp', -1) == 0
           && tkNewGet('totalSpent', -1) == 0)
-        || (isLoggedIn() && walletCreditCreateOk(uid))
-        || (isLoggedIn() && p2pSettlementCreditCreateOk(uid))
-        || (isLoggedIn() && referralWalletCreditCreateOk(uid));
+        || (!isAnonymous() && walletCreditCreateOk(uid))
+        || (!isAnonymous() && p2pSettlementCreditCreateOk(uid))
+        || (isLoggedIn() && !isAnonymous() && referralWalletCreditCreateOk(uid));
       allow update: if isOwner()
         || (loggedUidIs(uid) && walletDebitOk())
         || (loggedUidIs(uid) && p2pSettlementDebitOk(uid))
@@ -2404,16 +2455,17 @@ service cloud.firestore {
       allow read: if ownerOrSa()
         || (loggedUidIs(resUid()));
       allow create: if isOwner()
-        || (loggedUidIs(reqUid())
+        || (!isAnonymous()
+          && loggedUidIs(reqUid())
           && tkNewGet('type', '') in ['spend', 'topup_request']
           && reqAmount() > 0)
-        || (isLoggedIn()
+        || (!isAnonymous()
           && tkNewGet('type', '') in ['receive', 'commission']
           && reqOrderId() != ''
           && (uidIs(docClientUid(moPath(reqOrderId())))
             || uidIs(docProviderUid(moPath(reqOrderId())))))
 
-        || (isLoggedIn()
+        || (isLoggedIn() && !isAnonymous()
           && tkNewGet('type', '') == 'referral_credit'
           && reqUid() != ''
           && tkNewGet('creditId', '') != ''
@@ -2423,7 +2475,7 @@ service cloud.firestore {
           && docStatus(rcPath(tkNewGet('creditId', ''))) == 'SETTLED'
           && docGet(rcPath(tkNewGet('creditId', '')), 'creditAmount', 0) == reqAmount())
 
-        || (isLoggedIn()
+        || (!isAnonymous()
           && tkNewGet('type', '') == 'p2p_receive'
           && tkNewGet('requestId', '') != ''
           && reqAmount() > 0
@@ -2434,7 +2486,8 @@ service cloud.firestore {
           && docGet(p2pPath(tkNewGet('requestId', '')), 'currency', '') == tkNewGet('currency', '')
           && docStatus(p2pPath(tkNewGet('requestId', ''))) == 'accepted')
 
-        || (loggedUidIs(reqUid())
+        || (!isAnonymous()
+          && loggedUidIs(reqUid())
           && tkNewGet('type', '') == 'refund'
           && tkRefundLedgerOk());
       allow update, delete: if false;
@@ -2443,7 +2496,8 @@ service cloud.firestore {
     match /topupClaims/{claimId} {
       allow read: if ownerOrSa()
         || (loggedUidIs(resUid()));
-      allow create: if loggedUidIs(reqUid())
+      allow create: if !isAnonymous()
+        && loggedUidIs(reqUid())
         && reqStatus() == 'pending'
         && reqAmount() > 0
         && tkNewGet('currency', '') in ['BDT', 'INR', 'USD'];
@@ -3235,7 +3289,8 @@ service cloud.firestore {
         && tkNewGet('sanId', '') is string
         && reqKeys().hasOnly([
           'uid', 'displayName', 'sanId', 'avatarUrl', 'bio',
-          'isPublic', 'followerCount', 'followingCount', 'updatedAt'
+          'isPublic', 'followerCount', 'followingCount', 'updatedAt',
+          'verificationTier'
         ]);
       allow delete: if isSuperAdmin()
         || (isSelf(uid));
@@ -3405,7 +3460,7 @@ service cloud.firestore {
     }
 
     match /sanataniProfiles/{uid} {
-      allow read: if true;
+      allow read: if isSelf(uid) || saOrOwner();
       allow create: if loggedUidIs(uid)
         && uidIs(reqUid())
         && reqVerificationTier() == 'REGISTERED'
@@ -3503,7 +3558,8 @@ service cloud.firestore {
     }
     match /gigs/{gigId} {
       allow read: if true;
-      allow create: if loggedUidIs(tkNewGet('devoteeUid', ''))
+      allow create: if !isAnonymous()
+        && loggedUidIs(tkNewGet('devoteeUid', ''))
         && reqStatus() == 'OPEN'
         && gigReferralAnchorOk();
       allow update: if isSuperAdmin()
@@ -4718,11 +4774,17 @@ match /fileVault/{fileId} {
         ]);
 
       allow update: if isLoggedIn()
-        && tkDiff([
-          'totalScans', 'uniqueScanners', 'scannerHashes',
-          'parsed', 'invalid', 'expired', 'completions', 'failures',
-          'lastScannedAt', 'receiverId'
-        ])
+        && (tkDiff([
+            'totalScans', 'uniqueScanners', 'scannerHashes',
+            'parsed', 'invalid', 'expired', 'completions', 'failures',
+            'lastScannedAt'
+          ])
+          || (tkOldGet('receiverId', '') == ''
+            && tkDiff([
+              'totalScans', 'uniqueScanners', 'scannerHashes',
+              'parsed', 'invalid', 'expired', 'completions', 'failures',
+              'lastScannedAt', 'receiverId'
+            ])))
         && tkNewGet('totalScans', 0) >= tkOldGet('totalScans', 0)
         && sameField('qrId', '')
         && sameField('qrType', '');
