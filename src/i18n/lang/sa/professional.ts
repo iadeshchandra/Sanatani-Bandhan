@@ -260,7 +260,7 @@ export const professional: ProfessionalFragment = {
       googleLinked: "Google योजितम् ({email}) — गुप्तशब्दः नावश्यकः।",
       creatingIdentity: "पुरोहितपरिचयः निर्मीयमाणः…",
       joinAs: "पुरोहितरूपेण योजयतु",
-      passwordTooShort: "गुप्तशब्दः न्यूनतम 6 अक्षराणि।",
+      passwordTooShort: "गुप्तशब्दः न्यूनतम 12 अक्षराणि।",
       },
     },
     jyotish: {
@@ -337,7 +337,7 @@ export const professional: ProfessionalFragment = {
         googleLinked: "Google योजितम् ({email}) — गुप्तशब्दः नावश्यकः।",
         creatingIdentity: "ज्योतिषिपरिचयः निर्मीयमाणः…",
         joinAs: "ज्योतिषिरूपेण योजयतु",
-        passwordTooShort: "गुप्तशब्दः न्यूनतम 6 अक्षराणि।",
+        passwordTooShort: "गुप्तशब्दः न्यूनतम 12 अक्षराणि।",
       },
 
       myConsultations: "मम परामर्शाः",
