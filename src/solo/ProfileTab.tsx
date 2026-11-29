@@ -14,6 +14,7 @@ import { SafetyList } from '../social/SafetyList';
 import { SafetySection } from './SafetySection';
 import { APP_VERSION, APP_BUILD_SHA } from '../lib/appVersion';
 import { ProfileOrgHub } from './ProfileOrgHub';
+import { ProfileCompletenessCard, profileFieldElementId } from './ProfileCompletenessCard';
 import { NotificationSettings } from '../notifications/NotificationSettings';
 import { useNotificationOrgs } from '../notifications/useNotificationOrgs';
 import { DEFAULT_PREFS, mergePrefs, type NotificationPrefs } from '../notifications/preferences';
@@ -483,6 +484,12 @@ export const ProfileTab: React.FC = () => {
         <T en="📿 My details" bn="📿 আমার তথ্য" hi="📿 मेरा विवरण" />
       </GroupHeader>
 
+      {/* Account Integrity P1 — the essential-fields completeness card.
+          Self-gating (real sessions only) and self-retiring (hidden at
+          N of N); its chips scroll to the very form below / open the
+          Family Circle sheet in the Safety section. */}
+      <ProfileCompletenessCard />
+
       {/* Edit details */}
       <Card>
         <h3 className="font-extrabold text-stone-900 mb-3">
@@ -533,10 +540,10 @@ export const ProfileTab: React.FC = () => {
             </div>
           </div>
           <Field label={<T en="Name" bn="নাম" hi="नाम" />}>
-            <input className={inputCls} value={form.displayName} onChange={(e) => setForm({ ...form, displayName: e.target.value })} />
+            <input id={profileFieldElementId('displayName')} className={inputCls} value={form.displayName} onChange={(e) => setForm({ ...form, displayName: e.target.value })} />
           </Field>
           <Field label={<T en="Phone" bn="ফোন" hi="फ़ोन" />}>
-            <input className={inputCls} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+            <input id={profileFieldElementId('phone')} className={inputCls} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
           </Field>
           <Field label={<T en="City" bn="শহর" hi="नगर" />}>
             <input className={inputCls} value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
@@ -545,7 +552,7 @@ export const ProfileTab: React.FC = () => {
             <input className={inputCls} value={form.homeRegion} onChange={(e) => setForm({ ...form, homeRegion: e.target.value })} />
           </Field>
           <Field label={<><WhatsThis compact term="gotra" label={tr('solo.profile.gotra', 'Gotra', 'গোত্র', 'गोत्र')} /> <span className="text-stone-400 font-normal"><T en="(private)" bn="(গোপন)" hi="(निजी)" /></span></>}>
-            <input className={inputCls} value={form.gotra} onChange={(e) => setForm({ ...form, gotra: e.target.value })} />
+            <input id={profileFieldElementId('gotra')} className={inputCls} value={form.gotra} onChange={(e) => setForm({ ...form, gotra: e.target.value })} />
           </Field>
           {/* Language — the proper picker (own-script list), not free text. */}
           <div className="flex flex-col gap-1.5">
@@ -881,8 +888,13 @@ export const ProfileTab: React.FC = () => {
       {/* ═══════════ 🛡️ Safety ═══════════ */}
       {/* Family circle (SOS familyNotified phones), consent-first family
           linking, and the devotee's own SOS log — mounted 2026-10-20;
-          previously the components existed with zero production mounts. */}
-      <SafetySection />
+          previously the components existed with zero production mounts.
+          The anchor id is the completeness card's scroll fallback for
+          its Family Circle chip (the sheet itself opens on the card's
+          OPEN_FAMILY_CIRCLE_EVENT). */}
+      <div id="profile-safety-section" style={{ scrollMarginTop: 96 }}>
+        <SafetySection />
+      </div>
 
       {/* Quick Guide: the Sanatani identity explainer — invitational only. */}
       {profileGuide.pillVisible && (

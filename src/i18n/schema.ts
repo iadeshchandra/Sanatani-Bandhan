@@ -291,6 +291,9 @@ export interface TranslationSchema {
     // PILGRIMAGE + MY PASSES (2026-11-26) — the Personal home's
     // "My passes" shelf + Smart Pass sheet. Authored in all 10.
     passes?: { [key: string]: string };
+    // ACCOUNT INTEGRITY P1 (2026-11-29) — the Profile tab's
+    // completeness card (essential fields only). en/hi/bn authored.
+    profileComplete?: { [key: string]: string };
     // FOUR PILLARS (2026-11-24) — the section headers inside Personal.
     pillars?: { [key: string]: string };
     // NOTIFICATION WAVE 3 (2026-11-24) — the Suchana centre's copy,

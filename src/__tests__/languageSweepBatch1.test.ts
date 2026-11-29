@@ -216,7 +216,12 @@ describe('surfaces + vibe dict completeness (en/hi/bn authored)', () => {
     // settlement alerts) in all 10 languages, taking the pin to
     // 1528. en/hi/bn authored; ta/te/mr/gu/kn/ml/sa are careful
     // drafts (proofread follow-up).
-    expect(keysOf(en).length).toBe(1528);
+    // ACCOUNT INTEGRITY P1 (2026-11-29) adds 8
+    // surfaces.profileComplete keys (title…add — the Profile tab's
+    // completeness card over the essential fields), taking the pin
+    // to 1536. en/hi/bn authored; the other seven languages ride
+    // the house fallback chain (never padded with invented copy).
+    expect(keysOf(en).length).toBe(1536);
     for (const bucket of Object.keys(en)) {
       for (const leaf of Object.keys(en[bucket])) {
         for (const dict of [en, hi, bn]) {

@@ -28,6 +28,10 @@ import { FamilySafety } from '../crisis/FamilySafety';
 import { PersonalHistory } from '../crisis/PersonalHistory';
 import { loadEmergencyContacts } from '../crisis/sosService';
 import {
+  OPEN_FAMILY_CIRCLE_EVENT,
+  EMERGENCY_CONTACTS_CHANGED_EVENT,
+} from './ProfileCompletenessCard';
+import {
   browserNudgeStorage,
   dismissSafetyNudge,
   shouldShowSafetyNudge,
@@ -109,7 +113,20 @@ export const SafetySection: React.FC = () => {
     // The devotee may have just added their first contact — recount so
     // the nudge retires the moment the circle exists.
     refreshCount();
+    // Account Integrity P1: the completeness card on this tab scores
+    // the same circle — let it recount too, so a chip added here
+    // retires there without a remount.
+    window.dispatchEvent(new CustomEvent(EMERGENCY_CONTACTS_CHANGED_EVENT));
   }, [refreshCount]);
+
+  // Account Integrity P1: the completeness card's Family Circle chip
+  // asks this section to open its existing contacts sheet — the card
+  // deep-links to the real editor instead of growing a duplicate.
+  useEffect(() => {
+    const openContacts = () => setSheet('contacts');
+    window.addEventListener(OPEN_FAMILY_CIRCLE_EVENT, openContacts);
+    return () => window.removeEventListener(OPEN_FAMILY_CIRCLE_EVENT, openContacts);
+  }, []);
 
   const storage = browserNudgeStorage();
   const showNudge = !nudgeDismissed && shouldShowSafetyNudge(storage, contactsCount);
