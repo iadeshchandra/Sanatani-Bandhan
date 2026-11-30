@@ -15,6 +15,13 @@ import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { DevoteeAccountPortal } from '../domain5/DevoteeAccountPortal';
 import { PurohitProfile, PoojaBooking } from '../../types';
+import {
+  buildSeedContractWindow,
+  buildSeedGigDates,
+  refreshSeedContractWindows,
+  refreshSeedGigDates,
+} from '../../lib/demoSeedDates';
+import { localYmdDaysAgo } from '../../lib/localDate';
 
 // Dual-Identity Mode
 export type UnifiedPortalMode = 'DEVOTEE_SPACE' | 'PUROHIT_PRO';
@@ -108,6 +115,15 @@ export interface EscrowTransaction {
 }
 
 // Initial Mock Seed Data for Enterprise Simulation
+//
+// Audit Batch 1: every seed date in this file is RELATIVE to the day
+// the demo is opened (lib/demoSeedDates + lib/localDate). The
+// original hard-coded 2026 dates went stale under the calendar —
+// "open" gigs in the past, an "ACTIVE" contract already ended.
+// History-facing rows (applications, settled escrow) sit a fixed
+// number of days in the past; live-facing rows (open gigs, contract
+// windows) sit relative to today, and stored copies are refreshed
+// on load by the same helpers.
 const SEED_APPLICATIONS: PurohitApplicationRecord[] = [
   {
     id: 'app-seed-01',
@@ -126,10 +142,10 @@ const SEED_APPLICATIONS: PurohitApplicationRecord[] = [
     certificateRef: 'DOC-VEDA-YV-9921.pdf',
     aadhaarOrParishadId: 'UP-PV-881204',
     stage: 'VERIFIED_MASTER',
-    submittedAt: '2026-08-10',
-    templeApprovedAt: '2026-08-12',
+    submittedAt: localYmdDaysAgo(50),
+    templeApprovedAt: localYmdDaysAgo(47),
     templeApproverName: 'Sri Kashi Vishwanath Mandir Trust',
-    godModeApprovedAt: '2026-08-15',
+    godModeApprovedAt: localYmdDaysAgo(44),
   },
   {
     id: 'app-seed-02',
@@ -148,8 +164,8 @@ const SEED_APPLICATIONS: PurohitApplicationRecord[] = [
     certificateRef: 'DOC-JYOTISH-KV-4412.pdf',
     aadhaarOrParishadId: 'WB-SP-550921',
     stage: 'STAGE_2_TEMPLE_APPROVED',
-    submittedAt: '2026-09-02',
-    templeApprovedAt: '2026-09-08',
+    submittedAt: localYmdDaysAgo(27),
+    templeApprovedAt: localYmdDaysAgo(21),
     templeApproverName: 'Sri Radha Govind Mandir Samiti',
   },
   {
@@ -169,9 +185,13 @@ const SEED_APPLICATIONS: PurohitApplicationRecord[] = [
     certificateRef: 'DOC-RIGVEDA-GHANA-108.pdf',
     aadhaarOrParishadId: 'MH-RP-331094',
     stage: 'STAGE_1_SUBMITTED',
-    submittedAt: '2026-09-18',
+    submittedAt: localYmdDaysAgo(11),
   },
 ];
+
+// The four seed gigs' dates — near-future, authored spacing,
+// recomputed on every fresh seed (Audit Batch 1).
+const SEED_GIG_DATES = buildSeedGigDates();
 
 const SEED_GIGS: RitualGig[] = [
   {
@@ -182,7 +202,7 @@ const SEED_GIGS: RitualGig[] = [
     hostType: 'Temple Trust',
     city: 'Varanasi',
     locationDetails: 'Dashashwamedh Ghat Mandapam',
-    date: '2026-10-05',
+    date: SEED_GIG_DATES[0],
     timeSlot: '05:30 AM - 11:30 AM',
     escrowDakshina: 21000,
     vedicBranchPreferred: 'Yajurveda / Rigveda',
@@ -200,7 +220,7 @@ const SEED_GIGS: RitualGig[] = [
     hostType: 'Devotee Family',
     city: 'Bengaluru',
     locationDetails: 'Indiranagar 2nd Stage, Residence',
-    date: '2026-10-12',
+    date: SEED_GIG_DATES[1],
     timeSlot: '06:00 AM - 10:00 AM',
     escrowDakshina: 8500,
     vedicBranchPreferred: 'Smartha / Shukla Yajurveda',
@@ -218,7 +238,7 @@ const SEED_GIGS: RitualGig[] = [
     hostType: 'Temple Trust',
     city: 'Kolkata',
     locationDetails: 'Kalighat Regional Satsang Mandap',
-    date: '2026-10-18',
+    date: SEED_GIG_DATES[2],
     timeSlot: '08:00 AM - 02:00 PM',
     escrowDakshina: 15000,
     vedicBranchPreferred: 'Tantrik / Shakta Agama',
@@ -236,7 +256,7 @@ const SEED_GIGS: RitualGig[] = [
     hostType: 'Devotee Family',
     city: 'Lucknow',
     locationDetails: 'Gomti Nagar Kalyana Mandapam',
-    date: '2026-11-04',
+    date: SEED_GIG_DATES[3],
     timeSlot: 'All Day (Vedic Vivaha Timings)',
     escrowDakshina: 25000,
     vedicBranchPreferred: 'Yajurveda',
@@ -248,6 +268,12 @@ const SEED_GIGS: RitualGig[] = [
   },
 ];
 
+// Contract windows are derived, never literal (Audit Batch 1):
+// ct-01 is genuinely ACTIVE today, ct-02 genuinely UPCOMING —
+// the status comes FROM the window, so the two can never disagree.
+const SEED_CT01_WINDOW = buildSeedContractWindow('ct-01')!;
+const SEED_CT02_WINDOW = buildSeedContractWindow('ct-02')!;
+
 const SEED_CONTRACTS: LongTermContract[] = [
   {
     id: 'ct-01',
@@ -255,10 +281,10 @@ const SEED_CONTRACTS: LongTermContract[] = [
     templeName: 'Sri Somnath Mahadev Mandir Trust',
     sanctumLocation: 'Main Jyotirlinga Sanctum Sanctorum',
     durationMonths: 3,
-    startDate: '2026-07-15',
-    endDate: '2026-10-15',
+    startDate: SEED_CT01_WINDOW.startDate,
+    endDate: SEED_CT01_WINDOW.endDate,
     monthlyHonorarium: 45000,
-    status: 'ACTIVE',
+    status: SEED_CT01_WINDOW.status,
     kutirRoomNo: 'Ashram Kutir #108 (Brahmachari Block)',
     foodAllowanceIncluded: true,
     shiftsDescription: 'Mangala Aarti (04:30 AM) & Madhyahna Bhoga Aarti (12:00 PM)',
@@ -271,10 +297,10 @@ const SEED_CONTRACTS: LongTermContract[] = [
     templeName: 'Sri Radha Govind Mandir Trust',
     sanctumLocation: 'Sri Govindaji Garbhagriha',
     durationMonths: 6,
-    startDate: '2026-11-01',
-    endDate: '2027-04-30',
+    startDate: SEED_CT02_WINDOW.startDate,
+    endDate: SEED_CT02_WINDOW.endDate,
     monthlyHonorarium: 38000,
-    status: 'UPCOMING',
+    status: SEED_CT02_WINDOW.status,
     kutirRoomNo: 'Seva Kutir #204',
     foodAllowanceIncluded: true,
     shiftsDescription: 'Shringaar Aarti (07:30 AM) & Shayan Aarti (09:00 PM)',
@@ -293,7 +319,7 @@ const SEED_ESCROW_TXS: EscrowTransaction[] = [
     platformTakeRate: 255, // 5%
     netHonorarium: 4845,
     status: 'RELEASED_TO_UPI',
-    date: '2026-09-12',
+    date: localYmdDaysAgo(17),
     payoutTxRef: 'UPI-SB-984421',
   },
   {
@@ -305,7 +331,7 @@ const SEED_ESCROW_TXS: EscrowTransaction[] = [
     platformTakeRate: 550,
     netHonorarium: 10450,
     status: 'RELEASED_TO_UPI',
-    date: '2026-09-18',
+    date: localYmdDaysAgo(11),
     payoutTxRef: 'IMPS-SB-110293',
   },
   {
@@ -317,7 +343,7 @@ const SEED_ESCROW_TXS: EscrowTransaction[] = [
     platformTakeRate: 1050,
     netHonorarium: 19950,
     status: 'ESCROW_LOCKED',
-    date: '2026-09-22',
+    date: localYmdDaysAgo(7),
   },
 ];
 
@@ -362,7 +388,11 @@ export const PurohitPortalUnified: React.FC<{
   const [gigs, setGigs] = useState<RitualGig[]>(() => {
     try {
       const saved = localStorage.getItem(gigsStorageKey);
-      if (saved) return JSON.parse(saved);
+      // Audit Batch 1: stored seed gigs whose dates have slipped
+      // into the past are re-dated on load — a returning visitor's
+      // device must not keep offering yesterday's work. Gigs the
+      // user has acted on are never touched by the refresh.
+      if (saved) return refreshSeedGigDates(JSON.parse(saved));
     } catch (e) {}
     return SEED_GIGS;
   });
@@ -371,7 +401,9 @@ export const PurohitPortalUnified: React.FC<{
   const [contracts, setContracts] = useState<LongTermContract[]>(() => {
     try {
       const saved = localStorage.getItem(contractsStorageKey);
-      if (saved) return JSON.parse(saved);
+      // Audit Batch 1: same refresh for stored seed contracts whose
+      // window no longer agrees with their status.
+      if (saved) return refreshSeedContractWindows(JSON.parse(saved));
     } catch (e) {}
     return SEED_CONTRACTS;
   });

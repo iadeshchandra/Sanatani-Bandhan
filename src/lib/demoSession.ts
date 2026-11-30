@@ -99,3 +99,63 @@ export function clearDemoSessionRole(): void {
     /* storage unavailable — nothing to clear */
   }
 }
+
+/* =====================================================================
+ * The demo VIEW (Audit Batch 1) — which shell the visitor was in.
+ * =====================================================================
+ * viewMode was a bare useState('MEMBER'): a trustee demo that the
+ * visitor left in the Institution console rebooted into Personal on
+ * every reload, because the anonymous branch restored the demo ROLE
+ * (above) but never the view. The view is stashed beside the role
+ * grant — same sessionStorage lifetime, same clearing points — and
+ * restored only alongside an explicit grant, so a fresh anonymous
+ * session can never inherit a stranger's shell either.
+ */
+
+export type DemoSessionView = 'MANAGER' | 'MEMBER';
+
+/** sessionStorage key for the demo view. Session-scoped, like the
+ *  role grant — it dies with the tab. */
+export const DEMO_SESSION_VIEW_KEY = 'sb_demo_session_view';
+
+/**
+ * The view an anonymous demo session boots with. An explicit stashed
+ * view wins; otherwise the persona decides: staff personas
+ * (Trustee, Priest, Accountant, Sevadar, SuperAdmin, …) belong to
+ * the Institution console, the Devotee to Personal. An unreadable
+ * stash can never pick a shell — it falls back to the persona rule.
+ */
+export function resolveDemoSessionView(
+  stashed: string | null | undefined,
+  resolvedRole: UserRole | string | null | undefined,
+): DemoSessionView {
+  if (stashed === 'MANAGER' || stashed === 'MEMBER') return stashed;
+  return resolvedRole === 'Devotee' ? 'MEMBER' : 'MANAGER';
+}
+
+/** Record the shell the demo visitor is in (every view switch). */
+export function stashDemoSessionView(view: DemoSessionView): void {
+  try {
+    sessionStorage.setItem(DEMO_SESSION_VIEW_KEY, view);
+  } catch {
+    /* storage unavailable — reload falls back to the persona rule */
+  }
+}
+
+/** Read the stashed demo view, if any. */
+export function readDemoSessionView(): string | null {
+  try {
+    return sessionStorage.getItem(DEMO_SESSION_VIEW_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/** Drop the view (logout, exitDemo, real sign-in). */
+export function clearDemoSessionView(): void {
+  try {
+    sessionStorage.removeItem(DEMO_SESSION_VIEW_KEY);
+  } catch {
+    /* storage unavailable — nothing to clear */
+  }
+}

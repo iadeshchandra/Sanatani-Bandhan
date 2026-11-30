@@ -80,7 +80,7 @@ export interface DataContextType {
   updateVanshavali: (tree: VanshavaliNode) => void;
   addGuest: (guest: Omit<GuestRecord, 'id' | 'visitDate'>) => boolean;
   promoteGuestToMember: (guestId: string) => void;
-  addTreasuryTransaction: (tx: Omit<TreasuryTransaction, 'id' | 'auditVerified' | 'createdAt' | 'updatedAt'> & Partial<TenantScoped>) => boolean;
+  addTreasuryTransaction: (tx: Omit<TreasuryTransaction, 'id' | 'auditVerified' | 'createdAt' | 'updatedAt'> & Partial<TenantScoped>, onId?: (id: string) => void, onSettled?: (ok: boolean) => void) => boolean;
   updateTreasuryTransaction: (id: string, updates: Partial<TreasuryTransaction>) => void;
   /** M-18: next sequential receipt number for a series (SB-80G / SB-CHANDA), per workspace+year. */
   getNextReceiptNumber: (prefix: 'SB-80G' | 'SB-CHANDA') => string;

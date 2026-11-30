@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { appLocale } from '../../lib/format';
 import { Activity, Flame, Book, Sun, CheckCircle2, TrendingUp, Calendar as CalIcon, Heart, Users, BookOpen, MessageCircle } from 'lucide-react';
 import { doc, collection, onSnapshot, writeBatch } from 'firebase/firestore';
@@ -8,6 +8,14 @@ import { useLanguage } from '../../context/LanguageContext';
 import { friendlyError } from '../../lib/friendlyError';
 import { CHART } from '../../lib/designTokens';
 import { useNotifications } from '../../context/NotificationContext';
+import { isDemoWorkspaceId } from '../../lib/workspaceKind';
+import {
+  appendDemoSadhanaLog,
+  demoSadhanaStorageKey,
+  loadDemoSadhanaLogs,
+  toggleDemoSadhanaLike,
+  type DemoSadhanaLog,
+} from '../../lib/demoSadhana';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
 export default function PersonalSadhanaDesk() {
@@ -36,6 +44,24 @@ export default function PersonalSadhanaDesk() {
   const [submitting, setSubmitting] = useState(false);
   const [toast, setToast] = useState<{msg: string, type: 'success'|'error'|'offline'} | null>(null);
 
+  // Audit Batch 1: in a demo workspace this desk runs on the
+  // device-local journal (lib/demoSadhana) — the Firestore read is
+  // denied to the anonymous demo user by the rules' own design, so
+  // the desk could only ever show its access error. The ref holds
+  // the full journal; `logs`/`allLogs` below are views of it.
+  const demoJournalRef = useRef<DemoSadhanaLog[]>([]);
+  const applyDemoJournal = (journal: DemoSadhanaLog[]) => {
+    const sorted = [...journal].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    setLogs(sorted.filter((l) => l.uid === currentUser?.id));
+    setAllLogs(sorted.filter((l) => l.isPublic));
+  };
+  const persistDemoJournal = (journal: DemoSadhanaLog[]) => {
+    if (!activeWorkspace?.id) return;
+    try {
+      localStorage.setItem(demoSadhanaStorageKey(activeWorkspace.id), JSON.stringify(journal));
+    } catch { /* storage unavailable — the in-memory journal still works */ }
+  };
+
   const safeTranslate = (key: string, fallbackEn: string, fallbackBn?: string, fallbackHi?: string) => {
     const val = t(key);
     if (val !== key) return val;
@@ -51,6 +77,28 @@ export default function PersonalSadhanaDesk() {
 
   useEffect(() => {
     if (!activeWorkspace?.id) { setLoading(false); return; }
+    if (isDemoWorkspaceId(activeWorkspace.id)) {
+      // Audit Batch 1: demo mode — the local journal is the source.
+      // It seeds itself on first open and can never fail to load, so
+      // the demo visitor gets a living desk with working actions
+      // instead of an access error and a retry that cannot succeed.
+      let raw: string | null = null;
+      try {
+        raw = localStorage.getItem(demoSadhanaStorageKey(activeWorkspace.id));
+      } catch { /* storage unavailable — seed in memory */ }
+      const journal = loadDemoSadhanaLogs(
+        raw,
+        new Date(),
+        currentUser?.id || 'demo-visitor',
+        currentUser?.name || 'Demo Sadhak'
+      );
+      demoJournalRef.current = journal;
+      persistDemoJournal(journal);
+      applyDemoJournal(journal);
+      setLoadError(null);
+      setLoading(false);
+      return;
+    }
     const logsRef = collection(db, `communities/${activeWorkspace.id}/sadhana_logs`);
     const unsub = onSnapshot(logsRef, (snap) => {
       const parsedLogs: any[] = snap.docs.map((d, idx) => ({ id: d.id, ...d.data() }));
@@ -79,6 +127,35 @@ export default function PersonalSadhanaDesk() {
   const handleLogSadhana = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activeWorkspace?.id || !currentUser?.id) return;
+    if (isDemoWorkspaceId(activeWorkspace.id)) {
+      // Audit Batch 1: demo mode — the entry lands in the local
+      // journal (same document shape as the Firestore path below),
+      // so "Log Sadhana" genuinely works in the demo.
+      const entry: DemoSadhanaLog = {
+        id: `LOG-${Date.now()}`,
+        uid: currentUser.id,
+        userName: currentUser.name || 'Anonymous Sadhak',
+        japaCount: sadhanaForm.japaCount,
+        meditationMins: sadhanaForm.meditationMins,
+        scriptureRead: sadhanaForm.scriptureRead,
+        vratFasting: sadhanaForm.vratFasting,
+        notes: sadhanaForm.notes,
+        isPublic: sadhanaForm.isPublic,
+        likes: [],
+        timestamp: Date.now(),
+      };
+      demoJournalRef.current = appendDemoSadhanaLog(demoJournalRef.current, entry);
+      persistDemoJournal(demoJournalRef.current);
+      applyDemoJournal(demoJournalRef.current);
+      showToast(safeTranslate('sadhana_logged', 'Sadhana logged successfully!'));
+      addNotification({
+        title: 'Sadhana Logged',
+        message: `${sadhanaForm.japaCount} Japa and ${sadhanaForm.meditationMins} mins of meditation are kept in your journal. 🙏`,
+        type: 'success',
+      });
+      setSadhanaForm({ ...sadhanaForm, notes: '', japaCount: 108, meditationMins: 15 });
+      return;
+    }
     setSubmitting(true);
     try {
       const batch = writeBatch(db);
@@ -116,6 +193,13 @@ export default function PersonalSadhanaDesk() {
 
   const handleLike = async (logId: string, currentLikes: string[]) => {
     if (!activeWorkspace?.id || !currentUser?.id) return;
+    if (isDemoWorkspaceId(activeWorkspace.id)) {
+      // Audit Batch 1: demo mode — likes toggle in the local journal.
+      demoJournalRef.current = toggleDemoSadhanaLike(demoJournalRef.current, logId, currentUser.id);
+      persistDemoJournal(demoJournalRef.current);
+      applyDemoJournal(demoJournalRef.current);
+      return;
+    }
     try {
       const batch = writeBatch(db);
       const logRef = doc(db, `communities/${activeWorkspace.id}/sadhana_logs/${logId}`);

@@ -55,7 +55,7 @@ export const ModeSwitch: React.FC<ModeSwitchProps> = ({
   onGrowRequest,
   className = '',
 }) => {
-  const { viewMode, setViewMode, activeWorkspace, exitDemo } = useAuthWorkspace();
+  const { viewMode, setViewMode, activeWorkspace, exitDemo, firebaseUser } = useAuthWorkspace();
   const { canOpenConsole, resolved } = useOrgConsoleAccess();
   const { t } = useLanguage();
   const [growOpen, setGrowOpen] = useState(false);
@@ -69,7 +69,15 @@ export const ModeSwitch: React.FC<ModeSwitchProps> = ({
     if (!canOpenConsole) return;
     // P0-2 (MemberAppShell's discipline, kept): exit the demo
     // sandbox first — the switch must land in the real console.
-    if (activeWorkspace?.id?.startsWith('DEMO_')) exitDemo();
+    // Audit Batch 1: that discipline is for a REAL session previewing
+    // a demo. In a pure demo session (anonymous sign-in) the demo
+    // workspace IS the session — there is no real workspace beneath
+    // it, and exitDemo deleted the demo itself, landing the visitor
+    // on the empty SAFE workspace with the whole seeded ledger
+    // "gone". For an anonymous demo session the switch is a pure
+    // view change; the console verdict above already judges demo
+    // sandboxes by the persona role.
+    if (activeWorkspace?.id?.startsWith('DEMO_') && !firebaseUser?.isAnonymous) exitDemo();
     setViewMode('MANAGER');
   };
 

@@ -1455,7 +1455,12 @@ export const DevoteeAccountPortal: React.FC<DevoteeAccountPortalProps> = ({
               <div className="bg-white p-5 rounded-3xl border border-temple-200 shadow-md">
                 <span className="text-[10px] uppercase font-bold text-temple-600 block">{t('surfaces.devoteePortal.activePujaBookings')}</span>
                 <span className="text-2xl font-black text-amber-800">
-                  {userPoojaBookings.length || 2} Pujas
+                  {/* Audit Batch 1: the real count, from the same
+                      memo the bookings list below renders — the old
+                      `|| 2` fallback FABRICATED two bookings for a
+                      devotee who had none, while the list honestly
+                      said "0 Recorded". Zero is a true answer. */}
+                  {userPoojaBookings.length} Pujas
                 </span>
                 <span className="text-[10px] text-temple-500 block mt-1">{t('surfaces.devoteePortal.sankalpasOnRoster')}</span>
               </div>
@@ -1463,7 +1468,10 @@ export const DevoteeAccountPortal: React.FC<DevoteeAccountPortalProps> = ({
               <div className="bg-white p-5 rounded-3xl border border-temple-200 shadow-md">
                 <span className="text-[10px] uppercase font-bold text-temple-600 block">{t('surfaces.devoteePortal.volunteerSevaHours')}</span>
                 <span className="text-2xl font-black text-amber-800">
-                  {profileData.volunteerHours || 36} Hours
+                  {/* Audit Batch 1: same fabrication class as the
+                      bookings count above — `|| 36` invented seva
+                      hours for a devotee who had served none. */}
+                  {profileData.volunteerHours ?? 0} Hours
                 </span>
                 <span className="text-[10px] text-temple-500 block mt-1">{t('surfaces.devoteePortal.annadanamQueueSeva')}</span>
               </div>

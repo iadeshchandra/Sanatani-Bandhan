@@ -116,7 +116,13 @@ export default function MemberAppShell() {
       );
       return;
     }
-    if (activeWorkspace?.id?.startsWith('DEMO_')) {
+    if (activeWorkspace?.id?.startsWith('DEMO_') && !firebaseUser?.isAnonymous) {
+      // A real session previewing a demo: leaving to the console ends
+      // the demo (P0-2). Audit Batch 1: in a pure demo session
+      // (anonymous) there is no real workspace beneath the demo —
+      // exitDemo deleted the demo itself and stranded the visitor on
+      // the empty SAFE workspace, ledger and all. There the switch
+      // below is a pure view change, like the Personal door.
       exitDemo();
       showToast(`Exited demo — welcome back to ${activeWorkspace?.name || 'your workspace'} 🙏`, 'success', 'Demo exited');
     } else {

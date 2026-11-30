@@ -76,6 +76,7 @@ import {
   type TreasuryMutation,
 } from './data/summaryWriter';
 import { allowsSeedData } from '../lib/workspaceKind';
+import { localYmdDaysAgo } from '../lib/localDate';
 import type { SampleRecordCounts } from '../lib/sampleData';
 import {
   countPracticeRecords,
@@ -1125,7 +1126,7 @@ interface DataContextType {
   updateVanshavali: (tree: VanshavaliNode) => void;
   addGuest: (guest: Omit<GuestRecord, 'id' | 'visitDate'>) => boolean;
   promoteGuestToMember: (guestId: string) => void;
-  addTreasuryTransaction: (tx: Omit<TreasuryTransaction, 'id' | 'auditVerified' | 'createdAt' | 'updatedAt'> & Partial<TenantScoped>, onId?: (id: string) => void) => boolean;
+  addTreasuryTransaction: (tx: Omit<TreasuryTransaction, 'id' | 'auditVerified' | 'createdAt' | 'updatedAt'> & Partial<TenantScoped>, onId?: (id: string) => void, onSettled?: (ok: boolean) => void) => boolean;
   updateTreasuryTransaction: (id: string, updates: Partial<TreasuryTransaction>) => void;
   /** M-18: next sequential receipt number for a series (SB-80G / SB-CHANDA), per workspace+year. */
   getNextReceiptNumber: (prefix: 'SB-80G' | 'SB-CHANDA') => string;
@@ -2734,7 +2735,11 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       ...txSeed.map(([amount, type, category, description, paymentMethod, handledBy, daysAgo], i) => ({
         id: `tx_${ts}_seed_${i + 1}`,
         ...seedTag,
-        date: isoDaysAgo(daysAgo),
+        // Audit Batch 1: seed rows carry the LOCAL day (bare YMD),
+        // the same shape user vouchers carry — a full UTC timestamp
+        // made .slice(0,10) day attribution disagree with the user's
+        // calendar for every "today" aggregate.
+        date: localYmdDaysAgo(daysAgo),
         amount,
         type,
         category,
@@ -3126,7 +3131,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     showToast(`Guest ${guest.name} promoted to enrolled Member!`, 'success');
   };
 
-  const addTreasuryTransaction = (tx: Omit<TreasuryTransaction, 'id' | 'auditVerified' | 'createdAt' | 'updatedAt'> & Partial<TenantScoped>, onId?: (id: string) => void): boolean => {
+  const addTreasuryTransaction = (tx: Omit<TreasuryTransaction, 'id' | 'auditVerified' | 'createdAt' | 'updatedAt'> & Partial<TenantScoped>, onId?: (id: string) => void, onSettled?: (ok: boolean) => void): boolean => {
     if (!checkAndIncrementModuleQuota('treasury').allowed) return false;
     const id = `tx-${Date.now()}`;
     const now = Date.now();
@@ -3136,6 +3141,15 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // otherwise assign the next sequence. Never timestamp fragments.
     const year = new Date().getFullYear();
     const wsId = tx.workspaceId || activeWorkspace.id;
+    // Audit Batch 1: a DEMO_ workspace exists only on this device
+    // (created locally, seeded into state, snapshotted locally). It
+    // has no Firestore tenant document and the anonymous demo user
+    // holds no membership edge, so the top-level /treasury create
+    // rule (hrNew → hasRole → isTenantMember) denies a demo write BY
+    // CONSTRUCTION. The demo's durable write is the local commit
+    // below — attempting the cloud write only guaranteed a denial,
+    // a rollback, and a success toast that had already lied.
+    const demoLocal = isDemoWorkspace(wsId);
     // Blueprint D: a practice-mode commit is stamped and kept OUT of
     // every real-money side effect below (receipt sequence, devotee
     // lifetime totals, analytics) — see lib/practiceMode.
@@ -3206,6 +3220,11 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       auditVerified: true,
       taxReceiptNumber: assignedReceipt,
       _createdAt: now,
+      // Honest pending state: a real workspace's row is "saving"
+      // until its cloud write settles (the flag is stripped from the
+      // Firestore payload and cleared on settle). A demo row commits
+      // locally and is never pending.
+      ...(!demoLocal ? { _pendingSync: true } : {}),
       ...demoTtlFields(wsId),
       ...practiceFieldsFor(wsId),
     };
@@ -3213,40 +3232,77 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // Optimistic UI Update
     setAllTreasury((prev) => [newTx, ...prev]);
     
-    // Firestore DB Write — QUEUED #45: this previously used addDoc with a
-    // payload that routinely carried undefined fields (taxReceiptNumber is
-    // undefined for every non-80G voucher; desk payloads add undefined
-    // devoteeName / vendorName / referenceNo / memoImageUrl). With no
-    // ignoreUndefinedProperties the SDK rejected those writes before they
-    // left the device, and the .catch swallowed the rejection behind the
-    // success toast — the voucher vanished on re-entry. Now: written under
-    // the SAME app id via setDoc (the snapshot maps docSnap.id, so write
-    // and read identities agree), payload sanitized, and a rejection rolls
-    // the optimistic record back with an honest error toast.
-    setDoc(doc(db, 'treasury', id), stripUndefinedDeep({ ...newTx, timestamp: serverTimestamp() })).catch((err: any) => {
-      console.warn('[Firestore sync] treasury write rejected — rolling back:', err?.message || err);
-      setAllTreasury((prev) => prev.filter((t) => t.id !== id));
-      // Summary maintenance: undo the create reported below, so the
-      // summary stays equal to the (rolled-back) ledger.
-      noteTreasuryMutationForSummary(
-        wsId,
-        { kind: 'delete', tx: newTx },
-        allTreasury.filter((t) => t.id !== id)
+    // Audit Batch 1 — success is reported ONLY when the write has
+    // settled, never before. This is the one place the "logged"
+    // toast may fire; callers learn the outcome through onSettled.
+    const reportSettledSuccess = () => {
+      showToast(
+        `${tx.type === 'Income' ? 'Chanda / Income' : 'Expense'} of ${activeWorkspace.currencySymbol} ${tx.amount.toLocaleString('en-IN')} logged.`,
+        'success',
+        'Double-Entry Ledger Updated'
       );
-      // Audit stream: the create reported below did not persist —
-      // the stream records the revert too, so the history of this
-      // record tells the whole truth.
-      noteAudit({
-        workspaceId: wsId,
-        action: 'treasury.reverted',
-        entityType: 'treasury',
-        entityId: id,
-        entityLabel: newTx.devoteeName || newTx.vendorName || newTx.category,
-        summaryKey: 'org.audit.history.treasuryReverted',
-        amount: newTx.amount,
-      });
-      showToast('That voucher could NOT be saved — it has been removed from the ledger. Please retry.', 'error', 'Not Saved');
-    });
+      onSettled?.(true);
+    };
+
+    if (demoLocal) {
+      // Demo workspaces are device-local by architecture (see the
+      // demoLocal note above): the optimistic commit IS the durable
+      // write — DataContext persists the ledger to the local
+      // sb_treasury snapshot. No cloud write is attempted, so no
+      // denial, no rollback, no phantom row — and the success toast
+      // is true the moment it shows.
+      reportSettledSuccess();
+    } else {
+      // Firestore DB Write — QUEUED #45: this previously used addDoc with a
+      // payload that routinely carried undefined fields (taxReceiptNumber is
+      // undefined for every non-80G voucher; desk payloads add undefined
+      // devoteeName / vendorName / referenceNo / memoImageUrl). With no
+      // ignoreUndefinedProperties the SDK rejected those writes before they
+      // left the device, and the .catch swallowed the rejection behind the
+      // success toast — the voucher vanished on re-entry. Now: written under
+      // the SAME app id via setDoc (the snapshot maps docSnap.id, so write
+      // and read identities agree), payload sanitized, and a rejection rolls
+      // the optimistic record back with an honest error toast.
+      const payload: any = { ...newTx, timestamp: serverTimestamp() };
+      delete payload._pendingSync;
+      setDoc(doc(db, 'treasury', id), stripUndefinedDeep(payload))
+        .then(() => {
+          setAllTreasury((prev) =>
+            prev.map((t) => {
+              if (t.id !== id) return t;
+              const settled: any = { ...t };
+              delete settled._pendingSync;
+              return settled;
+            })
+          );
+          reportSettledSuccess();
+        })
+        .catch((err: any) => {
+          console.warn('[Firestore sync] treasury write rejected — rolling back:', err?.message || err);
+          setAllTreasury((prev) => prev.filter((t) => t.id !== id));
+          // Summary maintenance: undo the create reported below, so the
+          // summary stays equal to the (rolled-back) ledger.
+          noteTreasuryMutationForSummary(
+            wsId,
+            { kind: 'delete', tx: newTx },
+            allTreasury.filter((t) => t.id !== id)
+          );
+          // Audit stream: the create reported below did not persist —
+          // the stream records the revert too, so the history of this
+          // record tells the whole truth.
+          noteAudit({
+            workspaceId: wsId,
+            action: 'treasury.reverted',
+            entityType: 'treasury',
+            entityId: id,
+            entityLabel: newTx.devoteeName || newTx.vendorName || newTx.category,
+            summaryKey: 'org.audit.history.treasuryReverted',
+            amount: newTx.amount,
+          });
+          showToast('That voucher could NOT be saved — it has been removed from the ledger. Please retry.', 'error', 'Not Saved');
+          onSettled?.(false);
+        });
+    }
 
     // Summary maintenance: the row is committed (optimistic locally,
     // queued by the persistence layer). Every treasury auto-log path
@@ -3326,7 +3382,11 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // along here (score += amount ÷ 100) is REMOVED — the score is no
         // longer computed anywhere; totalDonated stays as a factual
         // lifetime record, which is all the Seva Register reads.
-        if (devotee) {
+        if (devotee && !demoLocal) {
+          // Audit Batch 1: a demo devotee exists only on this device —
+          // the cloud push would be denied for the same reason the
+          // treasury write was; the state update above is the demo's
+          // whole truth, exactly as it is for the ledger row itself.
           pushToFirestore('devotees', devotee.id, {
             totalDonated: (devotee.totalDonated || 0) + tx.amount,
           });
@@ -3334,11 +3394,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     }
 
-    showToast(
-      `${tx.type === 'Income' ? 'Chanda / Income' : 'Expense'} of ${activeWorkspace.currencySymbol} ${tx.amount.toLocaleString('en-IN')} logged.`,
-      'success',
-      'Double-Entry Ledger Updated'
-    );
+    // (The success toast fires from reportSettledSuccess above —
+    // Audit Batch 1: only once the write has actually settled.)
     // EVENTS P0 (L7): callers that must reference the created record
     // (e.g. Utsav budget lines storing the REAL treasury tx id instead
     // of a placeholder) receive it here — the only success exit.

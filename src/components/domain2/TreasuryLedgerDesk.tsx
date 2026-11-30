@@ -85,6 +85,7 @@ import { useToast } from '../../context/ToastContext';
 import { compressExpenseMemo } from '../../utils/imageCompression';
 import { MemberSearchSelect } from '../common/MemberSearchSelect';
 import { getTransactions } from '../../services/treasuryService';
+import { todayLocalYmd } from '../../lib/localDate';
 import { GuideButton } from '../suchana/GuideButton';
 import { AuditTrailView } from '../treasury/AuditTrailDesk';
 import { BahiKhataDesk } from '../../bahikhata/BahiKhataDesk';
@@ -434,7 +435,15 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
 
   // New Voucher Form State
   const [voucherType, setVoucherType] = useState<'Income' | 'Expense'>('Expense');
-  const [voucherDate, setVoucherDate] = useState(new Date().toISOString().slice(0, 10));
+  // Audit Batch 1: the voucher day is the LOCAL day. toISOString()
+  // is UTC — from local midnight to ~06:00 (+5:30/+6) it defaulted
+  // the form to yesterday, so a voucher "for today" was recorded
+  // under yesterday's date (the audit's 29→28 shift).
+  const [voucherDate, setVoucherDate] = useState(() => todayLocalYmd());
+  // Audit Batch 1: honest pending state while a voucher's write
+  // settles — the Post button waits, and success is only celebrated
+  // from DataContext's onSettled callback.
+  const [postingVoucher, setPostingVoucher] = useState(false);
   const [voucherAmount, setVoucherAmount] = useState<number | ''>('');
   const [voucherCategory, setVoucherCategory] = useState('Utilities & Maintenance');
   const [voucherFundId, setVoucherFundId] = useState('general');
@@ -818,7 +827,9 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
       return;
     }
     // Block future-dated vouchers: the ledger must reflect settled transactions only
-    const todayStr = new Date().toISOString().slice(0, 10);
+    // (Audit Batch 1: compared on LOCAL days — the UTC string here
+    // rejected the true local today as "future" every early morning.)
+    const todayStr = todayLocalYmd();
     if (voucherDate > todayStr) {
       showToast(t('org.finance.treasury.voucherDateCannotBeInTheFuture'), 'error', 'Invalid Date');
       return;
@@ -915,8 +926,55 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
       // C-8: addTreasuryTransaction returns false when the module quota blocks
       // the write — never inject the voucher locally in that case, or the
       // ledger would show money that was never persisted.
-      const posted = addTreasuryTransaction(newTx);
+      //
+      // Audit Batch 1: this desk no longer keeps a private copy of the
+      // voucher at all. It used to inject one (under a DIFFERENT id
+      // than DataContext's row), so after a cloud rollback the phantom
+      // copy could resurface through the desk's fallback list.
+      // DataContext is the one ledger; this desk renders it. And the
+      // success celebration now waits for onSettled — the write's
+      // actual outcome — instead of firing on the synchronous return.
+      // On failure DataContext has already shown the one honest error
+      // and rolled the row back; the form simply stays open.
+      setPostingVoucher(true);
+      const posted = addTreasuryTransaction(newTx, undefined, (ok) => {
+        setPostingVoucher(false);
+        if (!ok) return;
+        showToast(
+          `${voucherType === 'Income' ? 'Receipt' : 'Payment'} Voucher recorded on the General Ledger!`,
+          'success',
+          'Voucher Posted'
+        );
+
+        // Seva Suggestions — trigger (c): the first basic "Hundi Collection"
+        // voucher is the moment the full dual-custody Hundi Audit desk earns
+        // its place. Fires once per workspace.
+        if (
+          voucherCategory === 'Hundi Collection' &&
+          !milestoneFired(workspaceId, 'first-hundi-collection')
+        ) {
+          markMilestone(workspaceId, 'first-hundi-collection');
+          fireSuggestion(
+            workspaceId,
+            'hundi-audit',
+            {
+              en: 'You recorded a hundi collection — the Hundi & Golak Dual Audit desk opens it with two custodians and a tamper-proof count.',
+              hi: 'आपने हुंडी संग्रह दर्ज किया — हुंडी एवं गोलक दोहरी अंकेक्षण डेस्क इसे दो संरक्षकों और छेड़छाड़-रहित गिनती के साथ खोलता है।',
+              bn: 'আপনি হুন্ডি সংগ্রহ নথিভুক্ত করেছেন — হুন্ডি ও গোলক দ্বৈত নিরীক্ষা ডেস্ক দুই তত্ত্বাবধায়ক ও কারচুপি-মুক্ত গণনায় এটি খোলে।',
+            },
+            isModuleAvailable
+          );
+        }
+        setShowVoucherModal(false);
+        // Reset form
+        setVoucherAmount('');
+        setVoucherEntityName('');
+        setVoucherPurpose('');
+        setVoucherRefNo('');
+        setVoucherMemoUrl('');
+      });
       if (!posted) {
+        setPostingVoucher(false);
         showToast(
           t('org.finance.treasury.voucherNotRecordedTransactionQuotaReache'),
           'error',
@@ -924,41 +982,9 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
         );
         return;
       }
-      setTreasury((prev) => [newTx, ...prev]);
-      showToast(
-        `${voucherType === 'Income' ? 'Receipt' : 'Payment'} Voucher recorded on the General Ledger!`,
-        'success',
-        'Voucher Posted'
-      );
-
-      // Seva Suggestions — trigger (c): the first basic "Hundi Collection"
-      // voucher is the moment the full dual-custody Hundi Audit desk earns
-      // its place. Fires once per workspace.
-      if (
-        voucherCategory === 'Hundi Collection' &&
-        !milestoneFired(workspaceId, 'first-hundi-collection')
-      ) {
-        markMilestone(workspaceId, 'first-hundi-collection');
-        fireSuggestion(
-          workspaceId,
-          'hundi-audit',
-          {
-            en: 'You recorded a hundi collection — the Hundi & Golak Dual Audit desk opens it with two custodians and a tamper-proof count.',
-            hi: 'आपने हुंडी संग्रह दर्ज किया — हुंडी एवं गोलक दोहरी अंकेक्षण डेस्क इसे दो संरक्षकों और छेड़छाड़-रहित गिनती के साथ खोलता है।',
-            bn: 'আপনি হুন্ডি সংগ্রহ নথিভুক্ত করেছেন — হুন্ডি ও গোলক দ্বৈত নিরীক্ষা ডেস্ক দুই তত্ত্বাবধায়ক ও কারচুপি-মুক্ত গণনায় এটি খোলে।',
-          },
-          isModuleAvailable
-        );
-      }
-      setShowVoucherModal(false);
-      // Reset form
-      setVoucherAmount('');
-      setVoucherEntityName('');
-      setVoucherPurpose('');
-      setVoucherRefNo('');
-      setVoucherMemoUrl('');
     } catch (err) {
       console.error(err);
+      setPostingVoucher(false);
       showToast(t('org.finance.treasury.failedToSaveVoucherToLedger'), 'error');
     }
   };
@@ -1711,6 +1737,15 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
                         {/* Date */}
                         <td className="py-3 px-4 tnum text-temple-700 whitespace-nowrap">
                           {formatDateIST(tx.date)}
+                          {/* Audit Batch 1: a row whose cloud write
+                              has not settled yet says so, in place —
+                              the ledger never presents a pending row
+                              as confirmed money. */}
+                          {(tx as any)._pendingSync && (
+                            <p className="text-[9px] font-sans font-bold text-amber-700 mt-0.5">
+                              Saving…
+                            </p>
+                          )}
                         </td>
 
                         {/* Voucher / Ref ID */}
@@ -2228,8 +2263,8 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
                   <Button variant="secondary" onClick={() => setShowVoucherModal(false)}>
                     Cancel
                   </Button>
-                  <Button type="submit">
-                    Post Voucher to General Ledger
+                  <Button type="submit" disabled={postingVoucher}>
+                    {postingVoucher ? 'Saving…' : 'Post Voucher to General Ledger'}
                   </Button>
                 </div>
               </form>

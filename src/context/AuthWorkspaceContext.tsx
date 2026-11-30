@@ -13,9 +13,13 @@ import { activationForCreatedWorkspace } from '../lib/workspaceActivation';
 import { resolveEdgeRole, personaHomeModule } from '../lib/landingSurface';
 import {
   clearDemoSessionRole,
+  clearDemoSessionView,
   readDemoSessionRole,
+  readDemoSessionView,
   resolveAnonymousSessionRole,
+  resolveDemoSessionView,
   stashDemoSessionRole,
+  stashDemoSessionView,
 } from '../lib/demoSession';
 import { isModuleAllowedForOrgMount, isDeskInWorkspaceSet, resolveOrgModuleId } from '../lib/workspaceRegistry';
 import { BootGate } from '../lib/bootRescue';
@@ -349,7 +353,16 @@ export const AuthWorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({
   const [workspaces, setWorkspaces] = useState<WorkspaceConfig[]>(() => {
     return initialData.sanatani_workspaces || INITIAL_WORKSPACES;
   });
-  const [viewMode, setViewMode] = useState<'MANAGER' | 'MEMBER'>('MEMBER');
+  const [viewMode, setViewModeState] = useState<'MANAGER' | 'MEMBER'>('MEMBER');
+  // Audit Batch 1: every view switch also stashes the shell beside the
+  // demo role grant (lib/demoSession), so a demo session that reloads
+  // returns to the view the visitor left instead of always rebooting
+  // into Personal. The stash is only ever READ inside an explicit
+  // demo grant's lifetime, so real sessions are unaffected.
+  const setViewMode = useCallback((mode: 'MANAGER' | 'MEMBER') => {
+    setViewModeState(mode);
+    stashDemoSessionView(mode);
+  }, []);
   // Purohit One: independent-purohit session. Mutually exclusive with org
   // sessions — see the AppContent guard. Persisted so a refresh keeps the
   // purohit in their personal workspace (profile rehydrated by PurohitContext).
@@ -695,6 +708,17 @@ export const AuthWorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({
           );
           setRole(fallbackRole);
           setCurrentRole(fallbackRole);
+          // Audit Batch 1: restore the shell beside the role — but
+          // ONLY when an explicit demo grant exists, so a fresh
+          // anonymous session can never inherit a stale view either
+          // (the same C-2 shape as the role itself). With a grant,
+          // the stashed view wins; without one, the persona rule in
+          // resolveDemoSessionView decides.
+          if (readDemoSessionRole()) {
+            setViewModeState(
+              resolveDemoSessionView(readDemoSessionView(), fallbackRole)
+            );
+          }
           finishBoot();
           return;
         }
@@ -703,6 +727,7 @@ export const AuthWorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({
         // grant stashed earlier in this tab — clear it so a later
         // anonymous session can never inherit it (C-2).
         clearDemoSessionRole();
+        clearDemoSessionView();
 
         try {
           // Fetch authoritative user profile from Firestore 'users' collection
@@ -984,6 +1009,7 @@ export const AuthWorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({
       localStorage.removeItem('sb_pending_demo_conversion');
       // D-01: leaving the demo ends the demo persona grant with it.
       clearDemoSessionRole();
+      clearDemoSessionView();
       const activeWs = localStorage.getItem('sanatani_active_workspace_id');
       if (!activeWs || activeWs.startsWith('DEMO_')) {
         localStorage.removeItem('sanatani_active_workspace_id');
@@ -1511,6 +1537,7 @@ const pinDeniedToast = (
     localStorage.removeItem('sanatani_user_role');
     // D-01: the session-scoped demo grant dies with the session too.
     clearDemoSessionRole();
+    clearDemoSessionView();
     setWorkspaceId('DEMO_ws-mandir');
     setActiveWorkspaceId('DEMO_ws-mandir');
     // Purohit One: a purohit-personal session must never survive logout.
