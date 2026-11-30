@@ -33,10 +33,12 @@ interface SegmentedProps {
 /**
  * Segmented — THE segmented-control idiom (Design Elevation E2 —
  * DE-05, taste rule 7), generalised from the Membership desk's trough:
- * a quiet trough, one raised white (light) / temple (dark) pill for
- * the current view, every option ≥44px (md) with equal share of the
- * row. For a handful of mutually exclusive views of one surface —
- * for long scrollable lists use Tabs instead.
+ * a quiet trough, ONE raised pill for the current view — and since
+ * ONE SYSTEM DS-2 that pill is always the --cta saffron fill with
+ * white text, on both grounds, so the selected state is the same
+ * object everywhere in the app. Every option ≥44px (md) with equal
+ * share of the row. For a handful of mutually exclusive views of one
+ * surface — for long scrollable lists use Tabs instead.
  */
 export const Segmented: React.FC<SegmentedProps> = ({
   options,
@@ -78,9 +80,7 @@ export const Segmented: React.FC<SegmentedProps> = ({
                 : 'text-xs font-bold',
             isActive
               ? opt.activeClassName ??
-                (tone === 'dark'
-                  ? 'bg-temple-800 text-white shadow'
-                  : 'bg-white text-amber-800 shadow')
+                'bg-cta text-white shadow-md shadow-saffron-700/20'
               : tone === 'dark'
                 ? 'text-temple-400 hover:text-temple-200'
                 : 'text-stone-500 hover:text-stone-700',
@@ -97,9 +97,7 @@ export const Segmented: React.FC<SegmentedProps> = ({
             <span
               className={`text-[10px] px-1.5 py-0.5 rounded-full font-black ${
                 isActive && !opt.activeClassName
-                  ? tone === 'dark'
-                    ? 'bg-temple-950/60 text-temple-200'
-                    : 'bg-amber-100 text-amber-800'
+                  ? 'bg-white/20 text-white'
                   : tone === 'dark'
                     ? 'bg-temple-800 text-temple-300'
                     : 'bg-stone-200 text-stone-600'

@@ -361,7 +361,7 @@ export const DevoteeGrid: React.FC = () => {
           title: `Pooja Sankalp: ${p.poojaName}`,
           desc: p.status,
           icon: Sparkles,
-          color: 'text-indigo-400'
+          color: 'text-saffron-400'
         });
       });
     }
@@ -732,11 +732,11 @@ export const DevoteeGrid: React.FC = () => {
   const getTierColor = (tier: SevaTier) => {
     switch (tier) {
       case 'Ratna':
-        return 'bg-purple-50 text-purple-700 border-purple-200';
+        return 'bg-brass-100 text-brass-700 border-brass-300';
       case 'Vishesh':
         return 'bg-saffron-50 text-saffron-700 border-saffron-200';
       case 'Karmi':
-        return 'bg-blue-50 text-blue-700 border-blue-200';
+        return 'bg-peacock-100 text-peacock-700 border-peacock-300';
       default:
         return 'bg-temple-50 text-temple-700 border-temple-200';
     }
@@ -748,7 +748,7 @@ export const DevoteeGrid: React.FC = () => {
           window; the notice carries the true total + Load More. */}
       <WindowedNotice collection="devotees" variant="list" loaded={branchScopedDevotees.length} />
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-temple-200 shadow-sm p-6 rounded-xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-amber-100 p-6 rounded-card shadow-card">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 rounded-full bg-saffron-50 text-saffron-700 border border-saffron-200 text-[10px] font-semibold uppercase tracking-wider">
@@ -787,7 +787,7 @@ export const DevoteeGrid: React.FC = () => {
                 type="button"
                 onClick={handleBulkPrint}
                 title={t('org.people.devoteeGrid.downloadIdsForCurrentViewMax20')}
-                className="hidden sm:flex px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-semibold items-center gap-1.5 transition-colors cursor-pointer"
+                className="hidden sm:flex px-3.5 py-2 min-h-[44px] rounded-xl bg-white hover:bg-saffron-50 border border-saffron-300 text-saffron-800 text-xs font-semibold items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>{t('org.people.devoteeGrid.bulkPrintIds')}</span>
@@ -804,7 +804,7 @@ export const DevoteeGrid: React.FC = () => {
                 resetForm();
                 setIsAddModalOpen(true);
               }}
-              className="px-4 py-2 min-h-[44px] rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-semibold text-xs flex items-center gap-1.5 shadow-sm shadow-saffron-600/20 transition-all cursor-pointer"
+              className="px-4 py-2 min-h-[44px] rounded-xl bg-cta hover:bg-cta-hover text-white font-semibold text-xs flex items-center gap-1.5 shadow-md shadow-saffron-700/20 transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>{t('org.people.devoteeGrid.register')} {taxonomy.memberNoun}</span>
@@ -827,7 +827,7 @@ export const DevoteeGrid: React.FC = () => {
             <button onClick={handleBulkWhatsApp} className="px-3 py-1.5 bg-green-50 hover:bg-green-100 text-green-700 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-colors min-h-[44px]">
               <MessageCircle className="w-3.5 h-3.5" /> Broadcast
             </button>
-            <button onClick={handleBulkTag} className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-colors min-h-[44px]">
+            <button onClick={handleBulkTag} className="px-3 py-1.5 bg-saffron-50 hover:bg-saffron-100 text-saffron-800 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-colors min-h-[44px]">
               <Tag className="w-3.5 h-3.5" /> Update Tags
             </button>
           </div>
@@ -842,7 +842,7 @@ export const DevoteeGrid: React.FC = () => {
             onClick={() => setFilterGroup(filter)}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold capitalize whitespace-nowrap transition-all min-h-[44px] inline-flex items-center justify-center ${
               filterGroup === filter
-                ? 'bg-saffron-100 text-saffron-800 border border-saffron-200'
+                ? 'bg-cta text-white border border-transparent shadow-md shadow-saffron-700/20'
                 : 'bg-temple-50 text-temple-600 border border-temple-200 hover:bg-temple-100'
             }`}
           >
@@ -858,7 +858,7 @@ export const DevoteeGrid: React.FC = () => {
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="bg-white border border-temple-200 shadow-sm p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div className="bg-white border border-amber-100 shadow-card p-4 rounded-card flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
         <div className="relative w-full sm:w-80">
           <Search className="w-3.5 h-3.5 text-temple-600 absolute left-3 top-3" />
           <input
@@ -918,7 +918,7 @@ export const DevoteeGrid: React.FC = () => {
             <button
               onClick={() => setLayoutView('grid')}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer min-w-[44px] min-h-[44px] inline-flex items-center justify-center ${
-                layoutView === 'grid' ? 'bg-saffron-100 text-saffron-800' : 'text-temple-600 hover:text-temple-900'
+                layoutView === 'grid' ? 'bg-cta text-white shadow-md shadow-saffron-700/20' : 'text-temple-600 hover:text-temple-900'
               }`}
               title={t('org.people.devoteeGrid.gridView')}
             >
@@ -927,7 +927,7 @@ export const DevoteeGrid: React.FC = () => {
             <button
               onClick={() => setLayoutView('list')}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer min-w-[44px] min-h-[44px] inline-flex items-center justify-center ${
-                layoutView === 'list' ? 'bg-saffron-100 text-saffron-800' : 'text-temple-600 hover:text-temple-900'
+                layoutView === 'list' ? 'bg-cta text-white shadow-md shadow-saffron-700/20' : 'text-temple-600 hover:text-temple-900'
               }`}
               title={t('org.people.devoteeGrid.listView')}
             >
@@ -939,14 +939,14 @@ export const DevoteeGrid: React.FC = () => {
 
       {/* Devotees Views */}
       {loading ? (
-        <div className="flex flex-col items-center justify-center py-16 bg-white border border-temple-200 rounded-xl shadow-sm text-center">
+        <div className="flex flex-col items-center justify-center py-16 bg-white border border-amber-100 rounded-card shadow-card text-center">
           <div className="w-8 h-8 border-4 border-saffron-500 border-t-transparent rounded-full animate-spin mb-3"></div>
           <p className="text-xs font-semibold text-temple-700">Loading {taxonomy.directoryName} from Firestore...</p>
         </div>
       ) : filteredDevotees.length === 0 ? (
         /* F-MEM-2 (spec §7): warm empty state — acknowledge + bless + guide + one action.
            Never a blank white void. */
-        <div className="flex flex-col items-center justify-center text-center py-16 px-6 bg-white border-2 border-dashed border-temple-200 rounded-xl shadow-sm">
+        <div className="flex flex-col items-center justify-center text-center py-16 px-6 bg-white border-2 border-dashed border-amber-200 rounded-card shadow-card">
           <div className="text-5xl mb-4" aria-hidden="true">🪔</div>
           <h3 className="text-base font-bold text-temple-900">
             {hasActiveFilters
@@ -993,7 +993,7 @@ export const DevoteeGrid: React.FC = () => {
             <div
               key={`${devotee.id}-${idx}`}
               onClick={() => openDetailModal(devotee)}
-              className="bg-white border border-temple-200 shadow-sm hover:border-temple-200 rounded-xl p-5 shadow-sm flex flex-col justify-between transition-all cursor-pointer"
+              className="bg-white border border-amber-100 shadow-card hover:border-saffron-300 rounded-card p-5 flex flex-col justify-between transition-all cursor-pointer"
             >
               <div>
                 {/* Card Header */}
@@ -1116,7 +1116,7 @@ export const DevoteeGrid: React.FC = () => {
                     </div>
                     <div>
                       <p className="text-[10px] text-temple-600 font-semibold uppercase">{t('surfaces.devoteeGrid.sevaHours')}</p>
-                      <p className="font-semibold text-purple-400">{devotee.volunteerHours || 0}h</p>
+                      <p className="font-semibold text-brass-500">{devotee.volunteerHours || 0}h</p>
                     </div>
                   </div>
                 )}
@@ -1124,7 +1124,7 @@ export const DevoteeGrid: React.FC = () => {
                   <div className="p-2.5 rounded-xl bg-white shadow-sm border border-temple-200 grid grid-cols-1 gap-2 text-center text-xs my-2">
                     <div>
                       <p className="text-[10px] text-temple-600 font-semibold uppercase">{t('surfaces.devoteeGrid.sevaHours')}</p>
-                      <p className="font-semibold text-purple-400">{devotee.volunteerHours || 0}h</p>
+                      <p className="font-semibold text-brass-500">{devotee.volunteerHours || 0}h</p>
                     </div>
                   </div>
                 )}
@@ -1348,21 +1348,21 @@ export const DevoteeGrid: React.FC = () => {
             <div className="flex border-b border-temple-200 bg-temple-50 px-6 overflow-x-auto scrollbar-hide">
               <button
                 onClick={() => setDetailTab('profile' as any)}
-                className={`py-3 px-4 whitespace-nowrap text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 ${detailTab === 'profile' ? 'border-saffron-500 text-saffron-600' : 'border-transparent text-temple-600 hover:text-temple-700'}`}
+                className={`my-2 py-2 px-4 min-h-[44px] rounded-full whitespace-nowrap text-sm font-semibold transition-all flex items-center gap-2 ${detailTab === 'profile' ? 'bg-cta text-white shadow-md shadow-saffron-700/20' : 'text-temple-600 hover:text-temple-900'}`}
               >
                 <UserCog className="w-4 h-4" /> Profile Info
               </button>
               {canViewFinancials && (
                 <button
                   onClick={() => setDetailTab('donations' as any)}
-                  className={`py-3 px-4 whitespace-nowrap text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 ${detailTab === 'donations' ? 'border-saffron-500 text-saffron-600' : 'border-transparent text-temple-600 hover:text-temple-700'}`}
+                  className={`my-2 py-2 px-4 min-h-[44px] rounded-full whitespace-nowrap text-sm font-semibold transition-all flex items-center gap-2 ${detailTab === 'donations' ? 'bg-cta text-white shadow-md shadow-saffron-700/20' : 'text-temple-600 hover:text-temple-900'}`}
                 >
                   <Receipt className="w-4 h-4" /> Ledger
                 </button>
               )}
               <button
                 onClick={() => setDetailTab('timeline' as any)}
-                className={`py-3 px-4 whitespace-nowrap text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 ${detailTab === 'timeline' ? 'border-saffron-500 text-saffron-600' : 'border-transparent text-temple-600 hover:text-temple-700'}`}
+                className={`my-2 py-2 px-4 min-h-[44px] rounded-full whitespace-nowrap text-sm font-semibold transition-all flex items-center gap-2 ${detailTab === 'timeline' ? 'bg-cta text-white shadow-md shadow-saffron-700/20' : 'text-temple-600 hover:text-temple-900'}`}
               >
                 <Activity className="w-4 h-4" /> Engagement Timeline
               </button>
@@ -1370,7 +1370,7 @@ export const DevoteeGrid: React.FC = () => {
                   edited or removed this member, from the master stream. */}
               <button
                 onClick={() => setDetailTab('history' as any)}
-                className={`py-3 px-4 whitespace-nowrap text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 ${detailTab === 'history' as any ? 'border-saffron-500 text-saffron-600' : 'border-transparent text-temple-600 hover:text-temple-700'}`}
+                className={`my-2 py-2 px-4 min-h-[44px] rounded-full whitespace-nowrap text-sm font-semibold transition-all flex items-center gap-2 ${detailTab === 'history' as any ? 'bg-cta text-white shadow-md shadow-saffron-700/20' : 'text-temple-600 hover:text-temple-900'}`}
               >
                 <History className="w-4 h-4" /> {t('org.audit.history.title')}
               </button>
@@ -1382,7 +1382,7 @@ export const DevoteeGrid: React.FC = () => {
               
               {/* Vitals Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-3 bg-white shadow-sm p-4 rounded-xl border border-temple-200">
+                <div className="space-y-3 bg-white shadow-card p-4 rounded-card border border-amber-100">
                   <h3 className="text-sm font-semibold text-temple-600 flex items-center gap-2 mb-2">
                     <UserCog className="w-4 h-4" /> Personal Information
                   </h3>
@@ -1396,7 +1396,7 @@ export const DevoteeGrid: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="space-y-3 bg-white shadow-sm p-4 rounded-xl border border-temple-200">
+                <div className="space-y-3 bg-white shadow-card p-4 rounded-card border border-amber-100">
                   <h3 className="text-sm font-semibold text-temple-600 flex items-center gap-2 mb-2">
                     <Activity className="w-4 h-4" /> Dharmic Lineage & Vitals
                   </h3>
@@ -1413,15 +1413,15 @@ export const DevoteeGrid: React.FC = () => {
 
               {/* Security & Access (Admins Only) */}
               {canManage && (
-                <div className="bg-indigo-950/20 p-4 rounded-xl border border-indigo-500/20">
-                  <h3 className="text-sm font-semibold text-indigo-400 flex items-center gap-2 mb-4">
+                <div className="bg-peacock-900/20 p-4 rounded-xl border border-peacock-500/30">
+                  <h3 className="text-sm font-semibold text-peacock-300 flex items-center gap-2 mb-4">
                     <Shield className="w-4 h-4" /> Access & Security Controls
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-xs text-temple-600 mb-1.5 font-semibold">{t('org.people.devoteeGrid.changeSystemRole')}</label>
                       <select
-                        className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-sm text-temple-900 focus:outline-none focus:border-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-sm text-temple-900 focus:outline-none focus:border-saffron-500 disabled:opacity-50 disabled:cursor-not-allowed"
                         value={selectedDevotee.role || 'DEVOTEE'}
                         disabled={selectedDevotee.id === currentDevotee?.id}
                         title={selectedDevotee.id === currentDevotee?.id ? "You cannot modify your own role" : "Modify system role"}
@@ -1442,7 +1442,7 @@ export const DevoteeGrid: React.FC = () => {
                       </select>
                       <p className="text-[10px] text-temple-500 mt-1.5">{t('org.people.devoteeGrid.rolesGrantDistinctAppletPermissions')}</p>
 
-                      <div className="mt-4 pt-4 border-t border-indigo-500/20">
+                      <div className="mt-4 pt-4 border-t border-peacock-500/30">
                         <label className="block text-xs text-temple-600 mb-1.5 font-semibold">{t('org.people.devoteeGrid.passwordReset')}</label>
                         <button
                           type="button"
@@ -1544,12 +1544,12 @@ export const DevoteeGrid: React.FC = () => {
 
               {/* Seva Metrics */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-white shadow-sm p-4 rounded-xl border border-temple-200 text-center">
+                <div className="bg-white shadow-card p-4 rounded-card border border-amber-100 text-center">
                   <p className="text-xs text-temple-500 font-semibold uppercase mb-1">{t('surfaces.devoteeGrid.sevaHours')}</p>
-                  <p className="text-2xl font-semibold text-purple-400">{selectedDevotee.volunteerHours || 0}h</p>
+                  <p className="text-2xl font-semibold text-brass-500">{selectedDevotee.volunteerHours || 0}h</p>
                 </div>
                 {canViewFinancials && (
-                  <div className="bg-white shadow-sm p-4 rounded-xl border border-temple-200 text-center flex flex-col justify-center items-center">
+                  <div className="bg-white shadow-card p-4 rounded-card border border-amber-100 text-center flex flex-col justify-center items-center">
                     <p className="text-xs text-temple-500 font-semibold uppercase mb-1">{t('org.people.devoteeGrid.totalChanda')}</p>
                     <p className="text-2xl font-semibold text-saffron-600">{inr((selectedDevotee.totalDonated || 0))}</p>
                     {canManage && (
@@ -1563,7 +1563,7 @@ export const DevoteeGrid: React.FC = () => {
                     )}
                   </div>
                 )}
-                <div className="bg-white shadow-sm p-4 rounded-xl border border-temple-200 text-center">
+                <div className="bg-white shadow-card p-4 rounded-card border border-amber-100 text-center">
                   <p className="text-xs text-temple-500 font-semibold uppercase mb-1">Status</p>
                   <p className="text-lg font-semibold text-emerald-400 mt-1">{selectedDevotee.activeStatus || 'Active'}</p>
                 </div>
@@ -1586,7 +1586,7 @@ export const DevoteeGrid: React.FC = () => {
                       </button>
                       <button
                         onClick={() => generateDonationHistoryPDF(selectedDevotee, selectedDevoteeDonations, activeWorkspace)}
-                        className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-lg border border-indigo-500/30 flex items-center gap-1.5 transition-colors"
+                        className="px-3 py-1.5 bg-saffron-50 hover:bg-saffron-100 text-saffron-800 text-xs font-semibold rounded-lg border border-saffron-300 flex items-center gap-1.5 transition-colors"
                       >
                         <FileText className="w-4 h-4" /> Export PDF
                       </button>
@@ -1898,7 +1898,7 @@ export const DevoteeGrid: React.FC = () => {
             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50 shrink-0">
               <div>
                 <h3 className="font-semibold text-slate-800 flex items-center gap-2">
-                  <QrCode className="w-5 h-5 text-indigo-500" />
+                  <QrCode className="w-5 h-5 text-saffron-700" />
                   Smart Ecosystem QRs
                 </h3>
                 <p className="text-xs text-slate-500">{qrModalDevotee.fullName} ({qrModalDevotee.gotra})</p>
@@ -1914,14 +1914,14 @@ export const DevoteeGrid: React.FC = () => {
 
             <div className="flex border-b border-slate-200 shrink-0">
               <button
-                className={`flex-1 py-3 text-xs font-semibold transition-colors flex items-center justify-center gap-1 ${qrTab === 'security' ? 'bg-white text-indigo-600 border-b-2 border-indigo-600' : 'bg-slate-50 text-slate-500 hover:bg-slate-100'}`}
+                className={`flex-1 py-3 text-xs font-semibold transition-colors flex items-center justify-center gap-1 ${qrTab === 'security' ? 'bg-white text-saffron-800 border-b-2 border-saffron-700' : 'bg-stone-50 text-stone-500 hover:bg-stone-100'}`}
                 onClick={() => setQrTab('security')}
               >
                 <ShieldCheck className="w-4 h-4" />
                 Security & Recovery (Standard A)
               </button>
               <button
-                className={`flex-1 py-3 text-xs font-semibold transition-colors flex items-center justify-center gap-1 ${qrTab === 'gate' ? 'bg-white text-saffron-600 border-b-2 border-saffron-500' : 'bg-slate-50 text-slate-500 hover:bg-slate-100'}`}
+                className={`flex-1 py-3 text-xs font-semibold transition-colors flex items-center justify-center gap-1 ${qrTab === 'gate' ? 'bg-white text-saffron-800 border-b-2 border-saffron-700' : 'bg-stone-50 text-stone-500 hover:bg-stone-100'}`}
                 onClick={() => {
                   setQrTab('gate');
                   // Fresh token every time the tab is viewed — the countdown

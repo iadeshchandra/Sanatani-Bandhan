@@ -18,8 +18,10 @@ interface ChipStyle {
 /* One chip, variants by TONE never by shape (Design Elevation E2 —
    DE-05 family, taste rule 7). Light grounds use the pastel family;
    dark grounds use the translucent family (the old Badge palette).
-   A selected filter chip fills with the --cta token on BOTH grounds,
-   so "what is on" reads identically app-wide. */
+   A selected filter chip fills with the --cta token on BOTH grounds
+   and for EVERY tone (ONE SYSTEM DS-2): the tone colours are status
+   DATA when unselected; the selected state itself is always the one
+   saffron pill, so "what is on" reads identically app-wide. */
 const TONE_STYLES: Record<ChipTone, ChipStyle> = {
   neutral: {
     light: 'bg-white text-stone-600 border-stone-200',
@@ -39,17 +41,17 @@ const TONE_STYLES: Record<ChipTone, ChipStyle> = {
   emerald: {
     light: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     dark: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-    selected: 'bg-emerald-600 text-white border-transparent shadow-md',
+    selected: 'bg-cta text-white border-transparent shadow-md shadow-saffron-700/20',
   },
   rose: {
     light: 'bg-rose-50 text-rose-700 border-rose-200',
     dark: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-    selected: 'bg-rose-600 text-white border-transparent shadow-md',
+    selected: 'bg-cta text-white border-transparent shadow-md shadow-saffron-700/20',
   },
   peacock: {
     light: 'bg-peacock-100 text-peacock-700 border-peacock-300',
     dark: 'bg-peacock-500/15 text-peacock-300 border-peacock-500/30',
-    selected: 'bg-peacock-700 text-white border-transparent shadow-md',
+    selected: 'bg-cta text-white border-transparent shadow-md shadow-saffron-700/20',
   },
   stone: {
     light: 'bg-stone-100 text-stone-600 border-stone-200',

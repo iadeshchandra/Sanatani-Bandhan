@@ -432,7 +432,7 @@ export const MasterSettingsDesk: React.FC = () => {
       )}
 
       {/* HEADER SECTION */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-3xl shadow-sm ring-1 ring-black/5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-card shadow-card border border-amber-100">
         <div>
           <h2 className="text-2xl font-black text-stone-900 flex items-center gap-2 tracking-tight">
             <Settings className="text-sanatani-orange" size={28} /> {localSafeTranslate('nav_settings', 'Workspace Settings')}
@@ -452,14 +452,14 @@ export const MasterSettingsDesk: React.FC = () => {
           mid-word with no affordance. Tabs now WRAP to a second row on
           narrow screens — every label fully visible, nothing hidden. */}
       <div className="flex flex-wrap gap-2 border-b border-stone-200 mb-2">
-         <button onClick={() => setActiveTab('GENERAL')} className={`pb-3 pt-2 min-h-[44px] text-sm font-black uppercase tracking-widest transition-colors flex items-center gap-2 whitespace-nowrap px-2 ${activeTab === 'GENERAL' ? 'text-sanatani-orange border-b-2 border-sanatani-orange' : 'text-stone-600 hover:text-stone-700'}`}>
+         <button onClick={() => setActiveTab('GENERAL')} className={`my-1.5 py-2 min-h-[44px] rounded-full text-sm font-black uppercase tracking-widest transition-all flex items-center gap-2 whitespace-nowrap px-4 ${activeTab === 'GENERAL' ? 'bg-cta text-white shadow-md shadow-saffron-700/20' : 'text-stone-600 hover:text-stone-900'}`}>
            <Settings size={16}/> General Settings
          </button>
-         <button onClick={() => setActiveTab('BILLING')} className={`pb-3 pt-2 min-h-[44px] text-sm font-black uppercase tracking-widest transition-colors flex items-center gap-2 whitespace-nowrap px-2 ${activeTab === 'BILLING' ? 'text-sanatani-orange border-b-2 border-sanatani-orange' : 'text-stone-600 hover:text-stone-700'}`}>
+         <button onClick={() => setActiveTab('BILLING')} className={`my-1.5 py-2 min-h-[44px] rounded-full text-sm font-black uppercase tracking-widest transition-all flex items-center gap-2 whitespace-nowrap px-4 ${activeTab === 'BILLING' ? 'bg-cta text-white shadow-md shadow-saffron-700/20' : 'text-stone-600 hover:text-stone-900'}`}>
            <CreditCard size={16}/> Billing & Subscription
          </button>
          {isOwnerEmail(auth.currentUser?.email) && (
-           <button onClick={() => setActiveTab('GEO')} className={`pb-3 pt-2 min-h-[44px] text-sm font-black uppercase tracking-widest transition-colors flex items-center gap-2 whitespace-nowrap px-2 ${activeTab === 'GEO' ? 'text-sanatani-orange border-b-2 border-sanatani-orange' : 'text-stone-600 hover:text-stone-700'}`}>
+           <button onClick={() => setActiveTab('GEO')} className={`my-1.5 py-2 min-h-[44px] rounded-full text-sm font-black uppercase tracking-widest transition-all flex items-center gap-2 whitespace-nowrap px-4 ${activeTab === 'GEO' ? 'bg-cta text-white shadow-md shadow-saffron-700/20' : 'text-stone-600 hover:text-stone-900'}`}>
              <Globe size={16}/> Geo Payments
            </button>
          )}
@@ -474,7 +474,7 @@ export const MasterSettingsDesk: React.FC = () => {
               maker–checker dual control: edits file an approval
               request; a second pair of eyes applies the change. */}
           <PaymentDetailsCard />
-          <div className="bg-white rounded-3xl shadow-sm border border-stone-100 relative overflow-hidden ring-1 ring-black/5">
+          <div className="bg-white rounded-card shadow-card border border-amber-100 relative overflow-hidden">
 
              {/* Dynamic Banner Area */}
              <div className="h-32 sm:h-40 bg-stone-200 relative group">
@@ -645,9 +645,9 @@ export const MasterSettingsDesk: React.FC = () => {
                       </div>
                     </div>
                                         {/* P2: statutory compliance checklist — 12A + PAN + progress */}
-                    <div className="mt-5 rounded-2xl border border-indigo-200 bg-indigo-50/60 p-5">
+                    <div className="mt-5 rounded-card border border-peacock-300 bg-peacock-100/40 p-5">
                       <div className="flex items-center justify-between mb-3">
-                        <h5 className="text-[10px] font-black text-indigo-800 uppercase tracking-widest flex items-center gap-1.5">
+                        <h5 className="text-[10px] font-black text-peacock-900 uppercase tracking-widest flex items-center gap-1.5">
                           <Shield size={14}/> Statutory Compliance Checklist
                         </h5>
                         {(() => {
@@ -659,7 +659,7 @@ export const MasterSettingsDesk: React.FC = () => {
                           ];
                           const done = items.filter(Boolean).length;
                           return (
-                            <span className="text-[10px] font-black text-indigo-700 uppercase tracking-widest">
+                            <span className="text-[10px] font-black text-peacock-700 uppercase tracking-widest">
                               {done} of {items.length} complete
                             </span>
                           );
@@ -675,8 +675,8 @@ export const MasterSettingsDesk: React.FC = () => {
                         const done = items.filter(Boolean).length;
                         const pct = Math.round((done / items.length) * 100);
                         return (
-                          <div className="h-2 rounded-full bg-indigo-100 overflow-hidden mb-4">
-                            <div className="h-full rounded-full bg-indigo-600 transition-all" style={{ width: `${pct}%` }} />
+                          <div className="h-2 rounded-full bg-peacock-100 overflow-hidden mb-4">
+                            <div className="h-full rounded-full bg-peacock-500 transition-all" style={{ width: `${pct}%` }} />
                           </div>
                         );
                       })()}
@@ -686,7 +686,7 @@ export const MasterSettingsDesk: React.FC = () => {
                           checked={!!(workspaceInfo as any).twelveARegistered}
                           onChange={e=>setWorkspaceInfo({...workspaceInfo, twelveARegistered: e.target.checked} as any)}
                           disabled={!isAdmin}
-                          className="mt-1 w-5 h-5 accent-indigo-600 cursor-pointer"
+                          className="mt-1 w-5 h-5 accent-saffron-700 cursor-pointer"
                         />
                         <span className="text-xs font-bold text-stone-800 leading-relaxed">
                           Registered under Section 12A / 12AB of the Income Tax Act, 1961
@@ -733,7 +733,7 @@ export const MasterSettingsDesk: React.FC = () => {
           </div>
 
           {/* GEOLOCATION SECTION */}
-          <div className="bg-white border border-stone-100 p-6 sm:p-8 rounded-3xl shadow-sm ring-1 ring-black/5">
+          <div className="bg-white border border-amber-100 p-6 sm:p-8 rounded-card shadow-card">
             <h3 className="text-sm font-black text-stone-900 flex items-center gap-2 mb-6 border-b border-stone-100 pb-4 uppercase tracking-widest">
               <MapPin size={18} className="text-rose-500" />
               {localSafeTranslate('global_footprint', 'Global Footprint & Geolocation')}
@@ -807,7 +807,7 @@ export const MasterSettingsDesk: React.FC = () => {
           <AccessReviewCard />
           <AssistedSessionCard />
           <PrivacyNoticeCard />
-          <div className="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-stone-100 relative overflow-hidden ring-1 ring-black/5">
+          <div className="bg-white p-6 sm:p-8 rounded-card shadow-card border border-amber-100 relative overflow-hidden">
             <h3 className="text-sm font-black text-stone-900 flex items-center gap-2 mb-6 border-b border-stone-100 pb-4 uppercase tracking-widest"><Palette size={18} className="text-sanatani-orange" /> {localSafeTranslate('theme_appearance', 'Theme & Appearance')}</h3>
             <p className="text-[11px] font-bold text-stone-500 leading-relaxed uppercase tracking-widest mb-4">
               {localSafeTranslate('theme_desc', 'Customize the visual atmosphere of the portal. This preference is saved securely on this device.')}
@@ -816,7 +816,7 @@ export const MasterSettingsDesk: React.FC = () => {
               <button
                 type="button"
                 onClick={() => toggleTheme()}
-                className={`flex-1 py-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex justify-center gap-2 items-center ${appTheme === 'saffron' ? 'bg-white text-saffron-600 shadow-sm border border-stone-200' : 'text-stone-500 hover:text-stone-700 hover:bg-stone-200'}`}>
+                className={`flex-1 py-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex justify-center gap-2 items-center ${appTheme === 'saffron' ? 'bg-cta text-white shadow-md shadow-saffron-700/20 border border-transparent' : 'text-stone-500 hover:text-stone-700 hover:bg-stone-200'}`}>
                 <Crown size={16} /> Saffron Mode
               </button>
             </div>
@@ -828,20 +828,20 @@ export const MasterSettingsDesk: React.FC = () => {
           </div>
 
           {isAdmin && (
-            <div className="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-stone-100 relative overflow-hidden ring-1 ring-black/5">
-              <div className="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
-              <h3 className="text-sm font-black text-stone-900 flex items-center gap-2 mb-6 border-b border-stone-100 pb-4 uppercase tracking-widest"><Shield size={18} className="text-blue-600" /> {localSafeTranslate('admin_security', 'Admin Security')}</h3>
+            <div className="bg-white p-6 sm:p-8 rounded-card shadow-card border border-amber-100 relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-1.5 h-full bg-peacock-500"></div>
+              <h3 className="text-sm font-black text-stone-900 flex items-center gap-2 mb-6 border-b border-stone-100 pb-4 uppercase tracking-widest"><Shield size={18} className="text-peacock-700" /> {localSafeTranslate('admin_security', 'Admin Security')}</h3>
                <form onSubmit={handleChangePassword} className="space-y-5">
                   <div>
                     <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-1.5">{localSafeTranslate('new_master_pass', 'New Master Password')}</label>
-                    <input type="password" required placeholder={localSafeTranslate('min_6_char', "Min 12 characters")} value={passwordData.newPassword} onChange={e=>setPasswordData({...passwordData, newPassword:e.target.value})} className="w-full p-4 bg-stone-50 border border-stone-200 rounded-xl text-sm font-bold text-stone-900 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 outline-none transition-all shadow-sm" />
+                    <input type="password" required placeholder={localSafeTranslate('min_6_char', "Min 12 characters")} value={passwordData.newPassword} onChange={e=>setPasswordData({...passwordData, newPassword:e.target.value})} className="w-full p-4 bg-stone-50 border border-stone-200 rounded-xl text-sm font-bold text-stone-900 focus:bg-white focus:border-saffron-500 focus:ring-4 focus:ring-saffron-50 outline-none transition-all shadow-sm" />
                   </div>
                   <div>
                     <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-1.5">{localSafeTranslate('confirm_pass', 'Confirm Password')}</label>
-                    <input type="password" required placeholder={localSafeTranslate('retype_pass', "Retype password")} value={passwordData.confirmPassword} onChange={e=>setPasswordData({...passwordData, confirmPassword:e.target.value})} className="w-full p-4 bg-stone-50 border border-stone-200 rounded-xl text-sm font-bold text-stone-900 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 outline-none transition-all shadow-sm" />
+                    <input type="password" required placeholder={localSafeTranslate('retype_pass', "Retype password")} value={passwordData.confirmPassword} onChange={e=>setPasswordData({...passwordData, confirmPassword:e.target.value})} className="w-full p-4 bg-stone-50 border border-stone-200 rounded-xl text-sm font-bold text-stone-900 focus:bg-white focus:border-saffron-500 focus:ring-4 focus:ring-saffron-50 outline-none transition-all shadow-sm" />
                   </div>
                   <div className="flex justify-end pt-2">
-                    <button type="submit" disabled={passLoading} className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-black py-4 px-8 rounded-xl text-xs uppercase tracking-widest flex justify-center items-center gap-2 shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 disabled:opacity-50 disabled:transform-none">
+                    <button type="submit" disabled={passLoading} className="w-full sm:w-auto bg-cta hover:bg-cta-hover text-white font-black py-4 px-8 rounded-xl text-xs uppercase tracking-widest flex justify-center items-center gap-2 shadow-lg shadow-saffron-700/20 hover:shadow-xl transition-all hover:-translate-y-0.5 disabled:opacity-50 disabled:transform-none">
                       {passLoading ? <Loader2 size={16} className="animate-spin"/> : <Key size={16}/>} {localSafeTranslate('btn_update_pass', 'UPDATE PASSWORD')}
                     </button>
                   </div>
@@ -857,9 +857,9 @@ export const MasterSettingsDesk: React.FC = () => {
         
         {/* LEFT COLUMN: Payment History */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-stone-100 ring-1 ring-black/5">
+          <div className="bg-white p-6 sm:p-8 rounded-card shadow-card border border-amber-100">
             <h3 className="text-sm font-black text-stone-900 flex items-center gap-2 mb-6 border-b border-stone-100 pb-4 uppercase tracking-widest">
-              <History size={18} className="text-blue-600" /> Payment & Request History
+              <History size={18} className="text-peacock-700" /> Payment & Request History
             </h3>
 
             {historyPartialError && historyView !== 'loading' && (
@@ -898,7 +898,7 @@ export const MasterSettingsDesk: React.FC = () => {
                            record.statusLabel === 'REJECTED' ? 'bg-red-50 text-red-600 border-red-200' :
                            'bg-orange-50 text-orange-600 border-orange-200'
                          }`}>{record.statusLabel}</span>
-                         <span className="text-[9px] font-black uppercase px-2.5 py-1 rounded-md border bg-blue-50 text-blue-600 border-blue-200">{record.sourceLabel}</span>
+                         <span className="text-[9px] font-black uppercase px-2.5 py-1 rounded-md border bg-peacock-100 text-peacock-700 border-peacock-300">{record.sourceLabel}</span>
                       </div>
                       <p className="text-[10px] font-bold text-stone-500 font-mono tracking-widest flex items-center gap-1.5"><FileDigit size={12}/> TRX: {record.transactionId}</p>
                       <p className="text-[10px] font-bold text-stone-600 mt-1 uppercase tracking-widest">{record.timestampMillis ? new Date(record.timestampMillis).toLocaleString(appLocale()) : '—'}</p>
@@ -923,7 +923,7 @@ export const MasterSettingsDesk: React.FC = () => {
             (settingsHonesty resolvers fed by planLimits.checkLimit). */}
         <div className="space-y-6">
           {/* CURRENT PLAN — the org's plan is always NAMED (D9a) */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-stone-100 ring-1 ring-black/5">
+          <div className="bg-white p-6 sm:p-8 rounded-card shadow-card border border-amber-100">
             <h3 className="text-xs font-black text-stone-500 uppercase tracking-widest mb-5 border-b border-stone-100 pb-4 flex items-center gap-2"><Crown size={16} className="text-sanatani-orange"/> Current Plan</h3>
             {planLoading && !planInfo ? (
               <div className="flex items-center gap-3 py-4">
@@ -959,7 +959,7 @@ export const MasterSettingsDesk: React.FC = () => {
           </div>
 
           {/* CURRENT LIMITS — real usage vs the plan's terms limits (D9b) */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-stone-100 ring-1 ring-black/5">
+          <div className="bg-white p-6 sm:p-8 rounded-card shadow-card border border-amber-100">
             <h3 className="text-xs font-black text-stone-500 uppercase tracking-widest mb-5 border-b border-stone-100 pb-4 flex items-center gap-2"><Settings size={16}/> {localSafeTranslate('current_limits', 'Current Limits')}</h3>
             {planLoading && !planInfo ? (
               <div className="flex items-center gap-3 py-4">

@@ -13,6 +13,7 @@ import { usePlanGate } from '../../hooks/usePlanGate';
 import { UpsellModal } from '../common/UpsellModal';
 import { CommunityPollsTab } from './CommunityPollsTab';
 import { LocalOnlyBadge } from '../common/LocalOnlyBadge';
+import { SelectionPill } from '../common/ui/SelectionPill';
 
 export const PanchayatPollingDesk: React.FC = () => {
   const { activeWorkspace, currentUser, currentRole, firebaseUser } = useAuthWorkspace();
@@ -146,7 +147,7 @@ export const PanchayatPollingDesk: React.FC = () => {
       <div className="mt-4 w-full flex flex-col gap-1.5">
         <div className="flex justify-between items-center">
           <span className="text-[10px] font-bold uppercase tracking-wider text-temple-400 flex items-center gap-1.5">
-            <Timer size={12} className={isUrgent ? 'text-saffron-500 animate-pulse' : 'text-indigo-400'} />
+            <Timer size={12} className={isUrgent ? 'text-saffron-500 animate-pulse' : 'text-peacock-300'} />
             Deadline
           </span>
           <span className={`text-[10px] font-black tracking-wide ${isUrgent ? 'text-saffron-500' : 'text-temple-300'}`}>
@@ -155,7 +156,7 @@ export const PanchayatPollingDesk: React.FC = () => {
         </div>
         <div className="w-full bg-temple-950 rounded-full h-1.5 overflow-hidden shadow-inner border border-temple-800">
           <div 
-            className={`h-full rounded-full transition-all duration-1000 ${isUrgent ? 'bg-saffron-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]' : 'bg-indigo-500'}`}
+            className={`h-full rounded-full transition-all duration-1000 ${isUrgent ? 'bg-saffron-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]' : 'bg-peacock-500'}`}
             style={{ width: `${percentLeft}%` }}
           ></div>
         </div>
@@ -171,7 +172,7 @@ export const PanchayatPollingDesk: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div>
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-3">
-                <Vote className="w-8 h-8 text-indigo-500" />
+                <Vote className="w-8 h-8 text-saffron-500" />
                 Panchayat Polling & Quorum
               </h1>
               <p className="text-sm text-temple-400 mt-1 font-medium max-w-2xl">
@@ -180,23 +181,23 @@ export const PanchayatPollingDesk: React.FC = () => {
             </div>
           </div>
           
-          <div className="flex bg-temple-950 p-1 rounded-xl w-fit mt-6 border border-temple-800 shadow-inner">
-            <button
+          <div className="flex gap-1 bg-temple-950 p-1 rounded-xl w-fit mt-6 border border-temple-800 shadow-inner">
+            <SelectionPill
+              tone="dark"
+              selected={deskMode === 'Resolutions'}
               onClick={() => setDeskMode('Resolutions')}
-              className={`px-5 py-2.5 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${
-                deskMode === 'Resolutions' ? 'bg-temple-800 text-indigo-400 shadow-sm border border-temple-700' : 'text-temple-500 hover:text-temple-300 hover:bg-temple-900'
-              }`}
+              className="uppercase tracking-widest font-black"
             >
               Trust Board Resolutions
-            </button>
-            <button
+            </SelectionPill>
+            <SelectionPill
+              tone="dark"
+              selected={deskMode === 'CommunityPolls'}
               onClick={() => setDeskMode('CommunityPolls')}
-              className={`px-5 py-2.5 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${
-                deskMode === 'CommunityPolls' ? 'bg-temple-800 text-indigo-400 shadow-sm border border-temple-700' : 'text-temple-500 hover:text-temple-300 hover:bg-temple-900'
-              }`}
+              className="uppercase tracking-widest font-black"
             >
               Community Polls
-            </button>
+            </SelectionPill>
           </div>
         </div>
       </div>
@@ -206,14 +207,14 @@ export const PanchayatPollingDesk: React.FC = () => {
           
           {/* AI Insights & Stats Row */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-             <div className="md:col-span-2 bg-gradient-to-br from-indigo-900/40 to-temple-900 border border-indigo-500/20 rounded-2xl p-5 relative overflow-hidden flex items-center gap-4">
-                <div className="absolute top-0 left-0 w-1 h-full bg-indigo-500"></div>
-                <div className="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center shrink-0">
-                   <BarChart3 className="w-5 h-5 text-indigo-400" />
+             <div className="md:col-span-2 bg-temple-900 border border-saffron-500/30 rounded-card shadow-card-sanctum p-5 relative overflow-hidden flex items-center gap-4">
+                <div className="absolute top-0 left-0 w-1 h-full bg-saffron-500"></div>
+                <div className="w-10 h-10 rounded-full bg-saffron-500/15 flex items-center justify-center shrink-0">
+                   <BarChart3 className="w-5 h-5 text-saffron-400" />
                 </div>
                 <div>
-                   <h3 className="text-sm font-black text-indigo-100">Panchayat AI Assistant</h3>
-                   <p className="text-xs text-indigo-300/80 mt-0.5 leading-relaxed">
+                   <h3 className="text-sm font-black text-temple-100">Panchayat AI Assistant</h3>
+                   <p className="text-xs text-temple-300 mt-0.5 leading-relaxed">
                      {consensus
                        ? <>Across the {consensus.count} concluded resolutions on record, the winning side held an average {consensus.avgMajority}% majority.</>
                        : <>No concluded resolutions yet — once the board decides, the real consensus record will be summarised here.</>}
@@ -221,11 +222,11 @@ export const PanchayatPollingDesk: React.FC = () => {
                    </p>
                 </div>
              </div>
-             <div className="bg-temple-900 border border-temple-800 rounded-2xl p-5 flex flex-col justify-center items-center text-center">
+             <div className="bg-temple-900 border border-temple-800 rounded-card shadow-card-sanctum p-5 flex flex-col justify-center items-center text-center">
                 <span className="text-3xl font-black text-white">{stats.active}</span>
                 <span className="text-[10px] font-black uppercase tracking-widest text-temple-500 mt-1">Active Polling</span>
              </div>
-             <div className="bg-temple-900 border border-temple-800 rounded-2xl p-5 flex flex-col justify-center items-center text-center">
+             <div className="bg-temple-900 border border-temple-800 rounded-card shadow-card-sanctum p-5 flex flex-col justify-center items-center text-center">
                 <span className="text-3xl font-black text-emerald-400">{stats.passed}</span>
                 <span className="text-[10px] font-black uppercase tracking-widest text-temple-500 mt-1">Passed Resolutions</span>
              </div>
@@ -255,13 +256,13 @@ export const PanchayatPollingDesk: React.FC = () => {
                 placeholder="Search resolutions by title or number..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-4 py-2.5 bg-temple-950 border border-temple-800 rounded-xl text-sm text-temple-200 placeholder-temple-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                className="w-full pl-9 pr-4 py-2.5 bg-temple-950 border border-temple-800 rounded-xl text-sm text-temple-200 placeholder-temple-600 focus:outline-none focus:border-saffron-500 focus:ring-1 focus:ring-saffron-500 transition-all"
               />
             </div>
             
             <button
               onClick={() => setIsAddModalOpen(true)}
-              className="w-full sm:w-auto px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-bold shadow-lg shadow-indigo-900/20 transition-all flex items-center justify-center gap-2 shrink-0"
+              className="w-full sm:w-auto px-5 py-2.5 bg-cta hover:bg-cta-hover text-white rounded-xl text-sm font-bold shadow-lg shadow-saffron-700/20 transition-all flex items-center justify-center gap-2 shrink-0"
             >
               <Plus className="w-4 h-4" /> Propose Resolution
             </button>
@@ -279,11 +280,11 @@ export const PanchayatPollingDesk: React.FC = () => {
               const open = resolutionIsOpen(res, Date.now());
 
               return (
-                <div key={res.id} className="bg-temple-900 border border-temple-800 rounded-2xl p-5 hover:border-indigo-500/30 transition-all shadow-sm flex flex-col group relative">
+                <div key={res.id} className="bg-temple-900 border border-temple-800 rounded-card shadow-card-sanctum p-5 hover:border-saffron-500/30 transition-all shadow-sm flex flex-col group relative">
                   <div className="flex justify-between items-start gap-4 mb-4">
                      <div>
                        <div className="flex items-center gap-2 mb-1.5">
-                         <span className="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-1.5 py-0.5 rounded border border-indigo-500/20">{res.resolutionNumber}</span>
+                         <span className="text-[10px] font-mono text-peacock-300 bg-peacock-500/10 px-1.5 py-0.5 rounded border border-peacock-500/30">{res.resolutionNumber}</span>
                          <span className="text-[10px] text-temple-500 font-bold">{new Date(res.date).toLocaleDateString(appLocale())}</span>
                        </div>
                        <h3 className="font-black text-lg text-white leading-tight">{res.title}</h3>
@@ -375,7 +376,7 @@ export const PanchayatPollingDesk: React.FC = () => {
                         ) : (
                           <button
                             onClick={() => setAuditPoll(res)}
-                            className="w-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 py-2 rounded-xl text-xs font-black transition-all border border-indigo-500/20 flex items-center justify-center gap-2"
+                            className="w-full bg-peacock-500/10 hover:bg-peacock-500/20 text-peacock-300 py-2 rounded-xl text-xs font-black transition-all border border-peacock-500/30 flex items-center justify-center gap-2"
                           >
                             <ShieldAlert size={14} />
                             View Voting Record
@@ -412,7 +413,7 @@ export const PanchayatPollingDesk: React.FC = () => {
           <div className="bg-temple-900 border border-temple-700 rounded-t-3xl sm:rounded-3xl max-w-lg w-full flex flex-col overflow-hidden text-temple-100 shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
             <div className="flex items-center justify-between pb-4 border-b border-temple-800 px-6 pt-5 shrink-0">
               <h3 className="text-xl font-black text-white flex items-center gap-2">
-                 <Vote className="text-indigo-500 w-6 h-6"/> Propose Resolution <LocalOnlyBadge />
+                 <Vote className="text-saffron-500 w-6 h-6"/> Propose Resolution <LocalOnlyBadge />
               </h3>
               <button onClick={() => setIsAddModalOpen(false)} className="text-temple-500 hover:text-temple-300 p-1 bg-temple-800 rounded-full transition-colors">
                 <XCircle className="w-5 h-5" />
@@ -429,7 +430,7 @@ export const PanchayatPollingDesk: React.FC = () => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g., Annual Mandir Renovation Budget"
-                  className="w-full bg-temple-950 border border-temple-800 rounded-xl px-4 py-3 text-sm text-temple-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-temple-600"
+                  className="w-full bg-temple-950 border border-temple-800 rounded-xl px-4 py-3 text-sm text-temple-200 focus:outline-none focus:border-saffron-500 focus:ring-1 focus:ring-saffron-500 transition-all placeholder:text-temple-600"
                 />
               </div>
               
@@ -440,7 +441,7 @@ export const PanchayatPollingDesk: React.FC = () => {
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Explain the purpose and expected outcome of this resolution..."
                   rows={4}
-                  className="w-full bg-temple-950 border border-temple-800 rounded-xl px-4 py-3 text-sm text-temple-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all custom-scrollbar placeholder:text-temple-600"
+                  className="w-full bg-temple-950 border border-temple-800 rounded-xl px-4 py-3 text-sm text-temple-200 focus:outline-none focus:border-saffron-500 focus:ring-1 focus:ring-saffron-500 transition-all custom-scrollbar placeholder:text-temple-600"
                 />
               </div>
               
@@ -452,7 +453,7 @@ export const PanchayatPollingDesk: React.FC = () => {
                     required
                     value={proposedBy}
                     onChange={(e) => setProposedBy(e.target.value)}
-                    className="w-full bg-temple-950 border border-temple-800 rounded-xl px-4 py-3 text-sm text-temple-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                    className="w-full bg-temple-950 border border-temple-800 rounded-xl px-4 py-3 text-sm text-temple-200 focus:outline-none focus:border-saffron-500 focus:ring-1 focus:ring-saffron-500 transition-all"
                   />
                 </div>
                 <div>
@@ -462,7 +463,7 @@ export const PanchayatPollingDesk: React.FC = () => {
                     value={secondedBy}
                     onChange={(e) => setSecondedBy(e.target.value)}
                     placeholder="Optional Name"
-                    className="w-full bg-temple-950 border border-temple-800 rounded-xl px-4 py-3 text-sm text-temple-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-temple-600"
+                    className="w-full bg-temple-950 border border-temple-800 rounded-xl px-4 py-3 text-sm text-temple-200 focus:outline-none focus:border-saffron-500 focus:ring-1 focus:ring-saffron-500 transition-all placeholder:text-temple-600"
                   />
                 </div>
               </div>
@@ -476,7 +477,7 @@ export const PanchayatPollingDesk: React.FC = () => {
                     max="30"
                     value={deadlineDays}
                     onChange={(e) => setDeadlineDays(Number(e.target.value))}
-                    className="flex-1 accent-indigo-500"
+                    className="flex-1 accent-saffron-600"
                   />
                   <span className="bg-temple-950 border border-temple-800 px-4 py-2 rounded-xl text-sm font-bold text-temple-300 min-w-[80px] text-center">
                     {deadlineDays} Days
@@ -495,7 +496,7 @@ export const PanchayatPollingDesk: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-900/20 transition-all flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-xl bg-cta hover:bg-cta-hover text-white font-bold text-sm shadow-lg shadow-saffron-700/20 transition-all flex items-center gap-2"
                 >
                   <CheckCircle2 size={16}/> Launch Resolution
                 </button>
@@ -525,7 +526,7 @@ export const PanchayatPollingDesk: React.FC = () => {
             <div className="p-6 border-b border-temple-800 flex justify-between items-center bg-temple-800/30">
               <div>
                 <h3 className="text-xl font-black text-white flex items-center gap-2">
-                  <ShieldAlert className="text-indigo-400 w-6 h-6"/> Voting Record
+                  <ShieldAlert className="text-peacock-300 w-6 h-6"/> Voting Record
                 </h3>
                 <p className="text-[10px] font-black text-temple-500 uppercase tracking-widest mt-1">Recorded ballots & conclusion</p>
               </div>
@@ -536,7 +537,7 @@ export const PanchayatPollingDesk: React.FC = () => {
 
             <div className="overflow-y-auto p-6 space-y-5 custom-scrollbar">
                <div className="bg-temple-950 p-5 rounded-2xl border border-temple-800 shadow-inner">
-                 <p className="text-[9px] font-black text-indigo-500 uppercase tracking-widest mb-1">Target Resolution</p>
+                 <p className="text-[9px] font-black text-peacock-300 uppercase tracking-widest mb-1">Target Resolution</p>
                  <p className="text-sm font-bold text-temple-200 leading-snug">{auditPoll.title}</p>
                  <p className="text-[10px] font-mono text-temple-500 mt-2">{auditPoll.resolutionNumber}</p>
                  <div className="flex flex-wrap gap-2 mt-3">
@@ -567,7 +568,7 @@ export const PanchayatPollingDesk: React.FC = () => {
                  </div>
                ) : (
                  <>
-                   <div className="border border-temple-800 rounded-2xl overflow-hidden bg-temple-900">
+                   <div className="border border-temple-800 rounded-card overflow-hidden bg-temple-900 shadow-card-sanctum">
                       <div className="bg-temple-950/50 p-4 border-b border-temple-800 flex justify-between items-center">
                         <span className="text-sm font-black text-emerald-400 flex items-center gap-2"><CheckCircle2 size={16}/> Votes In Favor</span>
                         <span className="text-xs font-black bg-temple-800 px-3 py-1 rounded-lg border border-temple-700 text-temple-300">{auditPoll.votesInFavor}</span>
@@ -579,7 +580,7 @@ export const PanchayatPollingDesk: React.FC = () => {
                       </div>
                    </div>
 
-                   <div className="border border-temple-800 rounded-2xl overflow-hidden bg-temple-900">
+                   <div className="border border-temple-800 rounded-card overflow-hidden bg-temple-900 shadow-card-sanctum">
                       <div className="bg-temple-950/50 p-4 border-b border-temple-800 flex justify-between items-center">
                         <span className="text-sm font-black text-red-400 flex items-center gap-2"><XCircle size={16}/> Votes Against</span>
                         <span className="text-xs font-black bg-temple-800 px-3 py-1 rounded-lg border border-temple-700 text-temple-300">{auditPoll.votesAgainst}</span>

@@ -87,9 +87,10 @@ export const ModeSwitch: React.FC<ModeSwitchProps> = ({
     const track = dark
       ? 'bg-white/10 border-white/10'
       : 'bg-temple-100 border-temple-200';
-    const activeCls = dark
-      ? 'bg-amber-500 text-temple-950 shadow-sm'
-      : 'bg-temple-950 text-amber-100 shadow-sm';
+    // ONE SYSTEM DS-2: the current mode is the one saffron pill —
+    // the --cta fill on BOTH tones (the black pill and the amber
+    // pill were two of the eleven selected-state treatments).
+    const activeCls = 'bg-cta text-white shadow-md shadow-saffron-700/20';
     const idleCls = dark
       ? 'text-amber-100/70 hover:text-amber-100'
       : 'text-temple-600 hover:text-temple-900';
@@ -171,7 +172,7 @@ export const ModeSwitch: React.FC<ModeSwitchProps> = ({
         title={t('surfaces.twoMode.grow')}
         className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-full text-[11px] font-black shadow-sm transition-colors cursor-pointer shrink-0 ${
           dark
-            ? 'bg-amber-500 hover:bg-amber-400 text-temple-950'
+            ? 'bg-cta hover:bg-cta-hover text-white'
             : 'bg-cta hover:bg-cta-hover text-white'
         } ${className}`}
       >

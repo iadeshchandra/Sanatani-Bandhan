@@ -177,7 +177,7 @@ const FundCard: React.FC<FundCardProps> = React.memo(({ fund, income, expense, n
       onClick={() => onSelect(isSelected ? 'all' : fund.id)}
       className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
         isSelected
-          ? 'bg-amber-50 border-amber-400 shadow-md ring-1 ring-amber-500/40'
+          ? 'bg-sanctum-sandal border-saffron-600 shadow-card ring-1 ring-saffron-600/50'
           : 'bg-sanctum-sandal/70 border-stone-200 hover:border-stone-200'
       }`}
     >
@@ -186,13 +186,13 @@ const FundCard: React.FC<FundCardProps> = React.memo(({ fund, income, expense, n
           <span
             className={`text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ${
               fund.type === 'Unrestricted'
-                ? 'bg-sky-100 text-sky-700 border border-sky-200'
+                ? 'bg-peacock-100 text-peacock-700 border border-peacock-300'
                 : 'bg-emerald-100 text-emerald-700 border border-emerald-300'
             }`}
           >
             {fund.type}
           </span>
-          {isSelected && <span className="text-[10px] font-bold text-amber-700">Active</span>}
+          {isSelected && <span className="text-[10px] font-bold text-saffron-800">Active</span>}
         </div>
         <p className="font-bold text-xs text-temple-900 line-clamp-1">{fund.name}</p>
         <p className="text-[10px] text-temple-600 mt-0.5 line-clamp-1">{fund.description}</p>
@@ -1259,7 +1259,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 anim-stagger">
           <div
             style={{ '--i': 0 } as React.CSSProperties}
-            className="bg-white p-4 rounded-xl shadow-sm border border-temple-200"
+            className="bg-white p-4 rounded-card shadow-card border border-amber-100"
           >
             <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('org.finance.treasury.netAvailableTreasury')}</span>
             <div className="flex items-end justify-between mt-1">
@@ -1271,7 +1271,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
           </div>
           <div
             style={{ '--i': 1 } as React.CSSProperties}
-            className="bg-white p-4 rounded-xl shadow-sm border border-temple-200"
+            className="bg-white p-4 rounded-card shadow-card border border-amber-100"
           >
             <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.collectionsToday')}</span>
             <div className="flex items-end justify-between mt-1 gap-2">
@@ -1290,7 +1290,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
           </div>
           <div
             style={{ '--i': 2 } as React.CSSProperties}
-            className="bg-white p-4 rounded-xl shadow-sm border border-temple-200"
+            className="bg-white p-4 rounded-card shadow-card border border-amber-100"
           >
             <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.expensesToday')}</span>
             <div className="flex items-end justify-between mt-1 gap-2">
@@ -1309,7 +1309,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
           </div>
           <div
             style={{ '--i': 3 } as React.CSSProperties}
-            className="bg-white p-4 rounded-xl shadow-sm border border-temple-200"
+            className="bg-white p-4 rounded-card shadow-card border border-amber-100"
           >
             <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.treasury.thisWeekNet')}</span>
             <div className="flex items-end justify-between mt-1 gap-2">
@@ -1335,7 +1335,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
 
         {/* Quiet secondary row — inflow / outflow, demoted (F-TREAS-1) */}
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-2xl border border-stone-200 bg-white px-4 py-3">
+          <div className="rounded-card border border-amber-100 bg-white px-4 py-3 shadow-card">
             <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-temple-500">
               <ArrowDownLeft className="w-3.5 h-3.5 text-emerald-500/70" />
               <span className="truncate">{t('org.finance.treasury.totalIncomeInflow')}</span>
@@ -1347,7 +1347,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
               {t('org.finance.treasury.pranamiSevaAnnadanamHundiCollections')}
             </p>
           </div>
-          <div className="rounded-2xl border border-stone-200 bg-white px-4 py-3">
+          <div className="rounded-card border border-amber-100 bg-white px-4 py-3 shadow-card">
             <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-temple-500">
               <ArrowUpRight className="w-3.5 h-3.5 text-rose-500/70" />
               <span className="truncate">{t('org.finance.treasury.totalExpensesOutflow')}</span>
@@ -1378,7 +1378,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
               {/* Monthly Income vs Expense */}
-              <div className="lg:col-span-2 bg-white border border-stone-200 rounded-2xl p-5 shadow-lg">
+              <div className="lg:col-span-2 bg-white border border-amber-100 rounded-card p-5 shadow-card">
                 <div className="flex items-center gap-2 mb-1">
                   <TrendingUp className="w-5 h-5 text-amber-700" />
                   <div>
@@ -1415,7 +1415,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
               </div>
 
               {/* Trust-fund income mix donut */}
-              <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-lg flex flex-col">
+              <div className="bg-white border border-amber-100 rounded-card p-5 shadow-card flex flex-col">
                 <div className="flex items-center gap-2 mb-3">
                   <Layers className="w-5 h-5 text-amber-700" />
                   <div>
@@ -1482,7 +1482,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
           ))}
 
         {/* FUND SEGREGATION: Restricted vs. Unrestricted Funds */}
-        <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-lg space-y-4">
+        <div className="bg-white border border-amber-100 rounded-card p-5 shadow-card space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-stone-200">
             <div className="flex items-center gap-2">
               <Layers className="w-5 h-5 text-amber-700" />
@@ -1530,7 +1530,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
         </div>
 
         {/* Filters & Search Toolbar */}
-        <div className="bg-white border border-stone-200 p-4 rounded-2xl shadow-md space-y-3">
+        <div className="bg-white border border-amber-100 p-4 rounded-card shadow-card space-y-3">
           <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
             {/* Search Input */}
             <div className="relative flex-1">
@@ -1603,17 +1603,18 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-200">
             <div className="flex flex-wrap items-center gap-2">
               {/* Type Switcher */}
-              {/* DESIGN ELEVATION E2: the switcher is the house Segmented
-                  (dark, dense class); Receipts/Payments keep their
-                  data-semantic active fills via activeClassName. */}
+              {/* ONE SYSTEM DS-2: the switcher is the house Segmented (dark,
+                  dense class); the selected option is the one saffron
+                  pill — Receipts/Payments keep their data colours in
+                  the ledger rows themselves, not in the selection. */}
               <Segmented
                 tone="dark"
                 size="sm"
                 ariaLabel="Voucher type filter"
                 options={[
-                  { id: 'all', label: 'All Vouchers', activeClassName: 'bg-amber-500 text-temple-950 shadow' },
-                  { id: 'Income', label: 'Receipts (Income)', activeClassName: 'bg-emerald-500 text-temple-950 shadow' },
-                  { id: 'Expense', label: 'Payments (Expense)', activeClassName: 'bg-rose-500 text-white shadow' },
+                  { id: 'all', label: 'All Vouchers' },
+                  { id: 'Income', label: 'Receipts (Income)' },
+                  { id: 'Expense', label: 'Payments (Expense)' },
                 ]}
                 value={filterType}
                 onChange={(id) => setFilterType(id as 'all' | 'Income' | 'Expense')}
@@ -1694,7 +1695,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
             <TableSkeleton rows={8} />
           </div>
         ) : filteredTransactions.length === 0 ? (
-          <div className="bg-white border border-stone-200 rounded-3xl p-6 shadow-xl">
+          <div className="bg-white border border-amber-100 rounded-card p-6 shadow-card">
             <EmptyState
               icon={Receipt}
               title={hasActiveFilters ? t('vibe.sevakNoMatchTitle') : t('org.finance.treasury.noTreasuryRecordsYet')}
@@ -2023,10 +2024,10 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
                         setVoucherType('Expense');
                         setVoucherCategory('Utilities & Maintenance');
                       }}
-                      className={`py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all border ${
+                      className={`py-2.5 px-3 min-h-[44px] rounded-xl text-xs font-extrabold transition-all border ${
                         voucherType === 'Expense'
-                          ? 'bg-rose-500 text-white border-rose-400 shadow-md shadow-rose-500/25'
-                          : 'bg-white text-temple-600 border-stone-200 hover:border-stone-200'
+                          ? 'bg-cta text-white border-transparent shadow-md shadow-saffron-700/20'
+                          : 'bg-white text-temple-600 border-stone-200 hover:border-saffron-400'
                       }`}
                     >
                       Payment Voucher (Expense Outflow)
@@ -2037,10 +2038,10 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
                         setVoucherType('Income');
                         setVoucherCategory('Chanda / General Donation');
                       }}
-                      className={`py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all border ${
+                      className={`py-2.5 px-3 min-h-[44px] rounded-xl text-xs font-extrabold transition-all border ${
                         voucherType === 'Income'
-                          ? 'bg-emerald-500 text-temple-950 border-emerald-400 shadow-md shadow-emerald-500/25'
-                          : 'bg-white text-temple-600 border-stone-200 hover:border-stone-200'
+                          ? 'bg-cta text-white border-transparent shadow-md shadow-saffron-700/20'
+                          : 'bg-white text-temple-600 border-stone-200 hover:border-saffron-400'
                       }`}
                     >
                       Receipt Voucher (Income Inflow)

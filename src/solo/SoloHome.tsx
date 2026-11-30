@@ -56,13 +56,13 @@ const VdaHomeNudge: React.FC<{ profile: { vdaAlias?: string } | null; goProfile:
     setDismissed(true);
   };
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-indigo-950 via-purple-950 to-indigo-900 text-indigo-50 p-4 flex items-center gap-3 shadow-sm">
+    <div className="rounded-card bg-gradient-to-br from-temple-950 via-maroon-deep to-temple-900 text-temple-50 p-4 flex items-center gap-3 shadow-sm">
       <div className="text-3xl shrink-0" aria-hidden>🪔</div>
       <div className="min-w-0 flex-1">
         <div className="text-sm font-extrabold">
           <T en="Claim your spoken ID" bn="আপনার কথ্য আইডি নিন" hi="अपनी कथ्य आईडी लें" />
         </div>
-        <div className="text-[11px] text-indigo-200/80 mt-0.5">
+        <div className="text-[11px] text-temple-200/80 mt-0.5">
           <T
             en={`Say it at any ${rt('temple')} counter — no numbers to remember.`}
             bn="যেকোনো মন্দির কাউন্টারে বলুন — নম্বর মনে রাখতে হবে না।"
@@ -81,7 +81,7 @@ const VdaHomeNudge: React.FC<{ profile: { vdaAlias?: string } | null; goProfile:
         type="button"
         onClick={dismiss}
         aria-label="Dismiss"
-        className="shrink-0 min-w-[44px] min-h-[44px] rounded-xl text-indigo-200/60 hover:text-indigo-100 text-lg"
+        className="shrink-0 min-w-[44px] min-h-[44px] rounded-xl text-temple-200/60 hover:text-temple-100 text-lg"
       >
         ✕
       </button>
@@ -267,7 +267,7 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
         onClick={() => goTab('wallet')}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTab('wallet'); } }}
         aria-label={mkt(L, 'sevaWallet')}
-        className="rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 text-white p-5 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
+        className="rounded-card bg-gradient-to-br from-amber-500 to-orange-600 text-white p-5 shadow-card-hero cursor-pointer hover:shadow-md transition-shadow"
       >
         <div className="flex items-center justify-between">
           <p className="text-[12px] font-bold text-white/80 uppercase tracking-widest">
@@ -340,7 +340,7 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
         <button
           type="button"
           onClick={() => setSuchanaOpen(true)}
-          className="rounded-2xl bg-gradient-to-br from-amber-700 via-orange-600 to-rose-700 text-amber-50 p-4 text-left shadow-sm min-h-[64px] hover:shadow-md transition-shadow"
+          className="rounded-card bg-gradient-to-br from-maroon-dark via-maroon to-maroon-soft text-amber-50 p-4 text-left shadow-sm min-h-[64px] hover:shadow-md transition-shadow"
         >
           <div className="text-2xl" aria-hidden>🪔</div>
           <div className="text-sm font-extrabold mt-1">
@@ -353,7 +353,7 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
         <button
           type="button"
           onClick={() => setGuidesOpen(true)}
-          className="rounded-2xl bg-white border border-amber-200 p-4 text-left shadow-sm min-h-[64px] hover:border-amber-400 hover:shadow-md transition-all"
+          className="rounded-card bg-white border border-amber-100 p-4 text-left shadow-card min-h-[64px] hover:border-amber-400 hover:shadow-md transition-all"
         >
           <div className="text-2xl" aria-hidden>📖</div>
           <div className="text-sm font-extrabold text-stone-800 mt-1">
@@ -383,7 +383,7 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
           type="button"
           onClick={() => setWalletOpen(true)}
           data-guide-anchor="wallet-personal"
-          className="w-full rounded-2xl bg-gradient-to-br from-emerald-700 via-teal-700 to-emerald-800 text-white p-4 text-left shadow-sm min-h-[64px] hover:shadow-md transition-shadow"
+          className="w-full rounded-card bg-gradient-to-br from-peacock-700 via-peacock-500 to-peacock-900 text-white p-4 text-left shadow-sm min-h-[64px] hover:shadow-md transition-shadow"
         >
           <div className="text-2xl" aria-hidden>
             🪙
@@ -460,7 +460,7 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
         type="button"
         onClick={() => goTab('receipts')}
         data-guide-anchor="giving-receipts"
-        className="w-full rounded-2xl bg-white border border-amber-200 p-4 flex items-center gap-4 text-left shadow-sm hover:border-amber-400 hover:shadow-md transition-all min-h-[76px]"
+        className="w-full rounded-card bg-white border border-amber-100 p-4 flex items-center gap-4 text-left shadow-card hover:border-amber-400 hover:shadow-md transition-all min-h-[76px]"
         aria-label={tr('solo.home.receiptsGo', 'My giving and receipts', 'আমার দান ও রসিদ', 'मेरा दान और रसीदें')}
       >
         <div className="text-3xl shrink-0" aria-hidden>
@@ -539,7 +539,7 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
               <button
                 key={id}
                 onClick={() => goTab(id)}
-                className="rounded-2xl border border-amber-200 bg-amber-50/50 hover:bg-amber-50 p-3 text-left min-h-[64px]"
+                className="rounded-card border border-amber-100 bg-amber-50/50 hover:bg-amber-50 p-3 text-left min-h-[64px]"
               >
                 <div className="text-xl">{icon}</div>
                 <div className="text-xs font-bold text-stone-800 mt-1">
@@ -560,7 +560,7 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
         <button
           type="button"
           onClick={() => setChatOpen(true)}
-          className="w-full rounded-2xl bg-gradient-to-br from-amber-700 via-orange-700 to-amber-800 text-amber-50 p-4 flex items-center gap-4 text-left shadow-sm hover:shadow-md transition-shadow min-h-[76px]"
+          className="w-full rounded-card bg-gradient-to-br from-amber-700 via-orange-700 to-amber-800 text-amber-50 p-4 flex items-center gap-4 text-left shadow-sm hover:shadow-md transition-shadow min-h-[76px]"
         >
           <div className="relative shrink-0">
             <div className="text-3xl" aria-hidden>

@@ -303,7 +303,7 @@ const DeskRow: React.FC<DeskRowProps> = ({
             isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2'
           } ${
             isActive
-              ? 'bg-gradient-to-r from-saffron-500/20 to-saffron-500/10 text-saffron-400 border border-saffron-500/40 font-bold shadow-xs'
+              ? 'bg-cta text-white border border-transparent font-bold shadow-md shadow-saffron-700/20'
               : isLocked
                 ? 'text-temple-500 hover:bg-temple-800/50 hover:text-temple-300 border border-dashed border-temple-700'
                 : 'text-temple-300 hover:bg-temple-800/70 hover:text-white border border-transparent'
@@ -315,7 +315,7 @@ const DeskRow: React.FC<DeskRowProps> = ({
             ) : (
               <Icon
                 className={`w-4 h-4 shrink-0 transition-colors ${
-                  isActive ? 'text-saffron-400 stroke-[2.2]' : 'text-temple-400'
+                  isActive ? 'text-white stroke-[2.2]' : 'text-temple-400'
                 }`}
               />
             )}
@@ -331,7 +331,7 @@ const DeskRow: React.FC<DeskRowProps> = ({
           ) : item.badge && (
             <span className={`ml-2 text-[9px] font-black px-1.5 py-0.5 rounded-md shrink-0 ${
               isActive
-                ? 'bg-saffron-500 text-temple-950'
+                ? 'bg-white/20 text-white'
                 : 'bg-temple-800 text-temple-400 border border-temple-700'
             }`}>
               {item.badge}
@@ -824,7 +824,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     onClick={() => setSelectedDomainFilter(pill.domain)}
                     className={`min-h-[44px] inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-wide shrink-0 whitespace-nowrap transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-saffron-500 text-temple-950 font-black shadow-xs'
+                        ? 'bg-cta text-white font-black shadow-md shadow-saffron-700/20'
                         : 'bg-temple-800 text-temple-400 hover:bg-temple-700 hover:text-temple-200'
                     }`}
                   >

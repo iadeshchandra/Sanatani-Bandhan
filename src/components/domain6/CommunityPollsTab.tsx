@@ -1225,7 +1225,7 @@ export const CommunityPollsTab: React.FC = () => {
       <div className="mt-4 mb-2 w-full flex flex-col gap-1.5">
         <div className="flex justify-between items-center">
           <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
-            <Timer size={12} className={isUrgent ? 'text-saffron-500 animate-pulse' : 'text-blue-500'} />
+            <Timer size={12} className={isUrgent ? 'text-saffron-500 animate-pulse' : 'text-peacock-500'} />
             Poll Deadline
           </span>
           <span className={`text-[10px] font-black tracking-wide ${isUrgent ? 'text-saffron-500' : 'text-stone-700'}`}>
@@ -1234,7 +1234,7 @@ export const CommunityPollsTab: React.FC = () => {
         </div>
         <div className="w-full bg-stone-100 rounded-full h-2 overflow-hidden shadow-inner border border-stone-200/50">
           <div 
-            className={`h-full rounded-full transition-all duration-1000 ${isUrgent ? 'bg-saffron-500 shadow-[0_0_8px_rgba(249,115,22,0.5)]' : 'bg-blue-500'}`}
+            className={`h-full rounded-full transition-all duration-1000 ${isUrgent ? 'bg-saffron-500 shadow-[0_0_8px_rgba(249,115,22,0.5)]' : 'bg-peacock-100/500'}`}
             style={{ width: `${percentLeft}%` }}
           ></div>
         </div>
@@ -1325,14 +1325,14 @@ export const CommunityPollsTab: React.FC = () => {
       {confirmDialog && createPortal(
         <div className="fixed inset-0 bg-stone-900/80 backdrop-blur-sm z-[10000] flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 sm:p-8 animate-in zoom-in-95 ring-1 ring-white/20 text-center border-t-4 border-saffron-500">
-            <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner ${confirmDialog.isDanger ? 'bg-red-50 text-red-600 border border-red-100' : 'bg-blue-50 text-blue-600 border border-blue-100'}`}>
+            <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner ${confirmDialog.isDanger ? 'bg-red-50 text-red-600 border border-red-100' : 'bg-peacock-100/50 text-peacock-700 border border-peacock-300'}`}>
               {confirmDialog.isDanger ? <AlertTriangle size={32}/> : <CheckCircle2 size={32}/>}
             </div>
             <h3 className="text-xl font-black text-stone-900 mb-2 tracking-tight">{confirmDialog.title}</h3>
             <p className="text-sm font-bold text-stone-500 mb-8 leading-relaxed whitespace-pre-wrap">{confirmDialog.message}</p>
             <div className="flex gap-3">
               <button onClick={() => setConfirmDialog(null)} className="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-700 font-black py-3.5 rounded-xl text-xs uppercase tracking-widest transition-colors shadow-sm">{t('actions.cancel') || 'Cancel'}</button>
-              <button onClick={confirmDialog.onConfirm} className={`flex-1 font-black py-3.5 rounded-xl text-xs uppercase tracking-widest text-white shadow-md transition-all hover:-translate-y-0.5 ${confirmDialog.isDanger ? 'bg-red-600 hover:bg-red-700' : 'bg-blue-600 hover:bg-blue-700'}`}>
+              <button onClick={confirmDialog.onConfirm} className={`flex-1 font-black py-3.5 rounded-xl text-xs uppercase tracking-widest text-white shadow-md transition-all hover:-translate-y-0.5 ${confirmDialog.isDanger ? 'bg-red-600 hover:bg-red-700' : 'bg-cta hover:bg-cta-hover'}`}>
                 {confirmDialog.confirmText}
               </button>
             </div>
@@ -1356,7 +1356,7 @@ export const CommunityPollsTab: React.FC = () => {
           {isManagerOrAdmin && (
              <button 
                 onClick={() => { setShowGuide(!showGuide); if(!showGuide) pushToDataLayer('open_quick_guide', { module: 'PanchayatPolls' }); }} 
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-widest transition-all text-blue-600 bg-blue-50 border border-blue-200 hover:bg-blue-100 whitespace-nowrap shadow-sm"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-widest transition-all text-peacock-700 bg-peacock-100/50 border border-peacock-300 hover:bg-peacock-100 whitespace-nowrap shadow-sm"
              >
                 <HelpCircle size={14}/> Quick Guide
              </button>
@@ -1365,20 +1365,20 @@ export const CommunityPollsTab: React.FC = () => {
           <div className="flex w-full sm:w-auto bg-stone-100 p-1.5 rounded-2xl shadow-inner border border-stone-200">
             <button 
               onClick={() => setActiveTab('ACTIVE')} 
-              className={`flex-1 sm:w-auto px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 whitespace-nowrap ${activeTab === 'ACTIVE' ? 'bg-white text-saffron-500 shadow-sm border border-stone-100' : 'text-stone-500 hover:text-stone-800'}`}
+              className={`flex-1 sm:w-auto px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 whitespace-nowrap ${activeTab === 'ACTIVE' ? 'bg-cta text-white shadow-md shadow-saffron-700/20 border border-transparent' : 'text-stone-500 hover:text-stone-800'}`}
             >
               <PieChart size={14}/> Active ({activePolls.length})
             </button>
             <button 
               onClick={() => setActiveTab('CONCLUDED')} 
-              className={`flex-1 sm:w-auto px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 whitespace-nowrap ${activeTab === 'CONCLUDED' ? 'bg-white text-stone-900 shadow-sm border border-stone-100' : 'text-stone-500 hover:text-stone-800'}`}
+              className={`flex-1 sm:w-auto px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 whitespace-nowrap ${activeTab === 'CONCLUDED' ? 'bg-cta text-white shadow-md shadow-saffron-700/20 border border-transparent' : 'text-stone-500 hover:text-stone-800'}`}
             >
               <Flag size={14}/> Concluded ({concludedPolls.length})
             </button>
             {isManagerOrAdmin && (
               <button
                 onClick={() => setActiveTab('DRAFTS')}
-                className={`flex-1 sm:w-auto px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 whitespace-nowrap ${activeTab === 'DRAFTS' ? 'bg-white text-stone-900 shadow-sm border border-stone-100' : 'text-stone-500 hover:text-stone-800'}`}
+                className={`flex-1 sm:w-auto px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 whitespace-nowrap ${activeTab === 'DRAFTS' ? 'bg-cta text-white shadow-md shadow-saffron-700/20 border border-transparent' : 'text-stone-500 hover:text-stone-800'}`}
               >
                 <FileText size={14}/> {t('surfaces.events.tabDrafts')} ({draftList.length})
               </button>
@@ -1388,7 +1388,7 @@ export const CommunityPollsTab: React.FC = () => {
           {isManagerOrAdmin && (
             <button 
               onClick={() => setShowCreateModal(true)} 
-              className="w-full sm:w-auto bg-stone-900 hover:bg-black text-white px-5 py-3.5 rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-widest flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 shrink-0"
+              className="w-full sm:w-auto bg-cta hover:bg-cta-hover text-white px-5 py-3.5 rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-widest flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 shrink-0"
             >
               <Plus size={16}/> Launch Poll
             </button>
@@ -1398,12 +1398,12 @@ export const CommunityPollsTab: React.FC = () => {
       
       {/* PANCHAYAT AI (DECISION INSIGHTS FOR ADMINS) */}
       {isManagerOrAdmin && panchayatInsights && activeTab === 'ACTIVE' && activePolls.length > 0 && (
-        <div className="bg-purple-50 border border-purple-200 p-4 sm:p-5 rounded-2xl shadow-inner flex flex-col sm:flex-row sm:items-center gap-4 animate-in slide-in-from-top-2">
-          <div className="bg-purple-100 text-purple-600 p-3 rounded-xl shrink-0 self-start sm:self-auto">
+        <div className="bg-saffron-50 border border-saffron-200 p-4 sm:p-5 rounded-2xl shadow-inner flex flex-col sm:flex-row sm:items-center gap-4 animate-in slide-in-from-top-2">
+          <div className="bg-saffron-100 text-saffron-700 p-3 rounded-xl shrink-0 self-start sm:self-auto">
             <BrainCircuit size={24} />
           </div>
           <div>
-            <h3 className="text-xs font-black text-purple-900 uppercase tracking-widest mb-1">Panchayat AI Insight</h3>
+            <h3 className="text-xs font-black text-saffron-900 uppercase tracking-widest mb-1">Panchayat AI Insight</h3>
             <p className="text-sm font-bold text-stone-700 leading-snug">
               Active polls currently have a <strong>{panchayatInsights.activeTurnoutRate}% voter turnout</strong> rate. 
               {panchayatInsights.activeTurnoutRate < 50 ? " Consider sending a Broadcast reminder to increase engagement." : " Excellent community participation!"}
@@ -1413,12 +1413,12 @@ export const CommunityPollsTab: React.FC = () => {
       )}
 
       {isManagerOrAdmin && panchayatInsights && activeTab === 'CONCLUDED' && concludedPolls.length > 0 && (
-        <div className="bg-blue-50 border border-blue-200 p-4 sm:p-5 rounded-2xl shadow-inner flex flex-col sm:flex-row sm:items-center gap-4 animate-in slide-in-from-top-2">
-          <div className="bg-blue-100 text-blue-600 p-3 rounded-xl shrink-0 self-start sm:self-auto">
+        <div className="bg-peacock-100/50 border border-peacock-300 p-4 sm:p-5 rounded-2xl shadow-inner flex flex-col sm:flex-row sm:items-center gap-4 animate-in slide-in-from-top-2">
+          <div className="bg-peacock-100 text-peacock-700 p-3 rounded-xl shrink-0 self-start sm:self-auto">
             <BarChart2 size={24} />
           </div>
           <div>
-            <h3 className="text-xs font-black text-blue-900 uppercase tracking-widest mb-1">Consensus Analytics</h3>
+            <h3 className="text-xs font-black text-peacock-900 uppercase tracking-widest mb-1">Consensus Analytics</h3>
             <p className="text-sm font-bold text-stone-700 leading-snug">
               {panchayatInsights.marginMessage}
             </p>
@@ -1428,26 +1428,26 @@ export const CommunityPollsTab: React.FC = () => {
       
       {/* UX: QUICK GUIDE BANNER */}
       {showGuide && isManagerOrAdmin && (
-        <div className="bg-blue-50 border border-blue-200 p-5 sm:p-6 rounded-2xl shadow-inner animate-in slide-in-from-top-2 relative">
-          <button onClick={() => setShowGuide(false)} className="absolute top-4 right-4 text-blue-400 hover:text-blue-700 transition-colors"><X size={18}/></button>
-          <h3 className="text-sm font-black text-blue-900 flex items-center gap-2 mb-4 uppercase tracking-widest"><Lightbulb size={18} className="text-blue-500"/> Voting System Guide</h3>
+        <div className="bg-peacock-100/50 border border-peacock-300 p-5 sm:p-6 rounded-2xl shadow-inner animate-in slide-in-from-top-2 relative">
+          <button onClick={() => setShowGuide(false)} className="absolute top-4 right-4 text-peacock-500 hover:text-peacock-700 transition-colors"><X size={18}/></button>
+          <h3 className="text-sm font-black text-peacock-900 flex items-center gap-2 mb-4 uppercase tracking-widest"><Lightbulb size={18} className="text-peacock-500"/> Voting System Guide</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="flex items-start gap-3">
-              <div className="bg-blue-100 text-blue-600 p-2 rounded-lg shrink-0"><Lock size={16}/></div>
+              <div className="bg-peacock-100 text-peacock-700 p-2 rounded-lg shrink-0"><Lock size={16}/></div>
               <div>
                 <p className="text-xs font-black text-stone-900 mb-1">1. One Vote Each & Privacy</p>
                 <p className="text-[10px] font-bold text-stone-600 leading-relaxed">Each ballot is stored as a private vote under the voter's own account; the poll itself keeps only counts, so community ballots stay secret. Committee polls are named votes — committee members can open the ballot audit, and every opening is recorded in the workspace history.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="bg-blue-100 text-blue-600 p-2 rounded-lg shrink-0"><BellRing size={16}/></div>
+              <div className="bg-peacock-100 text-peacock-700 p-2 rounded-lg shrink-0"><BellRing size={16}/></div>
               <div>
                 <p className="text-xs font-black text-stone-900 mb-1">2. Final Reminders</p>
                 <p className="text-[10px] font-bold text-stone-600 leading-relaxed">Before a poll ends, click 'Remind' to publish a community announcement. The announcement is addressed to everyone, but each member's own app quietly checks their own ballot: members who already voted never see the reminder, and nobody — including you — can learn who has or has not voted. A WhatsApp version sits beside it, sent from your own WhatsApp.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="bg-blue-100 text-blue-600 p-2 rounded-lg shrink-0"><FileText size={16}/></div>
+              <div className="bg-peacock-100 text-peacock-700 p-2 rounded-lg shrink-0"><FileText size={16}/></div>
               <div>
                 <p className="text-xs font-black text-stone-900 mb-1">3. Conclude & Report</p>
                 <p className="text-[10px] font-bold text-stone-600 leading-relaxed">Add official 'Admin Notes' upon conclusion explaining the decision. Members can download the official PDF report.</p>
@@ -1565,7 +1565,7 @@ export const CommunityPollsTab: React.FC = () => {
               // delete). Drafts never reach a member's screen.
               if (poll.status === 'DRAFT') {
                 return (
-                  <div key={poll.id} className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-dashed border-stone-300 ring-1 ring-black/5 flex flex-col justify-between">
+                  <div key={poll.id} className="bg-white rounded-card p-6 sm:p-8 shadow-card border border-dashed border-stone-300 ring-1 ring-black/5 flex flex-col justify-between">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-4">
                         <span className="text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border bg-stone-100 text-stone-600 border-stone-300 flex items-center gap-1.5 shadow-sm">
@@ -1575,7 +1575,7 @@ export const CommunityPollsTab: React.FC = () => {
                           {cls === 'decision' ? t('surfaces.events.badgeDecision') : t('surfaces.events.badgePulse')}
                         </span>
                         {poll.targetAudience === 'MANAGERS' && (
-                          <span className="text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border bg-blue-50 text-blue-600 border-blue-200 flex items-center gap-1.5 shadow-sm">
+                          <span className="text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border bg-peacock-100/50 text-peacock-700 border-peacock-300 flex items-center gap-1.5 shadow-sm">
                             <ShieldCheck size={12}/> Committee Only
                           </span>
                         )}
@@ -1631,17 +1631,17 @@ export const CommunityPollsTab: React.FC = () => {
               }
 
               return (
-                <div key={poll.id} className={`bg-white rounded-3xl p-6 sm:p-8 shadow-sm border transition-all duration-300 ring-1 ring-black/5 flex flex-col justify-between group ${poll.status === 'ACTIVE' ? 'border-saffron-200 hover:shadow-md hover:border-saffron-300' : 'border-stone-200 opacity-90'}`}>
+                <div key={poll.id} className={`bg-white rounded-card p-6 sm:p-8 shadow-card border transition-all duration-300 ring-1 ring-black/5 flex flex-col justify-between group ${poll.status === 'ACTIVE' ? 'border-saffron-200 hover:shadow-md hover:border-saffron-300' : 'border-stone-200 opacity-90'}`}>
 
                    <div>
                      <div className="flex justify-between items-start mb-4">
                        <div className="flex flex-wrap items-center gap-2">
-                         <span className={`text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border flex items-center gap-1.5 shadow-sm ${poll.targetAudience === 'MANAGERS' ? 'bg-blue-50 text-blue-600 border-blue-200' : 'bg-stone-50 text-stone-600 border-stone-200'}`}>
+                         <span className={`text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border flex items-center gap-1.5 shadow-sm ${poll.targetAudience === 'MANAGERS' ? 'bg-peacock-100/50 text-peacock-700 border-peacock-300' : 'bg-stone-50 text-stone-600 border-stone-200'}`}>
                            {poll.targetAudience === 'MANAGERS' ? <ShieldCheck size={12}/> : <Users size={12}/>} 
                            {poll.targetAudience === 'MANAGERS' ? 'Committee Only' : 'Public Poll'}
                          </span>
                          {phase === 'scheduled' ? (
-                           <span className="text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border bg-blue-50 text-blue-600 border-blue-200 flex items-center gap-1.5 shadow-sm">
+                           <span className="text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border bg-peacock-100/50 text-peacock-700 border-peacock-300 flex items-center gap-1.5 shadow-sm">
                              <CalendarClock size={12}/> {t('surfaces.events.opensOnLine').replace('{date}', new Date(poll.opensAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }))}
                            </span>
                          ) : poll.status === 'ACTIVE' ? (
@@ -1683,9 +1683,9 @@ export const CommunityPollsTab: React.FC = () => {
                    {/* VOTING SECTION — EVENTS P1 shapes */}
                    <div className="space-y-3 mt-auto">
                      {phase === 'scheduled' ? (
-                       <div className="bg-blue-50/70 border border-blue-100 rounded-xl p-4 text-center shadow-inner">
-                         <CalendarClock size={16} className="mx-auto text-blue-500 mb-1.5" />
-                         <p className="text-xs font-bold text-blue-900">
+                       <div className="bg-peacock-100/40 border border-peacock-300 rounded-xl p-4 text-center shadow-inner">
+                         <CalendarClock size={16} className="mx-auto text-peacock-500 mb-1.5" />
+                         <p className="text-xs font-bold text-peacock-900">
                            {t('surfaces.events.opensOnLine').replace('{date}', new Date(poll.opensAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }))}
                          </p>
                          <p className="text-[10px] font-bold text-stone-500 mt-1.5 leading-relaxed">
@@ -2134,12 +2134,12 @@ export const CommunityPollsTab: React.FC = () => {
                    )}
 
                    {poll.status === 'CONCLUDED' && poll.adminNote && (
-                     <div className="mt-5 bg-blue-50 border border-blue-100 p-5 rounded-2xl flex items-start gap-4 shadow-sm relative overflow-hidden">
-                       <div className="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
-                       <MessageSquare size={20} className="text-blue-500 shrink-0"/>
+                     <div className="mt-5 bg-peacock-100/50 border border-peacock-300 p-5 rounded-2xl flex items-start gap-4 shadow-sm relative overflow-hidden">
+                       <div className="absolute top-0 left-0 w-1.5 h-full bg-peacock-100/500"></div>
+                       <MessageSquare size={20} className="text-peacock-500 shrink-0"/>
                        <div>
-                         <p className="text-[10px] font-black text-blue-800 uppercase tracking-widest mb-1.5">Official Committee Decision</p>
-                         <p className="text-xs font-bold text-blue-900 leading-relaxed">{poll.adminNote}</p>
+                         <p className="text-[10px] font-black text-peacock-700 uppercase tracking-widest mb-1.5">Official Committee Decision</p>
+                         <p className="text-xs font-bold text-peacock-900 leading-relaxed">{poll.adminNote}</p>
                        </div>
                      </div>
                    )}
@@ -2158,7 +2158,7 @@ export const CommunityPollsTab: React.FC = () => {
 
                        {isManagerOrAdmin && (
                          <>
-                           <button onClick={() => openAudit(poll)} className="flex-1 sm:flex-none bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 border border-blue-200 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md" title="View the ballot audit">
+                           <button onClick={() => openAudit(poll)} className="flex-1 sm:flex-none bg-peacock-100/50 hover:bg-peacock-700 hover:text-white text-peacock-700 border border-peacock-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md" title="View the ballot audit">
                              <ListChecks size={14}/> Audit
                            </button>
 
@@ -2297,7 +2297,7 @@ export const CommunityPollsTab: React.FC = () => {
                              <span className="block text-[10px] font-bold text-stone-500 truncate">{tpl.title}</span>
                            </span>
                            {tpl.recurrence !== 'none' && (
-                             <span className="text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded-md bg-blue-50 text-blue-600 border border-blue-200 flex items-center gap-1 shrink-0">
+                             <span className="text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded-md bg-peacock-100/50 text-peacock-700 border border-peacock-300 flex items-center gap-1 shrink-0">
                                <Repeat size={10}/> {tpl.recurrence === 'monthly' ? t('surfaces.events.recurrenceMonthlyOpt') : tpl.recurrence === 'quarterly' ? t('surfaces.events.recurrenceQuarterlyOpt') : t('surfaces.events.recurrenceYearlyOpt')}
                              </span>
                            )}
@@ -2720,8 +2720,8 @@ export const CommunityPollsTab: React.FC = () => {
                  {t('surfaces.events.concludeOutcomeNote')}
                </p>
                <div className="mb-8 text-left">
-                 <label className="block text-[10px] font-black text-blue-600 uppercase tracking-widest mb-2 flex items-center gap-1.5"><MessageSquare size={14}/> Official Committee Decision (Optional)</label>
-                 <textarea rows={4} value={concludeData.note} onChange={e => setConcludeData({...concludeData, note: e.target.value})} className="w-full p-4 bg-blue-50/50 border border-blue-200 rounded-xl text-sm font-bold text-blue-900 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 outline-none transition-all resize-none shadow-sm" placeholder="e.g. Based on the majority vote, the committee will release the funds on Monday."></textarea>
+                 <label className="block text-[10px] font-black text-peacock-700 uppercase tracking-widest mb-2 flex items-center gap-1.5"><MessageSquare size={14}/> Official Committee Decision (Optional)</label>
+                 <textarea rows={4} value={concludeData.note} onChange={e => setConcludeData({...concludeData, note: e.target.value})} className="w-full p-4 bg-peacock-100/40 border border-peacock-300 rounded-xl text-sm font-bold text-peacock-900 focus:bg-white focus:border-saffron-500 focus:ring-4 focus:ring-saffron-50 outline-none transition-all resize-none shadow-sm" placeholder="e.g. Based on the majority vote, the committee will release the funds on Monday."></textarea>
                </div>
                <div className="flex gap-3">
                  <button type="button" onClick={() => setShowConcludeModal(false)} className="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-700 font-black py-4 rounded-xl text-xs uppercase tracking-widest transition-colors shadow-sm">{t('actions.cancel') || 'Cancel'}</button>
@@ -2787,11 +2787,11 @@ export const CommunityPollsTab: React.FC = () => {
 
       {auditPoll && createPortal(
         <div className="fixed inset-0 bg-stone-900/80 backdrop-blur-sm z-[10000] flex items-center justify-center p-4 pt-safe pb-safe">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border-t-4 border-blue-500 ring-1 ring-white/20 animate-in zoom-in-95 flex flex-col max-h-[90vh]">
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border-t-4 border-saffron-500 ring-1 ring-white/20 animate-in zoom-in-95 flex flex-col max-h-[90vh]">
             <div className="p-6 border-b border-stone-100 flex justify-between items-center bg-stone-50/80 shrink-0">
               <div>
                 <h3 className="text-xl font-black text-stone-900 flex items-center gap-2">
-                  <ListChecks className="text-blue-600" size={24}/> Ballot Audit
+                  <ListChecks className="text-peacock-700" size={24}/> Ballot Audit
                 </h3>
                 <p className="text-[10px] font-black text-stone-600 uppercase tracking-widest mt-1">
                   {pollBallotMode(auditPoll) === 'named'
@@ -2802,11 +2802,11 @@ export const CommunityPollsTab: React.FC = () => {
               <button onClick={() => setAuditPoll(null)} className="p-2.5 rounded-full hover:bg-stone-200 text-stone-600 hover:text-stone-700 transition-colors shadow-sm"><X size={16}/></button>
             </div>
             <div className="overflow-y-auto flex-1 p-6 space-y-6 scrollbar-hide pb-12">
-               <div className="bg-blue-50 p-5 rounded-2xl border border-blue-200 shadow-sm relative overflow-hidden">
-                 <div className="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
-                 <p className="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-1">Audit for Poll:</p>
-                 <p className="text-sm font-black text-blue-900">{auditPoll.title}</p>
-                 <p className="text-[10px] font-bold text-blue-700 mt-1">{pollTotalVotes(auditPoll)} total votes counted</p>
+               <div className="bg-peacock-100/50 p-5 rounded-2xl border border-peacock-300 shadow-sm relative overflow-hidden">
+                 <div className="absolute top-0 left-0 w-1.5 h-full bg-peacock-100/500"></div>
+                 <p className="text-[10px] font-black text-peacock-700 uppercase tracking-widest mb-1">Audit for Poll:</p>
+                 <p className="text-sm font-black text-peacock-900">{auditPoll.title}</p>
+                 <p className="text-[10px] font-bold text-peacock-700 mt-1">{pollTotalVotes(auditPoll)} total votes counted</p>
                </div>
                {pollBallotMode(auditPoll) !== 'named' && pollKind(auditPoll) !== 'text' && (
                  <p className="text-xs font-bold text-stone-500 leading-relaxed bg-stone-50 border border-stone-100 rounded-2xl p-4">
@@ -2899,7 +2899,7 @@ export const CommunityPollsTab: React.FC = () => {
                                  return (
                                    <div key={uid} className="p-3 flex items-center justify-between hover:bg-stone-50 rounded-xl transition-colors group">
                                      <div className="flex items-center gap-3">
-                                       <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-xs font-black shrink-0 border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                       <div className="w-8 h-8 rounded-full bg-peacock-100/50 text-peacock-700 flex items-center justify-center text-xs font-black shrink-0 border border-peacock-300 group-hover:bg-peacock-700 group-hover:text-white transition-colors">
                                          {displayName.charAt(0).toUpperCase()}
                                        </div>
                                        <span className="text-sm font-bold text-stone-900">{displayName}</span>

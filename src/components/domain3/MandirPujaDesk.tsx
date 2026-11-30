@@ -63,7 +63,7 @@ export const MandirPujaDesk: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-temple-900/90 border border-temple-800 p-6 rounded-3xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-temple-900/90 border border-temple-800 p-6 rounded-card shadow-card-sanctum">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 rounded-full bg-saffron-500/10 border border-saffron-500/30 text-saffron-400 text-[10px] font-bold uppercase tracking-wider">
@@ -83,7 +83,7 @@ export const MandirPujaDesk: React.FC = () => {
       </div>
 
       {/* Live Sanctum Stream Hero */}
-      <div className="bg-temple-950/80 border border-saffron-500/30 rounded-3xl p-6 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="bg-temple-950/80 border border-saffron-500/30 rounded-card p-6 shadow-card-sanctum relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 max-w-lg">
           <span className="px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 w-fit">
             <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
@@ -111,7 +111,7 @@ export const MandirPujaDesk: React.FC = () => {
       </div>
 
       {/* Long-Form Rituals Progress Tracker */}
-      <div className="bg-temple-900/90 border border-temple-800 rounded-3xl p-6 shadow-xl">
+      <div className="bg-temple-900/90 border border-temple-800 rounded-card p-6 shadow-card-sanctum">
         <div className="flex items-center justify-between mb-6 border-b border-temple-800 pb-4">
           <h3 className="text-lg font-extrabold text-temple-100 flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-saffron-500" />
@@ -124,7 +124,7 @@ export const MandirPujaDesk: React.FC = () => {
 
         <div className="space-y-6">
           {longFormRituals.map((ritual, idx) => (
-            <div key={`${ritual.id}-${idx}`} className="bg-temple-950 rounded-2xl p-5 border border-temple-800 shadow-inner">
+            <div key={`${ritual.id}-${idx}`} className="bg-temple-950 rounded-card p-5 border border-temple-800 shadow-inner">
               <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
                 <div>
                   <h4 className="text-base font-bold text-temple-100">{ritual.service}</h4>
@@ -201,7 +201,7 @@ export const MandirPujaDesk: React.FC = () => {
         {schedules.map((aarti, idx) => (
           <div
             key={`${aarti.id}-${idx}`}
-            className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between space-y-4"
+            className="bg-temple-900/90 border border-temple-800 rounded-card p-5 shadow-card-sanctum flex flex-col justify-between space-y-4"
           >
             <div>
               <div className="flex items-start justify-between gap-2 pb-3 border-b border-temple-800">

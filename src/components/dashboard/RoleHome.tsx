@@ -130,7 +130,7 @@ export const ActionCard: React.FC<ActionCardProps> = ({
   <button
     type="button"
     onClick={onClick}
-    className="w-full text-left bg-white p-4 rounded-xl shadow-sm border border-temple-200 hover:border-saffron-300 hover:shadow transition-all cursor-pointer group min-h-[44px]"
+    className="w-full text-left bg-white p-4 rounded-card shadow-card border border-amber-100 hover:border-saffron-300 hover:shadow transition-all cursor-pointer group min-h-[44px]"
   >
     <div className="flex items-center justify-between gap-3">
       <div className="flex items-center gap-3 min-w-0">
@@ -226,7 +226,7 @@ export const ShlokaCard: React.FC = () => {
   };
 
   return (
-    <div className="rounded-xl bg-white border border-temple-200 shadow-sm flex flex-col anim-fade-up">
+    <div className="rounded-card bg-white border border-amber-100 shadow-card flex flex-col anim-fade-up">
       <div className="px-4 py-3 border-b border-temple-100 flex items-center justify-between bg-temple-50/50">
         <h2 className="text-xs font-bold uppercase tracking-widest text-temple-600 flex items-center gap-2">
           <Sparkles className="w-3.5 h-3.5 text-saffron-500" />
@@ -320,7 +320,7 @@ export const KpiGrid: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavi
         <div
           onClick={() => onNavigate('devotee-grid')}
           style={{ '--i': 0 } as React.CSSProperties}
-          className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-peacock-300 transition-colors group"
+          className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-peacock-300 transition-colors group"
         >
           {/* F-DASH-4: the card carries the org's own directory name — Goshala's
               nav says "Gau Sevak Directory", so the KPI does too. */}
@@ -342,7 +342,7 @@ export const KpiGrid: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavi
         <div
           onClick={() => onNavigate('treasury-ledger')}
           style={{ '--i': 1 } as React.CSSProperties}
-          className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-emerald-300 transition-colors group"
+          className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-emerald-300 transition-colors group"
         >
           <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.netTreasuryFund')}</span>
           <div className="flex items-end justify-between mt-1">
@@ -375,7 +375,7 @@ export const KpiGrid: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavi
           <div
             onClick={() => onNavigate('gurukulAcademy')}
             style={{ '--i': 2 } as React.CSSProperties}
-            className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-amber-300 transition-colors group"
+            className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-amber-300 transition-colors group"
           >
             <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.shishyaStudents')}</span>
             <div className="flex items-end justify-between mt-1">
@@ -389,7 +389,7 @@ export const KpiGrid: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavi
           <div
             onClick={() => onNavigate('pooja-booking')}
             style={{ '--i': 2 } as React.CSSProperties}
-            className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-rose-300 transition-colors group"
+            className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-rose-300 transition-colors group"
           >
             <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.reservedSankalps')}</span>
             <div className="flex items-end justify-between mt-1">
@@ -411,7 +411,7 @@ export const KpiGrid: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavi
         <div
           onClick={() => onNavigate('gau-seva-goshala')}
           style={{ '--i': 3 } as React.CSSProperties}
-          className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-saffron-300 transition-colors group"
+          className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-saffron-300 transition-colors group"
         >
           <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.gauSevaUnits')}</span>
           <div className="flex items-end justify-between mt-1">
@@ -495,7 +495,7 @@ export const TrusteeDayBand: React.FC<{
         <div
           onClick={() => onNavigate('treasury-ledger')}
           style={{ '--i': 0 } as React.CSSProperties}
-          className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-emerald-300 transition-colors group"
+          className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-emerald-300 transition-colors group"
         >
           <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.collectionsToday')}</span>
           <div className="flex items-end justify-between mt-1 gap-2">
@@ -522,7 +522,7 @@ export const TrusteeDayBand: React.FC<{
         <div
           onClick={() => onNavigate('treasury-ledger')}
           style={{ '--i': 1 } as React.CSSProperties}
-          className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-emerald-300 transition-colors group"
+          className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-emerald-300 transition-colors group"
         >
           <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.netTreasuryFund')}</span>
           <div className="flex items-end justify-between mt-1">
@@ -553,7 +553,7 @@ export const TrusteeDayBand: React.FC<{
         <div
           onClick={() => onNavigate('treasury')}
           style={{ '--i': 2 } as React.CSSProperties}
-          className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-amber-300 transition-colors group"
+          className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-amber-300 transition-colors group"
         >
           <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.awaitingYourDecision')}</span>
           <div className="flex items-end justify-between mt-1">
@@ -569,7 +569,7 @@ export const TrusteeDayBand: React.FC<{
           <div
             onClick={() => onNavigate('gurukulAcademy')}
             style={{ '--i': 3 } as React.CSSProperties}
-            className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-amber-300 transition-colors group"
+            className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-amber-300 transition-colors group"
           >
             <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.shishyaStudents')}</span>
             <div className="flex items-end justify-between mt-1">
@@ -583,7 +583,7 @@ export const TrusteeDayBand: React.FC<{
           <div
             onClick={() => onNavigate('gau-seva-goshala')}
             style={{ '--i': 3 } as React.CSSProperties}
-            className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-saffron-300 transition-colors group"
+            className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-saffron-300 transition-colors group"
           >
             <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.gauSevaUnits')}</span>
             <div className="flex items-end justify-between mt-1">
@@ -597,7 +597,7 @@ export const TrusteeDayBand: React.FC<{
           <div
             onClick={() => onNavigate('pooja-booking')}
             style={{ '--i': 3 } as React.CSSProperties}
-            className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-rose-300 transition-colors group"
+            className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-rose-300 transition-colors group"
           >
             <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.reservedSankalps')}</span>
             <div className="flex items-end justify-between mt-1">
@@ -644,7 +644,7 @@ export const BranchComparisonPanel: React.FC = () => {
   if (visible.length === 0) return null;
 
   return (
-    <div className="rounded-xl bg-white border border-temple-200 shadow-sm overflow-hidden">
+    <div className="rounded-card bg-white border border-amber-100 shadow-card overflow-hidden">
       <div className="px-4 py-3 border-b border-temple-100 bg-temple-50/50 flex items-center justify-between">
         <h2 className="text-xs font-bold uppercase tracking-widest text-temple-600 flex items-center gap-2">
           <GitBranch className="w-3.5 h-3.5 text-saffron-500" />
@@ -787,7 +787,7 @@ export const DiscoverGrid: React.FC<{ onNavigate: (id: string) => void }> = ({ o
   const featuredModules = rest;
   if (featuredModules.length === 0 && recommended.length === 0) return null;
   return (
-    <div className="rounded-xl bg-white border border-temple-200 shadow-sm flex flex-col overflow-hidden">
+    <div className="rounded-card bg-white border border-amber-100 shadow-card flex flex-col overflow-hidden">
       <div className="px-5 py-4 border-b border-temple-100 flex items-center justify-between bg-sanctum-sandal">
         <div>
           <h2 className="text-sm font-bold text-temple-800">{t('surfaces.roleHome.discoverWorkspaceFeatures')}</h2>
@@ -875,7 +875,7 @@ export const ActionHub: React.FC<{
   const { memberNoun } = useWorkspaceTaxonomy();
 
   return (
-    <div className="bg-white rounded-xl p-5 border border-temple-200 shadow-sm">
+    <div className="bg-white rounded-card p-5 border border-amber-100 shadow-card">
       <h3 className="font-bold text-xs text-temple-800 uppercase tracking-wide mb-1">{t('surfaces.roleHome.dharmicActionHub')}</h3>
       <p className="text-[10px] text-temple-600 mb-4">{t('surfaces.roleHome.fastWorkflowsAmpPassGeneration')}</p>
       <div className="space-y-2">
@@ -949,7 +949,7 @@ export const ActionHub: React.FC<{
             className="w-full p-2.5 rounded-lg bg-temple-50 hover:bg-temple-100 text-temple-700 font-semibold text-[11px] flex items-center justify-between border border-temple-200 transition-colors cursor-pointer min-h-[44px]"
           >
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-purple-500" />
+              <Sparkles className="w-4 h-4 text-saffron-600" />
               <span>{t('surfaces.roleHome.whatsappSandeshEngine')}</span>
             </div>
             <ChevronRight className="w-3 h-3 text-temple-600" />
@@ -968,7 +968,7 @@ export const RecentTreasury: React.FC<{ onNavigate: (id: string) => void }> = ({
   void activeWorkspace;
   if (!checkPermission(['TRUSTEE', 'ACCOUNTANT', 'MANAGER', 'SUPER_ADMIN'])) return null;
   return (
-    <div className="bg-white rounded-xl p-5 border border-temple-200 shadow-sm flex-1">
+    <div className="bg-white rounded-card p-5 border border-amber-100 shadow-card flex-1">
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="font-bold text-xs text-temple-800 uppercase tracking-wide mb-1">{t('surfaces.roleHome.recentTreasury')}</h3>
@@ -1044,7 +1044,7 @@ const GlanceBandCard: React.FC<{
 }> = ({ index, label, figure, sub }) => (
   <div
     style={{ '--i': index } as React.CSSProperties}
-    className="bg-white p-4 rounded-xl shadow-sm border border-temple-200"
+    className="bg-white p-4 rounded-card shadow-card border border-amber-100"
   >
     <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{label}</span>
     <div className="flex items-end justify-between mt-1">
@@ -1213,7 +1213,7 @@ export const PriestHome: React.FC<{ onNavigate: (id: string) => void }> = ({ onN
           </div>
         </div>
       ) : (
-        <div className="rounded-xl bg-white border border-temple-200 p-5 text-center">
+        <div className="rounded-card bg-white border border-amber-100 p-5 text-center">
           <Flame className="w-8 h-8 text-temple-300 mx-auto mb-2" />
           <p className="text-sm font-bold text-temple-700">{t('surfaces.roleHome.noPujasBookedForToday')}</p>
           <p className="text-[11px] text-temple-600 mt-1">{t('surfaces.roleHome.newSankalpsAppearHereTheMoment')}</p>
@@ -1228,7 +1228,7 @@ export const PriestHome: React.FC<{ onNavigate: (id: string) => void }> = ({ onN
       )}
 
       {todaysBookings.length > 1 && (
-        <div className="rounded-xl bg-white border border-temple-200 shadow-sm overflow-hidden">
+        <div className="rounded-card bg-white border border-amber-100 shadow-card overflow-hidden">
           <div className="divide-y divide-temple-100">
             {todaysBookings.map((b) => (
               <div key={b.id} className="px-4 py-3 flex items-center gap-3">
@@ -1364,7 +1364,7 @@ export const AccountantHome: React.FC<{ onNavigate: (id: string) => void; onOpen
         <div
           onClick={() => onNavigate('treasury-ledger')}
           style={{ '--i': 0 } as React.CSSProperties}
-          className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-emerald-300 transition-colors"
+          className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-emerald-300 transition-colors"
         >
           <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.collectionsToday')}</span>
           <div className="flex items-end justify-between mt-1 gap-2">
@@ -1389,7 +1389,7 @@ export const AccountantHome: React.FC<{ onNavigate: (id: string) => void; onOpen
         <div
           onClick={() => onNavigate('treasury-ledger')}
           style={{ '--i': 1 } as React.CSSProperties}
-          className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-rose-300 transition-colors"
+          className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-rose-300 transition-colors"
         >
           <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.expensesToday')}</span>
           <div className="flex items-end justify-between mt-1 gap-2">
@@ -1414,7 +1414,7 @@ export const AccountantHome: React.FC<{ onNavigate: (id: string) => void; onOpen
         <div
           onClick={() => onNavigate('treasury-ledger')}
           style={{ '--i': 2 } as React.CSSProperties}
-          className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-emerald-300 transition-colors"
+          className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-emerald-300 transition-colors"
         >
           <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.collectionsThisWeek')}</span>
           <div className="flex flex-wrap items-end justify-between mt-1 gap-x-2 gap-y-1">
@@ -1436,7 +1436,7 @@ export const AccountantHome: React.FC<{ onNavigate: (id: string) => void; onOpen
         <div
           onClick={() => onNavigate('taxReceipts')}
           style={{ '--i': 3 } as React.CSSProperties}
-          className="bg-white p-4 rounded-xl shadow-sm border border-temple-200 cursor-pointer hover:border-amber-300 transition-colors"
+          className="bg-white p-4 rounded-card shadow-card border border-amber-100 cursor-pointer hover:border-amber-300 transition-colors"
         >
           <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.80gReceiptsPending')}</span>
           <div className="flex items-end justify-between mt-1">
@@ -1632,7 +1632,7 @@ export const TrusteeHome: React.FC<{ onNavigate: (id: string) => void; onOpenQui
       {lapsedDonors.length > 0 && (
         <>
           <RoleSectionTitle icon={Heart} title={t('surfaces.roleHome.donorCare')} hint="Win-back" />
-          <div className="rounded-xl bg-white border border-temple-200 shadow-sm p-4">
+          <div className="rounded-card bg-white border border-amber-100 shadow-card p-4">
             <p className="text-sm font-bold text-temple-800">
               {lapsedDonors.length} donor{lapsedDonors.length === 1 ? '' : 's'} quiet for 6+ months
             </p>
@@ -1702,13 +1702,13 @@ export const SevadarHome: React.FC<{ onNavigate: (id: string) => void }> = ({ on
       </button>
 
       {displayShifts.length === 0 ? (
-        <div className="rounded-xl bg-white border border-temple-200 p-5 text-center">
+        <div className="rounded-card bg-white border border-amber-100 p-5 text-center">
           <ClipboardList className="w-8 h-8 text-temple-300 mx-auto mb-2" />
           <p className="text-sm font-bold text-temple-700">{t('surfaces.roleHome.noShiftsAssignedForToday')}</p>
           <p className="text-[11px] text-temple-600 mt-1">{t('surfaces.roleHome.restWellSevaSchedulesAppearHere')}</p>
         </div>
       ) : (
-        <div className="rounded-xl bg-white border border-temple-200 shadow-sm overflow-hidden">
+        <div className="rounded-card bg-white border border-amber-100 shadow-card overflow-hidden">
           <div className="px-4 py-3 border-b border-temple-100 bg-temple-50/50">
             <p className="text-[10px] font-black uppercase tracking-widest text-temple-600">
               {myShifts.length > 0 ? 'Your shifts' : "Today's roster"} · {displayShifts.length}
@@ -1796,7 +1796,7 @@ export const DevoteeHome: React.FC<{ onNavigate: (id: string) => void }> = ({ on
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <section className="lg:col-span-2 flex flex-col gap-6">
-        <div className="bg-white rounded-xl p-5 border border-temple-200 shadow-sm">
+        <div className="bg-white rounded-card p-5 border border-amber-100 shadow-card">
           <h3 className="font-bold text-sm text-temple-900">
             {safeTranslate('devotee_home_title', 'Your member view', 'আপনার সদস্য দৃশ্য', 'आपका सदस्य दृश्य')}
           </h3>

@@ -93,7 +93,7 @@ const btnPrimary =
   'min-h-[44px] px-4 py-2.5 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-temple-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg shadow-saffron-600/20 transition-all cursor-pointer disabled:opacity-50';
 const btnGhost =
   'min-h-[44px] px-3 py-2 rounded-xl bg-temple-800 hover:bg-temple-700 text-temple-200 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50';
-const cardCls = 'rounded-2xl bg-temple-900/70 border border-temple-800 p-4 sm:p-5 space-y-4';
+const cardCls = 'rounded-card bg-temple-900/70 border border-temple-800 shadow-card-sanctum p-4 sm:p-5 space-y-4';
 
 const CLASSES: LotClass[] = ['rights-lease', 'movables', 'immovable-sale'];
 const AFFIX_PLACES = ['temple-board', 'panchayat-board', 'municipal-board', 'newspaper', 'other'] as const;
@@ -1366,7 +1366,7 @@ export const NilamDesk: React.FC = () => {
 
       <div className="space-y-3">
         {lots.map((l) => (
-          <div key={l.id} className="rounded-2xl bg-temple-900/70 border border-temple-800">
+          <div key={l.id} className="rounded-card bg-temple-900/70 border border-temple-800 shadow-card-sanctum">
             <button
               type="button"
               className="w-full text-left px-4 sm:px-5 py-4 min-h-[44px] flex flex-wrap items-center gap-2"
