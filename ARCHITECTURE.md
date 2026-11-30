@@ -636,3 +636,39 @@ Tally XML: `src/utils/tallyXmlGenerator.ts`; maker-checker default 10,000:
   ("pay now / platform-collected") and `termsConfig.ts` comments
   ("platform-processed / direct") — the shelf names rails by number + rate
   only; one canonical wording is a later copy-pass call.
+
+
+## One System Core — DS-1 + DS-2 (2026-11-30)
+
+The first ship of the One System design pass (eyes-on audit 2026-11-30,
+4.5/10; findings 1–3). Presentation only — no behaviour, copy, data or
+rules changes.
+
+- DS-1: design tokens in `src/index.css` (`--ds-radius-card` 1.25rem,
+  `--ds-shadow-card` / `--ds-shadow-card-sanctum` / `--ds-shadow-card-hero`,
+  selection riding `--cta`), exposed as Tailwind utilities (`rounded-card`,
+  `shadow-card`, ...). The shared `Card` primitive gained
+  `variant: standard | sanctum | hero` with tone-derived defaults, so every
+  existing `<Card>` app-wide converged onto the DS radius + shadow with
+  zero call-site edits. Class-level adoption of the same recipe on the
+  principal surfaces: RoleHome, SoloHome, Treasury, DevoteeGrid,
+  MandirPujaDesk, HundiCountingAuditDesk, NilamDesk (`cardCls`),
+  PanchayatPollingDesk, CommunityPollsTab, MasterSettingsDesk.
+- DS-2: new `SelectionPill` primitive (`src/components/common/ui/`);
+  `Segmented` active and `Chip` selected are now `bg-cta` on every tone;
+  ModeSwitch's black/amber actives and the Sidebar's gradient-wash active
+  row became the one saffron pill language (sidebar row: solid `--cta`);
+  Treasury's voucher-sheet rose/emerald selector pills and the type
+  filter's semantic overrides became the saffron pill (income/expense
+  colours survive in ledger rows, as data); Devotee + Settings underline
+  tabs became filled saffron pills.
+- Stray accents removed or converted on the adoption set: indigo/purple/
+  blue are gone from Devotees, Polls, Settings and SoloHome (informational
+  panels -> the peacock token family; tier chips -> brass/peacock data
+  families; Hundi denomination tiles stay distinct as data, in brand
+  families only). Semantic keeps: money data colours, winner greens,
+  blood-group rose, SOS untouched.
+- Deferred and named: the landing's dark-brown pill (outside the adoption
+  set), the remaining desks' hand-rolled surfaces, shell geometry
+  (DS-4), dark-desk theme unification (DS-5), portal/layer (DS-3, Batch
+  6), empty/loading/error kit (DS-6), contrast + labels (DS-7, Batch 5).
