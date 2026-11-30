@@ -669,7 +669,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   const activeShowcase = SHOWCASE_TABS.find((t) => t.id === activeTab) ?? SHOWCASE_TABS[0];
 
   return (
-    <div className="min-h-screen bg-sanctum-ivory text-stone-900 flex flex-col font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-sanctum-ivory text-stone-900 flex flex-col font-sans selection:bg-orange-500 selection:text-temple-900">
       {/* Inline styles: diya flames, mandala, toran divider */}
       <style>{`
         @keyframes diya-flicker {
@@ -922,7 +922,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   aria-pressed={heroAudience === 'institution'}
                   className={`min-h-[44px] px-5 rounded-full text-sm font-extrabold transition-all cursor-pointer ${
                     heroAudience === 'institution'
-                      ? 'bg-stone-900 text-white shadow'
+                      ? 'bg-cta text-white shadow-md shadow-saffron-700/20'
                       : 'text-stone-500 hover:text-stone-800'
                   }`}
                 >
@@ -955,7 +955,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     onClick={isAuthenticated ? openApp : () => setDemoModalOpen(true)}
                     className="w-full sm:w-auto min-h-[56px] px-9 rounded-2xl bg-white hover:bg-orange-50 border-2 border-stone-200 hover:border-orange-300 text-stone-800 font-black text-sm sm:text-base tracking-wide flex items-center justify-center gap-2.5 transition-all cursor-pointer pressable"
                   >
-                    <span className="w-6 h-6 rounded-full bg-stone-900 text-white flex items-center justify-center">
+                    <span className="w-6 h-6 rounded-full bg-white text-temple-900 flex items-center justify-center">
                       <Play className="w-3 h-3 fill-white ml-0.5" />
                     </span>
                     {isAuthenticated
@@ -993,7 +993,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       aria-pressed={selected}
                       className={`inline-flex items-center gap-2 min-h-[44px] px-4 sm:px-5 rounded-full text-sm font-extrabold border-2 transition-all cursor-pointer ${
                         selected
-                          ? 'bg-stone-900 text-white border-stone-900 shadow-lg shadow-stone-900/20'
+                          ? 'bg-cta text-white border-transparent shadow-lg shadow-saffron-700/25'
                           : 'bg-white text-stone-600 border-orange-100 hover:border-orange-300 hover:text-orange-700'
                       }`}
                     >
@@ -1035,14 +1035,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               >
                 {isAuthenticated ? (
                   <>
-                    <span className="w-6 h-6 rounded-full bg-stone-900 text-white flex items-center justify-center">
+                    <span className="w-6 h-6 rounded-full bg-white text-temple-900 flex items-center justify-center">
                       <ArrowRight className="w-3 h-3 ml-0.5" />
                     </span>
                     {safeTranslate('landing_open_your_app', 'OPEN YOUR APP', 'আপনার অ্যাপ খুলুন', 'आपका ऐप खोलें')}
                   </>
                 ) : (
                   <>
-                    <span className="w-6 h-6 rounded-full bg-stone-900 text-white flex items-center justify-center">
+                    <span className="w-6 h-6 rounded-full bg-white text-temple-900 flex items-center justify-center">
                       <Play className="w-3 h-3 fill-white ml-0.5" />
                     </span>
                     {t('surfaces.landing.watchSystemDemo')}
@@ -1143,16 +1143,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             ))}
             {/* Sixth tile: the platform promise */}
             <Reveal delay={180}>
-              <div className="h-full rounded-3xl p-7 flex flex-col justify-center text-center bg-stone-900 text-white shadow-xl">
+              <div className="h-full rounded-3xl p-7 flex flex-col justify-center text-center bg-white text-temple-900 shadow-xl">
                 <p className="text-2xl mb-3">ॐ</p>
                 <h3 className="text-xl font-black">{t('surfaces.landing.notListed')}</h3>
-                <p className="mt-2 text-sm text-stone-300 leading-relaxed">
+                <p className="mt-2 text-sm text-temple-600 leading-relaxed">
                   {t('surfaces.landing.sixthTileBody')}
                 </p>
                 <button
                   type="button"
                   onClick={isAuthenticated ? openApp : () => setDemoModalOpen(true)}
-                  className="mt-6 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-orange-500 hover:bg-orange-400 text-white text-sm font-extrabold transition-all cursor-pointer"
+                  className="mt-6 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-orange-500 hover:bg-orange-400 text-temple-900 text-sm font-extrabold transition-all cursor-pointer"
                 >
                   {isAuthenticated
                     ? safeTranslate('landing_explore_your_app', 'Explore your app', 'আপনার অ্যাপ ঘুরে দেখুন', 'अपना ऐप देखें')
@@ -1171,7 +1171,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       handleContact();
                     }
                   }}
-                  className="mt-3 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-white/10 border-2 border-white/25 hover:bg-white/20 text-white text-sm font-extrabold transition-all cursor-pointer"
+                  className="mt-3 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-white/10 border-2 border-white/25 hover:bg-white/20 text-temple-900 text-sm font-extrabold transition-all cursor-pointer"
                 >
                   {t('surfaces.landing.talkToUs')}
                   <ArrowRight className="w-4 h-4" />
@@ -1216,7 +1216,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       key={b}
                       className={`inline-flex items-center min-h-[44px] px-5 rounded-full text-sm font-extrabold border-2 ${
                         i === 0
-                          ? 'bg-stone-900 text-white border-stone-900 shadow-lg shadow-stone-900/20'
+                          ? 'bg-cta text-white border-transparent shadow-lg shadow-saffron-700/25'
                           : 'bg-white text-stone-600 border-orange-100'
                       }`}
                     >
@@ -1317,7 +1317,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     onClick={() => setActiveTab(tab.id)}
                     className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full text-sm font-extrabold border-2 transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-stone-900 text-white border-stone-900 shadow-lg shadow-stone-900/20'
+                        ? 'bg-cta text-white border-transparent shadow-lg shadow-saffron-700/25'
                         : 'bg-white text-stone-600 border-orange-100 hover:border-orange-300 hover:text-orange-700'
                     }`}
                   >
@@ -1455,10 +1455,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
             <Reveal className="text-center max-w-2xl mx-auto mb-12">
               <p className="text-2xl mb-3">🪔</p>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-temple-900">
                 {safeTranslate('landing_h2_dharma', 'Built for Dharma, not just data.', 'ধর্মের জন্য তৈরি, শুধু ডেটার জন্য নয়।', 'धर्म के लिए बना, सिर्फ़ डेटा के लिए नहीं।')}
               </h2>
-              <p className="mt-3 text-lg font-bold text-amber-200/90">धर्मो रक्षति रक्षितः</p>
+              <p className="mt-3 text-lg font-bold text-amber-800/90">धर्मो रक्षति रक्षितः</p>
               <p className="text-sm text-orange-200/70 mt-1 italic">{t('surfaces.landing.dharmaProtectsThoseWhoProtectIt')}</p>
             </Reveal>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -1481,10 +1481,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               ].map((v, i) => (
                 <Reveal key={v.title} delay={i * 90}>
                   <div className="h-full rounded-3xl bg-white/5 border border-white/10 p-7 backdrop-blur">
-                    <div className="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4 mx-auto">
+                    <div className="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-700 flex items-center justify-center mb-4 mx-auto">
                       <v.icon className="w-6 h-6" />
                     </div>
-                    <h3 className="text-lg font-extrabold text-white mb-2 text-center">{t(v.title)}</h3>
+                    <h3 className="text-lg font-extrabold text-temple-900 mb-2 text-center">{t(v.title)}</h3>
                     <p className="text-sm text-orange-200/80 leading-relaxed text-center">{t(v.desc)}</p>
                   </div>
                 </Reveal>
@@ -1513,7 +1513,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 type="button"
                 onClick={() => setBillingAnnual(false)}
                 aria-pressed={!billingAnnual}
-                className={`min-h-[44px] px-6 rounded-full text-sm font-extrabold transition-all cursor-pointer ${!billingAnnual ? 'bg-stone-900 text-white shadow' : 'text-stone-500 hover:text-stone-800'}`}
+                className={`min-h-[44px] px-6 rounded-full text-sm font-extrabold transition-all cursor-pointer ${!billingAnnual ? 'bg-white text-temple-900 shadow' : 'text-stone-500 hover:text-stone-800'}`}
               >
                 {t('surfaces.landing.monthly')}
               </button>
@@ -1521,7 +1521,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 type="button"
                 onClick={() => setBillingAnnual(true)}
                 aria-pressed={billingAnnual}
-                className={`min-h-[44px] px-6 rounded-full text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 ${billingAnnual ? 'bg-stone-900 text-white shadow' : 'text-stone-500 hover:text-stone-800'}`}
+                className={`min-h-[44px] px-6 rounded-full text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 ${billingAnnual ? 'bg-white text-temple-900 shadow' : 'text-stone-500 hover:text-stone-800'}`}
               >
                 {t('surfaces.landing.annualBtn')}
                 <span className="text-[10px] font-black uppercase tracking-wide bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">{t('surfaces.landing.2MonthsFree')}</span>
@@ -1613,14 +1613,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             {/* ENTERPRISE — canonical tier 'premium', display name 'Enterprise' (owner rename 2026-10-23) */}
             <Reveal delay={160} className="h-full">
-              <div className="h-full rounded-[2rem] bg-stone-900 p-8 text-stone-200 flex flex-col shadow-xl">
-                <span className="self-start text-[11px] font-black tracking-widest uppercase bg-stone-800 text-amber-400 px-3 py-1 rounded-full">
+              <div className="h-full rounded-[2rem] bg-white p-8 text-temple-700 flex flex-col shadow-xl">
+                <span className="self-start text-[11px] font-black tracking-widest uppercase bg-temple-100 text-amber-700 px-3 py-1 rounded-full">
                   {card('premium').badge}
                 </span>
-                <h3 className="mt-4 text-2xl font-black text-white">{card('premium').name}</h3>
+                <h3 className="mt-4 text-2xl font-black text-temple-900">{card('premium').name}</h3>
                 <p className="mt-1 text-sm text-stone-600">{card('premium').tagline}</p>
                 <p className="mt-4 flex items-baseline gap-2">
-                  <span className="text-5xl font-black text-white">
+                  <span className="text-5xl font-black text-temple-900">
                     {PLAN_PRICING.PREMIUM.price.currencySymbol}
                     {cardPerMonthInr(card('premium'), billingAnnual).toLocaleString('en-IN')}
                   </span>
@@ -1638,7 +1638,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <ul className="mt-6 space-y-3 text-sm font-medium flex-1">
                   {[t('surfaces.landing.entFeat0'), t('surfaces.landing.entFeat1'), t('surfaces.landing.entFeat2'), t('surfaces.landing.entFeat3'), t('surfaces.landing.entFeat4'), t('surfaces.landing.entFeat5')].map((f) => (
                     <li key={f} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-amber-400" />
+                      <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-amber-700" />
                       {f}
                     </li>
                   ))}
@@ -1646,7 +1646,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   type="button"
                   onClick={handleContact}
-                  className="mt-8 w-full min-h-[52px] rounded-2xl border-2 border-amber-400/60 text-amber-300 font-black text-sm tracking-wide hover:bg-stone-800 transition-all active:scale-[0.98] cursor-pointer"
+                  className="mt-8 w-full min-h-[52px] rounded-2xl border-2 border-amber-400/60 text-amber-700 font-black text-sm tracking-wide hover:bg-temple-100 transition-all active:scale-[0.98] cursor-pointer"
                 >
                   {t('surfaces.landing.talkToUsBtn')}
                 </button>
@@ -1810,7 +1810,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <button
                     type="button"
                     onClick={isAuthenticated ? openApp : () => setDemoModalOpen(true)}
-                    className="w-full sm:w-auto min-h-[56px] px-10 rounded-2xl bg-white/15 border-2 border-white/40 text-white font-black text-sm sm:text-base tracking-wide hover:bg-white/25 transition-all cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto min-h-[56px] px-10 rounded-2xl bg-white/15 border-2 border-white/40 text-temple-900 font-black text-sm sm:text-base tracking-wide hover:bg-white/25 transition-all cursor-pointer flex items-center justify-center gap-2"
                   >
                     {isAuthenticated ? (
                       <>
@@ -1849,9 +1849,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </main>
 
       {/* FOOTER */}
-      <footer className="bg-stone-950 text-stone-600 pt-14 pb-8 px-4 sm:px-6">
+      <footer className="bg-temple-100 text-stone-600 pt-14 pb-8 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 pb-10 border-b border-stone-800">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 pb-10 border-b border-temple-200">
             <div className="col-span-2 sm:col-span-1">
               <div className="flex items-center gap-3 mb-4">
                 <img
@@ -1861,7 +1861,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   width={48}
                   height={48}
                 />
-                <span className="text-2xl font-extrabold text-white">
+                <span className="text-2xl font-extrabold text-temple-900">
                   Sanatani <span className="text-orange-500">Bandhan</span>
                 </span>
               </div>
@@ -1879,7 +1879,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <p>
                     <a
                       href={`mailto:${SUPPORT_EMAIL}`}
-                      className="inline-flex min-h-[44px] items-center gap-2 hover:text-orange-400 transition-colors"
+                      className="inline-flex min-h-[44px] items-center gap-2 hover:text-orange-600 transition-colors"
                     >
                       <Mail className="w-4 h-4 text-orange-500 shrink-0" aria-hidden="true" />
                       {SUPPORT_EMAIL}
@@ -1892,7 +1892,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       href={WHATSAPP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 hover:text-orange-400 transition-colors"
+                      className="inline-flex min-h-[44px] items-center gap-2 hover:text-orange-600 transition-colors"
                     >
                       <MessageCircle className="w-4 h-4 text-orange-500 shrink-0" aria-hidden="true" />
                       WhatsApp: +{WHATSAPP_NUMBER_INTL}
@@ -1904,38 +1904,38 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <nav aria-label="Features">
               <h4 className="text-xs font-black tracking-widest uppercase text-stone-500 mb-4">{t('surfaces.landing.footerFeatures')}</h4>
               <ul className="space-y-2.5 text-sm font-medium">
-                <li><button type="button" onClick={() => scrollTo('showcase')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.allDesks')}</button></li>
-                <li><button type="button" onClick={() => scrollTo('showcase')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.treasuryAmp80g')}</button></li>
-                <li><button type="button" onClick={() => scrollTo('showcase')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.goshalaAmpBhandar')}</button></li>
-                <li><button type="button" onClick={() => scrollTo('dharma')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.whyDharma')}</button></li>
+                <li><button type="button" onClick={() => scrollTo('showcase')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.allDesks')}</button></li>
+                <li><button type="button" onClick={() => scrollTo('showcase')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.treasuryAmp80g')}</button></li>
+                <li><button type="button" onClick={() => scrollTo('showcase')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.goshalaAmpBhandar')}</button></li>
+                <li><button type="button" onClick={() => scrollTo('dharma')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.whyDharma')}</button></li>
                 {/* Margdarshan J1: the public manual & help centre —
                     readable by anyone, no account needed. */}
-                <li><button type="button" onClick={() => navigate('/margdarshan')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('marg.directoryRowTitle')}</button></li>
+                <li><button type="button" onClick={() => navigate('/margdarshan')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('marg.directoryRowTitle')}</button></li>
               </ul>
             </nav>
             <nav aria-label="Compare">
               <h4 className="text-xs font-black tracking-widest uppercase text-stone-500 mb-4">{t('surfaces.landing.footerCompare')}</h4>
               <ul className="space-y-2.5 text-sm font-medium">
-                <li><button type="button" onClick={() => scrollTo('pricing')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.footerPricing')}</button></li>
-                <li><button type="button" onClick={() => scrollTo('faq')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.footerFaq')}</button></li>
-                <li><button type="button" onClick={isAuthenticated ? openApp : () => setDemoModalOpen(true)} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{isAuthenticated ? safeTranslate('landing_footer_open_app', 'Open app', 'অ্যাপ খুলুন', 'ऐप खोलें') : t('surfaces.landing.footerLiveDemo')}</button></li>
-                <li><button type="button" onClick={handleGoToLogin} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.footerLogin')}</button></li>
-                <li><button type="button" onClick={handleContact} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.contactUs')}</button></li>
+                <li><button type="button" onClick={() => scrollTo('pricing')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.footerPricing')}</button></li>
+                <li><button type="button" onClick={() => scrollTo('faq')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.footerFaq')}</button></li>
+                <li><button type="button" onClick={isAuthenticated ? openApp : () => setDemoModalOpen(true)} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{isAuthenticated ? safeTranslate('landing_footer_open_app', 'Open app', 'অ্যাপ খুলুন', 'ऐप खोलें') : t('surfaces.landing.footerLiveDemo')}</button></li>
+                <li><button type="button" onClick={handleGoToLogin} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.footerLogin')}</button></li>
+                <li><button type="button" onClick={handleContact} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.contactUs')}</button></li>
               </ul>
             </nav>
             <nav aria-label="Legal">
               <h4 className="text-xs font-black tracking-widest uppercase text-stone-500 mb-4">{t('surfaces.landing.footerLegal')}</h4>
               <ul className="space-y-2.5 text-sm font-medium">
-                <li><button type="button" onClick={() => setPrivacyOpen(true)} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.privacyPolicy')}</button></li>
-                <li><button type="button" onClick={() => setTosOpen(true)} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.termsOfService')}</button></li>
-                <li><button type="button" onClick={() => setSecurityOpen(true)} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.footerSecurity')}</button></li>
-                <li><button type="button" onClick={handleContact} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.contactSupport')}</button></li>
+                <li><button type="button" onClick={() => setPrivacyOpen(true)} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.privacyPolicy')}</button></li>
+                <li><button type="button" onClick={() => setTosOpen(true)} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.termsOfService')}</button></li>
+                <li><button type="button" onClick={() => setSecurityOpen(true)} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.footerSecurity')}</button></li>
+                <li><button type="button" onClick={handleContact} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.contactSupport')}</button></li>
               </ul>
             </nav>
           </div>
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
             <span>© {new Date().getFullYear()} Sanatani Bandhan. {t('surfaces.landing.builtWithDevotion')}</span>
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-stone-800 font-bold tracking-widest uppercase text-[10px]">
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-temple-200 font-bold tracking-widest uppercase text-[10px]">
               <Landmark className="w-3.5 h-3.5 text-orange-500" />
               {t('surfaces.landing.empoweringLine')}
             </span>

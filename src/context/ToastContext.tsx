@@ -116,18 +116,18 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               initial={{ opacity: 0, y: 20, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.95 }}
-              className="pointer-events-auto bg-stone-900/95 text-stone-100 backdrop-blur-md border border-stone-700/80 rounded-xl p-3.5 shadow-2xl flex items-start gap-3"
+              className="pointer-events-auto bg-white/95 text-temple-800 backdrop-blur-md border border-amber-200 rounded-xl p-3.5 shadow-2xl flex items-start gap-3"
             >
               {getIcon(t.type)}
               <div className="flex-1 min-w-0">
-                {t.title && <p className="font-semibold text-sm text-stone-100">{t.title}</p>}
-                <p className="text-xs text-stone-300 leading-relaxed break-words">{t.message}</p>
+                {t.title && <p className="font-semibold text-sm text-temple-900">{t.title}</p>}
+                <p className="text-xs text-temple-600 leading-relaxed break-words">{t.message}</p>
               </div>
               <button
                 type="button"
                 onClick={() => removeToast(t.id)}
                 aria-label="Dismiss notification"
-                className="text-stone-400 hover:text-stone-200 transition-colors p-2 -m-1 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="text-temple-400 hover:text-temple-700 transition-colors p-2 -m-1 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -147,15 +147,15 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.92 }}
-              className="bg-stone-900 border border-stone-700/80 text-stone-100 rounded-2xl max-w-md w-full p-6 shadow-2xl"
+              className="bg-white border border-amber-200 text-temple-800 rounded-2xl max-w-md w-full p-6 shadow-2xl"
             >
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
+                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-lg text-stone-100">{confirmDialog.title}</h3>
+                <h3 className="font-bold text-lg text-temple-900">{confirmDialog.title}</h3>
               </div>
-              <p className="text-sm text-stone-300 mb-6 leading-relaxed">
+              <p className="text-sm text-temple-600 mb-6 leading-relaxed">
                 {confirmDialog.message}
               </p>
               <div className="flex items-center justify-end gap-3">
@@ -163,7 +163,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                   type="button"
                   id="confirm-cancel-btn"
                   onClick={handleCancel}
-                  className="px-4 py-2 text-xs font-semibold rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 transition-colors cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold rounded-xl bg-white border border-stone-300 hover:bg-stone-50 text-temple-700 transition-colors cursor-pointer"
                 >
                   {confirmDialog.cancelText || 'Cancel'}
                 </button>

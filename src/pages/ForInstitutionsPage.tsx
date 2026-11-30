@@ -163,7 +163,7 @@ export const ForInstitutionsPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#FFF8F0] text-stone-900 flex flex-col font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FFF8F0] text-stone-900 flex flex-col font-sans selection:bg-orange-500 selection:text-temple-900">
       {/* HEADER — mirrors ContactPage chrome */}
       <header className="sticky top-0 z-40 bg-[#FFF8F0]/95 backdrop-blur-md border-b border-orange-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between">
@@ -208,7 +208,7 @@ export const ForInstitutionsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/')}
-                className="inline-flex items-center gap-2 min-h-[44px] px-1 text-xs font-extrabold uppercase tracking-widest text-stone-400 hover:text-orange-600 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 min-h-[44px] px-1 text-xs font-extrabold uppercase tracking-widest text-temple-500 hover:text-orange-600 transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 {t('surfaces.institutions.backHome')}
@@ -233,7 +233,7 @@ export const ForInstitutionsPage: React.FC = () => {
             <div className="mt-7">
               <ContactCta />
             </div>
-            <p className="mt-4 flex items-center justify-center gap-2 text-xs text-stone-400">
+            <p className="mt-4 flex items-center justify-center gap-2 text-xs text-temple-500">
               <Clock className="w-4 h-4 text-orange-500" />
               {t('surfaces.institutions.replyLine')}
             </p>
@@ -286,7 +286,7 @@ export const ForInstitutionsPage: React.FC = () => {
                 { from: 'rep2_from', to: 'rep2_to' },
               ].map((row) => (
                 <div key={row.from} className="bg-white rounded-3xl border border-orange-100 p-6 shadow-sm">
-                  <p className="text-xs font-extrabold uppercase tracking-widest text-stone-400 line-through decoration-orange-300 decoration-2">{t(row.from)}</p>
+                  <p className="text-xs font-extrabold uppercase tracking-widest text-temple-500 line-through decoration-orange-300 decoration-2">{t(row.from)}</p>
                   <p className="mt-3 text-sm text-stone-600 leading-relaxed">{t(row.to)}</p>
                 </div>
               ))}
@@ -314,17 +314,17 @@ export const ForInstitutionsPage: React.FC = () => {
 
         {/* TRUST */}
         <section className="px-4 sm:px-6 pb-14">
-          <div className="max-w-4xl mx-auto rounded-[2rem] p-6 sm:p-10 shadow-xl bg-gradient-to-br from-stone-900 to-stone-800 text-white text-left">
+          <div className="max-w-4xl mx-auto rounded-[2rem] p-6 sm:p-10 shadow-xl bg-gradient-to-br from-sanctum-ivory to-sanctum-sandal text-temple-900 text-left">
             <div className="flex items-start gap-4 mb-5">
-              <div className="w-12 h-12 shrink-0 rounded-2xl bg-white/10 text-amber-400 flex items-center justify-center">
+              <div className="w-12 h-12 shrink-0 rounded-2xl bg-white/10 text-amber-700 flex items-center justify-center">
                 <Landmark className="w-6 h-6" />
               </div>
               <div>
                 <h2 className="text-2xl font-black leading-snug">{t('surfaces.institutions.builtSoTrustDoesNotDepend')}</h2>
-                <p className="text-sm text-stone-300 mt-1">{t('surfaces.institutions.anInstitutionRunsOnTheTrust')}</p>
+                <p className="text-sm text-temple-600 mt-1">{t('surfaces.institutions.anInstitutionRunsOnTheTrust')}</p>
               </div>
             </div>
-            <ul className="space-y-3 text-stone-200 leading-relaxed">
+            <ul className="space-y-3 text-temple-700 leading-relaxed">
               {[
                 'trust0',
                 'trust1',
@@ -333,7 +333,7 @@ export const ForInstitutionsPage: React.FC = () => {
                 'trust4',
               ].map((line) => (
                 <li key={line.slice(0, 24)} className="flex gap-3">
-                  <Check className="w-5 h-5 shrink-0 mt-0.5 text-emerald-400" />
+                  <Check className="w-5 h-5 shrink-0 mt-0.5 text-emerald-600" />
                   <span className="text-sm sm:text-base">{t(line)}</span>
                 </li>
               ))}
@@ -348,19 +348,19 @@ export const ForInstitutionsPage: React.FC = () => {
             <p className="mt-3 text-stone-500 text-center">{t('surfaces.institutions.annualPlansIncludeTwoMonthsFree')}</p>
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
               <div className="bg-white rounded-3xl border border-orange-100 p-6 shadow-sm">
-                <p className="text-xs font-extrabold uppercase tracking-widest text-stone-400">{t('surfaces.institutions.sevaFree')}</p>
-                <p className="mt-2 text-3xl font-black">₹0 <span className="text-base font-bold text-stone-400">{t('surfaces.institutions.foreverSuffix')}</span></p>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-temple-500">{t('surfaces.institutions.sevaFree')}</p>
+                <p className="mt-2 text-3xl font-black">₹0 <span className="text-base font-bold text-temple-500">{t('surfaces.institutions.foreverSuffix')}</span></p>
                 <p className="mt-3 text-sm text-stone-500 leading-relaxed">{t('surfaces.institutions.startFreeDonationsReceiptsAndMember')}</p>
               </div>
               <div className="bg-white rounded-3xl border-2 border-orange-400 p-6 shadow-xl shadow-orange-100/60 relative">
                 <p className="text-xs font-extrabold uppercase tracking-widest text-orange-600">{t('surfaces.institutions.standardForMostInstitutions')}</p>
-                <p className="mt-2 text-3xl font-black">₹499 <span className="text-base font-bold text-stone-400">{t('surfaces.institutions.monthSuffix')}</span></p>
+                <p className="mt-2 text-3xl font-black">₹499 <span className="text-base font-bold text-temple-500">{t('surfaces.institutions.monthSuffix')}</span></p>
                 <p className="mt-2 text-sm font-bold text-stone-600">{t('surfaces.institutions.7006PerMonth4999')}</p>
                 <p className="mt-3 text-sm text-stone-500 leading-relaxed">{t('surfaces.institutions.fullAccountsAndAuditTrailFees')}</p>
               </div>
               <div className="bg-white rounded-3xl border border-orange-100 p-6 shadow-sm">
-                <p className="text-xs font-extrabold uppercase tracking-widest text-stone-400">{t('surfaces.institutions.premiumMultiBranch')}</p>
-                <p className="mt-2 text-3xl font-black">₹1,999 <span className="text-base font-bold text-stone-400">{t('surfaces.institutions.monthSuffix')}</span></p>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-temple-500">{t('surfaces.institutions.premiumMultiBranch')}</p>
+                <p className="mt-2 text-3xl font-black">₹1,999 <span className="text-base font-bold text-temple-500">{t('surfaces.institutions.monthSuffix')}</span></p>
                 <p className="mt-2 text-sm font-bold text-stone-600">{t('surfaces.institutions.280024PerMonth19')}</p>
                 <p className="mt-3 text-sm text-stone-500 leading-relaxed">{t('surfaces.institutions.unlimitedScaleAcrossBranchesWithThe')}</p>
               </div>
@@ -388,8 +388,8 @@ export const ForInstitutionsPage: React.FC = () => {
 
         {/* FINAL CTA */}
         <section className="px-4 sm:px-6 pb-16">
-          <div className="max-w-4xl mx-auto rounded-[2rem] p-8 sm:p-12 shadow-xl bg-gradient-to-r from-orange-600 to-amber-500 text-white text-center">
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-white/15 text-white flex items-center justify-center mb-5">
+          <div className="max-w-4xl mx-auto rounded-[2rem] p-8 sm:p-12 shadow-xl bg-gradient-to-r from-orange-600 to-amber-500 text-temple-900 text-center">
+            <div className="w-12 h-12 mx-auto rounded-2xl bg-white/15 text-temple-900 flex items-center justify-center mb-5">
               <Building2 className="w-6 h-6" />
             </div>
             <h2 className="text-2xl sm:text-3xl font-black">{t('surfaces.institutions.tellUsAboutYourInstitution')}</h2>
@@ -404,9 +404,9 @@ export const ForInstitutionsPage: React.FC = () => {
       </main>
 
       {/* FOOTER — mirrors ContactPage chrome */}
-      <footer className="bg-stone-950 text-stone-400 pt-12 pb-8 px-4 sm:px-6">
+      <footer className="bg-temple-100 text-temple-500 pt-12 pb-8 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-stone-800">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-temple-200">
             <div className="flex items-center gap-3">
               <img
                 src="/icon-96x96.png"
@@ -415,15 +415,15 @@ export const ForInstitutionsPage: React.FC = () => {
                 width={40}
                 height={40}
               />
-              <span className="text-xl font-extrabold text-white">
+              <span className="text-xl font-extrabold text-temple-900">
                 Sanatani <span className="text-orange-500">Bandhan</span>
               </span>
             </div>
             <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium" aria-label="Footer">
-              <button type="button" onClick={() => navigate('/')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.institutions.footerHome')}</button>
-              <button type="button" onClick={() => navigate('/contact')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.institutions.footerContact')}</button>
-              <button type="button" onClick={() => navigate('/login')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.institutions.footerLogin')}</button>
-              <button type="button" onClick={() => navigate('/signup')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.institutions.createFreeAccount')}</button>
+              <button type="button" onClick={() => navigate('/')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.institutions.footerHome')}</button>
+              <button type="button" onClick={() => navigate('/contact')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.institutions.footerContact')}</button>
+              <button type="button" onClick={() => navigate('/login')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.institutions.footerLogin')}</button>
+              <button type="button" onClick={() => navigate('/signup')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.institutions.createFreeAccount')}</button>
             </nav>
           </div>
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">

@@ -61,7 +61,7 @@ export const ReferralConfigPanel: React.FC = () => {
     }
   };
 
-  if (loading) return <p className="text-sm text-stone-400">Loading referral settings…</p>;
+  if (loading) return <p className="text-sm text-temple-500">Loading referral settings…</p>;
 
   return (
     <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-5">
@@ -100,7 +100,7 @@ export const ReferralConfigPanel: React.FC = () => {
               onChange={(e) => setDir(key, { percent: Number(e.target.value) })}
               className="w-24 px-3 py-2.5 rounded-xl border border-stone-300 text-sm min-h-[44px] disabled:opacity-40"
             />
-            <span className="text-xs text-stone-400">
+            <span className="text-xs text-temple-500">
               of the referred seva's value · capped at the platform's commission
             </span>
           </div>
@@ -111,7 +111,7 @@ export const ReferralConfigPanel: React.FC = () => {
         type="button"
         onClick={save}
         disabled={saving}
-        className="w-full py-3 rounded-xl bg-stone-900 text-white text-sm font-black disabled:opacity-50 min-h-[44px]"
+        className="w-full py-3 rounded-xl bg-white text-temple-900 text-sm font-black disabled:opacity-50 min-h-[44px]"
       >
         {saving ? 'Saving…' : 'Save guidance settings'}
       </button>

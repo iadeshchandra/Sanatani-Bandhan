@@ -219,7 +219,7 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
           <button
             onClick={onClose}
             aria-label="Close"
-            className="p-2 text-stone-400 hover:text-stone-700 rounded-full min-h-[44px] min-w-[44px]"
+            className="p-2 text-temple-500 hover:text-stone-700 rounded-full min-h-[44px] min-w-[44px]"
           >
             ✕
           </button>
@@ -352,7 +352,7 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-stone-900 text-amber-50 p-4 flex items-center justify-between">
+              <div className="rounded-2xl bg-white border border-amber-200 shadow-sm text-temple-900 p-4 flex items-center justify-between">
                 <span className="text-sm font-bold opacity-80">
                   <T k="solo.labels.yourOffering" />
                 </span>
@@ -374,7 +374,7 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
                 <div className="text-3xl font-black text-amber-900">{formatMoney(total)}</div>
                 <div className="text-sm font-bold text-stone-600 mt-1">
                   {orgName.trim()}
-                  {purpose.trim() && <span className="text-stone-400"> · {purpose.trim()}</span>}
+                  {purpose.trim() && <span className="text-temple-500"> · {purpose.trim()}</span>}
                 </div>
               </div>
 
@@ -462,7 +462,7 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
               <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4">
                 <div className="text-3xl font-black text-amber-900">{formatMoney(lastDana.amount)}</div>
                 <div className="text-sm font-bold text-stone-700 mt-1">
-                  {lastDana.org} <span className="text-stone-400 font-normal">{methodLabel(lastDana.method)}</span>
+                  {lastDana.org} <span className="text-temple-500 font-normal">{methodLabel(lastDana.method)}</span>
                 </div>
                 {lastDana.purpose && <div className="text-xs text-stone-500 mt-1">{lastDana.purpose}</div>}
               </div>

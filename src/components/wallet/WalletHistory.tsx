@@ -122,7 +122,7 @@ export const WalletHistory: React.FC = () => {
   };
 
   if (loading) {
-    return <Card><p className="text-xs text-stone-400 text-center py-6">Loading transaction records…</p></Card>;
+    return <Card><p className="text-xs text-temple-500 text-center py-6">Loading transaction records…</p></Card>;
   }
 
   return (
@@ -136,7 +136,7 @@ export const WalletHistory: React.FC = () => {
         <div className="flex gap-1.5 flex-wrap mb-3">
           {(['all', 'pending', 'approved', 'rejected', 'expired'] as const).map((f) => (
             <button key={f} type="button" onClick={() => setFilter(f)}
-              className={`px-3 py-1.5 rounded-full text-[11px] font-black min-h-[36px] ${filter === f ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600'}`}>
+              className={`px-3 py-1.5 rounded-full text-[11px] font-black min-h-[36px] ${filter === f ? 'bg-cta text-white' : 'bg-stone-100 text-stone-600'}`}>
               {f === 'all' ? `All (${claims.length})` : `${STATUS_LABEL[f]} (${counts[f]})`}
             </button>
           ))}
@@ -166,13 +166,13 @@ export const WalletHistory: React.FC = () => {
                       <div className="flex items-center gap-2 mt-1 flex-wrap">
                         <button type="button" onClick={() => c.reference && copy(c.reference)}
                           className="text-[11px] font-mono font-bold text-stone-700 bg-stone-100 rounded px-1.5 py-0.5 flex items-center gap-1 min-h-[28px]">
-                          {c.reference || '—'} <Copy className="w-3 h-3 text-stone-400" />
+                          {c.reference || '—'} <Copy className="w-3 h-3 text-temple-500" />
                         </button>
                         <span className="text-[11px] text-stone-500">
                           TrxID {maskTrxId(c.trxId)}
                         </span>
                       </div>
-                      <p className="text-[11px] text-stone-400 mt-0.5">
+                      <p className="text-[11px] text-temple-500 mt-0.5">
                         {method?.label || c.paymentMethodId}
                       </p>
                       {c.status === 'rejected' && c.rejectionReason && (
@@ -181,7 +181,7 @@ export const WalletHistory: React.FC = () => {
                         </p>
                       )}
                       {ds === 'expired' && (
-                        <p className="text-[11px] text-stone-400 mt-1">
+                        <p className="text-[11px] text-temple-500 mt-1">
                           Expired — file a new top-up request.
                         </p>
                       )}

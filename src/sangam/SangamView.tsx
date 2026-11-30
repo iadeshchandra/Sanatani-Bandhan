@@ -109,7 +109,7 @@ const InnerSangam: React.FC = () => {
   return (
     <div>
       {/* Sangam header */}
-      <div className="rounded-3xl bg-gradient-to-r from-orange-700 via-amber-700 to-orange-800 p-5 mb-4 text-white">
+      <div className="rounded-3xl bg-gradient-to-r from-orange-700 via-amber-700 to-orange-800 p-5 mb-4 text-temple-900">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl" aria-hidden>🪔</div>
           <div className="min-w-0">
@@ -147,7 +147,7 @@ const InnerSangam: React.FC = () => {
           <span className="text-xs font-bold text-stone-500">{tr('Posting as', 'হিসেবে পোস্ট', 'के रूप में पोस्ट')}:</span>
           <button
             onClick={() => { setPostAsPage(false); }}
-            className={`px-3 py-2 rounded-xl text-xs font-bold min-h-[44px] ${!postAsPage ? 'bg-temple-950 text-amber-200' : 'bg-white border border-stone-200 text-stone-600'}`}
+            className={`px-3 py-2 rounded-xl text-xs font-bold min-h-[44px] ${!postAsPage ? 'bg-cta text-white' : 'bg-white border border-stone-200 text-stone-600'}`}
           >
             🙏 {author.name} <span className="font-mono opacity-70">({author.sanId})</span>
           </button>
@@ -167,7 +167,7 @@ const InnerSangam: React.FC = () => {
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
-            className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap min-h-[44px] transition-colors ${tab === t.id ? 'bg-orange-600 text-white shadow' : 'bg-white border border-stone-200 text-stone-600 hover:bg-orange-50'}`}
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap min-h-[44px] transition-colors ${tab === t.id ? 'bg-orange-600 text-temple-900 shadow' : 'bg-white border border-stone-200 text-stone-600 hover:bg-orange-50'}`}
           >
             {t.icon} {t.en}
           </button>

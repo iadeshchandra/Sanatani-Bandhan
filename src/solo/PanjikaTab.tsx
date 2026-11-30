@@ -318,24 +318,24 @@ export const PanjikaTab: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Header: today's regional date */}
-      <Card className="bg-gradient-to-br from-amber-900 via-amber-800 to-orange-900 !border-0 text-center relative">
+      <Card className="bg-gradient-to-br from-sanctum-ivory via-white to-sanctum-sandal text-center relative">
         <div className="absolute top-2 right-2">
-          <GuideButton moduleId="panjika" className="!text-amber-200 hover:!text-white hover:!bg-white/10" />
+          <GuideButton moduleId="panjika" className="!text-amber-800 hover:!text-temple-900 hover:!bg-white/10" />
         </div>
-        <div className="text-amber-200/80 text-xs font-bold uppercase tracking-widest mb-1">
+        <div className="text-amber-800/80 text-xs font-bold uppercase tracking-widest mb-1">
           {cal.nameNative} <span className="opacity-60">· {cal.nameEn}</span>
         </div>
-        <div className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+        <div className="text-3xl sm:text-4xl font-extrabold text-temple-900 leading-tight">
           {formatRegionalDate(todayRd, cal, 'native')}
         </div>
-        <div className="text-amber-200/90 text-sm mt-1 font-semibold">
+        <div className="text-amber-800/90 text-sm mt-1 font-semibold">
           {formatRegionalDate(todayRd, cal, 'en')}
         </div>
-        <div className="text-amber-200/60 text-xs mt-1">
+        <div className="text-amber-800/60 text-xs mt-1">
           {today.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
         </div>
         {cal.disclaimerEn && (
-          <div className="text-amber-200/50 text-[11px] mt-2 max-w-md mx-auto">{cal.disclaimerEn}</div>
+          <div className="text-amber-800/50 text-[11px] mt-2 max-w-md mx-auto">{cal.disclaimerEn}</div>
         )}
       </Card>
 
@@ -356,7 +356,7 @@ export const PanjikaTab: React.FC = () => {
               }`}
             >
               <span className="block">{c.nameNative}</span>
-              <span className={`block text-[10px] font-semibold ${calId === c.id ? 'text-amber-100' : 'text-stone-400'}`}>
+              <span className={`block text-[10px] font-semibold ${calId === c.id ? 'text-temple-900' : 'text-temple-500'}`}>
                 {c.regionEn}
               </span>
             </button>
@@ -392,7 +392,7 @@ export const PanjikaTab: React.FC = () => {
             ))}
           </div>
         )}
-        <span className="text-[11px] text-stone-400 font-semibold">
+        <span className="text-[11px] text-temple-500 font-semibold">
           <T k="solo.labels.timingsPerSelectedCity" />
         </span>
       </div>
@@ -405,7 +405,7 @@ export const PanjikaTab: React.FC = () => {
             onClick={() => setSection(s.id)}
             className={`shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold min-h-[44px] border transition ${
               section === s.id
-                ? 'bg-stone-900 text-white border-stone-900'
+                ? 'bg-white text-white border-stone-900'
                 : 'bg-white text-stone-700 border-stone-200 hover:border-amber-400'
             }`}
           >
@@ -432,7 +432,7 @@ export const PanjikaTab: React.FC = () => {
             </div>
             <button onClick={() => shiftMonth(1)} className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 text-xl font-bold" aria-label="Next month">›</button>
           </div>
-          <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-stone-400 mb-1">
+          <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-temple-500 mb-1">
             {weekdayHeaders(lang).map((d, di) => <div key={di}>{d}</div>)}
           </div>
           <div className="grid grid-cols-7 gap-1">
@@ -452,10 +452,10 @@ export const PanjikaTab: React.FC = () => {
                         : 'bg-white border-stone-100 hover:border-amber-300'
                   }`}
                 >
-                  <span className={`text-base font-extrabold leading-none ${c.iso === selIso ? 'text-white' : 'text-stone-800'}`}>
+                  <span className={`text-base font-extrabold leading-none ${c.iso === selIso ? 'text-temple-900' : 'text-stone-800'}`}>
                     {cal.toNumerals(c.rd.day)}
                   </span>
-                  <span className={`text-[10px] leading-none ${c.iso === selIso ? 'text-amber-100' : 'text-stone-400'}`}>
+                  <span className={`text-[10px] leading-none ${c.iso === selIso ? 'text-temple-900' : 'text-temple-500'}`}>
                     {c.gDate.getDate()}
                     {cal.kind === 'lunar' && (
                       <span className="ml-0.5">{pakshaMark(c.rd.paksha, lang)}</span>
@@ -562,10 +562,10 @@ export const PanjikaTab: React.FC = () => {
                   ['Amrit Kaal', 'অমৃতকাল', panchang.amritKaal],
                 ].map(([en, bnx, v]) => (
                   <div key={en} className="rounded-xl bg-stone-50 border border-stone-100 p-3">
-                    <dt className="text-[11px] font-bold text-stone-400 uppercase tracking-wide">{bn ? bnx : en}</dt>
+                    <dt className="text-[11px] font-bold text-temple-500 uppercase tracking-wide">{bn ? bnx : en}</dt>
                     <dd className="font-bold text-stone-800 mt-0.5">{v}</dd>
                     {en === 'Nakshatra' && drik && drik.nakshatraTransitions && drik.nakshatraTransitions.length > 1 && (
-                      <dd className="text-[11px] text-stone-400 font-semibold mt-0.5">
+                      <dd className="text-[11px] text-temple-500 font-semibold mt-0.5">
                         {(() => {
                           const trs = drik.nakshatraTransitions;
                           const fmt = (at: Date) => {
@@ -712,7 +712,7 @@ export const PanjikaTab: React.FC = () => {
                   </button>
                 </div>
               ))}
-              <p className="text-[11px] text-stone-400 italic pt-1">
+              <p className="text-[11px] text-temple-500 italic pt-1">
                 {(() => {
                   const d = MUHURAT_DISCLAIMER_BY_TRADITION[tradition];
                   return bn ? d.bn : d.en;
@@ -755,7 +755,7 @@ export const PanjikaTab: React.FC = () => {
               </div>
             ))}
           </div>
-          <p className="text-[11px] text-stone-400 italic pt-2">
+          <p className="text-[11px] text-temple-500 italic pt-2">
             {bn ? VRATA_DISCLAIMER.bn : VRATA_DISCLAIMER.en}
           </p>
         </Card>
@@ -779,13 +779,13 @@ export const PanjikaTab: React.FC = () => {
                 }`}
               >
                 <div className="text-xl font-extrabold">{rashiName(r.rashi, lang)}</div>
-                <div className={`text-[10px] font-semibold ${selRashi === r.rashi.id ? 'text-amber-100' : 'text-stone-400'}`}>
+                <div className={`text-[10px] font-semibold ${selRashi === r.rashi.id ? 'text-temple-900' : 'text-temple-500'}`}>
                   {r.rashi.dates}
                 </div>
               </button>
             ))}
           </div>
-          <p className="text-[11px] text-stone-400 italic text-center">
+          <p className="text-[11px] text-temple-500 italic text-center">
             {bn ? RASHIFAL_DISCLAIMER.bn : RASHIFAL_DISCLAIMER.en}
           </p>
         </div>
@@ -802,11 +802,11 @@ export const PanjikaTab: React.FC = () => {
           </p>
           <div className="grid grid-cols-2 gap-2 mt-4">
             <div className="rounded-xl bg-amber-50 border border-amber-100 p-3 text-center">
-              <div className="text-[11px] font-bold text-stone-400 uppercase"><T k="solo.labels.focus" /></div>
+              <div className="text-[11px] font-bold text-temple-500 uppercase"><T k="solo.labels.focus" /></div>
               <div className="font-extrabold text-amber-900">{bn ? selRashiEntry.focus.bn : selRashiEntry.focus.en}</div>
             </div>
             <div className="rounded-xl bg-amber-50 border border-amber-100 p-3 text-center">
-              <div className="text-[11px] font-bold text-stone-400 uppercase"><T k="solo.labels.shubh" /></div>
+              <div className="text-[11px] font-bold text-temple-500 uppercase"><T k="solo.labels.shubh" /></div>
               <div className="font-extrabold text-amber-900">
                 {bn ? selRashiEntry.shubhColor.bn : selRashiEntry.shubhColor.en} · {selRashiEntry.shubhNumber}
               </div>

@@ -107,7 +107,7 @@ export const ContactPage: React.FC = () => {
   const labelCls = 'block text-xs font-extrabold uppercase tracking-widest text-stone-500 mb-2';
 
   return (
-    <div className="min-h-screen bg-[#FFF8F0] text-stone-900 flex flex-col font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FFF8F0] text-stone-900 flex flex-col font-sans selection:bg-orange-500 selection:text-temple-900">
       {/* HEADER */}
       <header className="sticky top-0 z-40 bg-[#FFF8F0]/95 backdrop-blur-md border-b border-orange-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between">
@@ -152,7 +152,7 @@ export const ContactPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/')}
-                className="inline-flex items-center gap-2 min-h-[44px] px-1 text-xs font-extrabold uppercase tracking-widest text-stone-400 hover:text-orange-600 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 min-h-[44px] px-1 text-xs font-extrabold uppercase tracking-widest text-temple-500 hover:text-orange-600 transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Back to home
@@ -189,7 +189,7 @@ export const ContactPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigate('/')}
-                    className="mt-8 inline-flex items-center gap-2 min-h-[52px] px-8 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-500 text-white font-black text-sm tracking-wide shadow-lg shadow-orange-500/30 cursor-pointer"
+                    className="mt-8 inline-flex items-center gap-2 min-h-[52px] px-8 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-500 text-temple-900 font-black text-sm tracking-wide shadow-lg shadow-orange-500/30 cursor-pointer"
                   >
                     Back to home
                     <ArrowRight className="w-4 h-4" />
@@ -240,7 +240,7 @@ export const ContactPage: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="cp-phone" className={labelCls}>Phone <span className="normal-case font-medium text-stone-400">(optional)</span></label>
+                      <label htmlFor="cp-phone" className={labelCls}>Phone <span className="normal-case font-medium text-temple-500">(optional)</span></label>
                       <input
                         id="cp-phone"
                         type="tel"
@@ -307,7 +307,7 @@ export const ContactPage: React.FC = () => {
                     className={`mt-7 w-full min-h-[56px] rounded-2xl font-black text-sm sm:text-base tracking-wide flex items-center justify-center gap-2 transition-all ${
                       isValid && submitState !== 'sending'
                         ? 'bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-xl shadow-orange-500/30 hover:from-orange-500 hover:to-amber-400 active:scale-[0.98] cursor-pointer'
-                        : 'bg-stone-100 text-stone-400 cursor-not-allowed'
+                        : 'bg-stone-100 text-temple-500 cursor-not-allowed'
                     }`}
                   >
                     {submitState === 'sending' ? (
@@ -322,7 +322,7 @@ export const ContactPage: React.FC = () => {
                       </>
                     )}
                   </button>
-                  <p className="mt-4 text-xs text-stone-400 text-center">
+                  <p className="mt-4 text-xs text-temple-500 text-center">
                     We never share your details. Read our{' '}
                     <button type="button" onClick={() => setPrivacyOpen(true)} className="underline font-bold cursor-pointer">
                       Privacy Policy
@@ -376,12 +376,12 @@ export const ContactPage: React.FC = () => {
                 </a>
               </div>
 
-              <div className="rounded-3xl p-6 shadow-xl bg-gradient-to-br from-stone-900 to-stone-800 text-white">
-                <div className="w-12 h-12 rounded-2xl bg-white/10 text-amber-400 flex items-center justify-center mb-4">
+              <div className="rounded-3xl p-6 shadow-xl bg-gradient-to-br from-sanctum-ivory to-sanctum-sandal text-temple-900">
+                <div className="w-12 h-12 rounded-2xl bg-white/10 text-amber-700 flex items-center justify-center mb-4">
                   <Play className="w-6 h-6 fill-amber-400" />
                 </div>
                 <h3 className="font-black text-lg">{t('surfaces.contact.preferToExploreYourself')}</h3>
-                <p className="text-sm text-stone-300 mt-1 mb-4">
+                <p className="text-sm text-temple-600 mt-1 mb-4">
                   Launch a live sandbox demo — no signup, sample data included.
                 </p>
                 <button
@@ -407,7 +407,7 @@ export const ContactPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('/ask-ai')}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white text-sm font-extrabold transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-temple-900 text-sm font-extrabold transition-all cursor-pointer"
                 >
                   Get the prompts
                   <ArrowRight className="w-4 h-4" />
@@ -427,9 +427,9 @@ export const ContactPage: React.FC = () => {
       </main>
 
       {/* FOOTER */}
-      <footer className="bg-stone-950 text-stone-400 pt-12 pb-8 px-4 sm:px-6">
+      <footer className="bg-temple-100 text-temple-500 pt-12 pb-8 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-stone-800">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-temple-200">
             <div className="flex items-center gap-3">
               <img
                 src="/icon-96x96.png"
@@ -438,16 +438,16 @@ export const ContactPage: React.FC = () => {
                 width={40}
                 height={40}
               />
-              <span className="text-xl font-extrabold text-white">
+              <span className="text-xl font-extrabold text-temple-900">
                 Sanatani <span className="text-orange-500">Bandhan</span>
               </span>
             </div>
             <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium" aria-label="Footer">
-              <button type="button" onClick={() => navigate('/')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Home</button>
-              <button type="button" onClick={() => navigate('/login')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Login</button>
-              <button type="button" onClick={() => navigate('/signup')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.contact.createFreeAccount')}</button>
-              <button type="button" onClick={() => setPrivacyOpen(true)} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Privacy</button>
-              <button type="button" onClick={() => setTosOpen(true)} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Terms</button>
+              <button type="button" onClick={() => navigate('/')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Home</button>
+              <button type="button" onClick={() => navigate('/login')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Login</button>
+              <button type="button" onClick={() => navigate('/signup')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.contact.createFreeAccount')}</button>
+              <button type="button" onClick={() => setPrivacyOpen(true)} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Privacy</button>
+              <button type="button" onClick={() => setTosOpen(true)} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Terms</button>
             </nav>
           </div>
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">

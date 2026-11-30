@@ -208,7 +208,7 @@ const PostCard: React.FC<{ post: SangamPost; author: AuthorInfo }> = ({ post, au
         <span>🙏 {post.ashirvadCount} <T en="Ashirvad" bn="আশীর্বাদ" hi="आशीर्वाद" /></span>
         <span>💬 {post.commentCount}</span>
         <span>🔁 {post.shareCount}</span>
-        {isEdited(post) && <span className="text-stone-400">✏️ {tr('Edited', 'সম্পাদিত', 'संपादित')}</span>}
+        {isEdited(post) && <span className="text-temple-500">✏️ {tr('Edited', 'সম্পাদিত', 'संपादित')}</span>}
         {post.status === 'reported' && <span className="text-amber-600">⚠️ {tr('Under review', 'পর্যালোচনাধীন', 'समीक्षाधीन')}</span>}
       </div>
 
@@ -239,7 +239,7 @@ const PostCard: React.FC<{ post: SangamPost; author: AuthorInfo }> = ({ post, au
         <button
           onClick={() => setSafetyOpen(true)}
           aria-label={tr('More actions', 'আরও', 'अधिक')}
-          className="px-3 py-2.5 rounded-xl text-stone-400 hover:bg-stone-50 hover:text-stone-600 min-h-[44px] min-w-[44px]"
+          className="px-3 py-2.5 rounded-xl text-temple-500 hover:bg-stone-50 hover:text-stone-600 min-h-[44px] min-w-[44px]"
         >
           ⋯
         </button>
@@ -248,7 +248,7 @@ const PostCard: React.FC<{ post: SangamPost; author: AuthorInfo }> = ({ post, au
       {commentOpen && (
         <div className="mt-2 pt-2 border-t border-stone-100">
           {postComments.length === 0 && (
-            <div className="text-xs text-stone-400 italic py-2">{tr('No comments yet — be the first to respond with kindness.', 'এখনও কোনো মন্তব্য নেই।', 'अभी कोई टिप्पणी नहीं।')}</div>
+            <div className="text-xs text-temple-500 italic py-2">{tr('No comments yet — be the first to respond with kindness.', 'এখনও কোনো মন্তব্য নেই।', 'अभी कोई टिप्पणी नहीं।')}</div>
           )}
           {postComments.map((c) => (
             <div key={c.id} className="py-2 border-b border-stone-50 last:border-0">
@@ -272,7 +272,7 @@ const PostCard: React.FC<{ post: SangamPost; author: AuthorInfo }> = ({ post, au
                 <>
                   <p className="text-sm text-stone-700 mt-1 ml-12">
                     {c.text}
-                    {isEdited(c) && <span className="text-[11px] text-stone-400"> · {tr('edited', 'সম্পাদিত', 'संपादित')}</span>}
+                    {isEdited(c) && <span className="text-[11px] text-temple-500"> · {tr('edited', 'সম্পাদিত', 'संपादित')}</span>}
                   </p>
                   {c.authorUid === author.uid && (
                     <div className="ml-12 mt-1 flex gap-2">
@@ -545,7 +545,7 @@ const Composer: React.FC<{ author: AuthorInfo; pageContext?: { orgId: string; or
           <button
             key={k}
             onClick={() => setKind(k)}
-            className={`px-3 py-2 rounded-xl text-xs font-bold min-h-[44px] ${kind === k ? 'bg-orange-600 text-white' : 'bg-stone-100 text-stone-600'}`}
+            className={`px-3 py-2 rounded-xl text-xs font-bold min-h-[44px] ${kind === k ? 'bg-orange-600 text-temple-900' : 'bg-stone-100 text-stone-600'}`}
           >
             {k === 'text' ? `💬 ${tr('Thought', 'ভাবনা', 'विचार')}`
               : k === 'shloka' ? `📿 ${tr('Shloka', 'শ্লোক', 'श्लोक')}`
@@ -826,7 +826,7 @@ export const FeedTab: React.FC<{ author: AuthorInfo; pageContext?: { orgId: stri
               <button
                 key={m} type="button" role="tab" aria-selected={rankMode === m}
                 onClick={() => setRankMode(m)}
-                className={`px-3 min-h-[44px] text-xs font-bold ${rankMode === m ? 'bg-temple-950 text-amber-200' : 'bg-white text-stone-600'}`}
+                className={`px-3 min-h-[44px] text-xs font-bold ${rankMode === m ? 'bg-cta text-white' : 'bg-white text-stone-600'}`}
               >
                 {m === 'ranked'
                   ? tr('✨ For You', '✨ আপনার জন্য', '✨ आपके लिए')
@@ -848,7 +848,7 @@ export const FeedTab: React.FC<{ author: AuthorInfo; pageContext?: { orgId: stri
           <button
             key={k.id}
             onClick={() => setKindFilter(k.id)}
-            className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap min-h-[44px] ${kindFilter === k.id ? 'bg-temple-950 text-amber-200' : 'bg-white border border-stone-200 text-stone-600'}`}
+            className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap min-h-[44px] ${kindFilter === k.id ? 'bg-cta text-white' : 'bg-white border border-stone-200 text-stone-600'}`}
           >
             {k.icon} {k.id === 'all' ? tr('All', 'সব', 'सभी') : k.en}
           </button>

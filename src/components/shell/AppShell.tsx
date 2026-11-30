@@ -57,7 +57,7 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onTabChange, head
                 aria-current={isActive ? 'page' : undefined}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-colors min-h-[48px] ${
                   isActive
-                    ? 'bg-amber-500 text-temple-950'
+                    ? 'bg-cta text-white shadow-md shadow-saffron-700/20 border border-transparent'
                     : 'text-amber-200/80 hover:bg-white/10 hover:text-amber-100'
                 }`}
               >
@@ -100,16 +100,16 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onTabChange, head
                 aria-current={isActive ? 'page' : undefined}
                 aria-label={t.en}
                 className={`relative flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] transition-colors ${
-                  isActive ? 'text-amber-400' : 'text-amber-200/60'
+                  isActive ? 'text-saffron-400' : 'text-amber-200/60'
                 }`}
               >
                 <span className="text-xl leading-none" aria-hidden>
                   {t.icon}
                 </span>
-                <span className={`text-[10px] font-bold ${isActive ? 'text-amber-400' : ''}`}>
+                <span className={`text-[10px] font-bold ${isActive ? 'text-saffron-400' : ''}`}>
                   <T en={t.en} bn={t.bn} hi={t.hi} />
                 </span>
-                {isActive && <span className="w-8 h-0.5 rounded-full bg-amber-400 mt-0.5" aria-hidden />}
+                {isActive && <span className="w-8 h-0.5 rounded-full bg-saffron-400 mt-0.5" aria-hidden />}
               </button>
             );
           })}

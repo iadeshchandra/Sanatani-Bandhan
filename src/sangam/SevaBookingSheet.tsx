@@ -444,7 +444,7 @@ export const SevaBookingSheet: React.FC<SevaBookingSheetProps> = ({
               </div>
 
               {/* Total + confirm */}
-              <div className="rounded-2xl bg-stone-900 text-amber-50 p-4 flex items-center justify-between">
+              <div className="rounded-2xl bg-white border border-amber-200 shadow-sm text-temple-900 p-4 flex items-center justify-between">
                 <span className="text-sm font-bold opacity-80">
                   <T en="Dakshina" hi="दक्षिणा" bn="দক্ষিণা" />
                 </span>
@@ -463,7 +463,7 @@ export const SevaBookingSheet: React.FC<SevaBookingSheetProps> = ({
                 type="button"
                 onClick={confirmBooking}
                 disabled={submitting}
-                className="w-full min-h-[52px] rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 text-white text-base font-bold shadow disabled:opacity-50 active:scale-[0.99]"
+                className="w-full min-h-[52px] rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 text-temple-900 text-base font-bold shadow disabled:opacity-50 active:scale-[0.99]"
               >
                 {submitting ? (
                   <T en="Sending…" hi="भेजा जा रहा…" bn="পাঠানো হচ্ছে…" />
@@ -572,7 +572,7 @@ export const SevaBookingSheet: React.FC<SevaBookingSheetProps> = ({
               <button
                 type="button"
                 onClick={() => orderId && chatId && onBooked(orderId, chatId)}
-                className="w-full min-h-[52px] rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 text-white text-base font-bold shadow"
+                className="w-full min-h-[52px] rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 text-temple-900 text-base font-bold shadow"
               >
                 <T en="💬 Chat with the provider" hi="💬 प्रदाता से चैट करें" bn="💬 প্রদানকারীর সঙ্গে চ্যাট করুন" />
               </button>

@@ -57,7 +57,7 @@ export const PipelineAnalytics: React.FC = () => {
               type="button"
               onClick={() => setWindowDays(w)}
               className={`px-4 py-2 rounded-lg text-xs font-bold min-h-[44px] ${
-                windowDays === w ? 'bg-stone-900 text-white' : 'text-stone-500'
+                windowDays === w ? 'bg-white text-white' : 'text-stone-500'
               }`}
             >
               {w}d
@@ -67,9 +67,9 @@ export const PipelineAnalytics: React.FC = () => {
       </div>
 
       {loading ? (
-        <p className="text-sm text-stone-400">Reading the sacred flow…</p>
+        <p className="text-sm text-temple-500">Reading the sacred flow…</p>
       ) : !stats ? (
-        <p className="text-sm text-stone-400">Analytics unavailable right now.</p>
+        <p className="text-sm text-temple-500">Analytics unavailable right now.</p>
       ) : (
         <>
           <div className="grid grid-cols-3 gap-3">
@@ -109,12 +109,12 @@ export const PipelineAnalytics: React.FC = () => {
           <div className="rounded-2xl border border-stone-200 bg-white p-4">
             <p className="text-sm font-black text-stone-800 mb-3">💛 Most loving guides</p>
             {top.length === 0 ? (
-              <p className="text-xs text-stone-400">No referrals yet — the pipeline is waiting for its first ashirvad.</p>
+              <p className="text-xs text-temple-500">No referrals yet — the pipeline is waiting for its first ashirvad.</p>
             ) : (
               <div className="space-y-2">
                 {top.map((t, i) => (
                   <div key={t.referrerUid} className="flex items-center gap-3 text-sm">
-                    <span className="w-6 text-stone-400 font-black">{i + 1}</span>
+                    <span className="w-6 text-temple-500 font-black">{i + 1}</span>
                     <span className="flex-1 font-bold text-stone-800 truncate">{t.referrerName}</span>
                     <span className="text-xs text-stone-500">{t.sent} guided</span>
                     <span className="text-xs text-stone-500">{t.converted} received</span>

@@ -179,7 +179,7 @@ export const BookingSheet: React.FC<BookingSheetProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-stone-900/60 flex items-end sm:items-center justify-center"
+      className="fixed inset-0 z-50 bg-white/60 flex items-end sm:items-center justify-center"
       role="dialog"
       aria-modal="true"
       aria-label={tx('Book seva', 'সেবা বুক করুন', 'सेवा बुक करें')}
@@ -233,7 +233,7 @@ export const BookingSheet: React.FC<BookingSheetProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="mt-5 px-6 py-3 min-h-[48px] rounded-xl bg-stone-900 text-white font-bold text-sm"
+              className="mt-5 px-6 py-3 min-h-[48px] rounded-xl bg-white text-temple-900 font-bold text-sm"
             >
               {tx('Done', 'সম্পন্ন', 'पूर्ण')}
             </button>
@@ -486,7 +486,7 @@ export const BookingSheet: React.FC<BookingSheetProps> = ({
               onClick={submit}
               disabled={submitting || !user}
               data-guide-anchor="booking-confirm"
-              className="w-full min-h-[52px] rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white font-bold text-base shadow-md disabled:opacity-50 active:scale-[0.99]"
+              className="w-full min-h-[52px] rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-temple-900 font-bold text-base shadow-md disabled:opacity-50 active:scale-[0.99]"
             >
               {submitting
                 ? tx('Sending…', 'পাঠানো হচ্ছে…', 'भेजा जा रहा…')

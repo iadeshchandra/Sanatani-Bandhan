@@ -134,15 +134,15 @@ export const ModuleUpsellCard: React.FC<ModuleUpsellCardProps> = ({ moduleId, on
   }
 
   return (
-    <div className="rounded-2xl border border-dashed border-saffron-500/30 bg-temple-900/60 p-6 sm:p-8 text-center max-w-xl mx-auto">
+    <div className="rounded-2xl border border-dashed border-saffron-500/30 bg-white/60 p-6 sm:p-8 text-center max-w-xl mx-auto">
       <div className="w-14 h-14 rounded-2xl bg-saffron-500/12 border border-saffron-500/25 flex items-center justify-center mx-auto mb-4">
-        <Icon className="w-7 h-7 text-saffron-400" aria-hidden="true" />
+        <Icon className="w-7 h-7 text-saffron-700" aria-hidden="true" />
       </div>
-      <p className="text-[10px] font-black uppercase tracking-widest text-saffron-400 mb-2">
+      <p className="text-[10px] font-black uppercase tracking-widest text-saffron-700 mb-2">
         {t('suites.seva.cards.availableModule')}
       </p>
-      <h3 className="text-lg font-black text-temple-100">{name}</h3>
-      <p className="text-sm text-temple-400 leading-relaxed mt-2 max-w-md mx-auto">
+      <h3 className="text-lg font-black text-temple-900">{name}</h3>
+      <p className="text-sm text-temple-500 leading-relaxed mt-2 max-w-md mx-auto">
         {getModuleCopy(moduleId, currentLang)}
       </p>
       <button

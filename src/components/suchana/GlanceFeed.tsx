@@ -172,7 +172,7 @@ const PersonalCard: React.FC<{
       <button
         type="button"
         onClick={() => onAction?.(item.actionRoute)}
-        className="ml-auto px-4 py-2 min-h-[44px] rounded-xl bg-temple-950 hover:bg-temple-900 text-amber-100 text-xs font-bold transition-colors"
+        className="ml-auto px-4 py-2 min-h-[44px] rounded-xl bg-cta hover:bg-cta-hover text-white shadow-md shadow-saffron-700/20 text-xs font-bold transition-colors"
       >
         {lang3(item.actionLabel, lang)}
       </button>
@@ -244,7 +244,7 @@ export const GlanceFeed: React.FC<{
             onClick={() => setOrgFilter('all')}
             className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold min-h-[44px] transition-colors ${
               orgFilter === 'all'
-                ? 'bg-temple-950 text-amber-100'
+                ? 'bg-cta text-white'
                 : 'bg-white border border-stone-200 text-stone-600 hover:border-amber-300'
             }`}
           >
@@ -259,7 +259,7 @@ export const GlanceFeed: React.FC<{
               onClick={() => setOrgFilter(o.id)}
               className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold min-h-[44px] max-w-[200px] truncate transition-colors ${
                 orgFilter === o.id
-                  ? 'bg-temple-950 text-amber-100'
+                  ? 'bg-cta text-white'
                   : 'bg-white border border-stone-200 text-stone-600 hover:border-amber-300'
               }`}
             >

@@ -126,7 +126,7 @@ const PromptCard: React.FC<{ kit: PromptKit }> = ({ kit }) => {
         <button
           type="button"
           onClick={flashCopied}
-          className={`${aiBtn} ${copied ? 'bg-emerald-600 text-white' : 'bg-stone-900 hover:bg-stone-800 text-white'}`}
+          className={`${aiBtn} ${copied ? 'bg-emerald-600 text-white' : 'bg-white hover:bg-temple-100 text-white'}`}
         >
           {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
           {copied ? 'Copied!' : 'Copy prompt'}
@@ -135,7 +135,7 @@ const PromptCard: React.FC<{ kit: PromptKit }> = ({ kit }) => {
           href={`https://chatgpt.com/?q=${encoded}`}
           target="_blank"
           rel="noreferrer"
-          className={`${aiBtn} bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-lg shadow-orange-500/25 hover:from-orange-500 hover:to-amber-400`}
+          className={`${aiBtn} bg-gradient-to-r from-orange-600 to-amber-500 text-temple-900 shadow-lg shadow-orange-500/25 hover:from-orange-500 hover:to-amber-400`}
         >
           Ask ChatGPT
           <ExternalLink className="w-4 h-4" />
@@ -158,7 +158,7 @@ const PromptCard: React.FC<{ kit: PromptKit }> = ({ kit }) => {
           <ExternalLink className="w-4 h-4" />
         </button>
       </div>
-      <p className="mt-3 text-xs text-stone-400">
+      <p className="mt-3 text-xs text-temple-500">
         ChatGPT and Claude open with the prompt already filled in — just press send. Gemini
         doesn't accept pre-filled prompts, so its button copies the prompt first; paste it there.
       </p>
@@ -178,7 +178,7 @@ export const AskAiPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#FFF8F0] text-stone-900 flex flex-col font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FFF8F0] text-stone-900 flex flex-col font-sans selection:bg-orange-500 selection:text-temple-900">
       {/* HEADER — mirrors ContactPage chrome */}
       <header className="sticky top-0 z-40 bg-[#FFF8F0]/95 backdrop-blur-md border-b border-orange-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between">
@@ -223,7 +223,7 @@ export const AskAiPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/')}
-                className="inline-flex items-center gap-2 min-h-[44px] px-1 text-xs font-extrabold uppercase tracking-widest text-stone-400 hover:text-orange-600 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 min-h-[44px] px-1 text-xs font-extrabold uppercase tracking-widest text-temple-500 hover:text-orange-600 transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Back to home
@@ -252,9 +252,9 @@ export const AskAiPage: React.FC = () => {
             ))}
 
             {/* FACTS CARD */}
-            <div className="rounded-[2rem] p-6 sm:p-8 shadow-xl bg-gradient-to-br from-stone-900 to-stone-800 text-white text-left">
+            <div className="rounded-[2rem] p-6 sm:p-8 shadow-xl bg-gradient-to-br from-sanctum-ivory to-sanctum-sandal text-temple-900 text-left">
               <h2 className="text-xl font-black">{t('surfaces.askAi.preferToReadTheFactsYourself')}</h2>
-              <p className="text-sm text-stone-300 mt-2 leading-relaxed">
+              <p className="text-sm text-temple-600 mt-2 leading-relaxed">
                 The same facts the AIs read — no marketing, kept in lockstep with the app.
                 If any AI ever tells you something different about Sanatani Bandhan, trust
                 these files — and please tell us.
@@ -270,7 +270,7 @@ export const AskAiPage: React.FC = () => {
                     href={f.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-extrabold transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-white/10 hover:bg-white/20 text-temple-900 text-sm font-extrabold transition-all cursor-pointer"
                   >
                     {f.label}
                     <ExternalLink className="w-4 h-4" />
@@ -291,9 +291,9 @@ export const AskAiPage: React.FC = () => {
       </main>
 
       {/* FOOTER — mirrors ContactPage chrome */}
-      <footer className="bg-stone-950 text-stone-400 pt-12 pb-8 px-4 sm:px-6">
+      <footer className="bg-temple-100 text-temple-500 pt-12 pb-8 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-stone-800">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-temple-200">
             <div className="flex items-center gap-3">
               <img
                 src="/icon-96x96.png"
@@ -302,15 +302,15 @@ export const AskAiPage: React.FC = () => {
                 width={40}
                 height={40}
               />
-              <span className="text-xl font-extrabold text-white">
+              <span className="text-xl font-extrabold text-temple-900">
                 Sanatani <span className="text-orange-500">Bandhan</span>
               </span>
             </div>
             <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium" aria-label="Footer">
-              <button type="button" onClick={() => navigate('/')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Home</button>
-              <button type="button" onClick={() => navigate('/contact')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Contact</button>
-              <button type="button" onClick={() => navigate('/login')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Login</button>
-              <button type="button" onClick={() => navigate('/signup')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.askAi.createFreeAccount')}</button>
+              <button type="button" onClick={() => navigate('/')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Home</button>
+              <button type="button" onClick={() => navigate('/contact')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Contact</button>
+              <button type="button" onClick={() => navigate('/login')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Login</button>
+              <button type="button" onClick={() => navigate('/signup')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.askAi.createFreeAccount')}</button>
             </nav>
           </div>
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">

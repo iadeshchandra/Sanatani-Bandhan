@@ -211,7 +211,7 @@ export const YatraView: React.FC<{
       </div>
 
       {toast && (
-        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 bg-stone-800 text-amber-50 text-sm rounded-full px-5 py-2.5 z-[9980]">
+        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 bg-white border border-amber-200 text-temple-800 text-sm rounded-full shadow-xl px-5 py-2.5 z-[9980]">
           {toast}
         </div>
       )}

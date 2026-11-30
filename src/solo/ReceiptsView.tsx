@@ -116,7 +116,7 @@ export const ReceiptsView: React.FC = () => {
               onClick={() => setSelectedKey(p.key)}
               aria-current={active?.key === p.key ? 'true' : undefined}
               className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap min-h-[44px] transition-colors ${
-                active?.key === p.key ? 'bg-stone-800 text-white' : 'bg-white border border-stone-200 text-stone-600 hover:border-stone-400'
+                active?.key === p.key ? 'bg-cta text-white' : 'bg-white border border-stone-200 text-stone-600 hover:border-stone-400'
               }`}
             >
               {p.label} · {formatMoney(p.total)}

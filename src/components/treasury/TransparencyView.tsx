@@ -39,15 +39,15 @@ export const TransparencyView: React.FC<{ snapshot: TransparencySnapshot }> = ({
   };
 
   return (
-    <div className="rounded-3xl overflow-hidden border border-amber-500/30 bg-gradient-to-b from-temple-950 via-temple-900 to-temple-950 shadow-2xl">
+    <div className="rounded-3xl overflow-hidden border border-amber-500/30 bg-gradient-to-b from-sanctum-ivory via-white to-sanctum-sandal shadow-2xl">
       {/* Share-card header */}
       <div className="px-5 sm:px-8 pt-6 pb-5 text-center border-b border-amber-500/20">
         <div className="text-3xl mb-2">🪔</div>
-        <h3 className="text-xl sm:text-2xl font-black text-amber-300 tracking-tight">{s.orgName}</h3>
-        <p className="text-xs sm:text-sm text-temple-300 mt-1">
+        <h3 className="text-xl sm:text-2xl font-black text-amber-700 tracking-tight">{s.orgName}</h3>
+        <p className="text-xs sm:text-sm text-temple-600 mt-1">
           <T en="Where every rupee goes — seva transparency" bn="প্রতিটি টাকা কোথায় যায়" hi="हर रुपया कहाँ जाता है" />
         </p>
-        <p className="text-[11px] text-temple-400 mt-1 tabular-nums">
+        <p className="text-[11px] text-temple-500 mt-1 tabular-nums">
           <T en="Updated" bn="হালনাগাদ" hi="अद्यतन" /> {formatTrailDate(new Date(s.generatedAt).toISOString())}
         </p>
       </div>
@@ -55,19 +55,19 @@ export const TransparencyView: React.FC<{ snapshot: TransparencySnapshot }> = ({
       {/* Totals */}
       <div className="px-5 sm:px-8 py-5 grid grid-cols-2 gap-3">
         <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-4 text-center">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-300/80">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700/80">
             <T en="Raised" bn="সংগৃহীত" hi="एकत्रित" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-emerald-300 tabular-nums mt-1">
+          <div className="text-2xl sm:text-3xl font-black text-emerald-700 tabular-nums mt-1">
             {formatLakhCrore(s.totalRaised, wsCurrency.symbol)}
           </div>
           <div className="text-[11px] text-emerald-200/60 tabular-nums">{formatINRFull(s.totalRaised, wsCurrency.symbol)}</div>
         </div>
         <div className="rounded-2xl bg-sky-500/10 border border-sky-500/30 p-4 text-center">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-sky-300/80">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-sky-700/80">
             <T en="Utilized" bn="ব্যবহৃত" hi="उपयोग" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-sky-300 tabular-nums mt-1">
+          <div className="text-2xl sm:text-3xl font-black text-sky-700 tabular-nums mt-1">
             {formatLakhCrore(s.totalUtilized, wsCurrency.symbol)}
           </div>
           <div className="text-[11px] text-sky-200/60 tabular-nums">{formatINRFull(s.totalUtilized, wsCurrency.symbol)}</div>
@@ -77,7 +77,7 @@ export const TransparencyView: React.FC<{ snapshot: TransparencySnapshot }> = ({
       {/* Per-purpose progress */}
       <div className="px-5 sm:px-8 pb-5 space-y-3">
         {s.purposes.length === 0 && (
-          <p className="text-sm text-temple-300 text-center py-4">
+          <p className="text-sm text-temple-600 text-center py-4">
             <T en="No seva records yet." bn="এখনও কোনো রেকর্ড নেই।" hi="अभी कोई रिकॉर्ड नहीं।" />
           </p>
         )}
@@ -86,11 +86,11 @@ export const TransparencyView: React.FC<{ snapshot: TransparencySnapshot }> = ({
           return (
             <div key={p.purpose} className="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
               <div className="flex items-baseline justify-between gap-2 flex-wrap">
-                <div className="text-sm font-bold text-amber-100">{p.purpose}</div>
-                <div className="text-xs text-temple-300 tabular-nums">
-                  <span className="text-emerald-300 font-bold">{formatLakhCrore(p.raised, wsCurrency.symbol)}</span>
+                <div className="text-sm font-bold text-temple-900">{p.purpose}</div>
+                <div className="text-xs text-temple-600 tabular-nums">
+                  <span className="text-emerald-700 font-bold">{formatLakhCrore(p.raised, wsCurrency.symbol)}</span>
                   {' '}<T en="raised" bn="সংগৃহীত" hi="एकत्रित" /> ·{' '}
-                  <span className="text-sky-300 font-bold">{formatLakhCrore(p.utilized, wsCurrency.symbol)}</span>
+                  <span className="text-sky-700 font-bold">{formatLakhCrore(p.utilized, wsCurrency.symbol)}</span>
                   {' '}<T en="utilized" bn="ব্যবহৃত" hi="उपयोग" />
                 </div>
               </div>
@@ -102,7 +102,7 @@ export const TransparencyView: React.FC<{ snapshot: TransparencySnapshot }> = ({
                   style={{ width: `${pct}%` }}
                 />
               </div>
-              <div className="mt-1 text-[11px] text-temple-400 tabular-nums">
+              <div className="mt-1 text-[11px] text-temple-500 tabular-nums">
                 {Math.round(pct)}% <T en="of funds utilized" bn="তহবিল ব্যবহৃত" hi="निधि उपयोग" />
               </div>
             </div>
@@ -123,7 +123,7 @@ export const TransparencyView: React.FC<{ snapshot: TransparencySnapshot }> = ({
           <div className="text-xs">
             {s.chainIntact === true && (
               <>
-                <div className="font-bold text-emerald-300">
+                <div className="font-bold text-emerald-700">
                   <T en="Custody chain verified intact" bn="হেফাজত শৃঙ্খল অক্ষত" hi="अभिरक्षा श्रृंखला अक्षत" />
                 </div>
                 <div className="text-emerald-200/70 tabular-nums">
@@ -132,12 +132,12 @@ export const TransparencyView: React.FC<{ snapshot: TransparencySnapshot }> = ({
               </>
             )}
             {s.chainIntact === false && (
-              <div className="font-bold text-red-300">
+              <div className="font-bold text-red-600">
                 <T en="Custody chain needs review — please ask the trust office" bn="শৃঙ্খল পর্যালোচনা প্রয়োজন" hi="श्रृंखला समीक्षा आवश्यक" />
               </div>
             )}
             {s.chainIntact === null && (
-              <div className="text-temple-300">
+              <div className="text-temple-600">
                 <T en="Custody log is maintained on the trust's device" bn="ট্রাস্টের ডিভাইসে লগ সংরক্ষিত" hi="लॉग ट्रस्ट के डिवाइस पर" />
               </div>
             )}
@@ -153,7 +153,7 @@ export const TransparencyView: React.FC<{ snapshot: TransparencySnapshot }> = ({
             ? `✓ ${safeTranslate('auditTrail.copied', 'Summary copied — share it anywhere', 'সারসংক্ষেপ কপি হয়েছে', 'सारांश कॉपी हो गया')}`
             : `📤 ${safeTranslate('auditTrail.share', 'Copy shareable summary', 'শেয়ারযোগ্য সারসংক্ষেপ', 'साझा करने योग्य सारांश')}`}
         </button>
-        <p className="text-center text-[11px] text-temple-400 mt-2">॥ सत्यमेव जयते ॥</p>
+        <p className="text-center text-[11px] text-temple-500 mt-2">॥ सत्यमेव जयते ॥</p>
       </div>
     </div>
   );

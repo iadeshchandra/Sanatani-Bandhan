@@ -64,11 +64,11 @@ export const CirclesTab: React.FC<{ author: AuthorInfo }> = ({ author }) => {
       </div>
 
       <div className="flex gap-1.5 overflow-x-auto pb-1">
-        <button onClick={() => setTopicFilter('all')} className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap min-h-[44px] ${topicFilter === 'all' ? 'bg-temple-950 text-amber-200' : 'bg-white border border-stone-200 text-stone-600'}`}>
+        <button onClick={() => setTopicFilter('all')} className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap min-h-[44px] ${topicFilter === 'all' ? 'bg-cta text-white' : 'bg-white border border-stone-200 text-stone-600'}`}>
           🪔 {tr('All', 'সব', 'सभी')}
         </button>
         {TOPICS.map((t) => (
-          <button key={t.id} onClick={() => setTopicFilter(t.id)} className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap min-h-[44px] ${topicFilter === t.id ? 'bg-temple-950 text-amber-200' : 'bg-white border border-stone-200 text-stone-600'}`}>
+          <button key={t.id} onClick={() => setTopicFilter(t.id)} className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap min-h-[44px] ${topicFilter === t.id ? 'bg-cta text-white' : 'bg-white border border-stone-200 text-stone-600'}`}>
             {t.icon} {t.en}
           </button>
         ))}

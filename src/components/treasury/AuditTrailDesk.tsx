@@ -310,7 +310,7 @@ const TimelineCard: React.FC<{
       {/* rail */}
       <div className="absolute left-[15px] sm:left-[19px] top-10 bottom-0 w-px bg-gradient-to-b from-amber-500/50 to-amber-500/10" aria-hidden />
       <div className={`absolute left-2 sm:left-3 top-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 flex items-center justify-center text-base font-black shadow ${
-        isInc ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300' : 'bg-red-500/15 border-red-500/50 text-red-300'
+        isInc ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-700' : 'bg-red-500/15 border-red-500/50 text-red-600'
       }`} aria-hidden>
         {isInc ? '+' : '−'}
       </div>
@@ -319,25 +319,25 @@ const TimelineCard: React.FC<{
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[11px] font-black uppercase tracking-wider text-amber-300/90 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2 py-0.5 tabular-nums">
+              <span className="text-[11px] font-black uppercase tracking-wider text-amber-700/90 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2 py-0.5 tabular-nums">
                 {formatTrailDate(entry.date)}
               </span>
               {entry.auditVerified && (
-                <span className="text-[11px] font-bold text-emerald-300" title="Audit verified">✓</span>
+                <span className="text-[11px] font-bold text-emerald-700" title="Audit verified">✓</span>
               )}
             </div>
-            <div className="text-sm sm:text-base font-bold text-amber-100 mt-1.5">{entry.action}</div>
-            <div className="text-xs text-temple-300 mt-0.5">{entry.purpose}</div>
-            <div className="text-[11px] text-temple-400 mt-1">
+            <div className="text-sm sm:text-base font-bold text-temple-900 mt-1.5">{entry.action}</div>
+            <div className="text-xs text-temple-600 mt-0.5">{entry.purpose}</div>
+            <div className="text-[11px] text-temple-500 mt-1">
               {entry.actor} · {entry.paymentMode}
               {entry.referenceNo ? ` · ${entry.referenceNo}` : ''}
             </div>
           </div>
           <div className="text-right shrink-0">
-            <div className={`text-lg sm:text-xl font-black tabular-nums ${isInc ? 'text-emerald-300' : 'text-red-300'}`}>
+            <div className={`text-lg sm:text-xl font-black tabular-nums ${isInc ? 'text-emerald-700' : 'text-red-600'}`}>
               {isInc ? '+' : '−'}{formatLakhCrore(entry.amount, wsCurrency.symbol)}
             </div>
-            <div className="text-[11px] text-temple-400 tabular-nums">
+            <div className="text-[11px] text-temple-500 tabular-nums">
               <T en="Balance" bn="স্থিতি" hi="शेष" /> {formatINRFull(entry.balance, wsCurrency.symbol)}
             </div>
           </div>
@@ -349,7 +349,7 @@ const TimelineCard: React.FC<{
             <button
               type="button"
               onClick={() => onShowChain(entry)}
-              className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/40 px-3 py-2 text-xs font-bold text-emerald-300 transition-colors cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/40 px-3 py-2 text-xs font-bold text-emerald-700 transition-colors cursor-pointer"
               title="Tap to see the hash-chained custody events behind this entry"
             >
               <span aria-hidden>⛓️</span>
@@ -359,7 +359,7 @@ const TimelineCard: React.FC<{
               </span>
             </button>
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2 text-xs text-temple-400">
+            <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2 text-xs text-temple-500">
               📒 <T en="Direct ledger voucher" bn="সরাসরি ভাউচার" hi="प्रत्यक्ष वाउचर" />
             </span>
           )}
@@ -460,31 +460,31 @@ const AuditTrailInner: React.FC = () => {
   };
 
   const inputCls =
-    'rounded-xl bg-white/[0.05] border border-white/15 text-amber-100 text-sm px-3 py-2.5 min-h-[44px] focus:outline-none focus:border-amber-400 placeholder:text-temple-500';
+    'rounded-xl bg-white/[0.05] border border-white/15 text-temple-900 text-sm px-3 py-2.5 min-h-[44px] focus:outline-none focus:border-amber-400 placeholder:text-temple-500';
 
   return (
-    <div className="rounded-3xl border border-amber-500/30 bg-gradient-to-b from-temple-950 via-temple-900 to-temple-950 shadow-2xl overflow-hidden">
+    <div className="rounded-3xl border border-amber-500/30 bg-gradient-to-b from-sanctum-ivory via-white to-sanctum-sandal shadow-2xl overflow-hidden">
       {/* header */}
       <div className="px-5 sm:px-8 pt-6 pb-5 border-b border-amber-500/20">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-2xl" aria-hidden>⛓️</span>
-              <h2 className="text-xl sm:text-2xl font-black text-amber-300 tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-amber-700 tracking-tight">
                 <T en="Audit Trail" bn="অডিট ট্রেইল" hi="ऑडिट ट्रेल" />
               </h2>
               {chainIntact === true && (
-                <span className="text-[11px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/40 rounded-full px-2.5 py-1">
+                <span className="text-[11px] font-bold text-emerald-700 bg-emerald-500/15 border border-emerald-500/40 rounded-full px-2.5 py-1">
                   ✓ <T en="Chain intact" bn="শৃঙ্খল অক্ষত" hi="श्रृंखला अक्षत" />
                 </span>
               )}
               {chainIntact === false && (
-                <span className="text-[11px] font-bold text-red-300 bg-red-500/15 border border-red-500/40 rounded-full px-2.5 py-1">
+                <span className="text-[11px] font-bold text-red-600 bg-red-500/15 border border-red-500/40 rounded-full px-2.5 py-1">
                   ⚠ <T en="Chain broken" bn="শৃঙ্খল ভাঙা" hi="श्रृंखला टूटी" />
                 </span>
               )}
             </div>
-            <p className="text-xs sm:text-sm text-temple-300 mt-1.5 max-w-2xl">
+            <p className="text-xs sm:text-sm text-temple-600 mt-1.5 max-w-2xl">
               <T
                 en="Every rupee's journey — stamped, sequenced, and tamper-evident. Works offline: the chain lives on this device."
                 bn="প্রতিটি টাকার যাত্রা — সিলমোহরযুক্ত ও অপরিবর্তনীয়। অফলাইনে কাজ করে।"
@@ -503,7 +503,7 @@ const AuditTrailInner: React.FC = () => {
             <button
               type="button"
               onClick={handleCSV}
-              className="min-h-[44px] px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/20 text-amber-200 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+              className="min-h-[44px] px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/20 text-amber-800 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
             >
               📥 CSV
             </button>
@@ -511,7 +511,7 @@ const AuditTrailInner: React.FC = () => {
               type="button"
               onClick={handlePDF}
               disabled={exporting}
-              className="min-h-[44px] px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/20 text-amber-200 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+              className="min-h-[44px] px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/20 text-amber-800 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
             >
               {exporting ? '…' : '📄'} <T en="PDF report" bn="পিডিএফ রিপোর্ট" hi="पीडीएफ रिपोर्ट" />
             </button>
@@ -531,7 +531,7 @@ const AuditTrailInner: React.FC = () => {
             <div className="text-sm">
               {verifyResult.ok ? (
                 <>
-                  <div className="font-black text-emerald-300">
+                  <div className="font-black text-emerald-700">
                     <T en="Integrity verified — every link in the custody chain checks out." bn="যাচাই সফল — শৃঙ্খলের প্রতিটি লিংক ঠিক আছে।" hi="सत्यापन सफल — श्रृंखला की हर कड़ी सही है।" />
                   </div>
                   <div className="text-emerald-200/70 text-xs mt-1 tabular-nums">
@@ -540,7 +540,7 @@ const AuditTrailInner: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <div className="font-black text-red-300">
+                  <div className="font-black text-red-600">
                     <T en="Chain broken — investigate before proceeding." bn="শৃঙ্খল ভাঙা — তদন্ত করুন।" hi="श्रृंखला टूटी — जाँच करें।" />
                   </div>
                   <div className="text-red-200/70 text-xs mt-1 tabular-nums">
@@ -564,7 +564,7 @@ const AuditTrailInner: React.FC = () => {
               className={`shrink-0 min-h-[44px] rounded-xl px-4 py-2.5 text-sm font-bold border transition-all cursor-pointer ${
                 tab === t.id
                   ? 'bg-gradient-to-r from-amber-600 to-amber-500 text-temple-950 border-amber-500 shadow-lg shadow-amber-600/30'
-                  : 'bg-white/[0.04] text-temple-300 border-white/15 hover:border-amber-500/40'
+                  : 'bg-white/[0.04] text-temple-600 border-white/15 hover:border-amber-500/40'
               }`}
             >
               <T en={t.en} bn={t.bn} hi={t.hi} />
@@ -579,12 +579,12 @@ const AuditTrailInner: React.FC = () => {
             {/* totals */}
             <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-5">
               {[
-                { label: safeTranslate('auditTrail.in', 'In', 'আয়', 'आय'), v: totals.tin, tone: 'text-emerald-300' },
-                { label: safeTranslate('auditTrail.out', 'Out', 'ব্যয়', 'व्यय'), v: totals.tout, tone: 'text-red-300' },
-                { label: safeTranslate('auditTrail.net', 'Net', 'নিট', 'शुद्ध'), v: totals.net, tone: 'text-amber-300' },
+                { label: safeTranslate('auditTrail.in', 'In', 'আয়', 'आय'), v: totals.tin, tone: 'text-emerald-700' },
+                { label: safeTranslate('auditTrail.out', 'Out', 'ব্যয়', 'व्यय'), v: totals.tout, tone: 'text-red-600' },
+                { label: safeTranslate('auditTrail.net', 'Net', 'নিট', 'शुद्ध'), v: totals.net, tone: 'text-amber-700' },
               ].map((s) => (
                 <div key={s.label} className="rounded-2xl bg-white/[0.04] border border-white/10 p-3 sm:p-4 text-center">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-temple-400">{s.label}</div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-temple-500">{s.label}</div>
                   <div className={`text-lg sm:text-2xl font-black tabular-nums mt-1 ${s.tone}`}>{formatLakhCrore(s.v, wsCurrency.symbol)}</div>
                 </div>
               ))}
@@ -616,8 +616,8 @@ const AuditTrailInner: React.FC = () => {
                 aria-pressed={chainedOnly}
                 className={`min-h-[44px] rounded-xl border text-xs font-bold px-3 transition-all cursor-pointer ${
                   chainedOnly
-                    ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300'
-                    : 'bg-white/[0.04] border-white/15 text-temple-300'
+                    ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-700'
+                    : 'bg-white/[0.04] border-white/15 text-temple-600'
                 }`}
               >
                 ⛓️ <T en="Chained only" bn="শুধু শৃঙ্খলযুক্ত" hi="केवल श्रृंखलाबद्ध" />
@@ -625,13 +625,13 @@ const AuditTrailInner: React.FC = () => {
             </div>
 
             {/* timeline */}
-            <div className="text-xs text-temple-400 mb-3 tabular-nums">
+            <div className="text-xs text-temple-500 mb-3 tabular-nums">
               {filtered.length} <T en="entries" bn="টি এন্ট্রি" hi="प्रविष्टियाँ" />
               {(from || to || category || actor || query || chainedOnly) && (
                 <button
                   type="button"
                   onClick={() => { setFrom(''); setTo(''); setCategory(''); setActor(''); setQuery(''); setChainedOnly(false); }}
-                  className="ml-3 underline text-amber-300 cursor-pointer"
+                  className="ml-3 underline text-amber-700 cursor-pointer"
                 >
                   <T en="Clear filters" bn="ফিল্টার মুছুন" hi="फ़िल्टर हटाएँ" />
                 </button>
@@ -640,10 +640,10 @@ const AuditTrailInner: React.FC = () => {
 
             {filtered.length === 0 ? (
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-10 text-center">
-                <div className="text-temple-100 text-sm font-bold">
+                <div className="text-temple-900 text-sm font-bold">
                   {safeTranslate('vibe.sevakTrailEmptyTitle', 'The trail is quiet here', 'পথ এখানে নীরব', 'पथ यहाँ शांत है')}
                 </div>
-                <p className="text-temple-300 text-sm mt-1.5">
+                <p className="text-temple-600 text-sm mt-1.5">
                   {safeTranslate('vibe.sevakTrailEmpty', 'No entries answer to these filters. The trail itself is safe — vouchers and hundi deposits appear here as they are posted.', 'এই ফিল্টারগুলোর উত্তর নেই। পথ নিজে নিরাপদ — ভাউচার ও হুন্ডি জমা হলেই এখানে দেখা যাবে।', 'इन फ़िल्टरों का कोई उत्तर नहीं। पथ स्वयं सुरक्षित है — वाउचर और हुंडी जमा होते ही यहाँ दिखेंगे।')}
                 </p>
               </div>
@@ -687,12 +687,12 @@ const AuditTrailInner: React.FC = () => {
       {drawerEntry && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center" role="dialog" aria-modal="true">
           <div className="absolute inset-0 bg-black/70" onClick={() => setDrawerEntry(null)} />
-          <div className="relative w-full sm:max-w-lg max-h-[85vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-temple-950 border border-amber-500/40 p-5 sm:p-6 shadow-2xl">
+          <div className="relative w-full sm:max-w-lg max-h-[85vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-temple-100 border border-amber-500/40 p-5 sm:p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-3 mb-1">
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-emerald-300">⛓️ <T en="Chain of custody" bn="হেফাজত শৃঙ্খল" hi="अभिरक्षा श्रृंखला" /></div>
-                <div className="text-base font-black text-amber-200 mt-1">{drawerEntry.action}</div>
-                <div className="text-xs text-temple-300 tabular-nums">
+                <div className="text-xs font-bold uppercase tracking-wider text-emerald-700">⛓️ <T en="Chain of custody" bn="হেফাজত শৃঙ্খল" hi="अभिरक्षा श्रृंखला" /></div>
+                <div className="text-base font-black text-amber-800 mt-1">{drawerEntry.action}</div>
+                <div className="text-xs text-temple-600 tabular-nums">
                   {formatTrailDate(drawerEntry.date)} · {formatINRFull(drawerEntry.amount, wsCurrency.symbol)}
                   {drawerEntry.slipNo ? ` · ${drawerEntry.slipNo}` : ''}
                 </div>
@@ -700,13 +700,13 @@ const AuditTrailInner: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setDrawerEntry(null)}
-                className="min-h-[44px] min-w-[44px] rounded-xl bg-white/[0.06] border border-white/20 text-amber-200 font-bold cursor-pointer"
+                className="min-h-[44px] min-w-[44px] rounded-xl bg-white/[0.06] border border-white/20 text-amber-800 font-bold cursor-pointer"
                 aria-label="Close"
               >
                 ✕
               </button>
             </div>
-            <p className="text-[11px] text-temple-400 mb-4">
+            <p className="text-[11px] text-temple-500 mb-4">
               <T
                 en="Each event below stores the SHA-256 hash of the one before it. Editing any record breaks every later link."
                 bn="প্রতিটি ইভেন্ট আগেরটির SHA-256 হ্যাশ সংরক্ষণ করে।"
@@ -735,7 +735,7 @@ const AuditTrailInner: React.FC = () => {
                     hashShort: shortHash(ev.hash, 8),
                     broken: breakSeq !== undefined && (ev.seq ?? 0) >= breakSeq,
                     expandedContent: (
-                      <div className="font-mono text-[10px] text-temple-300 break-all space-y-1 tabular-nums">
+                      <div className="font-mono text-[10px] text-temple-600 break-all space-y-1 tabular-nums">
                         <div><span className="text-temple-500">hash:</span> {ev.hash}</div>
                         <div><span className="text-temple-500">prev:</span> {ev.prevHash}</div>
                         <div><span className="text-temple-500">actor:</span> <span className="font-sans">{ev.actor}</span></div>
@@ -745,7 +745,7 @@ const AuditTrailInner: React.FC = () => {
                 })}
               />
             ) : (
-              <p className="text-sm text-temple-300">
+              <p className="text-sm text-temple-600">
                 <T en="No linked custody events found on this device." bn="এই ডিভাইসে কোনো লিংকড ইভেন্ট পাওয়া যায়নি।" hi="इस डिवाइस पर कोई लिंक्ड घटना नहीं मिली।" />
               </p>
             )}
