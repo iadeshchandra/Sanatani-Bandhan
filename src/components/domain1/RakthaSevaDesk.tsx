@@ -138,7 +138,7 @@ export const RakthaSevaDesk: React.FC = () => {
           <div className="flex gap-2 w-full sm:w-auto overflow-x-auto pb-2 sm:pb-0 hide-scrollbar">
             <button
               onClick={() => setFilterGroup('all')}
-              className={`px-3 py-1.5 rounded-lg text-sm font-bold shrink-0 transition-colors ${filterGroup === 'all' ? 'bg-slate-800 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+              className={`px-3 py-1.5 rounded-lg text-sm font-bold shrink-0 transition-colors ${filterGroup === 'all' ? 'bg-cta text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}`}
             >{t('org.people.rakthaSeva.allTypes')}</button>
             {BLOOD_GROUPS.map((bg, idx) => (
               <button

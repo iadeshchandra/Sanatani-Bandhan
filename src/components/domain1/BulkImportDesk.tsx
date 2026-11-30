@@ -177,18 +177,18 @@ export const BulkImportDesk: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-temple-900/90 border border-temple-800 p-6 rounded-3xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-amber-100 p-6 rounded-3xl shadow-xl">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 text-[10px] font-bold uppercase tracking-wider">
               Bulk Data Migration
             </span>
-            <span className="text-xs text-temple-400 font-mono">{t('org.people.bulkImport.auto4digitPinProvisioningPhoneDeduplicat')}</span>
+            <span className="text-xs text-temple-500 font-mono">{t('org.people.bulkImport.auto4digitPinProvisioningPhoneDeduplicat')}</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-100">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-900">
             Universal CSV Ingestion Engine
           </h2>
-          <p className="text-xs text-temple-400 mt-0.5">
+          <p className="text-xs text-temple-500 mt-0.5">
             Migrate thousands of community members, devotees, donors, and sadhakas in seconds
           </p>
         </div>
@@ -196,20 +196,20 @@ export const BulkImportDesk: React.FC = () => {
         <button
           type="button"
           onClick={handleDownloadSample}
-          className="px-4 py-2 rounded-xl bg-temple-800 hover:bg-temple-750 border border-temple-700 text-temple-200 text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-temple-100 hover:bg-temple-750 border border-temple-200 text-temple-700 text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer"
         >
-          <Download className="w-4 h-4 text-emerald-400" />
+          <Download className="w-4 h-4 text-emerald-600" />
           <span>{t('org.people.bulkImport.downloadSampleCsvTemplate')}</span>
         </button>
       </div>
 
       {/* Upload Dropzone */}
-      <div className="bg-temple-900/90 border-2 border-dashed border-temple-700 hover:border-saffron-500/50 rounded-3xl p-8 text-center transition-all">
+      <div className="bg-white border-2 border-dashed border-temple-200 hover:border-saffron-500/50 rounded-3xl p-8 text-center transition-all">
         <Upload className="w-12 h-12 text-temple-500 mx-auto mb-3" />
-        <h3 className="font-extrabold text-base text-temple-200">{t('org.people.bulkImport.uploadDevoteeMemberCsvSpreadsheet')}</h3>
+        <h3 className="font-extrabold text-base text-temple-700">{t('org.people.bulkImport.uploadDevoteeMemberCsvSpreadsheet')}</h3>
         <div className="mt-2 flex justify-center"><LocalOnlyBadge /></div>
-        <p className="text-xs text-temple-400 max-w-md mx-auto mt-1 mb-4">
-          Columns supported: <code className="text-saffron-400">{t('org.people.bulkImport.fullnamePhoneGotraSevatierEmailSpiritual')}</code>
+        <p className="text-xs text-temple-500 max-w-md mx-auto mt-1 mb-4">
+          Columns supported: <code className="text-saffron-700">{t('org.people.bulkImport.fullnamePhoneGotraSevatierEmailSpiritual')}</code>
         </p>
 
         <label className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-temple-950 font-bold text-xs cursor-pointer shadow-lg shadow-saffron-600/20 transition-all">
@@ -226,15 +226,15 @@ export const BulkImportDesk: React.FC = () => {
 
       {/* Parsed Preview Table */}
       {parsedRows.length > 0 && (
-        <div className="bg-temple-900/90 border border-temple-800 rounded-3xl p-6 shadow-xl space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-temple-800">
+        <div className="bg-white border border-amber-100 rounded-3xl p-6 shadow-xl space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-temple-200">
             <div>
-              <h3 className="font-extrabold text-sm text-temple-100">
+              <h3 className="font-extrabold text-sm text-temple-900">
                 Batch Import Preview ({parsedRows.length} Rows Detected)
               </h3>
-              <p className="text-xs text-temple-400 mt-0.5">
-                <span className="text-emerald-400 font-bold">{validCount} Ready for Ingestion</span> •{' '}
-                <span className="text-rose-400 font-bold">{duplicateCount} Duplicates Skipped</span>
+              <p className="text-xs text-temple-500 mt-0.5">
+                <span className="text-emerald-600 font-bold">{validCount} Ready for Ingestion</span> •{' '}
+                <span className="text-rose-600 font-bold">{duplicateCount} Duplicates Skipped</span>
               </p>
             </div>
 
@@ -255,7 +255,7 @@ export const BulkImportDesk: React.FC = () => {
                 type="button"
                 disabled={validCount === 0 || isProcessing}
                 onClick={handleCommitIngestion}
-                className="px-5 py-2.5 rounded-xl bg-temple-800 hover:bg-temple-750 border border-temple-700 text-temple-300 font-bold text-xs flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50 min-h-[44px]"
+                className="px-5 py-2.5 rounded-xl bg-temple-100 hover:bg-temple-750 border border-temple-200 text-temple-600 font-bold text-xs flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50 min-h-[44px]"
                 title="Admin quick path — enrolls immediately without trustee review"
               >
                 <span>{isProcessing ? 'Enrolling...' : `Commit directly (admin quick path) — ${validCount}`}</span>
@@ -269,14 +269,14 @@ export const BulkImportDesk: React.FC = () => {
               role="alert"
               className="flex items-start gap-2.5 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3"
             >
-              <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
-              <p className="text-xs text-amber-200 leading-relaxed">{quotaWarning}</p>
+              <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+              <p className="text-xs text-amber-800 leading-relaxed">{quotaWarning}</p>
             </div>
           )}
 
           <div className="overflow-x-auto custom-scrollbar">
             <table className="w-full text-left text-xs">
-              <thead className="text-[10px] text-temple-400 uppercase bg-temple-950/60 font-semibold border-b border-temple-800">
+              <thead className="text-[10px] text-temple-500 uppercase bg-temple-50 font-semibold border-b border-temple-200">
                 <tr>
                   <th className="p-3">{t('org.people.bulkImport.status')}</th>
                   <th className="p-3">{t('org.people.bulkImport.fullName')}</th>
@@ -287,34 +287,34 @@ export const BulkImportDesk: React.FC = () => {
                   <th className="p-3">Provisioned PIN</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-temple-800">
+              <tbody className="divide-y divide-temple-200">
                 {parsedRows.slice(0, 15).map((row, idx) => (
-                  <tr key={idx} className={row.isDuplicate ? 'bg-rose-950/20 text-rose-300' : 'hover:bg-temple-800/40'}>
+                  <tr key={idx} className={row.isDuplicate ? 'bg-rose-950/20 text-rose-600' : 'hover:bg-temple-100/40'}>
                     <td className="p-3">
                       {row.isDuplicate ? (
-                        <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-bold">{t('org.people.bulkImport.duplicatePhone')}</span>
+                        <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-600 border border-rose-500/30 text-[10px] font-bold">{t('org.people.bulkImport.duplicatePhone')}</span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-600 border border-emerald-500/30 text-[10px] font-bold">
                           Valid
                         </span>
                       )}
                     </td>
-                    <td className="p-3 font-semibold text-temple-100">{row.fullName}</td>
-                    <td className="p-3 font-mono text-saffron-400">{row.phone}</td>
-                    <td className="p-3 text-temple-300">{row.gotra}</td>
-                    <td className="p-3 text-temple-400 text-[11px]">{row.pravara || '-'}</td>
+                    <td className="p-3 font-semibold text-temple-900">{row.fullName}</td>
+                    <td className="p-3 font-mono text-saffron-700">{row.phone}</td>
+                    <td className="p-3 text-temple-600">{row.gotra}</td>
+                    <td className="p-3 text-temple-500 text-[11px]">{row.pravara || '-'}</td>
                     <td className="p-3">
-                      <span className="px-2 py-0.5 rounded bg-temple-800 text-temple-300 text-[10px] font-mono">
+                      <span className="px-2 py-0.5 rounded bg-temple-100 text-temple-600 text-[10px] font-mono">
                         {row.sevaTier}
                       </span>
                     </td>
-                    <td className="p-3 font-mono font-bold text-saffron-300">{row.pin}</td>
+                    <td className="p-3 font-mono font-bold text-saffron-700">{row.pin}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
             {parsedRows.length > 15 && (
-              <p className="text-center text-xs text-temple-400 pt-3">
+              <p className="text-center text-xs text-temple-500 pt-3">
                 ...and {parsedRows.length - 15} more rows
               </p>
             )}

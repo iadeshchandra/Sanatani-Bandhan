@@ -292,7 +292,7 @@ export const DevoteeGrid: React.FC = () => {
     const btnCls = (disabled: boolean) =>
       `px-4 min-h-[44px] rounded-xl text-xs font-bold border transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
         disabled
-          ? 'bg-temple-50 text-temple-400 border-temple-200'
+          ? 'bg-temple-50 text-temple-500 border-temple-200'
           : 'bg-white text-temple-700 border-temple-200 hover:border-saffron-400 hover:text-saffron-700'
       }`;
     return (
@@ -361,7 +361,7 @@ export const DevoteeGrid: React.FC = () => {
           title: `Pooja Sankalp: ${p.poojaName}`,
           desc: p.status,
           icon: Sparkles,
-          color: 'text-saffron-400'
+          color: 'text-saffron-700'
         });
       });
     }
@@ -817,7 +817,7 @@ export const DevoteeGrid: React.FC = () => {
       {selectedIds.size > 0 && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-white border border-saffron-200 px-6 py-4 rounded-full shadow-2xl flex items-center gap-4 animate-in slide-in-from-bottom-10 fade-in duration-300">
           <div className="flex items-center gap-2 border-r border-temple-200 pr-4">
-            <span className="flex items-center justify-center bg-saffron-500 text-white font-semibold w-6 h-6 rounded-full text-xs">
+            <span className="flex items-center justify-center bg-saffron-500 text-temple-900 font-semibold w-6 h-6 rounded-full text-xs">
               {selectedIds.size}
             </span>
             <span className="text-sm font-semibold text-temple-900">Selected</span>
@@ -972,7 +972,7 @@ export const DevoteeGrid: React.FC = () => {
             <button
               type="button"
               onClick={() => { resetForm(); setIsAddModalOpen(true); }}
-              className="mt-5 px-5 py-2.5 min-h-[44px] rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white text-xs font-bold shadow-sm shadow-saffron-600/20 transition-all cursor-pointer"
+              className="mt-5 px-5 py-2.5 min-h-[44px] rounded-xl bg-saffron-500 hover:bg-saffron-600 text-temple-900 text-xs font-bold shadow-sm shadow-saffron-600/20 transition-all cursor-pointer"
             >
               {safeTranslate('devotee_empty_register', 'Register Bhakta', 'ভক্ত নথিভুক্ত করুন', 'भक्त पंजीकृत करें')}
             </button>
@@ -1081,18 +1081,18 @@ export const DevoteeGrid: React.FC = () => {
                     <span className="text-temple-600">Phone:</span>
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-saffron-600">{devotee.phone}</span>
-                      <a href={`https://wa.me/${devotee.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="text-emerald-500 hover:text-emerald-400" title={t('org.people.devoteeGrid.messageOnWhatsapp')}>
+                      <a href={`https://wa.me/${devotee.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="text-emerald-500 hover:text-emerald-600" title={t('org.people.devoteeGrid.messageOnWhatsapp')}>
                         <MessageCircle className="w-3.5 h-3.5" />
                       </a>
                     </div>
                   </div>
                   {(devotee.emergencyPhone || devotee.bloodGroup) && (
                     <div className="flex items-center justify-between text-[11px] bg-rose-50 p-1.5 rounded-lg border border-rose-200 text-rose-900">
-                      <span className="text-rose-400 flex items-center gap-1"><HeartPulse className="w-3 h-3" />{' '}{t('org.people.devoteeGrid.emgmedical')}</span>
+                      <span className="text-rose-600 flex items-center gap-1"><HeartPulse className="w-3 h-3" />{' '}{t('org.people.devoteeGrid.emgmedical')}</span>
                       <div className="flex items-center gap-2">
-                        {devotee.bloodGroup && <span className="text-rose-300 font-semibold">{devotee.bloodGroup}</span>}
+                        {devotee.bloodGroup && <span className="text-rose-600 font-semibold">{devotee.bloodGroup}</span>}
                         {devotee.emergencyPhone && (
-                          <a href={`https://wa.me/${devotee.emergencyPhone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="text-rose-400 hover:text-rose-300 font-mono flex items-center gap-1">
+                          <a href={`https://wa.me/${devotee.emergencyPhone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="text-rose-600 hover:text-rose-600 font-mono flex items-center gap-1">
                             {devotee.emergencyPhone} <MessageCircle className="w-3 h-3" />
                           </a>
                         )}
@@ -1161,7 +1161,7 @@ export const DevoteeGrid: React.FC = () => {
                       <button
                         type="button"
                         onClick={(e) => { e.stopPropagation(); handleDelete(devotee); }}
-                        className="p-1.5 rounded-xl text-temple-600 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-xl text-temple-600 hover:text-rose-600 hover:bg-rose-500/10 transition-colors cursor-pointer"
                         title={t('org.people.devoteeGrid.deleteRecord')}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -1197,7 +1197,7 @@ export const DevoteeGrid: React.FC = () => {
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-temple-800/60 text-temple-700">
+            <tbody className="divide-y divide-temple-200 text-temple-700">
               {pagedDevotees.map((devotee, idx) => (
                 <tr 
                   key={`${devotee.id}-${idx}`} 
@@ -1253,7 +1253,7 @@ export const DevoteeGrid: React.FC = () => {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-saffron-600">{devotee.phone}</span>
-                      <a href={`https://wa.me/${devotee.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="text-emerald-500/70 hover:text-emerald-400">
+                      <a href={`https://wa.me/${devotee.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="text-emerald-500/70 hover:text-emerald-600">
                         <MessageCircle className="w-3.5 h-3.5" />
                       </a>
                     </div>
@@ -1290,7 +1290,7 @@ export const DevoteeGrid: React.FC = () => {
                           </button>
                           <button
                             onClick={(e) => { e.stopPropagation(); handleDelete(devotee); }}
-                            className="p-1.5 rounded-lg text-temple-600 hover:text-rose-400 hover:bg-rose-900/30 transition-colors"
+                            className="p-1.5 rounded-lg text-temple-600 hover:text-rose-600 hover:bg-rose-900/30 transition-colors"
                             title="Delete"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -1405,7 +1405,7 @@ export const DevoteeGrid: React.FC = () => {
                     {selectedDevotee.pravara && <p><span className="text-temple-500 w-24 inline-block">Pravara:</span> <span>{selectedDevotee.pravara}</span></p>}
                     {selectedDevotee.varnaKul && <p><span className="text-temple-500 w-24 inline-block">Varna/Kul:</span> <span>{selectedDevotee.varnaKul}</span></p>}
                     {selectedDevotee.culturalDistinction && <p><span className="text-saffron-600/70 w-24 inline-block">Cultural:</span> <span className="text-saffron-600 font-medium">{selectedDevotee.culturalDistinction}</span></p>}
-                    {selectedDevotee.bloodGroup && <p><span className="text-rose-500/80 w-24 inline-block">{t('org.people.devoteeGrid.bloodGroup')}</span> <span className="font-semibold text-rose-400">{selectedDevotee.bloodGroup}</span></p>}
+                    {selectedDevotee.bloodGroup && <p><span className="text-rose-500/80 w-24 inline-block">{t('org.people.devoteeGrid.bloodGroup')}</span> <span className="font-semibold text-rose-600">{selectedDevotee.bloodGroup}</span></p>}
                     {selectedDevotee.medicalNotes && <p><span className="text-saffron-600/80 w-24 inline-block">Medical:</span> <span className="text-saffron-600">{selectedDevotee.medicalNotes}</span></p>}
                   </div>
                 </div>
@@ -1484,7 +1484,7 @@ export const DevoteeGrid: React.FC = () => {
                               </button>
                             )}
                           </div>
-                          <p className={`font-mono text-xl font-semibold tracking-widest ${selectedDevotee.pinRevoked === true ? 'text-rose-400 text-sm' : 'text-saffron-600'}`}>
+                          <p className={`font-mono text-xl font-semibold tracking-widest ${selectedDevotee.pinRevoked === true ? 'text-rose-600 text-sm' : 'text-saffron-600'}`}>
                             {selectedDevotee.pinRevoked === true ? 'REVOKED' : (showCredentials ? (selectedDevotee.pin || 'N/A') : '••••')}
                           </p>
                         </div>
@@ -1528,7 +1528,7 @@ export const DevoteeGrid: React.FC = () => {
                                    }
                                  });
                                }}
-                               className="p-1.5 rounded-lg bg-rose-900/20 hover:bg-rose-900/40 text-rose-400 transition-colors flex items-center justify-center gap-1 text-[10px] uppercase font-semibold tracking-wider border border-rose-900/30 disabled:opacity-30 disabled:cursor-not-allowed"
+                               className="p-1.5 rounded-lg bg-rose-900/20 hover:bg-rose-900/40 text-rose-600 transition-colors flex items-center justify-center gap-1 text-[10px] uppercase font-semibold tracking-wider border border-rose-900/30 disabled:opacity-30 disabled:cursor-not-allowed"
                                title={selectedDevotee.id === currentDevotee?.id ? "You cannot revoke your own access" : "Revoke Credentials"}
                              >
                                <Ban className="w-3 h-3" /> Revoke
@@ -1565,7 +1565,7 @@ export const DevoteeGrid: React.FC = () => {
                 )}
                 <div className="bg-white shadow-card p-4 rounded-card border border-amber-100 text-center">
                   <p className="text-xs text-temple-500 font-semibold uppercase mb-1">Status</p>
-                  <p className="text-lg font-semibold text-emerald-400 mt-1">{selectedDevotee.activeStatus || 'Active'}</p>
+                  <p className="text-lg font-semibold text-emerald-600 mt-1">{selectedDevotee.activeStatus || 'Active'}</p>
                 </div>
               </div>
                 </>
@@ -1603,7 +1603,7 @@ export const DevoteeGrid: React.FC = () => {
                           <th className="px-4 py-3 font-semibold text-right">Amount ({wsCurrency.symbol})</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-temple-800/60 text-temple-700">
+                      <tbody className="divide-y divide-temple-200 text-temple-700">
                         {selectedDevoteeDonations.map((donation, idx) => (
                           <tr key={`${donation.id}-${idx}`} className="hover:bg-temple-100/40 transition-colors">
                             <td className="px-4 py-3">{new Date(donation.date).toLocaleDateString(appLocale())}</td>
@@ -1881,7 +1881,7 @@ export const DevoteeGrid: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-semibold text-xs shadow-sm shadow-saffron-600/20 transition-all cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-temple-900 font-semibold text-xs shadow-sm shadow-saffron-600/20 transition-all cursor-pointer"
                 >
                   {editingDevotee ? 'Update Record' : 'Save & Provision PIN'}
                 </button>
@@ -1901,14 +1901,14 @@ export const DevoteeGrid: React.FC = () => {
                   <QrCode className="w-5 h-5 text-saffron-700" />
                   Smart Ecosystem QRs
                 </h3>
-                <p className="text-xs text-slate-500">{qrModalDevotee.fullName} ({qrModalDevotee.gotra})</p>
+                <p className="text-xs text-temple-500">{qrModalDevotee.fullName} ({qrModalDevotee.gotra})</p>
               </div>
               <button
                 onClick={() => setQrModalDevotee(null)}
                 className="p-2 hover:bg-slate-200 rounded-xl transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
                 aria-label="Close"
               >
-                <X className="w-4 h-4 text-slate-500" />
+                <X className="w-4 h-4 text-temple-500" />
               </button>
             </div>
 
@@ -1948,7 +1948,7 @@ export const DevoteeGrid: React.FC = () => {
                   ) : (
                     <div className="w-48 h-48 mx-auto bg-slate-100 rounded-xl animate-pulse" />
                   )}
-                  <p className="mt-4 text-xs font-mono text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg inline-block">
+                  <p className="mt-4 text-xs font-mono text-temple-500 bg-slate-100 px-3 py-1.5 rounded-lg inline-block">
                     Payload: one-time pairing token (5 min)
                   </p>
                 </div>
@@ -1980,7 +1980,7 @@ export const DevoteeGrid: React.FC = () => {
                       Refresh
                     </button>
                   </div>
-                  <p className="mt-3 text-xs font-mono text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg inline-block">
+                  <p className="mt-3 text-xs font-mono text-temple-500 bg-slate-100 px-3 py-1.5 rounded-lg inline-block">
                     Payload: time-signed token (5-min)
                   </p>
                 </div>
@@ -1990,7 +1990,7 @@ export const DevoteeGrid: React.FC = () => {
             <div className="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end">
                <button
                 onClick={() => setQrModalDevotee(null)}
-                className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold transition-colors"
+                className="px-4 py-2 bg-white hover:bg-temple-100 text-temple-900 rounded-xl text-xs font-semibold transition-colors"
               >
                 Done
               </button>

@@ -699,22 +699,22 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
     switch (loc) {
       case 'GARBHAGRIHA':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/15 border border-amber-500/40 text-amber-300 shadow-sm">
-            <Flame className="w-3 h-3 text-amber-400" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/15 border border-amber-500/40 text-amber-700 shadow-sm">
+            <Flame className="w-3 h-3 text-amber-700" />
             <span>Garbhagriha (Sanctum Altar)</span>
           </span>
         );
       case 'STRONG_ROOM':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-500/15 border border-blue-500/40 text-blue-300 shadow-sm">
-            <Lock className="w-3 h-3 text-blue-400" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-500/15 border border-blue-500/40 text-blue-700 shadow-sm">
+            <Lock className="w-3 h-3 text-blue-700" />
             <span>Temple Strong Room Safe</span>
           </span>
         );
       case 'BANK_LOCKER':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 shadow-sm">
-            <Building className="w-3 h-3 text-emerald-400" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 shadow-sm">
+            <Building className="w-3 h-3 text-emerald-600" />
             <span>Bank Custody Locker</span>
           </span>
         );
@@ -725,13 +725,13 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
   const getCategoryBadge = (cat: AssetCategory) => {
     switch (cat) {
       case 'JEWELRY':
-        return <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-400/10 text-amber-300 border border-amber-400/20">Jewellery</span>;
+        return <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-400/10 text-amber-700 border border-amber-400/20">Jewellery</span>;
       case 'VIGRAHA':
         return <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-400/10 text-purple-300 border border-purple-400/20">{t('org.finance.ratnaBhandar.sacredVigraha')}</span>;
       case 'SILVERWARE':
-        return <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-300/15 text-slate-200 border border-slate-300/30">Silverware</span>;
+        return <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-300/15 text-temple-700 border border-slate-300/30">Silverware</span>;
       case 'GEMSTONES':
-        return <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-400/10 text-rose-300 border border-rose-400/20">Gemstones</span>;
+        return <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-400/10 text-rose-600 border border-rose-400/20">Gemstones</span>;
     }
   };
 
@@ -746,31 +746,31 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
       {/* =====================================================================
           VAULT DESK HEADER BANNER
       ===================================================================== */}
-      <div className="bg-gradient-to-r from-stone-950 via-stone-900 to-stone-950 p-6 sm:p-7 rounded-3xl border border-amber-500/30 shadow-2xl relative overflow-hidden">
+      <div className="bg-gradient-to-r from-sanctum-ivory via-white to-sanctum-sandal p-6 sm:p-7 rounded-3xl border border-amber-500/30 shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-yellow-600/5 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
 
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 relative z-10">
           <div className="flex items-start sm:items-center gap-4">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 via-amber-400/10 to-transparent border border-amber-400/40 flex items-center justify-center text-amber-300 shadow-inner shrink-0">
-              <Sparkles className="w-8 h-8 text-amber-400 animate-pulse" />
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 via-amber-400/10 to-transparent border border-amber-400/40 flex items-center justify-center text-amber-700 shadow-inner shrink-0">
+              <Sparkles className="w-8 h-8 text-amber-700 animate-pulse" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1.5 shadow-sm">
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+                <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1.5 shadow-sm">
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
                   RATNA BHANDAR VAULT • DUAL CUSTODY
                 </span>
-                <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
+                <span className="text-[10px] text-emerald-600 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   STRONG ROOM SECURE • TRUSTEE VERIFIED
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black text-amber-100 tracking-tight mt-1 flex items-center gap-2">
+              <h1 className="text-2xl sm:text-3xl font-black text-temple-900 tracking-tight mt-1 flex items-center gap-2">
                 <span>{t('org.finance.ratnaBhandar.ratnaBhandarSacredAssetDesk')}</span>
-                <span className="text-xs font-normal text-amber-400/80 hidden sm:inline">(रत्नभाण्डागारम्)</span>
+                <span className="text-xs font-normal text-amber-700/80 hidden sm:inline">(रत्नभाण्डागारम्)</span>
               </h1>
-              <p className="text-xs text-stone-400 mt-0.5">
+              <p className="text-xs text-temple-500 mt-0.5">
                 Custody of Consecrated Deity Crowns, Sacred Vigrahas & Bullion • Physical Weighing & Trustee PIN Verification
               </p>
             </div>
@@ -782,7 +782,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
             <button
               type="button"
               onClick={() => openGuide('RATNA_BHANDAR')}
-              className="px-3.5 py-2.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm active:scale-95"
+              className="px-3.5 py-2.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 border border-amber-500/40 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm active:scale-95"
               title="Open Shastric & Statutory Quick Guide (SOP) for Ratna Bhandar"
             >
               <span className="text-sm">💡</span>
@@ -803,7 +803,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
             <button
               type="button"
               onClick={() => window.print()}
-              className="p-2.5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-stone-300 hover:text-white border border-stone-800 text-xs font-bold transition-colors cursor-pointer"
+              className="p-2.5 rounded-2xl bg-white hover:bg-temple-100 text-temple-600 hover:text-temple-900 border border-temple-200 text-xs font-bold transition-colors cursor-pointer"
               title="Print Sacred Asset Register"
             >
               <Printer className="w-4 h-4" />
@@ -812,20 +812,20 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
         </div>
 
         {/* View Switcher Tabs: Grid vs Audit Logs */}
-        <div className="mt-6 pt-5 border-t border-stone-800/80 flex items-center justify-between gap-4 flex-wrap">
-          <div className="flex items-center gap-2 bg-stone-900/90 p-1 rounded-2xl border border-stone-800">
+        <div className="mt-6 pt-5 border-t border-temple-200 flex items-center justify-between gap-4 flex-wrap">
+          <div className="flex items-center gap-2 bg-white p-1 rounded-2xl border border-temple-200">
             <button
               type="button"
               onClick={() => setActiveTab('GRID')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'GRID'
                   ? 'bg-amber-500 text-stone-950 font-black shadow'
-                  : 'text-stone-400 hover:text-white'
+                  : 'text-temple-500 hover:text-temple-900'
               }`}
             >
               <Sparkles className="w-4 h-4" />
               <span>{t('org.finance.ratnaBhandar.sacredAssetsVaultGrid')}</span>
-              <span className="px-1.5 py-0.2 rounded-full bg-stone-950/40 text-[10px] text-stone-900 tnum font-bold">
+              <span className="px-1.5 py-0.2 rounded-full bg-temple-100/40 text-[10px] text-stone-900 tnum font-bold">
                 {assets.length}
               </span>
             </button>
@@ -836,23 +836,23 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'AUDIT_LOGS'
                   ? 'bg-amber-500 text-stone-950 font-black shadow'
-                  : 'text-stone-400 hover:text-white'
+                  : 'text-temple-500 hover:text-temple-900'
               }`}
             >
               <History className="w-4 h-4" />
               <span>{t('org.finance.ratnaBhandar.physicalAuditRegisterLogs')}</span>
-              <span className="px-1.5 py-0.2 rounded-full bg-stone-800 text-[10px] text-amber-300 tnum">
+              <span className="px-1.5 py-0.2 rounded-full bg-temple-100 text-[10px] text-amber-700 tnum">
                 {auditLogs.length}
               </span>
             </button>
           </div>
 
-          <div className="text-xs text-stone-400 flex items-center gap-2">
-            <span className="text-[11px] bg-stone-900 px-3 py-1 rounded-xl border border-stone-800">
-              Gold Ref Rate: <strong className="text-amber-300 font-bold"><Money value="₹7,450/g (24K)" /></strong>
+          <div className="text-xs text-temple-500 flex items-center gap-2">
+            <span className="text-[11px] bg-white px-3 py-1 rounded-xl border border-temple-200">
+              Gold Ref Rate: <strong className="text-amber-700 font-bold"><Money value="₹7,450/g (24K)" /></strong>
             </span>
-            <span className="text-[11px] bg-stone-900 px-3 py-1 rounded-xl border border-stone-800">
-              Silver Ref: <strong className="text-slate-200 font-bold"><Money value="₹94/g" /></strong>
+            <span className="text-[11px] bg-white px-3 py-1 rounded-xl border border-temple-200">
+              Silver Ref: <strong className="text-temple-700 font-bold"><Money value="₹94/g" /></strong>
             </span>
           </div>
         </div>
@@ -863,84 +863,84 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
       ===================================================================== */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Metric 1: Total Gold Weight */}
-        <div className="bg-stone-900/90 border border-amber-500/25 p-4 sm:p-5 rounded-3xl relative overflow-hidden shadow-lg group hover:border-amber-400/50 transition-all">
+        <div className="bg-white border border-amber-500/25 p-4 sm:p-5 rounded-3xl relative overflow-hidden shadow-lg group hover:border-amber-400/50 transition-all">
           <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none group-hover:bg-amber-500/20 transition-all" />
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-              <Coins className="w-4 h-4 text-amber-400" />{t('org.finance.ratnaBhandar.totalGoldWeight')}</span>
-            <span className="text-[10px] text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
+              <Coins className="w-4 h-4 text-amber-700" />{t('org.finance.ratnaBhandar.totalGoldWeight')}</span>
+            <span className="text-[10px] text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
               24K + 22K
             </span>
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black text-amber-200 tnum tracking-tight">
+            <span className="text-2xl sm:text-3xl font-black text-amber-800 tnum tracking-tight">
               {metrics.totalGoldKg.toFixed(3)}
             </span>
-            <span className="text-sm font-bold text-amber-400">kg</span>
+            <span className="text-sm font-bold text-amber-700">kg</span>
           </div>
-          <p className="text-[11px] text-stone-400 mt-1 tnum">
+          <p className="text-[11px] text-temple-500 mt-1 tnum">
             {metrics.totalGoldGrams.toLocaleString('en-IN', { maximumFractionDigits: 1 })} grams net bullion
           </p>
         </div>
 
         {/* Metric 2: Total Silver Weight */}
-        <div className="bg-stone-900/90 border border-slate-400/20 p-4 sm:p-5 rounded-3xl relative overflow-hidden shadow-lg group hover:border-slate-300/40 transition-all">
+        <div className="bg-white border border-slate-400/20 p-4 sm:p-5 rounded-3xl relative overflow-hidden shadow-lg group hover:border-slate-300/40 transition-all">
           <div className="absolute top-0 right-0 w-24 h-24 bg-slate-300/10 rounded-full blur-xl pointer-events-none group-hover:bg-slate-300/20 transition-all" />
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-              <Scale className="w-4 h-4 text-slate-300" />{t('org.finance.ratnaBhandar.totalSilverWeight')}</span>
-            <span className="text-[10px] text-slate-300 bg-slate-500/10 px-2 py-0.5 rounded-full border border-slate-400/20">
+            <span className="text-xs font-bold uppercase tracking-wider text-temple-600 flex items-center gap-1.5">
+              <Scale className="w-4 h-4 text-temple-600" />{t('org.finance.ratnaBhandar.totalSilverWeight')}</span>
+            <span className="text-[10px] text-temple-600 bg-slate-500/10 px-2 py-0.5 rounded-full border border-slate-400/20">
               925 Fine
             </span>
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black text-slate-100 tnum tracking-tight">
+            <span className="text-2xl sm:text-3xl font-black text-temple-900 tnum tracking-tight">
               {metrics.totalSilverKg.toFixed(3)}
             </span>
-            <span className="text-sm font-bold text-slate-300">kg</span>
+            <span className="text-sm font-bold text-temple-600">kg</span>
           </div>
-          <p className="text-[11px] text-stone-400 mt-1 tnum">
+          <p className="text-[11px] text-temple-500 mt-1 tnum">
             {metrics.totalSilverGrams.toLocaleString('en-IN', { maximumFractionDigits: 1 })} grams pure silver
           </p>
         </div>
 
         {/* Metric 3: Total Assets Count */}
-        <div className="bg-stone-900/90 border border-stone-800 p-4 sm:p-5 rounded-3xl relative overflow-hidden shadow-lg">
+        <div className="bg-white border border-temple-200 p-4 sm:p-5 rounded-3xl relative overflow-hidden shadow-lg">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-stone-300 flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-amber-400" />{t('org.finance.ratnaBhandar.totalSacredAssets')}</span>
-            <span className="text-[10px] text-stone-400 bg-stone-800 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-temple-600 flex items-center gap-1.5">
+              <Layers className="w-4 h-4 text-amber-700" />{t('org.finance.ratnaBhandar.totalSacredAssets')}</span>
+            <span className="text-[10px] text-temple-500 bg-temple-100 px-2 py-0.5 rounded-full">
               Registered
             </span>
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black text-white tnum tracking-tight">
+            <span className="text-2xl sm:text-3xl font-black text-temple-900 tnum tracking-tight">
               {metrics.totalAssetsCount}
             </span>
-            <span className="text-sm font-bold text-stone-400">Items</span>
+            <span className="text-sm font-bold text-temple-500">Items</span>
           </div>
-          <p className="text-[11px] text-stone-400 mt-1">
+          <p className="text-[11px] text-temple-500 mt-1">
             {assets.filter((a) => a.currentLocation === 'GARBHAGRIHA').length} in Sanctum • {assets.filter((a) => a.currentLocation === 'STRONG_ROOM').length} in Safe
           </p>
         </div>
 
         {/* Metric 4: Estimated Valuation */}
-        <div className="bg-stone-900/90 border border-amber-500/25 p-4 sm:p-5 rounded-3xl relative overflow-hidden shadow-lg">
+        <div className="bg-white border border-amber-500/25 p-4 sm:p-5 rounded-3xl relative overflow-hidden shadow-lg">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-              <Award className="w-4 h-4 text-amber-400" />{t('org.finance.ratnaBhandar.totalBullionValuation')}</span>
-            <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
+              <Award className="w-4 h-4 text-amber-700" />{t('org.finance.ratnaBhandar.totalBullionValuation')}</span>
+            <span className="text-[10px] text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
               CBDT Insured
             </span>
           </div>
           <div className="flex items-baseline gap-1">
-            <span className="text-xs font-bold text-amber-400">{wsCurrency.symbol}</span>
-            <span className="text-2xl sm:text-3xl font-black text-amber-200 tnum tracking-tight">
+            <span className="text-xs font-bold text-amber-700">{wsCurrency.symbol}</span>
+            <span className="text-2xl sm:text-3xl font-black text-amber-800 tnum tracking-tight">
               <Money value={(metrics.totalValuation / 10000000).toFixed(2)} />
             </span>
-            <span className="text-sm font-bold text-amber-300">Cr</span>
+            <span className="text-sm font-bold text-amber-700">Cr</span>
           </div>
-          <p className="text-[11px] text-stone-400 mt-1 tnum">
+          <p className="text-[11px] text-temple-500 mt-1 tnum">
             <Money value={inr(metrics.totalValuation)} /> book value
           </p>
         </div>
@@ -952,23 +952,23 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
       {activeTab === 'GRID' && (
         <div className="space-y-6">
           {/* Search, Category & Location Filter Controls */}
-          <div className="bg-stone-900/90 p-4 rounded-3xl border border-stone-800 space-y-3 shadow-md">
+          <div className="bg-white p-4 rounded-3xl border border-temple-200 space-y-3 shadow-md">
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
               {/* Search Box */}
               <div className="relative flex-1">
-                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-temple-500" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by asset name, tag number (e.g. RB-GLD-001), deity, metal or donor..."
-                  className="w-full bg-stone-950 border border-stone-800 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors shadow-inner"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-temple-800 placeholder-stone-400 focus:outline-none focus:border-amber-500 transition-colors shadow-inner"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-temple-500 hover:text-temple-900"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -985,7 +985,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                       selectedLocation === loc
                         ? 'bg-amber-500 text-stone-950 font-black shadow'
-                        : 'bg-stone-950 text-stone-400 hover:text-white border border-stone-800'
+                        : 'bg-temple-100 text-temple-500 hover:text-temple-900 border border-temple-200'
                     }`}
                   >
                     {loc === 'ALL'
@@ -1001,10 +1001,10 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
             </div>
 
             {/* Category Filter Pills */}
-            <div className="flex items-center justify-between gap-2 flex-wrap pt-1 border-t border-stone-800/80">
+            <div className="flex items-center justify-between gap-2 flex-wrap pt-1 border-t border-temple-200">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[11px] font-bold text-stone-400 flex items-center gap-1 mr-1">
-                  <Filter className="w-3.5 h-3.5 text-amber-400" />{t('org.finance.ratnaBhandar.category')}</span>
+                <span className="text-[11px] font-bold text-temple-500 flex items-center gap-1 mr-1">
+                  <Filter className="w-3.5 h-3.5 text-amber-700" />{t('org.finance.ratnaBhandar.category')}</span>
                 {(['ALL', 'JEWELRY', 'VIGRAHA', 'SILVERWARE', 'GEMSTONES'] as const).map((cat) => (
                   <button
                     key={cat}
@@ -1012,8 +1012,8 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                     onClick={() => setSelectedCategory(cat)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                       selectedCategory === cat
-                        ? 'bg-amber-400/20 border border-amber-400/50 text-amber-300 font-bold'
-                        : 'bg-stone-950 text-stone-400 hover:text-white border border-stone-800'
+                        ? 'bg-amber-400/20 border border-amber-400/50 text-amber-700 font-bold'
+                        : 'bg-temple-100 text-temple-500 hover:text-temple-900 border border-temple-200'
                     }`}
                   >
                     {cat === 'ALL' ? 'All Categories' : cat}
@@ -1022,7 +1022,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
               </div>
 
               {/* Result Count */}
-              <span className="text-[11px] text-stone-400 tnum">
+              <span className="text-[11px] text-temple-500 tnum">
                 Showing <strong>{filteredAssets.length}</strong> of {assets.length} assets
               </span>
             </div>
@@ -1032,12 +1032,12 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
               GRID OF ASSET CARDS
           ================================================================= */}
           {filteredAssets.length === 0 ? (
-            <div className="bg-stone-900/60 border border-stone-800 rounded-3xl p-12 text-center space-y-3">
-              <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mx-auto">
+            <div className="bg-white/60 border border-temple-200 rounded-3xl p-12 text-center space-y-3">
+              <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-700 flex items-center justify-center mx-auto">
                 <Sparkles className="w-8 h-8 opacity-60" />
               </div>
-              <h3 className="text-base font-bold text-white">{t('org.finance.ratnaBhandar.noSacredAssetsMatched')}</h3>
-              <p className="text-xs text-stone-400 max-w-md mx-auto">
+              <h3 className="text-base font-bold text-temple-900">{t('org.finance.ratnaBhandar.noSacredAssetsMatched')}</h3>
+              <p className="text-xs text-temple-500 max-w-md mx-auto">
                 Try modifying your search query or reset your category and location filters to inspect the vault assets.
               </p>
               <button
@@ -1059,10 +1059,10 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                 return (
                   <div
                     key={asset.id}
-                    className="bg-stone-900/90 rounded-3xl border border-stone-800 hover:border-amber-500/40 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-xl group hover:shadow-2xl hover:shadow-amber-500/5 relative"
+                    className="bg-white rounded-3xl border border-temple-200 hover:border-amber-500/40 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-xl group hover:shadow-2xl hover:shadow-amber-500/5 relative"
                   >
                     {/* Top Photo & Badges */}
-                    <div className="relative h-48 w-full bg-stone-950 overflow-hidden">
+                    <div className="relative h-48 w-full bg-temple-100 overflow-hidden">
                       <img
                         src={asset.photoUrl}
                         alt={asset.assetName}
@@ -1077,7 +1077,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
 
                       {/* Floating Badges */}
                       <div className="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap z-10">
-                        <span className="font-mono text-[10px] font-black tracking-wider bg-stone-950/90 text-amber-300 px-2.5 py-1 rounded-xl border border-amber-500/30 backdrop-blur-sm shadow">
+                        <span className="font-mono text-[10px] font-black tracking-wider bg-temple-100 text-amber-700 px-2.5 py-1 rounded-xl border border-amber-500/30 backdrop-blur-sm shadow">
                           {asset.tagNumber}
                         </span>
                         {getCategoryBadge(asset.category)}
@@ -1090,8 +1090,8 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
 
                       {/* Deity Designation */}
                       <div className="absolute bottom-2.5 left-3.5 right-3.5 z-10">
-                        <span className="text-[11px] font-black uppercase text-amber-300 flex items-center gap-1">
-                          <Flame className="w-3.5 h-3.5 text-amber-400" />
+                        <span className="text-[11px] font-black uppercase text-amber-700 flex items-center gap-1">
+                          <Flame className="w-3.5 h-3.5 text-amber-700" />
                           {asset.deityAssigned}
                         </span>
                         <h3 className="text-sm font-black text-white leading-snug line-clamp-1 drop-shadow-md">
@@ -1104,34 +1104,34 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                     <div className="p-4 sm:p-5 space-y-4 flex-1 flex flex-col justify-between">
                       <div className="space-y-3">
                         {/* Gross Weight vs Net Metal Weight Matrix */}
-                        <div className="grid grid-cols-2 gap-2 bg-stone-950/90 p-3 rounded-2xl border border-stone-800">
+                        <div className="grid grid-cols-2 gap-2 bg-temple-100 p-3 rounded-2xl border border-temple-200">
                           <div>
-                            <span className="text-[10px] font-bold text-stone-400 block uppercase tracking-wider">
+                            <span className="text-[10px] font-bold text-temple-500 block uppercase tracking-wider">
                               Gross Weight
                             </span>
-                            <span className="text-base font-black text-amber-200 tnum">
+                            <span className="text-base font-black text-amber-800 tnum">
                               {asset.grossWeightGrams.toFixed(2)}
                             </span>
-                            <span className="text-[10px] text-stone-400 font-bold ml-1">g</span>
+                            <span className="text-[10px] text-temple-500 font-bold ml-1">g</span>
                           </div>
-                          <div className="border-l border-stone-800 pl-2.5">
-                            <span className="text-[10px] font-bold text-stone-400 block uppercase tracking-wider">
+                          <div className="border-l border-temple-200 pl-2.5">
+                            <span className="text-[10px] font-bold text-temple-500 block uppercase tracking-wider">
                               Net Metal ({asset.metalType})
                             </span>
-                            <span className="text-base font-black text-white tnum">
+                            <span className="text-base font-black text-temple-900 tnum">
                               {asset.netMetalWeightGrams.toFixed(2)}
                             </span>
-                            <span className="text-[10px] text-stone-400 font-bold ml-1">g</span>
+                            <span className="text-[10px] text-temple-500 font-bold ml-1">g</span>
                           </div>
                         </div>
 
                         {/* Valuation & Purity */}
                         <div className="flex items-center justify-between text-xs px-1">
-                          <span className="text-stone-400">
-                            Purity: <strong className="text-amber-300 font-bold">{asset.purityPercentage}%</strong> ({asset.metalType})
+                          <span className="text-temple-500">
+                            Purity: <strong className="text-amber-700 font-bold">{asset.purityPercentage}%</strong> ({asset.metalType})
                           </span>
-                          <span className="text-stone-400">
-                            Book Est: <strong className="text-emerald-400 font-bold"><Money value={inr(asset.approximateMarketValueINR)} /></strong>
+                          <span className="text-temple-500">
+                            Book Est: <strong className="text-emerald-600 font-bold"><Money value={inr(asset.approximateMarketValueINR)} /></strong>
                           </span>
                         </div>
 
@@ -1139,28 +1139,28 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                         <div
                           className={`p-2.5 rounded-2xl border text-xs flex items-center justify-between gap-2 ${
                             auditedToday
-                              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                              : 'bg-stone-950 border-stone-800 text-stone-400'
+                              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700'
+                              : 'bg-temple-100 border-temple-200 text-temple-500'
                           }`}
                         >
                           <div className="flex items-center gap-1.5 min-w-0">
                             {auditedToday ? (
-                              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                             ) : (
-                              <Clock className="w-4 h-4 text-amber-400/80 shrink-0" />
+                              <Clock className="w-4 h-4 text-amber-700/80 shrink-0" />
                             )}
                             <div className="min-w-0 truncate">
                               <span className="font-bold text-[11px] block truncate">
                                 {auditedToday ? 'Physically Audited Today' : `Last Audit: ${asset.lastAuditedDate}`}
                               </span>
-                              <span className="text-[10px] text-stone-400 truncate block">
+                              <span className="text-[10px] text-temple-500 truncate block">
                                 By: {asset.auditedBy.split('(')[0].trim()}
                               </span>
                             </div>
                           </div>
 
                           {auditedToday && (
-                            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 text-[10px] font-bold">
                               VERIFIED
                             </span>
                           )}
@@ -1168,7 +1168,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                       </div>
 
                       {/* Card Action Buttons */}
-                      <div className="pt-2 border-t border-stone-800/80 flex items-center gap-2">
+                      <div className="pt-2 border-t border-temple-200 flex items-center gap-2">
                         {/* Perform Physical Audit Button */}
                         <button
                           type="button"
@@ -1183,20 +1183,20 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleOpenRelocateModal(asset)}
-                          className="p-2.5 rounded-xl bg-stone-950 hover:bg-stone-800 text-stone-300 hover:text-white border border-stone-800 transition-colors cursor-pointer"
+                          className="p-2.5 rounded-xl bg-temple-100 hover:bg-temple-100 text-temple-600 hover:text-temple-900 border border-temple-200 transition-colors cursor-pointer"
                           title="Relocate Asset (Sanctum / Safe / Bank)"
                         >
-                          <MapPin className="w-4 h-4 text-amber-400" />
+                          <MapPin className="w-4 h-4 text-amber-700" />
                         </button>
 
                         {/* Inspect Details Button */}
                         <button
                           type="button"
                           onClick={() => setInspectTargetAsset(asset)}
-                          className="p-2.5 rounded-xl bg-stone-950 hover:bg-stone-800 text-stone-300 hover:text-white border border-stone-800 transition-colors cursor-pointer"
+                          className="p-2.5 rounded-xl bg-temple-100 hover:bg-temple-100 text-temple-600 hover:text-temple-900 border border-temple-200 transition-colors cursor-pointer"
                           title="Inspect Detailed Specifications"
                         >
-                          <Eye className="w-4 h-4 text-stone-300" />
+                          <Eye className="w-4 h-4 text-temple-600" />
                         </button>
                       </div>
                     </div>
@@ -1212,14 +1212,14 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
           TAB 2: PHYSICAL AUDIT REGISTER LOGS
       ===================================================================== */}
       {activeTab === 'AUDIT_LOGS' && (
-        <div className="bg-stone-900/90 rounded-3xl border border-stone-800 shadow-xl overflow-hidden space-y-4 p-5 sm:p-6">
+        <div className="bg-white rounded-3xl border border-temple-200 shadow-xl overflow-hidden space-y-4 p-5 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-black text-amber-100 flex items-center gap-2">
-                <History className="w-5 h-5 text-amber-400" />
+              <h2 className="text-lg font-black text-temple-900 flex items-center gap-2">
+                <History className="w-5 h-5 text-amber-700" />
                 <span>{t('org.finance.ratnaBhandar.physicalVaultVerificationAuditRegister')}</span>
               </h2>
-              <p className="text-xs text-stone-400">
+              <p className="text-xs text-temple-500">
                 Statutory audit log of physical weighing sessions co-signed by Mandir Trustees under Section 36 of Indian Trusts Act.
               </p>
             </div>
@@ -1227,9 +1227,9 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
             <button
               type="button"
               onClick={() => window.print()}
-              className="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 self-start"
+              className="px-3.5 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-700 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 self-start"
             >
-              <Printer className="w-4 h-4 text-amber-400" />
+              <Printer className="w-4 h-4 text-amber-700" />
               <span>{t('org.finance.ratnaBhandar.printAuditRegister')}</span>
             </button>
           </div>
@@ -1237,7 +1237,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-stone-800 text-stone-400 uppercase text-[10px] font-black tracking-wider bg-stone-950/60">
+                <tr className="border-b border-temple-200 text-temple-500 uppercase text-[10px] font-black tracking-wider bg-temple-50">
                   <th className="py-3 px-4">{t('org.finance.ratnaBhandar.auditIdDate')}</th>
                   <th className="py-3 px-4">{t('org.finance.ratnaBhandar.assetTagName')}</th>
                   <th className="py-3 px-4">{t('org.finance.ratnaBhandar.auditorTrustee')}</th>
@@ -1248,35 +1248,35 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                   <th className="py-3 px-4">{t('org.finance.ratnaBhandar.status')}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-800/60 tnum text-stone-300">
+              <tbody className="divide-y divide-temple-200/60 tnum text-temple-600">
                 {auditLogs.map((log) => (
-                  <tr key={log.id} className="hover:bg-stone-800/30 transition-colors">
+                  <tr key={log.id} className="hover:bg-temple-100/30 transition-colors">
                     <td className="py-3 px-4 whitespace-nowrap">
-                      <span className="font-bold text-white block">{log.id}</span>
+                      <span className="font-bold text-temple-900 block">{log.id}</span>
                       <span className="text-[10px] text-stone-500">{log.auditDate}</span>
                     </td>
                     <td className="py-3 px-4 font-sans max-w-xs">
-                      <span className="font-mono text-amber-300 font-bold text-[11px] block">{log.assetTag}</span>
-                      <span className="text-white text-xs truncate block">{log.assetName}</span>
+                      <span className="font-mono text-amber-700 font-bold text-[11px] block">{log.assetTag}</span>
+                      <span className="text-temple-900 text-xs truncate block">{log.assetName}</span>
                     </td>
                     <td className="py-3 px-4 font-sans whitespace-nowrap">
-                      <span className="font-bold text-stone-200 block">{log.auditorTrustee}</span>
-                      <span className="text-[10px] text-amber-400/90">{log.auditorRole}</span>
+                      <span className="font-bold text-temple-700 block">{log.auditorTrustee}</span>
+                      <span className="text-[10px] text-amber-700/90">{log.auditorRole}</span>
                     </td>
-                    <td className="py-3 px-4 whitespace-nowrap text-amber-300 font-bold">
+                    <td className="py-3 px-4 whitespace-nowrap text-amber-700 font-bold">
                       {log.verifiedGrossGrams.toFixed(2)}g
                     </td>
-                    <td className="py-3 px-4 whitespace-nowrap text-white">
+                    <td className="py-3 px-4 whitespace-nowrap text-temple-900">
                       {log.verifiedNetGrams.toFixed(2)}g
                     </td>
                     <td className="py-3 px-4 whitespace-nowrap">
                       <span
                         className={`font-bold ${
                           log.varianceGrams === 0
-                            ? 'text-emerald-400'
+                            ? 'text-emerald-600'
                             : log.varianceGrams > 0
-                            ? 'text-blue-400'
-                            : 'text-rose-400'
+                            ? 'text-blue-700'
+                            : 'text-rose-600'
                         }`}
                       >
                         {log.varianceGrams >= 0 ? `+${log.varianceGrams.toFixed(2)}` : log.varianceGrams.toFixed(2)}g
@@ -1287,13 +1287,13 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                     </td>
                     <td className="py-3 px-4 whitespace-nowrap">
                       <div className="flex flex-col gap-1 items-start">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
+                          <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                           {log.status === 'VERIFIED_MATCH' ? 'MATCH' : 'FLAGGED'}
                         </span>
                         {log.authMethod === 'BIOMETRIC' && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-mono font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30">
-                            <Fingerprint className="w-2.5 h-2.5 text-amber-400" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-mono font-bold bg-amber-500/10 text-amber-700 border border-amber-500/30">
+                            <Fingerprint className="w-2.5 h-2.5 text-amber-700" />
                             BIOMETRIC
                           </span>
                         )}
@@ -1312,21 +1312,21 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
       ===================================================================== */}
       {auditTargetAsset && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-stone-950/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-xl w-full shadow-2xl relative overflow-hidden max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+          <div className="bg-white border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-xl w-full shadow-2xl relative overflow-hidden max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
             <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-stone-800 pb-4 px-6 sm:px-7 pt-5 sm:pt-7 shrink-0">
+            <div className="flex items-start justify-between gap-4 border-b border-temple-200 pb-4 px-6 sm:px-7 pt-5 sm:pt-7 shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 shrink-0">
                   <Scale className="w-6 h-6" />
                 </div>
                 <div>
-                  <span className="text-[10px] text-amber-400 uppercase tracking-wider font-bold">{t('org.finance.ratnaBhandar.physicalWeighingAuditVerification')}</span>
-                  <h3 className="text-lg font-black text-white">
+                  <span className="text-[10px] text-amber-700 uppercase tracking-wider font-bold">{t('org.finance.ratnaBhandar.physicalWeighingAuditVerification')}</span>
+                  <h3 className="text-lg font-black text-temple-900">
                     {auditTargetAsset.assetName}
                   </h3>
-                  <span className="text-xs tnum text-stone-400">
+                  <span className="text-xs tnum text-temple-500">
                     Tag: {auditTargetAsset.tagNumber} • Location: {auditTargetAsset.currentLocation}
                   </span>
                 </div>
@@ -1334,7 +1334,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setAuditTargetAsset(null)}
-                className="p-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-400 hover:text-white transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-white hover:bg-temple-50 text-temple-500 hover:text-temple-900 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1343,9 +1343,9 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
             <form onSubmit={handleExecutePhysicalAudit} className="flex flex-col min-h-0 grow">
               <div className="overflow-y-auto min-h-0 px-6 sm:px-7 py-4 space-y-4">
               {/* Recorded vs Today's Verified Scale Inputs */}
-              <div className="grid grid-cols-2 gap-3 bg-stone-950 p-4 rounded-2xl border border-stone-800">
+              <div className="grid grid-cols-2 gap-3 bg-temple-100 p-4 rounded-2xl border border-temple-200">
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-amber-700 block mb-1">
                     Verified Gross Weight (g)
                   </label>
                   <input
@@ -1354,15 +1354,15 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                     required
                     value={auditGrossWeight}
                     onChange={(e) => setAuditGrossWeight(Number(e.target.value))}
-                    className="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-base font-black text-amber-200 tnum focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-base font-black text-amber-800 tnum focus:outline-none focus:border-amber-500"
                   />
-                  <span className="text-[10px] text-stone-400 block mt-1 tnum">
+                  <span className="text-[10px] text-temple-500 block mt-1 tnum">
                     Master Reg: {auditTargetAsset.grossWeightGrams.toFixed(2)}g
                   </span>
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-amber-700 block mb-1">
                     Verified Net Metal (g)
                   </label>
                   <input
@@ -1371,9 +1371,9 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                     required
                     value={auditNetWeight}
                     onChange={(e) => setAuditNetWeight(Number(e.target.value))}
-                    className="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-base font-black text-white tnum focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-base font-black text-temple-800 tnum focus:outline-none focus:border-amber-500"
                   />
-                  <span className="text-[10px] text-stone-400 block mt-1 tnum">
+                  <span className="text-[10px] text-temple-500 block mt-1 tnum">
                     Master Reg: {auditTargetAsset.netMetalWeightGrams.toFixed(2)}g
                   </span>
                 </div>
@@ -1381,12 +1381,12 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
 
               {/* Variance Indicator */}
               <div className="flex items-center justify-between text-xs px-2">
-                <span className="text-stone-400">Scale Variance:</span>
+                <span className="text-temple-500">Scale Variance:</span>
                 <span
                   className={`tnum font-bold ${
                     Math.abs(auditGrossWeight - auditTargetAsset.grossWeightGrams) <= 0.05
-                      ? 'text-emerald-400'
-                      : 'text-amber-400'
+                      ? 'text-emerald-600'
+                      : 'text-amber-700'
                   }`}
                 >
                   {(auditGrossWeight - auditTargetAsset.grossWeightGrams).toFixed(2)}g (
@@ -1398,13 +1398,13 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
               </div>
 
               {/* Trustee Selection & Security PIN */}
-              <div className="space-y-3 bg-stone-950/70 p-4 rounded-2xl border border-stone-800">
+              <div className="space-y-3 bg-temple-50 p-4 rounded-2xl border border-temple-200">
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">{t('org.finance.ratnaBhandar.auditingTrusteeCustodian')}</label>
+                  <label className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">{t('org.finance.ratnaBhandar.auditingTrusteeCustodian')}</label>
                   <select
                     value={auditTrusteeName}
                     onChange={(e) => setAuditTrusteeName(e.target.value)}
-                    className="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500 cursor-pointer"
+                    className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-xs font-bold text-temple-800 focus:outline-none focus:border-amber-500 cursor-pointer"
                   >
                     {PRESET_TRUSTEES.map((t) => (
                       <option key={t.name} value={t.name}>
@@ -1416,8 +1416,8 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-[10px] font-black uppercase tracking-wider text-amber-400 flex items-center gap-1">
-                      <KeyRound className="w-3 h-3 text-amber-400" />{t('org.finance.ratnaBhandar.trusteeSecurityPin4digits')}</label>
+                    <label className="text-[10px] font-black uppercase tracking-wider text-amber-700 flex items-center gap-1">
+                      <KeyRound className="w-3 h-3 text-amber-700" />{t('org.finance.ratnaBhandar.trusteeSecurityPin4digits')}</label>
                     <span className="text-[10px] text-stone-500">Default: 1008 or 1234</span>
                   </div>
                   <div className="relative">
@@ -1427,12 +1427,12 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                       placeholder="Enter 4-digit PIN..."
                       value={auditTrusteePin}
                       onChange={(e) => setAuditTrusteePin(e.target.value)}
-                      className="w-full bg-stone-900 border border-amber-500/40 rounded-xl px-3 py-2.5 text-center font-mono text-lg font-black tracking-widest text-amber-300 focus:outline-none focus:border-amber-400 shadow-inner"
+                      className="w-full bg-white border border-amber-500/40 rounded-xl px-3 py-2.5 text-center font-mono text-lg font-black tracking-widest text-amber-700 focus:outline-none focus:border-amber-400 shadow-inner"
                     />
                     <button
                       type="button"
                       onClick={() => setShowAuditPin(!showAuditPin)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-temple-500 hover:text-temple-900"
                     >
                       {showAuditPin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -1441,13 +1441,13 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
               </div>
 
               {/* BIOMETRIC AUTHENTICATION OPTION */}
-              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-stone-900 to-emerald-950/40 border border-emerald-500/40 text-center space-y-2">
-                <div className="flex items-center justify-between text-xs text-emerald-300">
+              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-50 via-white to-emerald-50 border border-emerald-500/40 text-center space-y-2">
+                <div className="flex items-center justify-between text-xs text-emerald-700">
                   <span className="font-bold flex items-center gap-1.5">
-                    <Fingerprint className="w-4 h-4 text-emerald-400" />
+                    <Fingerprint className="w-4 h-4 text-emerald-600" />
                     Hardware Biometric Sign-off
                   </span>
-                  <span className="text-[10px] text-emerald-400/80 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                  <span className="text-[10px] text-emerald-600/80 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                     TouchID / FaceID
                   </span>
                 </div>
@@ -1466,7 +1466,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                   </div>
                   <span>👁️ / 👆 Verify with Biometrics (FaceID/TouchID)</span>
                 </button>
-                <p className="text-[10px] text-stone-400">
+                <p className="text-[10px] text-temple-500">
                   Bypasses manual PIN entry with cryptographically signed hardware verification.
                 </p>
               </div>
@@ -1478,9 +1478,9 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                   required
                   checked={auditAttestationChecked}
                   onChange={(e) => setAuditAttestationChecked(e.target.checked)}
-                  className="mt-1 rounded border-stone-700 text-amber-500 focus:ring-amber-500 bg-stone-900 cursor-pointer"
+                  className="mt-1 rounded border-temple-200 text-amber-500 focus:ring-amber-500 bg-white cursor-pointer"
                 />
-                <span className="text-xs text-amber-200 leading-snug">
+                <span className="text-xs text-amber-800 leading-snug">
                   <strong>Solemn Shastric Oath:</strong> I solemnly declare under temple witness that I have personally opened the vault/sanctum, inspected, and verified the physical presence and calibrated weight of this sacred asset today ({new Date().toISOString().slice(0, 10)}).
                 </span>
               </label>
@@ -1491,7 +1491,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setAuditTargetAsset(null)}
-                  className="flex-1 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-bold transition-colors cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-white hover:bg-temple-50 text-temple-600 text-xs font-bold transition-colors cursor-pointer"
                 >{t('org.finance.ratnaBhandar.cancel')}</button>
                 <button
                   type="submit"
@@ -1512,18 +1512,18 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
       ===================================================================== */}
       {relocateTargetAsset && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-stone-950/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-lg w-full shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
-            <div className="flex items-start justify-between gap-4 border-b border-stone-800 pb-4 px-6 sm:px-7 pt-5 sm:pt-7 shrink-0">
+          <div className="bg-white border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-lg w-full shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+            <div className="flex items-start justify-between gap-4 border-b border-temple-200 pb-4 px-6 sm:px-7 pt-5 sm:pt-7 shrink-0">
               <div>
-                <span className="text-[10px] text-amber-400 uppercase tracking-wider font-bold">{t('org.finance.ratnaBhandar.custodyTransferRelocation')}</span>
-                <h3 className="text-lg font-black text-white">
+                <span className="text-[10px] text-amber-700 uppercase tracking-wider font-bold">{t('org.finance.ratnaBhandar.custodyTransferRelocation')}</span>
+                <h3 className="text-lg font-black text-temple-900">
                   Move {relocateTargetAsset.assetName}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setRelocateTargetAsset(null)}
-                className="p-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-400 hover:text-white transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-white hover:bg-temple-50 text-temple-500 hover:text-temple-900 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1531,13 +1531,13 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
 
             <form onSubmit={handleExecuteRelocation} className="flex flex-col min-h-0 grow">
               <div className="overflow-y-auto min-h-0 px-6 sm:px-7 py-4 space-y-4">
-              <div className="bg-stone-950 p-3.5 rounded-2xl border border-stone-800 text-xs">
-                <span className="text-stone-400 block mb-1">Current Location:</span>
+              <div className="bg-temple-100 p-3.5 rounded-2xl border border-temple-200 text-xs">
+                <span className="text-temple-500 block mb-1">Current Location:</span>
                 <div>{getLocationBadge(relocateTargetAsset.currentLocation)}</div>
               </div>
 
               <div>
-                <label className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1.5">{t('org.finance.ratnaBhandar.selectDestinationCustodyLocation')}</label>
+                <label className="text-[10px] font-black uppercase tracking-wider text-amber-700 block mb-1.5">{t('org.finance.ratnaBhandar.selectDestinationCustodyLocation')}</label>
                 <div className="grid grid-cols-3 gap-2">
                   {(['GARBHAGRIHA', 'STRONG_ROOM', 'BANK_LOCKER'] as const).map((loc) => (
                     <button
@@ -1546,13 +1546,13 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                       onClick={() => setNewLocation(loc)}
                       className={`p-3 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1.5 ${
                         newLocation === loc
-                          ? 'bg-amber-500/20 border-amber-500 text-amber-200 font-bold'
-                          : 'bg-stone-950 border-stone-800 text-stone-400 hover:text-white'
+                          ? 'bg-amber-500/20 border-amber-500 text-amber-800 font-bold'
+                          : 'bg-temple-100 border-temple-200 text-temple-500 hover:text-temple-900'
                       }`}
                     >
-                      {loc === 'GARBHAGRIHA' && <Flame className="w-4 h-4 text-amber-400" />}
-                      {loc === 'STRONG_ROOM' && <Lock className="w-4 h-4 text-blue-400" />}
-                      {loc === 'BANK_LOCKER' && <Building className="w-4 h-4 text-emerald-400" />}
+                      {loc === 'GARBHAGRIHA' && <Flame className="w-4 h-4 text-amber-700" />}
+                      {loc === 'STRONG_ROOM' && <Lock className="w-4 h-4 text-blue-700" />}
+                      {loc === 'BANK_LOCKER' && <Building className="w-4 h-4 text-emerald-600" />}
                       <span className="text-[11px] leading-tight">
                         {loc === 'GARBHAGRIHA'
                           ? 'Sanctum Altar'
@@ -1566,7 +1566,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">
+                <label className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">
                   Reason for Movement / Religious Event
                 </label>
                 <input
@@ -1574,12 +1574,12 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                   required
                   value={relocateReason}
                   onChange={(e) => setRelocateReason(e.target.value)}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-800 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">
+                <label className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">
                   Escort Personnel & Security Detail
                 </label>
                 <input
@@ -1587,7 +1587,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                   required
                   value={relocateEscort}
                   onChange={(e) => setRelocateEscort(e.target.value)}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-800 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
@@ -1596,7 +1596,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setRelocateTargetAsset(null)}
-                  className="flex-1 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-bold transition-colors cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-white hover:bg-temple-50 text-temple-600 text-xs font-bold transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1617,16 +1617,16 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
       ===================================================================== */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-stone-950/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl p-6 sm:p-7 max-w-2xl w-full shadow-2xl space-y-5 max-h-[calc(100dvh-1rem)] sm:max-h-[90vh] overflow-y-auto custom-scrollbar">
-            <div className="flex items-start justify-between gap-4 border-b border-stone-800 pb-4">
+          <div className="bg-white border border-amber-500/40 rounded-t-3xl sm:rounded-3xl p-6 sm:p-7 max-w-2xl w-full shadow-2xl space-y-5 max-h-[calc(100dvh-1rem)] sm:max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <div className="flex items-start justify-between gap-4 border-b border-temple-200 pb-4">
               <div>
-                <span className="text-[10px] text-amber-400 uppercase tracking-wider font-bold">{t('org.finance.ratnaBhandar.sacredBullionAssetRegistration')}</span>
-                <h3 className="text-xl font-black text-white">{t('org.finance.ratnaBhandar.addNewSacredAsset')}</h3>
+                <span className="text-[10px] text-amber-700 uppercase tracking-wider font-bold">{t('org.finance.ratnaBhandar.sacredBullionAssetRegistration')}</span>
+                <h3 className="text-xl font-black text-temple-900">{t('org.finance.ratnaBhandar.addNewSacredAsset')}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="p-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-400 hover:text-white transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-white hover:bg-temple-50 text-temple-500 hover:text-temple-900 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1636,7 +1636,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
               {/* Asset Name & Tag */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-amber-700 block mb-1">
                     Asset Name & Description *
                   </label>
                   <input
@@ -1645,18 +1645,18 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                     placeholder="e.g. Suvarna Mukut - Gold Crown with Rubies"
                     value={newAssetName}
                     onChange={(e) => setNewAssetName(e.target.value)}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-800 placeholder-stone-400 focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">{t('org.finance.ratnaBhandar.assetTagNumber')}</label>
+                  <label className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">{t('org.finance.ratnaBhandar.assetTagNumber')}</label>
                   <input
                     type="text"
                     required
                     value={newTagNumber}
                     onChange={(e) => setNewTagNumber(e.target.value)}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs font-mono text-amber-300 focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs font-mono text-amber-700 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
@@ -1664,13 +1664,13 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
               {/* Category & Metal Type */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">
                     Category *
                   </label>
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value as AssetCategory)}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500 cursor-pointer"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-800 focus:outline-none focus:border-amber-500 cursor-pointer"
                   >
                     <option value="JEWELRY">JEWELRY</option>
                     <option value="VIGRAHA">VIGRAHA</option>
@@ -1680,7 +1680,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">
                     Metal Type *
                   </label>
                   <select
@@ -1690,7 +1690,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                       setNewMetalType(metal);
                       setNewPurity(metal === '24K Gold' ? 99.9 : metal === '22K Gold' ? 91.6 : 92.5);
                     }}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500 cursor-pointer"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-800 focus:outline-none focus:border-amber-500 cursor-pointer"
                   >
                     <option value="24K Gold">24K Gold</option>
                     <option value="22K Gold">22K Gold</option>
@@ -1701,7 +1701,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">
                     Purity Percentage (%)
                   </label>
                   <input
@@ -1709,15 +1709,15 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                     step="0.1"
                     value={newPurity}
                     onChange={(e) => setNewPurity(Number(e.target.value))}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs text-white tnum focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-800 tnum focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               {/* Weights & Initial Location */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-stone-950 p-4 rounded-2xl border border-stone-800">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-temple-100 p-4 rounded-2xl border border-temple-200">
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-amber-700 block mb-1">
                     Gross Weight (g) *
                   </label>
                   <input
@@ -1727,12 +1727,12 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                     placeholder="0.00"
                     value={newGrossGrams}
                     onChange={(e) => setNewGrossGrams(e.target.value ? Number(e.target.value) : '')}
-                    className="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm font-black text-amber-200 tnum focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-sm font-black text-amber-800 tnum focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-amber-700 block mb-1">
                     Net Metal Weight (g) *
                   </label>
                   <input
@@ -1742,18 +1742,18 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                     placeholder="0.00"
                     value={newNetGrams}
                     onChange={(e) => setNewNetGrams(e.target.value ? Number(e.target.value) : '')}
-                    className="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-sm font-black text-white tnum focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-sm font-black text-temple-800 tnum focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-amber-700 block mb-1">
                     Initial Location *
                   </label>
                   <select
                     value={newLocationVal}
                     onChange={(e) => setNewLocationVal(e.target.value as AssetLocation)}
-                    className="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500 cursor-pointer"
+                    className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-800 focus:outline-none focus:border-amber-500 cursor-pointer"
                   >
                     <option value="GARBHAGRIHA">GARBHAGRIHA (Sanctum Altar)</option>
                     <option value="STRONG_ROOM">STRONG_ROOM (Temple Safe)</option>
@@ -1765,7 +1765,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
               {/* Deity, Donor & Value */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">
                     Deity Assigned *
                   </label>
                   <input
@@ -1774,30 +1774,30 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                     value={newDeity}
                     onChange={(e) => setNewDeity(e.target.value)}
                     placeholder="e.g. Bhagwan Ram Lalla"
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">{t('org.finance.ratnaBhandar.donorEndowmentBy')}</label>
+                  <label className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">{t('org.finance.ratnaBhandar.donorEndowmentBy')}</label>
                   <input
                     type="text"
                     value={newDonor}
                     onChange={(e) => setNewDonor(e.target.value)}
                     placeholder="e.g. Somani Family Trust"
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">
                     Estimated Market Value ({wsCurrency.symbol})
                   </label>
                   <input
                     type="number"
                     value={newEstimatedValue}
                     onChange={(e) => setNewEstimatedValue(e.target.value ? Number(e.target.value) : '')}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs tnum text-emerald-400 focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs tnum text-emerald-600 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
@@ -1805,7 +1805,7 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
               {/* Photo URL & Condition */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">
                     Photo URL (Optional)
                   </label>
                   <input
@@ -1813,18 +1813,18 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                     placeholder="https://..."
                     value={newPhotoUrl}
                     onChange={(e) => setNewPhotoUrl(e.target.value)}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">
                     Condition
                   </label>
                   <select
                     value={newCondition}
                     onChange={(e) => setNewCondition(e.target.value as any)}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500 cursor-pointer"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-800 focus:outline-none focus:border-amber-500 cursor-pointer"
                   >
                     <option value="Pristine">Pristine</option>
                     <option value="Worship Grade">Worship Grade</option>
@@ -1835,22 +1835,22 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
 
               {/* Notes */}
               <div>
-                <label className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">{t('org.finance.ratnaBhandar.consecrationNotesAstrologicalSpecificati')}</label>
+                <label className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">{t('org.finance.ratnaBhandar.consecrationNotesAstrologicalSpecificati')}</label>
                 <textarea
                   rows={2}
                   value={newNotes}
                   onChange={(e) => setNewNotes(e.target.value)}
                   placeholder="e.g. Blessed during Ram Navami; engraved with Om and Gayatri mantra."
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl p-3 text-xs text-temple-800 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               {/* Actions */}
-              <div className="flex items-center gap-3 pt-3 border-t border-stone-800">
+              <div className="flex items-center gap-3 pt-3 border-t border-temple-200">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-bold transition-colors cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-white hover:bg-temple-50 text-temple-600 text-xs font-bold transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1869,17 +1869,17 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
       ===================================================================== */}
       {inspectTargetAsset && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-stone-950/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-xl w-full shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
-            <div className="flex items-start justify-between gap-4 border-b border-stone-800 pb-4 px-6 sm:px-7 pt-5 sm:pt-7 shrink-0">
+          <div className="bg-white border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-xl w-full shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+            <div className="flex items-start justify-between gap-4 border-b border-temple-200 pb-4 px-6 sm:px-7 pt-5 sm:pt-7 shrink-0">
               <div>
-                <span className="text-[10px] text-amber-400 uppercase tracking-wider font-bold">{t('org.finance.ratnaBhandar.sacredAssetDossier')}</span>
-                <h3 className="text-xl font-black text-white">{inspectTargetAsset.assetName}</h3>
-                <span className="text-xs tnum text-stone-400">Tag: {inspectTargetAsset.tagNumber}</span>
+                <span className="text-[10px] text-amber-700 uppercase tracking-wider font-bold">{t('org.finance.ratnaBhandar.sacredAssetDossier')}</span>
+                <h3 className="text-xl font-black text-temple-900">{inspectTargetAsset.assetName}</h3>
+                <span className="text-xs tnum text-temple-500">Tag: {inspectTargetAsset.tagNumber}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setInspectTargetAsset(null)}
-                className="p-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-400 hover:text-white transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-white hover:bg-temple-50 text-temple-500 hover:text-temple-900 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1895,44 +1895,44 @@ export const RatnaBhandarAssetDesk: React.FC = () => {
                 <div className="absolute top-2 right-2">{getLocationBadge(inspectTargetAsset.currentLocation)}</div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 bg-stone-950 p-3.5 rounded-2xl border border-stone-800">
+              <div className="grid grid-cols-2 gap-3 bg-temple-100 p-3.5 rounded-2xl border border-temple-200">
                 <div>
                   <span className="text-stone-500 block uppercase font-bold text-[10px]">Deity</span>
-                  <span className="font-bold text-amber-300 text-sm">{inspectTargetAsset.deityAssigned}</span>
+                  <span className="font-bold text-amber-700 text-sm">{inspectTargetAsset.deityAssigned}</span>
                 </div>
                 <div>
                   <span className="text-stone-500 block uppercase font-bold text-[10px]">Metal & Purity</span>
-                  <span className="font-bold text-white text-sm">{inspectTargetAsset.metalType} ({inspectTargetAsset.purityPercentage}%)</span>
+                  <span className="font-bold text-temple-900 text-sm">{inspectTargetAsset.metalType} ({inspectTargetAsset.purityPercentage}%)</span>
                 </div>
                 <div>
                   <span className="text-stone-500 block uppercase font-bold text-[10px]">Gross Weight</span>
-                  <span className="tnum font-bold text-amber-200 text-sm">{inspectTargetAsset.grossWeightGrams.toFixed(2)}g</span>
+                  <span className="tnum font-bold text-amber-800 text-sm">{inspectTargetAsset.grossWeightGrams.toFixed(2)}g</span>
                 </div>
                 <div>
                   <span className="text-stone-500 block uppercase font-bold text-[10px]">Net Metal</span>
-                  <span className="tnum font-bold text-white text-sm">{inspectTargetAsset.netMetalWeightGrams.toFixed(2)}g</span>
+                  <span className="tnum font-bold text-temple-900 text-sm">{inspectTargetAsset.netMetalWeightGrams.toFixed(2)}g</span>
                 </div>
                 <div>
                   <span className="text-stone-500 block uppercase font-bold text-[10px]">Book Valuation</span>
-                  <span className="font-bold text-emerald-400 text-sm"><Money value={inr(inspectTargetAsset.approximateMarketValueINR)} /></span>
+                  <span className="font-bold text-emerald-600 text-sm"><Money value={inr(inspectTargetAsset.approximateMarketValueINR)} /></span>
                 </div>
                 <div>
                   <span className="text-stone-500 block uppercase font-bold text-[10px]">Security Seal</span>
-                  <span className="font-mono font-bold text-rose-300 text-sm">{inspectTargetAsset.securitySealNo || 'N/A'}</span>
+                  <span className="font-mono font-bold text-rose-600 text-sm">{inspectTargetAsset.securitySealNo || 'N/A'}</span>
                 </div>
               </div>
 
               {inspectTargetAsset.donorName && (
-                <div className="p-3 bg-stone-950 rounded-xl border border-stone-800">
-                  <span className="text-stone-400 block text-[10px] uppercase font-bold">{t('org.finance.ratnaBhandar.endowmentDonor')}</span>
-                  <span className="text-white font-bold">{inspectTargetAsset.donorName}</span>
+                <div className="p-3 bg-temple-100 rounded-xl border border-temple-200">
+                  <span className="text-temple-500 block text-[10px] uppercase font-bold">{t('org.finance.ratnaBhandar.endowmentDonor')}</span>
+                  <span className="text-temple-900 font-bold">{inspectTargetAsset.donorName}</span>
                 </div>
               )}
 
               {inspectTargetAsset.notes && (
-                <div className="p-3 bg-stone-950 rounded-xl border border-stone-800">
-                  <span className="text-stone-400 block text-[10px] uppercase font-bold">{t('org.finance.ratnaBhandar.auditHistoryNotes')}</span>
-                  <p className="text-stone-300 leading-relaxed mt-0.5">{inspectTargetAsset.notes}</p>
+                <div className="p-3 bg-temple-100 rounded-xl border border-temple-200">
+                  <span className="text-temple-500 block text-[10px] uppercase font-bold">{t('org.finance.ratnaBhandar.auditHistoryNotes')}</span>
+                  <p className="text-temple-600 leading-relaxed mt-0.5">{inspectTargetAsset.notes}</p>
                 </div>
               )}
             </div>

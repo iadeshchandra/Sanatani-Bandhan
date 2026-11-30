@@ -14,14 +14,14 @@ import { QrCode, TrendingUp, Users, MousePointerClick, BadgeCheck, AlertTriangle
 import { adminApi } from '../../../lib/adminApi';
 
 const Kpi: React.FC<{ label: string; value: string; sub?: string; icon?: React.ReactNode }> = ({ label, value, sub, icon }) => (
-  <div className="bg-slate-900 rounded-2xl p-3.5 border border-slate-800">
-    <div className="flex items-center gap-2 mb-1">{icon}<p className="text-slate-500 text-[10px] uppercase tracking-wider font-bold">{label}</p></div>
-    <p className="text-xl font-black text-slate-100">{value}</p>
-    {sub && <p className="text-[10px] text-slate-500 mt-0.5">{sub}</p>}
+  <div className="bg-white rounded-2xl p-3.5 border border-temple-200">
+    <div className="flex items-center gap-2 mb-1">{icon}<p className="text-temple-500 text-[10px] uppercase tracking-wider font-bold">{label}</p></div>
+    <p className="text-xl font-black text-temple-900">{value}</p>
+    {sub && <p className="text-[10px] text-temple-500 mt-0.5">{sub}</p>}
   </div>
 );
 
-const inputCls = 'bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 min-h-[44px] text-sm text-slate-200 outline-none focus:ring-2 focus:ring-saffron-500';
+const inputCls = 'bg-white border border-temple-200 rounded-xl px-3 py-2.5 min-h-[44px] text-sm text-temple-700 outline-none focus:ring-2 focus:ring-saffron-500';
 
 interface QrIntelData {
   kpis: {
@@ -82,10 +82,10 @@ export const QrIntelTab: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
-          <h3 className="text-sm font-black text-slate-100 flex items-center gap-2">
-            <QrCode size={16} className="text-saffron-400" /> QR Intelligence
+          <h3 className="text-sm font-black text-temple-900 flex items-center gap-2">
+            <QrCode size={16} className="text-saffron-700" /> QR Intelligence
           </h3>
-          <p className="text-[11px] text-slate-500 mt-0.5">
+          <p className="text-[11px] text-temple-500 mt-0.5">
             Aggregate scan analytics — which payment QRs get scanned, and how many scans become payments.
             No per-user data in this view.
           </p>
@@ -97,23 +97,23 @@ export const QrIntelTab: React.FC = () => {
         </select>
       </div>
 
-      {loading && <p className="text-slate-500 text-sm">Loading QR intelligence…</p>}
-      {error && <p className="text-red-400 text-sm">{error}</p>}
+      {loading && <p className="text-temple-500 text-sm">Loading QR intelligence…</p>}
+      {error && <p className="text-red-600 text-sm">{error}</p>}
 
       {data && (
         <>
           {/* KPI row */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <Kpi label="Scans" value={String(data.kpis.scans)} sub={`${data.kpis.uniqueScanners} unique scanners`} icon={<MousePointerClick size={14} className="text-saffron-400" />} />
-            <Kpi label="Scan → payment" value={`${data.kpis.conversionRate}%`} sub={`${data.kpis.completions} completions`} icon={<BadgeCheck size={14} className="text-emerald-400" />} />
-            <Kpi label="Active QRs" value={String(data.kpis.activeQrs)} sub="with at least one scan" icon={<QrCode size={14} className="text-sky-400" />} />
-            <Kpi label="Failed payments" value={String(data.kpis.failures)} sub="declined / cancelled after scan" icon={<AlertTriangle size={14} className="text-amber-400" />} />
+            <Kpi label="Scans" value={String(data.kpis.scans)} sub={`${data.kpis.uniqueScanners} unique scanners`} icon={<MousePointerClick size={14} className="text-saffron-700" />} />
+            <Kpi label="Scan → payment" value={`${data.kpis.conversionRate}%`} sub={`${data.kpis.completions} completions`} icon={<BadgeCheck size={14} className="text-emerald-600" />} />
+            <Kpi label="Active QRs" value={String(data.kpis.activeQrs)} sub="with at least one scan" icon={<QrCode size={14} className="text-sky-700" />} />
+            <Kpi label="Failed payments" value={String(data.kpis.failures)} sub="declined / cancelled after scan" icon={<AlertTriangle size={14} className="text-amber-700" />} />
           </div>
 
           {/* Trend chart */}
-          <div className="bg-slate-900 rounded-2xl p-4 border border-slate-800">
-            <p className="text-slate-400 text-[11px] uppercase tracking-wider font-bold mb-3 flex items-center gap-2">
-              <TrendingUp size={14} className="text-saffron-400" /> Scans per day (last 14 days)
+          <div className="bg-white rounded-2xl p-4 border border-temple-200">
+            <p className="text-temple-500 text-[11px] uppercase tracking-wider font-bold mb-3 flex items-center gap-2">
+              <TrendingUp size={14} className="text-saffron-700" /> Scans per day (last 14 days)
             </p>
             <div className="flex items-end gap-1 h-24">
               {data.trend.map((t) => (
@@ -132,17 +132,17 @@ export const QrIntelTab: React.FC = () => {
           </div>
 
           {/* Ranked table */}
-          <div className="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
-            <p className="text-slate-400 text-[11px] uppercase tracking-wider font-bold p-4 pb-2 flex items-center gap-2">
-              <Users size={14} className="text-saffron-400" /> QRs by scans
+          <div className="bg-white rounded-2xl border border-temple-200 overflow-hidden">
+            <p className="text-temple-500 text-[11px] uppercase tracking-wider font-bold p-4 pb-2 flex items-center gap-2">
+              <Users size={14} className="text-saffron-700" /> QRs by scans
             </p>
             {data.ranked.length === 0 ? (
-              <p className="text-slate-500 text-sm p-4 pt-0">No QR scans recorded yet. Scans appear here once devotees start scanning payment codes.</p>
+              <p className="text-temple-500 text-sm p-4 pt-0">No QR scans recorded yet. Scans appear here once devotees start scanning payment codes.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="text-slate-500 text-left border-b border-slate-800">
+                    <tr className="text-temple-500 text-left border-b border-temple-200">
                       <th className="p-3 font-bold">QR</th>
                       <th className="p-3 font-bold">Type</th>
                       <th className="p-3 font-bold text-right">Scans</th>
@@ -154,18 +154,18 @@ export const QrIntelTab: React.FC = () => {
                   </thead>
                   <tbody>
                     {data.ranked.map((r) => (
-                      <tr key={r.qrIdFull} className="border-b border-slate-800/50 hover:bg-slate-800/30" title={`Full ID: ${r.qrIdFull}`}>
-                        <td className="p-3 font-mono text-slate-300">{r.qrId}</td>
-                        <td className="p-3"><span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px] font-bold">{r.qrType}</span></td>
-                        <td className="p-3 text-right font-bold text-slate-100">{r.totalScans}</td>
-                        <td className="p-3 text-right text-slate-400">{r.uniqueScanners}</td>
-                        <td className="p-3 text-right text-emerald-400 font-bold">{r.completions}</td>
+                      <tr key={r.qrIdFull} className="border-b border-temple-200/50 hover:bg-temple-100/30" title={`Full ID: ${r.qrIdFull}`}>
+                        <td className="p-3 font-mono text-temple-600">{r.qrId}</td>
+                        <td className="p-3"><span className="px-2 py-0.5 rounded-full bg-temple-100 text-temple-600 text-[10px] font-bold">{r.qrType}</span></td>
+                        <td className="p-3 text-right font-bold text-temple-900">{r.totalScans}</td>
+                        <td className="p-3 text-right text-temple-500">{r.uniqueScanners}</td>
+                        <td className="p-3 text-right text-emerald-600 font-bold">{r.completions}</td>
                         <td className="p-3 text-right">
-                          <span className={`font-bold ${r.conversionRate >= 50 ? 'text-emerald-400' : r.conversionRate >= 20 ? 'text-amber-400' : 'text-slate-400'}`}>
+                          <span className={`font-bold ${r.conversionRate >= 50 ? 'text-emerald-600' : r.conversionRate >= 20 ? 'text-amber-700' : 'text-temple-500'}`}>
                             {r.conversionRate}%
                           </span>
                         </td>
-                        <td className="p-3 text-right text-slate-500">
+                        <td className="p-3 text-right text-temple-500">
                           {r.lastScannedAt ? new Date(r.lastScannedAt).toLocaleDateString(appLocale()) : '—'}
                         </td>
                       </tr>
@@ -178,11 +178,11 @@ export const QrIntelTab: React.FC = () => {
 
           {/* By-type breakdown */}
           {data.byType.length > 0 && (
-            <div className="bg-slate-900 rounded-2xl p-4 border border-slate-800">
-              <p className="text-slate-400 text-[11px] uppercase tracking-wider font-bold mb-2">By QR type</p>
+            <div className="bg-white rounded-2xl p-4 border border-temple-200">
+              <p className="text-temple-500 text-[11px] uppercase tracking-wider font-bold mb-2">By QR type</p>
               <div className="flex flex-wrap gap-2">
                 {data.byType.map((t) => (
-                  <span key={t.type} className="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">
+                  <span key={t.type} className="px-3 py-1.5 rounded-xl bg-temple-100 text-temple-600 text-xs font-bold">
                     {t.type}: {t.scans} scans · {t.completions} paid
                   </span>
                 ))}

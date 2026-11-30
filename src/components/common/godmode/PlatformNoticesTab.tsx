@@ -177,12 +177,12 @@ export const PlatformNoticesTab: React.FC = () => {
           }
         >
           <span className="inline-flex items-center gap-2">
-            <Megaphone className="w-4 h-4 text-saffron-400" /> Platform notices
+            <Megaphone className="w-4 h-4 text-saffron-700" /> Platform notices
           </span>
         </GmSectionTitle>
-        <p className="text-xs text-slate-400 leading-relaxed mb-4">
+        <p className="text-xs text-temple-500 leading-relaxed mb-4">
           Speak to every user at once — maintenance windows, new versions, policy changes. Each
-          notice appears <strong className="text-slate-200">once</strong> in every signed-in
+          notice appears <strong className="text-temple-700">once</strong> in every signed-in
           user&apos;s Suchana, framed in their own language, when they next open the app. There is
           no push on the free plan: a notice reaches people on their next visit, never
           &ldquo;instantly&rdquo; — write only what stays true.
@@ -196,9 +196,9 @@ export const PlatformNoticesTab: React.FC = () => {
               maxLength={PLATFORM_NOTICE_TITLE_MAX + 20}
               placeholder="Headline — e.g. Maintenance on Sunday, 6–8 am"
               aria-label="Notice headline"
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 min-h-[44px] text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-saffron-500"
+              className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2.5 min-h-[44px] text-sm text-temple-900 placeholder:text-temple-500 focus:outline-none focus:border-saffron-500"
             />
-            <p className="text-[10px] text-slate-500 text-right mt-0.5 font-mono">
+            <p className="text-[10px] text-temple-500 text-right mt-0.5 font-mono">
               {title.length} / {PLATFORM_NOTICE_TITLE_MAX}
             </p>
           </div>
@@ -209,7 +209,7 @@ export const PlatformNoticesTab: React.FC = () => {
             maxLength={PLATFORM_NOTICE_BODY_MAX + 20}
             placeholder="The notice in your own words (optional) — it is shown exactly as written, never machine-translated."
             aria-label="Notice message"
-            className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-saffron-500"
+            className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2.5 text-sm text-temple-900 placeholder:text-temple-500 focus:outline-none focus:border-saffron-500"
           />
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex gap-2" role="radiogroup" aria-label="Notice kind">
@@ -228,7 +228,7 @@ export const PlatformNoticesTab: React.FC = () => {
                   className={`px-4 py-2 min-h-[44px] rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                     kind === value
                       ? 'bg-saffron-500/90 text-white border-saffron-500'
-                      : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
+                      : 'bg-temple-100 text-temple-600 border-temple-200 hover:bg-slate-700'
                   }`}
                 >
                   {label}
@@ -239,7 +239,7 @@ export const PlatformNoticesTab: React.FC = () => {
               value={expiryDays}
               onChange={(e) => setExpiryDays(Number(e.target.value))}
               aria-label="Notice expiry"
-              className="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 min-h-[44px] text-sm text-slate-100 focus:outline-none focus:border-saffron-500"
+              className="bg-white border border-temple-200 rounded-xl px-3 py-2.5 min-h-[44px] text-sm text-temple-900 focus:outline-none focus:border-saffron-500"
             >
               {EXPIRY_OPTIONS.map((o) => (
                 <option key={o.days} value={o.days}>
@@ -248,12 +248,12 @@ export const PlatformNoticesTab: React.FC = () => {
               ))}
             </select>
           </div>
-          {formError && <p className="text-xs font-bold text-red-400">{formError}</p>}
+          {formError && <p className="text-xs font-bold text-red-600">{formError}</p>}
           <GmButton variant="primary" onClick={() => void handlePublish()} disabled={publishing}>
             <Send className="w-3.5 h-3.5" />
             {publishing ? 'Publishing…' : 'Publish notice'}
           </GmButton>
-          <p className="text-[11px] text-slate-500 leading-relaxed">
+          <p className="text-[11px] text-temple-500 leading-relaxed">
             Only the platform SuperAdmin can publish — the Firestore rules refuse anyone else. A
             published notice&apos;s words can never be edited; switch it off here and publish a
             corrected one instead.
@@ -264,9 +264,9 @@ export const PlatformNoticesTab: React.FC = () => {
       <GmCard>
         <GmSectionTitle>The notice shelf</GmSectionTitle>
         {!loaded ? (
-          <p className="text-xs text-slate-500">Loading notices…</p>
+          <p className="text-xs text-temple-500">Loading notices…</p>
         ) : notices.length === 0 ? (
-          <p className="text-xs text-slate-500 leading-relaxed">
+          <p className="text-xs text-temple-500 leading-relaxed">
             No notices yet. The platform has not spoken — the first announcement starts above.
           </p>
         ) : (
@@ -275,7 +275,7 @@ export const PlatformNoticesTab: React.FC = () => {
               const live = isNoticeLive(n, now);
               const expired = n.active && n.expiresAt > 0 && now >= n.expiresAt;
               return (
-                <li key={n.id} className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
+                <li key={n.id} className="bg-white border border-temple-200 rounded-2xl p-4">
                   <div className="flex flex-wrap items-center gap-2 mb-1.5">
                     {n.kind === 'important' ? (
                       <GmBadge tone="red">Important</GmBadge>
@@ -289,14 +289,14 @@ export const PlatformNoticesTab: React.FC = () => {
                     ) : (
                       <GmBadge tone="slate">Off</GmBadge>
                     )}
-                    <span className="text-[11px] text-slate-500">{formatWhen(n.createdAt)}</span>
-                    <span className="text-[11px] text-slate-500">
+                    <span className="text-[11px] text-temple-500">{formatWhen(n.createdAt)}</span>
+                    <span className="text-[11px] text-temple-500">
                       {n.expiresAt > 0 ? `Expires ${formatWhen(n.expiresAt)}` : 'No expiry'}
                     </span>
                   </div>
-                  <p className="text-sm font-bold text-slate-100">{n.title}</p>
+                  <p className="text-sm font-bold text-temple-900">{n.title}</p>
                   {n.body && (
-                    <p className="text-xs text-slate-400 mt-1 leading-relaxed whitespace-pre-wrap">{n.body}</p>
+                    <p className="text-xs text-temple-500 mt-1 leading-relaxed whitespace-pre-wrap">{n.body}</p>
                   )}
                   <div className="flex flex-wrap gap-2 mt-3">
                     <GmButton

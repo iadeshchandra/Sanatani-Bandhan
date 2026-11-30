@@ -355,7 +355,7 @@ const PollVoteCard: React.FC<{ entry: MemberPollEntry; uid: string | null }> = (
             <Clock size={12} /> {closesLine ? t('surfaces.events.memberPollsCloses').replace('{date}', closesLine) : t('surfaces.events.memberPollsOpen')}
           </span>
         ) : (
-          <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1.5 rounded-lg border bg-temple-800 text-white border-temple-900 flex items-center gap-1.5">
+          <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1.5 rounded-lg border bg-temple-100 text-temple-700 border-temple-900 flex items-center gap-1.5">
             <Lock size={12} /> {t('surfaces.events.memberPollsClosed')}
           </span>
         )}
@@ -409,7 +409,7 @@ const PollVoteCard: React.FC<{ entry: MemberPollEntry; uid: string | null }> = (
               <button
                 onClick={() => void castText()}
                 disabled={!textDraft.trim() || casting}
-                className="w-full bg-temple-900 hover:bg-black disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest min-h-[44px]"
+                className="w-full bg-cta hover:bg-cta-hover disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest min-h-[44px]"
               >
                 {t('surfaces.events.castVote')}
               </button>
@@ -457,7 +457,7 @@ const PollVoteCard: React.FC<{ entry: MemberPollEntry; uid: string | null }> = (
               <button
                 onClick={() => void castMulti()}
                 disabled={multiPick.length === 0 || casting}
-                className="w-full bg-temple-900 hover:bg-black disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest min-h-[44px]"
+                className="w-full bg-cta hover:bg-cta-hover disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest min-h-[44px]"
               >
                 {t('surfaces.events.castVote')}
               </button>
@@ -506,7 +506,7 @@ const PollVoteCard: React.FC<{ entry: MemberPollEntry; uid: string | null }> = (
               <button
                 onClick={() => void castRanked()}
                 disabled={rankPick.length === 0 || casting}
-                className="w-full bg-temple-900 hover:bg-black disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest min-h-[44px]"
+                className="w-full bg-cta hover:bg-cta-hover disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest min-h-[44px]"
               >
                 {t('surfaces.events.rankCast')}
               </button>
@@ -548,7 +548,7 @@ const PollVoteCard: React.FC<{ entry: MemberPollEntry; uid: string | null }> = (
               <button
                 onClick={() => void castPoints()}
                 disabled={pointsRemaining !== 0 || casting}
-                className="w-full bg-temple-900 hover:bg-black disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest min-h-[44px]"
+                className="w-full bg-cta hover:bg-cta-hover disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest min-h-[44px]"
               >
                 {t('surfaces.events.pointsCast')}
               </button>

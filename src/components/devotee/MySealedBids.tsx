@@ -35,11 +35,11 @@ import {
 import { liveErrorKey } from '../domain2/NilamLiveArena';
 
 const inputCls =
-  'w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-temple-950/80 border border-temple-800 text-temple-100 placeholder-temple-500 text-sm focus:border-saffron-500 focus:outline-none transition-colors';
+  'w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-temple-50 border border-temple-200 text-temple-900 placeholder-stone-400 text-sm focus:border-saffron-500 focus:outline-none transition-colors';
 const btnPrimary =
   'min-h-[44px] px-4 py-2.5 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-temple-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg shadow-saffron-600/20 transition-all cursor-pointer disabled:opacity-50';
 const btnGhost =
-  'min-h-[44px] px-3 py-2 rounded-xl bg-temple-800 hover:bg-temple-700 text-temple-200 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50';
+  'min-h-[44px] px-3 py-2 rounded-xl bg-temple-100 hover:bg-temple-700 text-temple-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50';
 
 export const MySealedBidsSection: React.FC = () => {
   const { t } = useLanguage();
@@ -103,11 +103,11 @@ export const MySealedBidsSection: React.FC = () => {
 
   return (
     <div className="px-4 pb-3 space-y-3">
-      <div className="rounded-2xl bg-temple-900/70 border border-temple-800 p-4 space-y-3">
-        <h3 className="font-extrabold text-temple-100 flex items-center gap-2">
+      <div className="rounded-2xl bg-white/70 border border-temple-200 p-4 space-y-3">
+        <h3 className="font-extrabold text-temple-900 flex items-center gap-2">
           <Gavel size={16} className="text-saffron-500" /> {t('surfaces.nilam.myBidsTitle')}
         </h3>
-        <p className="text-xs text-temple-400">{t('surfaces.nilam.myBidsIntro')}</p>
+        <p className="text-xs text-temple-500">{t('surfaces.nilam.myBidsIntro')}</p>
         <div className="flex flex-wrap gap-2">
           <input className={inputCls + ' flex-1 min-w-[180px]'} placeholder={t('surfaces.nilam.myBidsLotRef')}
             value={lotRef} onChange={(e) => setLotRef(e.target.value)} />
@@ -118,11 +118,11 @@ export const MySealedBidsSection: React.FC = () => {
         {loadedLot && (
           <>
             {myBid ? (
-              <p className="text-sm text-emerald-300 flex items-center gap-1.5">
+              <p className="text-sm text-emerald-700 flex items-center gap-1.5">
                 <Lock size={14} /> {t('surfaces.nilam.myBidsCurrent')}: {inr(myBid.amount)}
               </p>
             ) : (
-              <p className="text-sm text-temple-300">{t('surfaces.nilam.myBidsNone')}</p>
+              <p className="text-sm text-temple-600">{t('surfaces.nilam.myBidsNone')}</p>
             )}
             <div className="flex flex-wrap gap-2">
               <input type="number" min="0" className={inputCls + ' flex-1 min-w-[160px]'} placeholder={t('surfaces.nilam.myBidsAmount')}
@@ -268,11 +268,11 @@ const MyLiveAuctionsCard: React.FC<{ uid: string; bidderName: string }> = ({ uid
   const outbid = !!arena && arena.bidCount > 0 && myBids.length > 0 && !winning;
 
   return (
-    <div className="rounded-2xl bg-temple-900/70 border border-temple-800 p-4 space-y-3">
-      <h3 className="font-extrabold text-temple-100 flex items-center gap-2">
+    <div className="rounded-2xl bg-white/70 border border-temple-200 p-4 space-y-3">
+      <h3 className="font-extrabold text-temple-900 flex items-center gap-2">
         <Radio size={16} className="text-saffron-500" /> {t('surfaces.nilam.myLiveTitle')}
       </h3>
-      <p className="text-xs text-temple-400">{t('surfaces.nilam.myLiveIntro')}</p>
+      <p className="text-xs text-temple-500">{t('surfaces.nilam.myLiveIntro')}</p>
       <p className="text-[11px] text-temple-500">{t('surfaces.nilam.myLiveRules')}</p>
       <div className="flex flex-wrap gap-2">
         <input className={inputCls + ' flex-1 min-w-[180px]'} placeholder={t('surfaces.nilam.myBidsLotRef')}
@@ -289,17 +289,17 @@ const MyLiveAuctionsCard: React.FC<{ uid: string; bidderName: string }> = ({ uid
       {loadedLot && (
         <>
           {!arena ? (
-            <p className="text-sm text-temple-300">{t('surfaces.nilam.liveArenaMissing')}</p>
+            <p className="text-sm text-temple-600">{t('surfaces.nilam.liveArenaMissing')}</p>
           ) : (
             <>
-              <p className="text-sm text-temple-200">
-                {t('surfaces.nilam.myLiveHighest')}: <strong className="text-temple-100">{arena.bidCount > 0 ? inr(arena.highestBid) : '—'}</strong>
+              <p className="text-sm text-temple-700">
+                {t('surfaces.nilam.myLiveHighest')}: <strong className="text-temple-900">{arena.bidCount > 0 ? inr(arena.highestBid) : '—'}</strong>
                 {' · '}{t('surfaces.nilam.liveClosesAt')}: {new Date(arena.closeAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}
                 {arena.extensions > 0 ? ` · ${t('surfaces.nilam.liveExtensions')}: ${arena.extensions}` : ''}
               </p>
-              {winning && <p className="text-sm text-emerald-300">{t('surfaces.nilam.myLiveWinning')}</p>}
-              {outbid && <p className="text-sm text-amber-300">{t('surfaces.nilam.myLiveOutbid')}</p>}
-              {!openNow && <p className="text-sm text-temple-300">{t('surfaces.nilam.myLiveClosed')}</p>}
+              {winning && <p className="text-sm text-emerald-700">{t('surfaces.nilam.myLiveWinning')}</p>}
+              {outbid && <p className="text-sm text-amber-700">{t('surfaces.nilam.myLiveOutbid')}</p>}
+              {!openNow && <p className="text-sm text-temple-600">{t('surfaces.nilam.myLiveClosed')}</p>}
               {openNow && (
                 <div className="flex flex-wrap gap-2">
                   <input type="number" min="0" className={inputCls + ' flex-1 min-w-[160px]'} placeholder={t('surfaces.nilam.myLiveAmount')}
@@ -311,9 +311,9 @@ const MyLiveAuctionsCard: React.FC<{ uid: string; bidderName: string }> = ({ uid
               )}
               {myBids.length > 0 && (
                 <div className="space-y-1">
-                  <h5 className="text-xs font-bold uppercase tracking-wider text-temple-300">{t('surfaces.nilam.myLiveYourBids')}</h5>
+                  <h5 className="text-xs font-bold uppercase tracking-wider text-temple-600">{t('surfaces.nilam.myLiveYourBids')}</h5>
                   {myBids.map((b) => (
-                    <p key={b.id} className="text-sm text-temple-200">
+                    <p key={b.id} className="text-sm text-temple-700">
                       {inr(b.amount)}
                       {b.entryMode === 'hall' ? ` · ${t('surfaces.nilam.liveHallBadge')}` : ''}
                     </p>

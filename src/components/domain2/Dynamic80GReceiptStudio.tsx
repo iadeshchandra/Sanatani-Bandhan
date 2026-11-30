@@ -72,7 +72,7 @@ export const Dynamic80GReceiptStudio: React.FC = () => {
               <ShieldCheck className="w-3 h-3" />
               <span>Section 80G(5)(vi) & Form 10BD Compliant</span>
             </span>
-            <span className="text-xs text-slate-500 font-mono">
+            <span className="text-xs text-temple-500 font-mono">
               URN: {is80GRegistered ? (activeWorkspace?.trust80GURN || '—') : 'Not registered — sample'} &bull; Circular 11/2021
             </span>
             {!is80GRegistered && (
@@ -86,7 +86,7 @@ export const Dynamic80GReceiptStudio: React.FC = () => {
             <FileText className="w-8 h-8 text-amber-600" />
             <span>{t('org.finance.taxReceipts.dynamic80gTaxReceiptStudio')}</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-temple-500 mt-1">
             Split-screen interactive certificate studio with real-time PAN validation, watermark rendering, and multi-channel dispatch.
           </p>
         </div>
@@ -98,7 +98,7 @@ export const Dynamic80GReceiptStudio: React.FC = () => {
         <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col justify-between">
           <div className="space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-temple-500 flex items-center gap-1.5">
                 <Landmark className="w-4 h-4 text-amber-600" />{t('org.finance.taxReceipts.donorContributionParameters')}</span>
               <span className="text-xs font-mono font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
                 Live Sync Active
@@ -107,7 +107,7 @@ export const Dynamic80GReceiptStudio: React.FC = () => {
 
             {/* Donor Name */}
             <div>
-              <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">{t('org.finance.taxReceipts.donorFullNameEntity')}</label>
+              <label className="text-[11px] font-bold text-temple-500 uppercase tracking-wider block mb-1">{t('org.finance.taxReceipts.donorFullNameEntity')}</label>
               <input
                 type="text"
                 value={donorName}
@@ -120,7 +120,7 @@ export const Dynamic80GReceiptStudio: React.FC = () => {
             {/* PAN Number with Validation Indicator */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                <label className="text-[11px] font-bold text-temple-500 uppercase tracking-wider">
                   Permanent Account Number (PAN)
                 </label>
                 {panNumber && (
@@ -158,9 +158,9 @@ export const Dynamic80GReceiptStudio: React.FC = () => {
             {/* Donation Amount & Purpose */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">{t('org.finance.taxReceipts.donationAmountInr')}</label>
+                <label className="text-[11px] font-bold text-temple-500 uppercase tracking-wider block mb-1">{t('org.finance.taxReceipts.donationAmountInr')}</label>
                 <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-slate-400 font-bold">{wsCurrency.symbol}</span>
+                  <span className="absolute left-3 top-2.5 text-temple-500 font-bold">{wsCurrency.symbol}</span>
                   <input
                     type="number"
                     value={donationAmount}
@@ -172,7 +172,7 @@ export const Dynamic80GReceiptStudio: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">{t('org.finance.taxReceipts.paymentMode')}</label>
+                <label className="text-[11px] font-bold text-temple-500 uppercase tracking-wider block mb-1">{t('org.finance.taxReceipts.paymentMode')}</label>
                 <select
                   value={paymentMode}
                   onChange={(e) => setPaymentMode(e.target.value)}
@@ -188,7 +188,7 @@ export const Dynamic80GReceiptStudio: React.FC = () => {
 
             {/* Seva Purpose */}
             <div>
-              <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">{t('org.finance.taxReceipts.earmarkedSevaFundDesignation')}</label>
+              <label className="text-[11px] font-bold text-temple-500 uppercase tracking-wider block mb-1">{t('org.finance.taxReceipts.earmarkedSevaFundDesignation')}</label>
               <input
                 type="text"
                 value={sevaPurpose}
@@ -200,7 +200,7 @@ export const Dynamic80GReceiptStudio: React.FC = () => {
 
             {/* Donor Address */}
             <div>
-              <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">{t('org.finance.taxReceipts.donorAddressForForm10bd')}</label>
+              <label className="text-[11px] font-bold text-temple-500 uppercase tracking-wider block mb-1">{t('org.finance.taxReceipts.donorAddressForForm10bd')}</label>
               <textarea
                 rows={2}
                 value={donorAddress}
@@ -212,11 +212,11 @@ export const Dynamic80GReceiptStudio: React.FC = () => {
 
             {/* WhatsApp Phone */}
             <div>
-              <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
+              <label className="text-[11px] font-bold text-temple-500 uppercase tracking-wider block mb-1">
                 WhatsApp Delivery Number
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-2.5 text-slate-400 font-mono text-xs">+91</span>
+                <span className="absolute left-3 top-2.5 text-temple-500 font-mono text-xs">+91</span>
                 <input
                   type="text"
                   maxLength={10}
@@ -276,7 +276,7 @@ export const Dynamic80GReceiptStudio: React.FC = () => {
                 <h2 className="text-base sm:text-lg font-black uppercase text-slate-900 tracking-tight">
                   {activeWorkspace?.name || 'Your Organisation'}
                 </h2>
-                <p className="text-[10px] text-slate-500 font-serif">
+                <p className="text-[10px] text-temple-500 font-serif">
                   {is80GRegistered
                     ? `80G Registered • URN: ${activeWorkspace?.trust80GURN || '—'}`
                     : 'Not 80G-registered — sample certificate only'}
@@ -311,7 +311,7 @@ export const Dynamic80GReceiptStudio: React.FC = () => {
               {/* Statutory Note & QR Seal */}
               <div className="pt-3 border-t border-amber-500/20 flex items-center justify-between">
                 <div className="space-y-0.5">
-                  <p className="text-[9px] text-slate-500 font-serif">
+                  <p className="text-[9px] text-temple-500 font-serif">
                     Valid for Form 10BD filing by the Trust under IT Rules.
                   </p>
                   <p className="text-[10px] font-bold text-emerald-700 flex items-center gap-1 font-mono">
@@ -341,9 +341,9 @@ export const Dynamic80GReceiptStudio: React.FC = () => {
             <button
               type="button"
               onClick={handleThermalPrint}
-              className="py-3 px-3 rounded-2xl bg-slate-800 hover:bg-slate-900 active:scale-98 text-slate-100 font-bold text-xs shadow-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
+              className="py-3 px-3 rounded-2xl bg-temple-100 hover:bg-white active:scale-98 text-temple-900 font-bold text-xs shadow-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
             >
-              <Printer className="w-3.5 h-3.5 text-amber-400" />
+              <Printer className="w-3.5 h-3.5 text-amber-700" />
               <span>{t('org.finance.taxReceipts.thermalPrint80mm')}</span>
             </button>
 

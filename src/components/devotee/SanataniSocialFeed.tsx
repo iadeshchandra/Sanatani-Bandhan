@@ -720,7 +720,7 @@ export const SanataniSocialFeed: React.FC = () => {
             onClick={() => setSelectedFilter('all')}
             className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition-all ${
               selectedFilter === 'all'
-                ? 'bg-temple-900 text-white shadow-xs'
+                ? 'bg-cta text-white shadow-xs'
                 : 'bg-temple-50 text-temple-600 hover:bg-temple-200'
             }`}
           >

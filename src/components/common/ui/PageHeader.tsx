@@ -23,13 +23,13 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   onBack,
   backLabel = 'Back',
 }) => (
-  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-temple-900/90 border border-temple-800 p-5 sm:p-6 rounded-3xl shadow-xl">
+  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-gradient-to-br from-sanctum-ivory via-white to-sanctum-sandal border border-amber-200 p-5 sm:p-6 rounded-3xl shadow-card-hero">
     <div className="min-w-0">
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="mb-2 inline-flex items-center gap-1 min-h-[44px] text-xs font-bold text-temple-400 hover:text-saffron-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron-500 rounded-lg px-1 -ml-1"
+          className="mb-2 inline-flex items-center gap-1 min-h-[44px] text-xs font-bold text-temple-500 hover:text-saffron-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron-500 rounded-lg px-1 -ml-1"
         >
           <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           {backLabel}
@@ -40,8 +40,8 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
           <Badge tone="saffron">{eyebrow}</Badge>
         </div>
       )}
-      <h1 className="text-xl sm:text-2xl font-extrabold text-temple-100 leading-tight">{title}</h1>
-      {subtitle && <p className="text-xs sm:text-sm text-temple-400 mt-1 max-w-2xl">{subtitle}</p>}
+      <h1 className="text-xl sm:text-2xl font-extrabold text-temple-900 leading-tight">{title}</h1>
+      {subtitle && <p className="text-xs sm:text-sm text-temple-500 mt-1 max-w-2xl">{subtitle}</p>}
     </div>
     {actions && <div className="flex flex-wrap items-center gap-2 shrink-0">{actions}</div>}
   </div>

@@ -30,12 +30,12 @@ import { LocalOnlyBadge } from '../common/LocalOnlyBadge';
 import { useLanguage } from '../../context/LanguageContext';
 
 const inputCls =
-  'w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-temple-950/80 border border-temple-800 text-temple-100 placeholder-temple-500 text-sm focus:border-saffron-500 focus:outline-none transition-colors';
-const labelCls = 'block text-[11px] font-bold uppercase tracking-wider text-temple-400 mb-1';
+  'w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-temple-50 border border-temple-200 text-temple-900 placeholder-stone-400 text-sm focus:border-saffron-500 focus:outline-none transition-colors';
+const labelCls = 'block text-[11px] font-bold uppercase tracking-wider text-temple-500 mb-1';
 const btnPrimary =
   'min-h-[44px] px-4 py-2.5 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-temple-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg shadow-saffron-600/20 transition-all cursor-pointer';
 const btnGhost =
-  'min-h-[44px] px-3 py-2 rounded-xl bg-temple-800 hover:bg-temple-700 text-temple-200 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer';
+  'min-h-[44px] px-3 py-2 rounded-xl bg-temple-100 hover:bg-temple-700 text-temple-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer';
 
 const VEHICLE_TYPES = ['Yatra Bus', 'Tractor', 'Truck', 'Van', 'Car', 'Ambulance'];
 const FUEL_TYPES = ['Diesel', 'Petrol', 'CNG', 'Electric'];
@@ -52,10 +52,10 @@ const daysUntil = (iso?: string): number | null => {
 };
 
 const expiryTone = (d: number | null): string => {
-  if (d === null) return 'bg-temple-800 text-temple-300 border border-temple-700';
-  if (d <= 7) return 'bg-red-500/20 text-red-300 border border-red-500/40';
-  if (d <= 30) return 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-  return 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+  if (d === null) return 'bg-temple-100 text-temple-600 border border-temple-200';
+  if (d <= 7) return 'bg-red-500/20 text-red-600 border border-red-500/40';
+  if (d <= 30) return 'bg-amber-500/20 text-amber-700 border border-amber-500/40';
+  return 'bg-emerald-500/15 text-emerald-700 border border-emerald-500/30';
 };
 
 const expiryLabel = (name: string, d: number | null): string => {
@@ -362,20 +362,20 @@ export const VahanFleetDesk: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-temple-900/90 border border-temple-800 p-6 rounded-3xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-amber-100 p-6 rounded-3xl shadow-xl">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-saffron-500/10 border border-saffron-500/30 text-saffron-400 text-[10px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-saffron-500/10 border border-saffron-500/30 text-saffron-700 text-[10px] font-bold uppercase tracking-wider">
               Yatra & Transport Operations
             </span>
-            <span className="text-xs text-temple-400 font-mono">
+            <span className="text-xs text-temple-500 font-mono">
               {kpis.size} vehicles • {urgentRenewals.length} renewals due
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-100">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-900">
             Vahan Fleet & Transport
           </h2>
-          <p className="text-xs text-temple-400 mt-0.5">
+          <p className="text-xs text-temple-500 mt-0.5">
             Buses, tractors & support vehicles — fuel, servicing, RTO compliance & cost/km analytics
           </p>
         </div>
@@ -393,12 +393,12 @@ export const VahanFleetDesk: React.FC = () => {
       {urgentRenewals.length > 0 && (
         <div className="bg-red-950/40 border border-red-500/40 rounded-2xl p-4 shadow-lg">
           <div className="flex items-center gap-2 mb-3">
-            <AlertTriangle className="w-4 h-4 text-red-400" />
+            <AlertTriangle className="w-4 h-4 text-red-600" />
             <h3 className="text-sm font-extrabold text-red-200">Urgent Renewals ({urgentRenewals.length})</h3>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-40 overflow-y-auto">
             {urgentRenewals.map((a, i) => (
-              <div key={i} className={`px-3 py-2 rounded-xl border text-xs ${a.days <= 7 ? 'bg-red-500/15 border-red-500/40 text-red-200' : 'bg-amber-500/10 border-amber-500/30 text-amber-200'}`}>
+              <div key={i} className={`px-3 py-2 rounded-xl border text-xs ${a.days <= 7 ? 'bg-red-500/15 border-red-500/40 text-red-200' : 'bg-amber-500/10 border-amber-500/30 text-amber-800'}`}>
                 <span className="font-extrabold font-mono">{a.vehicle.registrationNo}</span>
                 <span className="mx-1.5">•</span>{a.doc}
                 <span className="mx-1.5">•</span>
@@ -411,32 +411,32 @@ export const VahanFleetDesk: React.FC = () => {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg">
-          <div className="flex items-center gap-2 text-temple-400 text-[10px] font-bold uppercase tracking-wider">
-            <Bus className="w-4 h-4 text-saffron-400" /> Fleet Size
+        <div className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg">
+          <div className="flex items-center gap-2 text-temple-500 text-[10px] font-bold uppercase tracking-wider">
+            <Bus className="w-4 h-4 text-saffron-700" /> Fleet Size
           </div>
-          <p className="text-3xl font-extrabold text-temple-100 mt-2">{kpis.size}</p>
+          <p className="text-3xl font-extrabold text-temple-900 mt-2">{kpis.size}</p>
           <p className="text-xs text-temple-500 mt-1">{t('surfaces.vahanFleet.registeredVehicles')}</p>
         </div>
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg">
-          <div className="flex items-center gap-2 text-temple-400 text-[10px] font-bold uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4 text-saffron-400" /> Active Vehicles
+        <div className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg">
+          <div className="flex items-center gap-2 text-temple-500 text-[10px] font-bold uppercase tracking-wider">
+            <ShieldCheck className="w-4 h-4 text-saffron-700" /> Active Vehicles
           </div>
-          <p className="text-3xl font-extrabold text-emerald-300 mt-2">{kpis.active}</p>
+          <p className="text-3xl font-extrabold text-emerald-700 mt-2">{kpis.active}</p>
           <p className="text-xs text-temple-500 mt-1">{t('surfaces.vahanFleet.onRoadServiceable')}</p>
         </div>
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg">
-          <div className="flex items-center gap-2 text-temple-400 text-[10px] font-bold uppercase tracking-wider">
-            <Fuel className="w-4 h-4 text-saffron-400" /> Fuel Spend (30d)
+        <div className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg">
+          <div className="flex items-center gap-2 text-temple-500 text-[10px] font-bold uppercase tracking-wider">
+            <Fuel className="w-4 h-4 text-saffron-700" /> Fuel Spend (30d)
           </div>
-          <p className="text-3xl font-extrabold text-temple-100 mt-2">{inr(Math.round(kpis.fuel30d))}</p>
+          <p className="text-3xl font-extrabold text-temple-900 mt-2">{inr(Math.round(kpis.fuel30d))}</p>
           <p className="text-xs text-temple-500 mt-1">{t('surfaces.vahanFleet.last30Days')}</p>
         </div>
-        <div className={`bg-temple-900/90 border rounded-2xl p-5 shadow-lg ${kpis.servicesDue > 0 ? 'border-amber-500/40' : 'border-temple-800'}`}>
-          <div className="flex items-center gap-2 text-temple-400 text-[10px] font-bold uppercase tracking-wider">
-            <Wrench className={`w-4 h-4 ${kpis.servicesDue > 0 ? 'text-amber-400' : 'text-saffron-400'}`} /> Services Due
+        <div className={`bg-white border rounded-2xl p-5 shadow-lg ${kpis.servicesDue > 0 ? 'border-amber-500/40' : 'border-temple-200'}`}>
+          <div className="flex items-center gap-2 text-temple-500 text-[10px] font-bold uppercase tracking-wider">
+            <Wrench className={`w-4 h-4 ${kpis.servicesDue > 0 ? 'text-amber-700' : 'text-saffron-700'}`} /> Services Due
           </div>
-          <p className={`text-3xl font-extrabold mt-2 ${kpis.servicesDue > 0 ? 'text-amber-300' : 'text-temple-100'}`}>{kpis.servicesDue}</p>
+          <p className={`text-3xl font-extrabold mt-2 ${kpis.servicesDue > 0 ? 'text-amber-700' : 'text-temple-900'}`}>{kpis.servicesDue}</p>
           <p className="text-xs text-temple-500 mt-1">{t('surfaces.vahanFleet.dueWithin30Days')}</p>
         </div>
       </div>
@@ -459,9 +459,9 @@ export const VahanFleetDesk: React.FC = () => {
 
       {/* Vehicle Cards */}
       {filtered.length === 0 ? (
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-12 text-center">
+        <div className="bg-white border border-amber-100 rounded-2xl p-12 text-center">
           <Bus className="w-10 h-10 text-temple-600 mx-auto mb-3" />
-          <p className="text-temple-200 font-bold">{t('surfaces.vahanFleet.noVehiclesFound')}</p>
+          <p className="text-temple-700 font-bold">{t('surfaces.vahanFleet.noVehiclesFound')}</p>
           <p className="text-xs text-temple-500 mt-1">{t('surfaces.vahanFleet.registerYourFirstYatraBusOr')}</p>
           <button type="button" onClick={openAddModal} className={`${btnPrimary} mx-auto mt-4`}>
             <Plus className="w-4 h-4" /> <span>{t('surfaces.vahanFleet.addVehicle')}</span>
@@ -479,32 +479,32 @@ export const VahanFleetDesk: React.FC = () => {
             const a = vehicleAnalytics(v.id);
             const isExpanded = expandedVehicle === v.id;
             return (
-              <div key={v.id} className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between space-y-4">
+              <div key={v.id} className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg flex flex-col justify-between space-y-4">
                 <div>
-                  <div className="flex items-start justify-between gap-2 pb-3 border-b border-temple-800">
+                  <div className="flex items-start justify-between gap-2 pb-3 border-b border-temple-200">
                     <div>
-                      <span className="text-[10px] font-bold uppercase text-saffron-400">{v.vehicleType}</span>
-                      <h3 className="font-extrabold text-base text-temple-100 mt-0.5 font-mono">{v.registrationNo}</h3>
-                      <p className="text-[11px] text-temple-400 mt-0.5">{v.makeModel}{v.yearOfMfg ? ` • ${v.yearOfMfg}` : ''} • {v.fuelType}</p>
+                      <span className="text-[10px] font-bold uppercase text-saffron-700">{v.vehicleType}</span>
+                      <h3 className="font-extrabold text-base text-temple-900 mt-0.5 font-mono">{v.registrationNo}</h3>
+                      <p className="text-[11px] text-temple-500 mt-0.5">{v.makeModel}{v.yearOfMfg ? ` • ${v.yearOfMfg}` : ''} • {v.fuelType}</p>
                     </div>
                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase whitespace-nowrap ${
-                      v.status === 'Active' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                      : v.status === 'In Service' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                      : 'bg-temple-800 text-temple-400 border border-temple-700'
+                      v.status === 'Active' ? 'bg-emerald-500/20 text-emerald-700 border border-emerald-500/30'
+                      : v.status === 'In Service' ? 'bg-amber-500/20 text-amber-700 border border-amber-500/30'
+                      : 'bg-temple-100 text-temple-500 border border-temple-200'
                     }`}>
                       {v.status}
                     </span>
                   </div>
-                  <div className="py-2 space-y-1.5 text-xs text-temple-300">
+                  <div className="py-2 space-y-1.5 text-xs text-temple-600">
                     <p className="flex items-center gap-1.5">
-                      <Gauge className="w-3.5 h-3.5 text-saffron-400" />
-                      <span className="text-temple-400">Odometer:</span>{' '}
-                      <span className="font-bold text-temple-100">{v.odometerKm.toLocaleString(appLocale())} km</span>
+                      <Gauge className="w-3.5 h-3.5 text-saffron-700" />
+                      <span className="text-temple-500">Odometer:</span>{' '}
+                      <span className="font-bold text-temple-900">{v.odometerKm.toLocaleString(appLocale())} km</span>
                     </p>
                     {v.driverName && (
                       <p className="flex items-center gap-1.5">
-                        <User className="w-3.5 h-3.5 text-saffron-400" />
-                        <span className="text-temple-400">Driver:</span> <span className="font-medium text-temple-100">{v.driverName}</span>
+                        <User className="w-3.5 h-3.5 text-saffron-700" />
+                        <span className="text-temple-500">Driver:</span> <span className="font-medium text-temple-900">{v.driverName}</span>
                         {v.driverPhone && <span className="text-temple-500 flex items-center gap-0.5"><Phone className="w-3 h-3" />{v.driverPhone}</span>}
                       </p>
                     )}
@@ -519,39 +519,39 @@ export const VahanFleetDesk: React.FC = () => {
                       })}
                     </div>
                     <div className="flex items-center gap-3 pt-1 text-[11px]">
-                      <span className="text-temple-400">Fuel {inr(a.fuelCost)}</span>
+                      <span className="text-temple-500">Fuel {inr(a.fuelCost)}</span>
                       <span className="text-temple-600">|</span>
-                      <span className="text-temple-400">Service {inr(a.serviceCost)}</span>
+                      <span className="text-temple-500">Service {inr(a.serviceCost)}</span>
                       <span className="text-temple-600">|</span>
-                      <span className="text-saffron-300 font-bold">{inr(a.costPerKm)}/km</span>
+                      <span className="text-saffron-700 font-bold">{inr(a.costPerKm)}/km</span>
                     </div>
                   </div>
 
                   {/* Expandable analytics */}
                   {isExpanded && (
-                    <div className="mt-2 border-t border-temple-800 pt-3 space-y-3">
+                    <div className="mt-2 border-t border-temple-200 pt-3 space-y-3">
                       <div className="grid grid-cols-3 gap-2 text-center">
-                        <div className="bg-temple-950/60 rounded-xl p-2">
+                        <div className="bg-temple-50 rounded-xl p-2">
                           <p className="text-[10px] text-temple-500 uppercase">{t('surfaces.vahanFleet.fuelCost')}</p>
-                          <p className="text-sm font-extrabold text-temple-100">{inr(a.fuelCost)}</p>
+                          <p className="text-sm font-extrabold text-temple-900">{inr(a.fuelCost)}</p>
                         </div>
-                        <div className="bg-temple-950/60 rounded-xl p-2">
+                        <div className="bg-temple-50 rounded-xl p-2">
                           <p className="text-[10px] text-temple-500 uppercase">{t('surfaces.vahanFleet.serviceCost')}</p>
-                          <p className="text-sm font-extrabold text-temple-100">{inr(a.serviceCost)}</p>
+                          <p className="text-sm font-extrabold text-temple-900">{inr(a.serviceCost)}</p>
                         </div>
-                        <div className="bg-temple-950/60 rounded-xl p-2">
+                        <div className="bg-temple-50 rounded-xl p-2">
                           <p className="text-[10px] text-temple-500 uppercase">{t('surfaces.vahanFleet.costKm')}</p>
-                          <p className="text-sm font-extrabold text-saffron-300">{inr(a.costPerKm)}</p>
+                          <p className="text-sm font-extrabold text-saffron-700">{inr(a.costPerKm)}</p>
                         </div>
                       </div>
                       {a.logs.length > 0 && (
                         <div>
-                          <p className="text-[11px] font-bold text-temple-400 uppercase mb-1">{t('surfaces.vahanFleet.last10FuelLogs')}</p>
+                          <p className="text-[11px] font-bold text-temple-500 uppercase mb-1">{t('surfaces.vahanFleet.last10FuelLogs')}</p>
                           <div className="space-y-1 max-h-44 overflow-y-auto">
                             {a.logs.slice(0, 10).map((l) => (
-                              <div key={l.id} className="flex justify-between text-[11px] bg-temple-950/60 rounded-lg px-2.5 py-1.5 text-temple-300">
+                              <div key={l.id} className="flex justify-between text-[11px] bg-temple-50 rounded-lg px-2.5 py-1.5 text-temple-600">
                                 <span>{l.logDate} • {l.litersFilled}L • {l.odometerKm.toLocaleString(appLocale())} km</span>
-                                <span className="font-bold text-temple-100">{inr(l.totalCost)}</span>
+                                <span className="font-bold text-temple-900">{inr(l.totalCost)}</span>
                               </div>
                             ))}
                           </div>
@@ -559,12 +559,12 @@ export const VahanFleetDesk: React.FC = () => {
                       )}
                       {a.services.length > 0 && (
                         <div>
-                          <p className="text-[11px] font-bold text-temple-400 uppercase mb-1">{t('surfaces.vahanFleet.serviceHistory')}</p>
+                          <p className="text-[11px] font-bold text-temple-500 uppercase mb-1">{t('surfaces.vahanFleet.serviceHistory')}</p>
                           <div className="space-y-1 max-h-32 overflow-y-auto">
                             {a.services.map((s) => (
-                              <div key={s.id} className="flex justify-between text-[11px] bg-temple-950/60 rounded-lg px-2.5 py-1.5 text-temple-300">
+                              <div key={s.id} className="flex justify-between text-[11px] bg-temple-50 rounded-lg px-2.5 py-1.5 text-temple-600">
                                 <span>{s.serviceDate} • {s.serviceType}{s.nextDueDate ? ` → due ${s.nextDueDate}` : ''}</span>
-                                <span className="font-bold text-temple-100">{inr(s.cost)}</span>
+                                <span className="font-bold text-temple-900">{inr(s.cost)}</span>
                               </div>
                             ))}
                           </div>
@@ -578,7 +578,7 @@ export const VahanFleetDesk: React.FC = () => {
                     <button type="button" onClick={() => openFuelModal(v)} className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-temple-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
                       <Fuel className="w-4 h-4" /> <span>{t('surfaces.vahanFleet.logFuel')}</span>
                     </button>
-                    <button type="button" onClick={() => openServiceModal(v)} className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-temple-700 hover:bg-temple-600 text-temple-100 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                    <button type="button" onClick={() => openServiceModal(v)} className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-temple-700 hover:bg-temple-600 text-temple-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
                       <Wrench className="w-4 h-4" /> <span>{t('surfaces.vahanFleet.logService')}</span>
                     </button>
                   </div>
@@ -594,7 +594,7 @@ export const VahanFleetDesk: React.FC = () => {
                       <Pencil className="w-4 h-4" />
                     </button>
                     <button type="button" onClick={() => handleDelete(v)} className={`${btnGhost} hover:!bg-red-900/60`} aria-label={t('surfaces.vahanFleet.deleteVehicle')}>
-                      <Trash2 className="w-4 h-4 text-red-400" />
+                      <Trash2 className="w-4 h-4 text-red-600" />
                     </button>
                   </div>
                 </div>
@@ -607,10 +607,10 @@ export const VahanFleetDesk: React.FC = () => {
       {/* Add/Edit Vehicle Modal */}
       {isVehicleModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setIsVehicleModalOpen(false)}>
-          <div className="bg-temple-900 border border-temple-700 rounded-3xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white border border-temple-200 rounded-3xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2 flex-wrap"><h3 className="text-lg font-extrabold text-temple-100">{editingVehicle ? 'Edit Vehicle' : 'Add Vehicle'}</h3><LocalOnlyBadge /></div>
-              <button type="button" onClick={() => setIsVehicleModalOpen(false)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-temple-800 text-temple-300 hover:bg-temple-700" aria-label="Close">
+              <div className="flex items-center gap-2 flex-wrap"><h3 className="text-lg font-extrabold text-temple-900">{editingVehicle ? 'Edit Vehicle' : 'Add Vehicle'}</h3><LocalOnlyBadge /></div>
+              <button type="button" onClick={() => setIsVehicleModalOpen(false)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-temple-100 text-temple-600 hover:bg-temple-700" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -641,14 +641,14 @@ export const VahanFleetDesk: React.FC = () => {
       {/* Log Fuel Modal */}
       {isFuelModalOpen && loggingVehicle && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setIsFuelModalOpen(false)}>
-          <div className="bg-temple-900 border border-temple-700 rounded-3xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white border border-temple-200 rounded-3xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-1">
-              <div className="flex items-center gap-2 flex-wrap"><h3 className="text-lg font-extrabold text-temple-100">{t('surfaces.vahanFleet.logFuel')}</h3><LocalOnlyBadge /></div>
-              <button type="button" onClick={() => setIsFuelModalOpen(false)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-temple-800 text-temple-300 hover:bg-temple-700" aria-label="Close">
+              <div className="flex items-center gap-2 flex-wrap"><h3 className="text-lg font-extrabold text-temple-900">{t('surfaces.vahanFleet.logFuel')}</h3><LocalOnlyBadge /></div>
+              <button type="button" onClick={() => setIsFuelModalOpen(false)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-temple-100 text-temple-600 hover:bg-temple-700" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-xs text-temple-400 mb-4 font-mono">{loggingVehicle.registrationNo} • last: {Math.max(loggingVehicle.odometerKm, lastOdoFor(loggingVehicle.id)).toLocaleString(appLocale())} km</p>
+            <p className="text-xs text-temple-500 mb-4 font-mono">{loggingVehicle.registrationNo} • last: {Math.max(loggingVehicle.odometerKm, lastOdoFor(loggingVehicle.id)).toLocaleString(appLocale())} km</p>
             <form onSubmit={handleLogFuel} className="space-y-4">
               <div><label className={labelCls}>{t('surfaces.vahanFleet.logDate')}</label><input type="date" value={fDate} onChange={(e) => setFDate(e.target.value)} className={inputCls} /></div>
               <div><label className={labelCls}>{t('surfaces.vahanFleet.odometerKm2')}</label><input type="number" min={0} value={fOdo} onChange={(e) => setFOdo(e.target.value === '' ? '' : Number(e.target.value))} className={inputCls} /></div>
@@ -657,7 +657,7 @@ export const VahanFleetDesk: React.FC = () => {
                 <div><label className={labelCls}>Cost / Liter ({wsCurrency.symbol}) *</label><input type="number" min={0} step="0.01" value={fRate} onChange={(e) => setFRate(e.target.value === '' ? '' : Number(e.target.value))} className={inputCls} /></div>
               </div>
               {fLiters !== '' && fRate !== '' && (
-                <div className="bg-saffron-500/10 border border-saffron-500/30 rounded-xl p-3 text-sm text-saffron-200 font-bold">
+                <div className="bg-saffron-500/10 border border-saffron-500/30 rounded-xl p-3 text-sm text-saffron-800 font-bold">
                   Total: {inr((Number(fLiters) * Number(fRate)))}
                 </div>
               )}
@@ -679,14 +679,14 @@ export const VahanFleetDesk: React.FC = () => {
       {/* Log Service Modal */}
       {isServiceModalOpen && serviceVehicle && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setIsServiceModalOpen(false)}>
-          <div className="bg-temple-900 border border-temple-700 rounded-3xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white border border-temple-200 rounded-3xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-1">
-              <div className="flex items-center gap-2 flex-wrap"><h3 className="text-lg font-extrabold text-temple-100">{t('surfaces.vahanFleet.logService')}</h3><LocalOnlyBadge /></div>
-              <button type="button" onClick={() => setIsServiceModalOpen(false)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-temple-800 text-temple-300 hover:bg-temple-700" aria-label="Close">
+              <div className="flex items-center gap-2 flex-wrap"><h3 className="text-lg font-extrabold text-temple-900">{t('surfaces.vahanFleet.logService')}</h3><LocalOnlyBadge /></div>
+              <button type="button" onClick={() => setIsServiceModalOpen(false)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-temple-100 text-temple-600 hover:bg-temple-700" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-xs text-temple-400 mb-4 font-mono">{serviceVehicle.registrationNo}</p>
+            <p className="text-xs text-temple-500 mb-4 font-mono">{serviceVehicle.registrationNo}</p>
             <form onSubmit={handleLogService} className="space-y-4">
               <div><label className={labelCls}>{t('surfaces.vahanFleet.serviceDate')}</label><input type="date" value={sDate} onChange={(e) => setSDate(e.target.value)} className={inputCls} /></div>
               <div><label className={labelCls}>{t('surfaces.vahanFleet.serviceType')}</label><select value={sType} onChange={(e) => setSType(e.target.value)} className={inputCls}>{SERVICE_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}</select></div>
@@ -710,10 +710,10 @@ export const VahanFleetDesk: React.FC = () => {
       )}
 
       {/* Compliance Summary */}
-      <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg">
+      <div className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="font-extrabold text-temple-100 text-sm flex items-center gap-2">
-            <FileCheck className="w-4 h-4 text-saffron-400" /> Compliance Snapshot
+          <h3 className="font-extrabold text-temple-900 text-sm flex items-center gap-2">
+            <FileCheck className="w-4 h-4 text-saffron-700" /> Compliance Snapshot
           </h3>
           <span className="text-[11px] text-temple-500 font-mono">
             <CalendarClock className="w-3.5 h-3.5 inline mr-1" />
@@ -723,7 +723,7 @@ export const VahanFleetDesk: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-left text-temple-500 uppercase text-[10px] tracking-wider border-b border-temple-800">
+              <tr className="text-left text-temple-500 uppercase text-[10px] tracking-wider border-b border-temple-200">
                 <th className="py-2 pr-3">{t('surfaces.vahanFleet.registration')}</th>
                 <th className="py-2 pr-3">Type</th>
                 <th className="py-2 pr-3">{t('surfaces.vahanFleet.rtoRc')}</th>
@@ -746,8 +746,8 @@ export const VahanFleetDesk: React.FC = () => {
                   );
                 };
                 return (
-                  <tr key={v.id} className="border-b border-temple-800/50 text-temple-200">
-                    <td className="py-2.5 pr-3 font-mono font-bold text-saffron-300">{v.registrationNo}</td>
+                  <tr key={v.id} className="border-b border-temple-200/50 text-temple-700">
+                    <td className="py-2.5 pr-3 font-mono font-bold text-saffron-700">{v.registrationNo}</td>
                     <td className="py-2.5 pr-3">{v.vehicleType}</td>
                     <td className="py-2.5 pr-3">{cell(v.rtoExpiryDate)}</td>
                     <td className="py-2.5 pr-3">{cell(v.insuranceExpiryDate)}</td>

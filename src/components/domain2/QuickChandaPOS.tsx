@@ -662,23 +662,23 @@ export const QuickChandaPOS: React.FC = () => {
   }, [selectedCategory]);
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 flex flex-col font-sans pb-16">
+    <div className="min-h-screen bg-temple-100 text-temple-900 flex flex-col font-sans pb-16">
       {/* ========================================================================= */}
       {/* 1. TOP HEADER BAR */}
       {/* ========================================================================= */}
-      <header className="bg-stone-900/90 border-b border-amber-500/20 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+      <header className="bg-white border-b border-amber-500/20 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-lg">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-stone-950 font-black shadow-md shadow-amber-500/20">
             <Coins className="w-6 h-6 text-stone-950" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-lg sm:text-xl font-black text-white tracking-tight flex items-center gap-1.5">{t('org.finance.quickChanda.quickChandaSevaPos')}</h1>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">{t('org.finance.quickChanda.tabletHighspeedCounter')}</span>
+              <h1 className="text-lg sm:text-xl font-black text-temple-900 tracking-tight flex items-center gap-1.5">{t('org.finance.quickChanda.quickChandaSevaPos')}</h1>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-700 border border-amber-500/30">{t('org.finance.quickChanda.tabletHighspeedCounter')}</span>
             </div>
-            <p className="text-xs text-stone-400 font-medium">
+            <p className="text-xs text-temple-500 font-medium">
               {activeWorkspace.name} • Counter Cashier:{' '}
-              <span className="text-amber-400 font-semibold">
+              <span className="text-amber-700 font-semibold">
                 {currentUser?.fullName || currentUser?.name || 'Sevadar'}
               </span>
             </p>
@@ -690,10 +690,10 @@ export const QuickChandaPOS: React.FC = () => {
           <button
             type="button"
             onClick={() => openGuide('QUICK_CHANDA_POS')}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer group"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-700 text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer group"
             title="Open Shastric & Statutory Operating Procedures for Quick Chanda"
           >
-            <BookOpen className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
+            <BookOpen className="w-4 h-4 text-amber-700 group-hover:scale-110 transition-transform" />
             <span className="hidden sm:inline">💡 Quick Guide / SOP</span>
             <span className="sm:hidden">SOP</span>
           </button>
@@ -709,11 +709,11 @@ export const QuickChandaPOS: React.FC = () => {
         {/* ======================================================================= */}
         <div className="lg:col-span-7 flex flex-col gap-4">
           {/* Quick Amount Chips */}
-          <div className="bg-stone-900 border border-stone-800 rounded-2xl p-4 shadow-md">
+          <div className="bg-white border border-temple-200 rounded-2xl p-4 shadow-md">
             <div className="flex items-center justify-between mb-2.5">
-              <span className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />{t('org.finance.quickChanda.quickAmountPresets')}</span>
-              <span className="text-[11px] text-stone-400">Instantly appends to cart</span>
+              <span className="text-xs font-bold text-amber-700 uppercase tracking-wider flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-amber-700" />{t('org.finance.quickChanda.quickAmountPresets')}</span>
+              <span className="text-[11px] text-temple-500">Instantly appends to cart</span>
             </div>
             <div className="grid grid-cols-4 gap-2 sm:gap-3">
               {QUICK_AMOUNTS.map((amt) => (
@@ -721,10 +721,10 @@ export const QuickChandaPOS: React.FC = () => {
                   key={amt}
                   type="button"
                   onClick={() => handleAddQuickAmount(amt)}
-                  className="min-h-[48px] py-2.5 px-2 rounded-xl bg-stone-800/90 hover:bg-amber-500 hover:text-stone-950 border border-stone-700 hover:border-amber-400 text-stone-100 font-black text-sm sm:text-base transition-all flex flex-col items-center justify-center shadow-xs active:scale-95 cursor-pointer group"
+                  className="min-h-[48px] py-2.5 px-2 rounded-xl bg-temple-100 hover:bg-amber-500 hover:text-stone-950 border border-temple-200 hover:border-amber-400 text-temple-900 font-black text-sm sm:text-base transition-all flex flex-col items-center justify-center shadow-xs active:scale-95 cursor-pointer group"
                 >
                   <span className="group-hover:text-stone-950 font-mono">{inr(amt)}</span>
-                  <span className="text-[10px] text-stone-400 group-hover:text-stone-900 font-normal">{t('org.finance.quickChanda.quickAdd')}</span>
+                  <span className="text-[10px] text-temple-500 group-hover:text-stone-900 font-normal">{t('org.finance.quickChanda.quickAdd')}</span>
                 </button>
               ))}
             </div>
@@ -749,12 +749,12 @@ export const QuickChandaPOS: React.FC = () => {
                   className={`min-h-[44px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer ${
                     isActive
                       ? 'bg-amber-500 text-stone-950 shadow-md shadow-amber-500/20 font-black'
-                      : 'bg-stone-900 text-stone-300 hover:bg-stone-800 hover:text-white border border-stone-800'
+                      : 'bg-white text-temple-600 hover:bg-temple-100 hover:text-temple-900 border border-temple-200'
                   }`}
                 >
                   {cat === 'General Chanda' && <Coins className="w-4 h-4" />}
                   {cat === 'Annadanam' && <Heart className="w-4 h-4" />}
-                  {cat === 'Goshala Seva' && <Heart className="w-4 h-4 text-emerald-400" />}
+                  {cat === 'Goshala Seva' && <Heart className="w-4 h-4 text-emerald-600" />}
                   {cat === 'Puja Booking' && <Flame className="w-4 h-4 text-amber-500" />}
                   <span>{cat}</span>
                 </button>
@@ -768,32 +768,32 @@ export const QuickChandaPOS: React.FC = () => {
               <div
                 key={item.id}
                 onClick={() => handleAddToCart(item)}
-                className="bg-stone-900/90 hover:bg-stone-850 border border-stone-800 hover:border-amber-500/50 rounded-2xl p-4 transition-all duration-200 cursor-pointer shadow-md flex flex-col justify-between group active:scale-[0.99] relative overflow-hidden"
+                className="bg-white hover:bg-stone-850 border border-temple-200 hover:border-amber-500/50 rounded-2xl p-4 transition-all duration-200 cursor-pointer shadow-md flex flex-col justify-between group active:scale-[0.99] relative overflow-hidden"
               >
                 {/* Gold Glow Top Border on hover */}
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-amber-500/0 group-hover:via-amber-500 to-transparent transition-all"></div>
 
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-1.5">
-                    <h3 className="font-bold text-sm sm:text-base text-white group-hover:text-amber-300 transition-colors leading-snug">
+                    <h3 className="font-bold text-sm sm:text-base text-temple-900 group-hover:text-amber-700 transition-colors leading-snug">
                       {item.name}
                     </h3>
-                    <span className="font-mono font-black text-amber-400 text-base shrink-0 bg-stone-950 px-2 py-0.5 rounded-lg border border-stone-800">
+                    <span className="font-mono font-black text-amber-700 text-base shrink-0 bg-temple-100 px-2 py-0.5 rounded-lg border border-temple-200">
                       {inr(item.defaultAmount)}
                     </span>
                   </div>
 
-                  <p className="text-xs text-stone-400 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-temple-500 line-clamp-2 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-stone-800/80 flex items-center justify-between text-[11px]">
-                  <span className="text-stone-400 italic font-serif">
+                <div className="mt-3 pt-2.5 border-t border-temple-200 flex items-center justify-between text-[11px]">
+                  <span className="text-temple-500 italic font-serif">
                     {item.shastricSignificance}
                   </span>
                   {item.prasadamIncluded && (
-                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold">
+                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 font-bold">
                       Prasadam Included
                     </span>
                   )}
@@ -808,23 +808,23 @@ export const QuickChandaPOS: React.FC = () => {
         {/* ======================================================================= */}
         <div className="lg:col-span-5 flex flex-col gap-4">
           {/* Devotee Lookup Card */}
-          <div className="bg-stone-900 border border-stone-800 rounded-2xl p-4 shadow-md">
+          <div className="bg-white border border-temple-200 rounded-2xl p-4 shadow-md">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                <User className="w-3.5 h-3.5 text-amber-400" />{t('org.finance.quickChanda.devoteeIdentification')}</span>
+              <span className="text-xs font-bold text-amber-700 uppercase tracking-wider flex items-center gap-1.5">
+                <User className="w-3.5 h-3.5 text-amber-700" />{t('org.finance.quickChanda.devoteeIdentification')}</span>
               {matchedDevotee ? (
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30">
                   <UserCheck className="w-3 h-3" />{t('org.finance.quickChanda.existingDevotee')}</span>
               ) : (
-                <span className="text-[11px] text-stone-400">10-Digit Mobile Search</span>
+                <span className="text-[11px] text-temple-500">10-Digit Mobile Search</span>
               )}
             </div>
 
             <div className="space-y-3">
               {/* Mobile Input */}
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-400">
-                  <Phone className="w-4 h-4 text-stone-400" />
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-temple-500">
+                  <Phone className="w-4 h-4 text-temple-500" />
                 </div>
                 <input
                   type="tel"
@@ -832,16 +832,16 @@ export const QuickChandaPOS: React.FC = () => {
                   value={mobileNumber}
                   onChange={(e) => setMobileNumber(e.target.value.replace(/\D/g, ''))}
                   placeholder="Mobile (e.g. 01608533529 or 9876511223)"
-                  className="w-full min-h-[44px] pl-10 pr-10 py-2.5 rounded-xl bg-stone-950 border border-stone-700 text-stone-100 placeholder-stone-500 text-sm font-mono focus:border-amber-400 focus:outline-none transition-colors"
+                  className="w-full min-h-[44px] pl-10 pr-10 py-2.5 rounded-xl bg-temple-100 border border-temple-200 text-temple-900 placeholder-stone-400 text-sm font-mono focus:border-amber-400 focus:outline-none transition-colors"
                 />
                 {isSearchingDevotee && (
                   <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                    <RefreshCw className="w-4 h-4 text-amber-400 animate-spin" />
+                    <RefreshCw className="w-4 h-4 text-amber-700 animate-spin" />
                   </div>
                 )}
                 {!isSearchingDevotee && isValidPhone(mobileNumber) && matchedDevotee && (
                   <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   </div>
                 )}
               </div>
@@ -853,33 +853,33 @@ export const QuickChandaPOS: React.FC = () => {
                   value={devoteeName}
                   onChange={(e) => setDevoteeName(e.target.value)}
                   placeholder="Devotee Full Name"
-                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-stone-100 placeholder-stone-500 text-sm focus:border-amber-400 focus:outline-none transition-colors"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-temple-100 border border-temple-200 text-temple-900 placeholder-stone-400 text-sm focus:border-amber-400 focus:outline-none transition-colors"
                 />
                 <input
                   type="text"
                   value={devoteeGotra}
                   onChange={(e) => setDevoteeGotra(e.target.value)}
                   placeholder="Gotra (e.g. Kashyapa)"
-                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-stone-100 placeholder-stone-500 text-sm focus:border-amber-400 focus:outline-none transition-colors"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-temple-100 border border-temple-200 text-temple-900 placeholder-stone-400 text-sm focus:border-amber-400 focus:outline-none transition-colors"
                 />
               </div>
 
               {/* 80G Tax Exemption Toggle */}
-              <div className="pt-2 border-t border-stone-800">
+              <div className="pt-2 border-t border-temple-200">
                 <label className="flex items-center justify-between cursor-pointer py-1">
                   <div className="flex items-center gap-2">
                     <FileCheck2
                       className={`w-4 h-4 ${
-                        is80GRequested ? 'text-amber-400' : 'text-stone-400'
+                        is80GRequested ? 'text-amber-700' : 'text-temple-500'
                       }`}
                     />
-                    <span className="text-xs font-bold text-stone-200">{t('org.finance.quickChanda.issue80gTaxExemptionReceipt')}</span>
+                    <span className="text-xs font-bold text-temple-700">{t('org.finance.quickChanda.issue80gTaxExemptionReceipt')}</span>
                   </div>
                   <input
                     type="checkbox"
                     checked={is80GRequested}
                     onChange={(e) => setIs80GRequested(e.target.checked)}
-                    className="w-4 h-4 rounded text-amber-500 bg-stone-950 border-stone-700 focus:ring-amber-500 focus:ring-offset-stone-900 cursor-pointer"
+                    className="w-4 h-4 rounded text-amber-500 bg-temple-100 border-temple-200 focus:ring-amber-500 focus:ring-offset-stone-900 cursor-pointer"
                   />
                 </label>
 
@@ -891,9 +891,9 @@ export const QuickChandaPOS: React.FC = () => {
                       value={devoteePan}
                       onChange={(e) => setDevoteePan(e.target.value.toUpperCase())}
                       placeholder="Enter Devotee PAN (10-digit, e.g. ABCDE1234F)"
-                      className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-stone-950 border border-amber-500/50 text-amber-300 placeholder-stone-500 text-sm font-mono uppercase tracking-wider focus:border-amber-400 focus:outline-none transition-colors"
+                      className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-temple-100 border border-amber-500/50 text-amber-700 placeholder-stone-400 text-sm font-mono uppercase tracking-wider focus:border-amber-400 focus:outline-none transition-colors"
                     />
-                    <p className="text-[10px] text-amber-400/80 mt-1">
+                    <p className="text-[10px] text-amber-700/80 mt-1">
                       * Required under CBDT Rule 18AB & Form 10BD filing
                     </p>
                   </div>
@@ -903,24 +903,24 @@ export const QuickChandaPOS: React.FC = () => {
           </div>
 
           {/* Cart & Order Summary */}
-          <div className="bg-stone-900 border border-stone-800 rounded-2xl p-4 shadow-md flex-1 flex flex-col justify-between">
+          <div className="bg-white border border-temple-200 rounded-2xl p-4 shadow-md flex-1 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between pb-3 border-b border-stone-800">
-                <span className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <ShoppingBag className="w-3.5 h-3.5 text-amber-400" />
+              <div className="flex items-center justify-between pb-3 border-b border-temple-200">
+                <span className="text-xs font-bold text-amber-700 uppercase tracking-wider flex items-center gap-1.5">
+                  <ShoppingBag className="w-3.5 h-3.5 text-amber-700" />
                   Donation Cart ({totalItemsCount} items)
                 </span>
                 {cart.length > 0 && (
                   <button
                     type="button"
                     onClick={handleClearCart}
-                    className="text-[11px] font-bold text-red-400 hover:text-red-300 transition-colors cursor-pointer"
+                    className="text-[11px] font-bold text-red-600 hover:text-red-600 transition-colors cursor-pointer"
                   >{t('org.finance.quickChanda.clearAll')}</button>
                 )}
               </div>
 
               {/* Cart Items List */}
-              <div className="divide-y divide-stone-800/80 max-h-60 overflow-y-auto my-2 pr-1">
+              <div className="divide-y divide-temple-200/80 max-h-60 overflow-y-auto my-2 pr-1">
                 {cart.length === 0 ? (
                   <div className="py-8 text-center text-stone-500 text-xs">
                     Cart is empty. Tap items or quick amount presets on the left.
@@ -929,8 +929,8 @@ export const QuickChandaPOS: React.FC = () => {
                   cart.map((item, idx) => (
                     <div key={`${item.itemId}-${idx}`} className="py-2.5 flex items-center justify-between gap-2">
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs font-bold text-white truncate">{item.name}</p>
-                        <p className="text-[10px] text-stone-400">
+                        <p className="text-xs font-bold text-temple-900 truncate">{item.name}</p>
+                        <p className="text-[10px] text-temple-500">
                           {inr(item.unitAmount)} × {item.quantity}
                         </p>
                       </div>
@@ -939,7 +939,7 @@ export const QuickChandaPOS: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleUpdateQuantity(idx, -1)}
-                          className="w-7 h-7 rounded-lg bg-stone-800 hover:bg-stone-700 flex items-center justify-center text-stone-300 hover:text-white transition-colors cursor-pointer"
+                          className="w-7 h-7 rounded-lg bg-white hover:bg-temple-50 flex items-center justify-center text-temple-600 hover:text-temple-900 transition-colors cursor-pointer"
                           aria-label="Decrease quantity"
                         >
                           <Minus className="w-3 h-3" />
@@ -950,7 +950,7 @@ export const QuickChandaPOS: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleUpdateQuantity(idx, 1)}
-                          className="w-7 h-7 rounded-lg bg-stone-800 hover:bg-stone-700 flex items-center justify-center text-stone-300 hover:text-white transition-colors cursor-pointer"
+                          className="w-7 h-7 rounded-lg bg-white hover:bg-temple-50 flex items-center justify-center text-temple-600 hover:text-temple-900 transition-colors cursor-pointer"
                           aria-label="Increase quantity"
                         >
                           <Plus className="w-3 h-3" />
@@ -958,14 +958,14 @@ export const QuickChandaPOS: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleRemoveItem(idx)}
-                          className="w-7 h-7 rounded-lg text-stone-500 hover:text-red-400 flex items-center justify-center transition-colors ml-1 cursor-pointer"
+                          className="w-7 h-7 rounded-lg text-stone-500 hover:text-red-600 flex items-center justify-center transition-colors ml-1 cursor-pointer"
                           aria-label="Delete item"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
 
-                      <div className="w-16 text-right font-mono font-bold text-xs text-amber-300">
+                      <div className="w-16 text-right font-mono font-bold text-xs text-amber-700">
                         {inr(item.unitAmount * item.quantity)}
                       </div>
                     </div>
@@ -975,13 +975,13 @@ export const QuickChandaPOS: React.FC = () => {
             </div>
 
             {/* Total, Payment Mode & Checkout Button */}
-            <div className="pt-3 border-t border-stone-800 space-y-3">
+            <div className="pt-3 border-t border-temple-200 space-y-3">
               {/* Duplicate-receipt warning */}
               {duplicateAlert && (
                 <div className="bg-amber-500/10 border border-amber-500/40 rounded-xl p-3 flex flex-col gap-2">
                   <div className="flex items-start gap-2">
-                    <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                    <p className="text-xs text-amber-200 leading-relaxed">
+                    <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                    <p className="text-xs text-amber-800 leading-relaxed">
                       Possible duplicate: <span className="font-bold">{inr(duplicateAlert.amount)}</span> from{' '}
                       <span className="font-bold">{duplicateAlert.name}</span> was recorded ~{duplicateAlert.minutesAgo} min ago.
                       Double-entry at a busy counter is common — confirm before posting.
@@ -1003,7 +1003,7 @@ export const QuickChandaPOS: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setDuplicateAlert(null)}
-                      className="flex-1 min-h-[44px] py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold transition-colors cursor-pointer"
+                      className="flex-1 min-h-[44px] py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-700 text-xs font-bold transition-colors cursor-pointer"
                     >
                       Review Cart
                     </button>
@@ -1013,7 +1013,7 @@ export const QuickChandaPOS: React.FC = () => {
 
               {/* Sankalp / dedication note */}
               <div>
-                <span className="text-[11px] font-bold text-stone-400 uppercase tracking-wider block mb-1.5">
+                <span className="text-[11px] font-bold text-temple-500 uppercase tracking-wider block mb-1.5">
                   Sankalp Note (optional)
                 </span>
                 <input
@@ -1022,21 +1022,21 @@ export const QuickChandaPOS: React.FC = () => {
                   maxLength={200}
                   onChange={(e) => setSankalpNote(e.target.value)}
                   placeholder="e.g. For mother's health, on behalf of Sharma parivar"
-                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-stone-100 placeholder-stone-500 text-sm focus:border-amber-400 focus:outline-none transition-colors"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-temple-100 border border-temple-200 text-temple-900 placeholder-stone-400 text-sm focus:border-amber-400 focus:outline-none transition-colors"
                 />
               </div>
 
               {/* Grand Total Bar */}
-              <div className="flex items-center justify-between bg-stone-950 p-3 rounded-xl border border-stone-800">
-                <span className="text-xs font-bold uppercase tracking-wider text-stone-400">{t('org.finance.quickChanda.totalDonation')}</span>
-                <span className="font-mono text-xl sm:text-2xl font-black text-amber-400">
+              <div className="flex items-center justify-between bg-temple-100 p-3 rounded-xl border border-temple-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-temple-500">{t('org.finance.quickChanda.totalDonation')}</span>
+                <span className="font-mono text-xl sm:text-2xl font-black text-amber-700">
                   {inr(grandTotal)}
                 </span>
               </div>
 
               {/* Payment Mode Selector */}
               <div>
-                <span className="text-[11px] font-bold text-stone-400 uppercase tracking-wider block mb-1.5">{t('org.finance.quickChanda.selectTenderMode')}</span>
+                <span className="text-[11px] font-bold text-temple-500 uppercase tracking-wider block mb-1.5">{t('org.finance.quickChanda.selectTenderMode')}</span>
                 <div className="grid grid-cols-3 gap-2">
                   {(['CASH', 'UPI', 'CARD'] as PosPaymentMode[]).map((mode) => {
                     const isSelected = paymentMode === mode;
@@ -1048,7 +1048,7 @@ export const QuickChandaPOS: React.FC = () => {
                         className={`min-h-[48px] py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                           isSelected
                             ? 'bg-amber-500 text-stone-950 shadow-md shadow-amber-500/20'
-                            : 'bg-stone-950 text-stone-300 hover:bg-stone-800 border border-stone-700'
+                            : 'bg-temple-100 text-temple-600 hover:bg-temple-100 border border-temple-200'
                         }`}
                       >
                         {mode === 'CASH' && <Banknote className="w-4 h-4" />}
@@ -1090,18 +1090,18 @@ export const QuickChandaPOS: React.FC = () => {
       {/* ========================================================================= */}
       {completedTransaction && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-stone-950/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-stone-900 border border-stone-700 rounded-t-3xl sm:rounded-3xl max-w-md w-full overflow-hidden shadow-2xl flex flex-col max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+          <div className="bg-white border border-temple-200 rounded-t-3xl sm:rounded-3xl max-w-md w-full overflow-hidden shadow-2xl flex flex-col max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
             {/* Modal Header */}
-            <div className="p-4 sm:p-5 border-b border-stone-800 flex items-center justify-between bg-stone-950">
+            <div className="p-4 sm:p-5 border-b border-temple-200 flex items-center justify-between bg-temple-100">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+                <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-600">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-white text-sm sm:text-base">
+                  <h3 className="font-bold text-temple-900 text-sm sm:text-base">
                     Donation Processed Successfully!
                   </h3>
-                  <p className="text-[11px] text-stone-400 font-mono">
+                  <p className="text-[11px] text-temple-500 font-mono">
                     {completedTransaction.receiptNo}
                   </p>
                 </div>
@@ -1109,14 +1109,14 @@ export const QuickChandaPOS: React.FC = () => {
               <button
                 type="button"
                 onClick={handleResetForNewDevotee}
-                className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-temple-500 hover:text-temple-900 hover:bg-temple-100 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Scrollable Receipt Body (Simulated ESC/POS 80mm paper) */}
-            <div className="p-4 sm:p-6 overflow-y-auto bg-stone-900">
+            <div className="p-4 sm:p-6 overflow-y-auto bg-white">
               {/* Paper Look Container */}
               <div className="bg-stone-50 text-stone-900 p-5 rounded-2xl shadow-inner font-mono text-xs border border-stone-300 space-y-3">
                 {/* H-1: unregistered workspace → honest SAMPLE state, no fake URN */}
@@ -1243,11 +1243,11 @@ export const QuickChandaPOS: React.FC = () => {
             </div>
 
             {/* Modal Actions */}
-            <div className="p-4 bg-stone-950 border-t border-stone-800 flex items-center justify-between gap-3">
+            <div className="p-4 bg-temple-100 border-t border-temple-200 flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={handleResetForNewDevotee}
-                className="flex-1 py-3 px-4 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                className="flex-1 py-3 px-4 rounded-xl bg-white hover:bg-temple-50 text-temple-700 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
               >{t('org.finance.quickChanda.nextDevotee')}</button>
               <button
                 type="button"

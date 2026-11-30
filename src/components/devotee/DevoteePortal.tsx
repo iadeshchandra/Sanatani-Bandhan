@@ -281,7 +281,7 @@ export const DevoteePortal: React.FC = () => {
                       </div>
                     </div>
                   ))}
-                  <button onClick={() => handleNavigate('vanshavali')} className="w-full py-2.5 bg-temple-900 hover:bg-black text-white text-xs font-bold rounded-xl shadow-sm transition-colors">
+                  <button onClick={() => handleNavigate('vanshavali')} className="w-full py-2.5 bg-cta hover:bg-cta-hover text-white text-xs font-bold rounded-xl shadow-sm transition-colors">
                     {t('devotee.portal.manageFamilyTree')}
                   </button>
                 </div>

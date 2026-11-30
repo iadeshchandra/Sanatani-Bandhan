@@ -26,7 +26,7 @@ export const GmCard: React.FC<{
   tone?: 'plain' | 'amber' | 'red' | 'emerald';
 }> = ({ children, className = '', tone = 'plain' }) => {
   const tones = {
-    plain: 'bg-slate-950/70 border-slate-800',
+    plain: 'bg-temple-50 border-temple-200',
     amber: 'bg-amber-500/10 border-amber-500/40',
     red: 'bg-red-500/10 border-red-500/40',
     emerald: 'bg-emerald-500/10 border-emerald-500/30',
@@ -44,7 +44,7 @@ export const GmSectionTitle: React.FC<{
   className?: string;
 }> = ({ children, action, className = '' }) => (
   <div className={`flex items-center justify-between gap-3 mb-3 ${className}`}>
-    <h3 className="text-sm font-bold text-slate-200">{children}</h3>
+    <h3 className="text-sm font-bold text-temple-700">{children}</h3>
     {action}
   </div>
 );
@@ -57,11 +57,11 @@ const BUTTON_VARIANTS: Record<GmButtonVariant, string> = {
   primary:
     'bg-saffron-500/90 text-white font-bold hover:bg-saffron-500 disabled:opacity-50',
   ghost:
-    'bg-slate-800 text-slate-200 font-bold hover:bg-slate-700 disabled:opacity-50',
+    'bg-temple-100 text-temple-700 font-bold hover:bg-slate-700 disabled:opacity-50',
   danger:
     'bg-red-600 text-white font-bold hover:bg-red-500 disabled:opacity-50',
   subtle:
-    'bg-slate-800/60 text-slate-300 font-semibold border border-slate-700 hover:bg-slate-700 disabled:opacity-50',
+    'bg-temple-100 text-temple-600 font-semibold border border-temple-200 hover:bg-slate-700 disabled:opacity-50',
 };
 
 export const GmButton: React.FC<{
@@ -89,12 +89,12 @@ export const GmButton: React.FC<{
 export type GmTone = 'saffron' | 'sky' | 'emerald' | 'amber' | 'red' | 'slate' | 'violet';
 
 export const GM_TONE_CLASSES: Record<GmTone, string> = {
-  saffron: 'bg-saffron-500/15 text-saffron-300 border-saffron-500/40',
-  sky: 'bg-sky-500/15 text-sky-300 border-sky-500/40',
-  emerald: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
-  amber: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
-  red: 'bg-red-500/15 text-red-300 border-red-500/40',
-  slate: 'bg-slate-500/15 text-slate-300 border-slate-500/40',
+  saffron: 'bg-saffron-500/15 text-saffron-700 border-saffron-500/40',
+  sky: 'bg-sky-500/15 text-sky-700 border-sky-500/40',
+  emerald: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/40',
+  amber: 'bg-amber-500/15 text-amber-700 border-amber-500/40',
+  red: 'bg-red-500/15 text-red-600 border-red-500/40',
+  slate: 'bg-slate-500/15 text-temple-600 border-slate-500/40',
   violet: 'bg-violet-500/15 text-violet-300 border-violet-500/40',
 };
 

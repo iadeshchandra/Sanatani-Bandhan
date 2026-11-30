@@ -29,12 +29,12 @@ import { LocalOnlyBadge } from '../common/LocalOnlyBadge';
 import { useLanguage } from '../../context/LanguageContext';
 
 const inputCls =
-  'w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-temple-950/80 border border-temple-800 text-temple-100 placeholder-temple-500 text-sm focus:border-saffron-500 focus:outline-none transition-colors';
-const labelCls = 'block text-[11px] font-bold uppercase tracking-wider text-temple-400 mb-1';
+  'w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-temple-50 border border-temple-200 text-temple-900 placeholder-stone-400 text-sm focus:border-saffron-500 focus:outline-none transition-colors';
+const labelCls = 'block text-[11px] font-bold uppercase tracking-wider text-temple-500 mb-1';
 const btnPrimary =
   'min-h-[44px] px-4 py-2.5 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-temple-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg shadow-saffron-600/20 transition-all cursor-pointer';
 const btnGhost =
-  'min-h-[44px] px-3 py-2 rounded-xl bg-temple-800 hover:bg-temple-700 text-temple-200 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer';
+  'min-h-[44px] px-3 py-2 rounded-xl bg-temple-100 hover:bg-temple-700 text-temple-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer';
 
 const PROPERTY_TYPES = [
   'Commercial Shop',
@@ -284,20 +284,20 @@ export const BhoomiRealEstateDesk: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-temple-900/90 border border-temple-800 p-6 rounded-3xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-amber-100 p-6 rounded-3xl shadow-xl">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-saffron-500/10 border border-saffron-500/30 text-saffron-400 text-[10px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-saffron-500/10 border border-saffron-500/30 text-saffron-700 text-[10px] font-bold uppercase tracking-wider">
               Land & Lease Management
             </span>
-            <span className="text-xs text-temple-400 font-mono">
+            <span className="text-xs text-temple-500 font-mono">
               {kpis.total} properties • {inr(kpis.rentRoll)}/mo
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-100">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-900">
             Bhoomi & Property Leases
           </h2>
-          <p className="text-xs text-temple-400 mt-0.5">
+          <p className="text-xs text-temple-500 mt-0.5">
             Commercial leases, rent roll collection & lease renewals — auto-posted to the Treasury Ledger
           </p>
         </div>
@@ -316,31 +316,31 @@ export const BhoomiRealEstateDesk: React.FC = () => {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg">
-          <div className="flex items-center gap-2 text-temple-400 text-[10px] font-bold uppercase tracking-wider">
-            <Building2 className="w-4 h-4 text-saffron-400" />{t('org.finance.bhoomi.totalProperties')}</div>
-          <p className="text-3xl font-extrabold text-temple-100 mt-2">{kpis.total}</p>
+        <div className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg">
+          <div className="flex items-center gap-2 text-temple-500 text-[10px] font-bold uppercase tracking-wider">
+            <Building2 className="w-4 h-4 text-saffron-700" />{t('org.finance.bhoomi.totalProperties')}</div>
+          <p className="text-3xl font-extrabold text-temple-900 mt-2">{kpis.total}</p>
           <p className="text-xs text-temple-500 mt-1">{kpis.occupied} occupied • {kpis.total - kpis.occupied} vacant / maintenance</p>
         </div>
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg">
-          <div className="flex items-center gap-2 text-temple-400 text-[10px] font-bold uppercase tracking-wider">
-            <IndianRupee className="w-4 h-4 text-saffron-400" /> Monthly Rent Roll
+        <div className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg">
+          <div className="flex items-center gap-2 text-temple-500 text-[10px] font-bold uppercase tracking-wider">
+            <IndianRupee className="w-4 h-4 text-saffron-700" /> Monthly Rent Roll
           </div>
-          <p className="text-3xl font-extrabold text-temple-100 mt-2">{inr(kpis.rentRoll)}</p>
+          <p className="text-3xl font-extrabold text-temple-900 mt-2">{inr(kpis.rentRoll)}</p>
           <p className="text-xs text-temple-500 mt-1">From occupied properties</p>
         </div>
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg">
-          <div className="flex items-center gap-2 text-temple-400 text-[10px] font-bold uppercase tracking-wider">
-            <Home className="w-4 h-4 text-saffron-400" /> Occupancy
+        <div className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg">
+          <div className="flex items-center gap-2 text-temple-500 text-[10px] font-bold uppercase tracking-wider">
+            <Home className="w-4 h-4 text-saffron-700" /> Occupancy
           </div>
-          <p className="text-3xl font-extrabold text-temple-100 mt-2">{kpis.occupancyPct}%</p>
+          <p className="text-3xl font-extrabold text-temple-900 mt-2">{kpis.occupancyPct}%</p>
           <p className="text-xs text-temple-500 mt-1">{kpis.occupied} of {kpis.total} units let</p>
         </div>
-        <div className={`bg-temple-900/90 border rounded-2xl p-5 shadow-lg ${kpis.overdue > 0 ? 'border-red-500/40' : 'border-temple-800'}`}>
-          <div className="flex items-center gap-2 text-temple-400 text-[10px] font-bold uppercase tracking-wider">
-            <AlertTriangle className={`w-4 h-4 ${kpis.overdue > 0 ? 'text-red-400' : 'text-saffron-400'}`} /> Overdue Rent ({currentRentMonth()})
+        <div className={`bg-white border rounded-2xl p-5 shadow-lg ${kpis.overdue > 0 ? 'border-red-500/40' : 'border-temple-200'}`}>
+          <div className="flex items-center gap-2 text-temple-500 text-[10px] font-bold uppercase tracking-wider">
+            <AlertTriangle className={`w-4 h-4 ${kpis.overdue > 0 ? 'text-red-600' : 'text-saffron-700'}`} /> Overdue Rent ({currentRentMonth()})
           </div>
-          <p className={`text-3xl font-extrabold mt-2 ${kpis.overdue > 0 ? 'text-red-300' : 'text-emerald-300'}`}>
+          <p className={`text-3xl font-extrabold mt-2 ${kpis.overdue > 0 ? 'text-red-600' : 'text-emerald-700'}`}>
             {inr(kpis.overdue)}
           </p>
           <p className="text-xs text-temple-500 mt-1">{kpis.overdue > 0 ? 'Collection pending this month' : 'All dues collected 🎉'}</p>
@@ -365,9 +365,9 @@ export const BhoomiRealEstateDesk: React.FC = () => {
 
       {/* Property Cards */}
       {filtered.length === 0 ? (
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-12 text-center">
+        <div className="bg-white border border-amber-100 rounded-2xl p-12 text-center">
           <Building2 className="w-10 h-10 text-temple-600 mx-auto mb-3" />
-          <p className="text-temple-200 font-bold">No properties found</p>
+          <p className="text-temple-700 font-bold">No properties found</p>
           <p className="text-xs text-temple-500 mt-1">{t('org.finance.bhoomi.registerYourFirstTrustPropertyToStartThe')}</p>
           <button type="button" onClick={openAddModal} className={`${btnPrimary} mx-auto mt-4`}>
             <Plus className="w-4 h-4" /> <span>Add Property</span>
@@ -380,47 +380,47 @@ export const BhoomiRealEstateDesk: React.FC = () => {
             const paidThisMonth = isMonthPaid(p, currentRentMonth());
             const proj = projectedRent(p);
             return (
-              <div key={p.id} className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between space-y-4">
+              <div key={p.id} className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg flex flex-col justify-between space-y-4">
                 <div>
-                  <div className="flex items-start justify-between gap-2 pb-3 border-b border-temple-800">
+                  <div className="flex items-start justify-between gap-2 pb-3 border-b border-temple-200">
                     <div>
-                      <span className="text-[10px] font-bold uppercase text-saffron-400">{p.propertyType}</span>
-                      <h3 className="font-extrabold text-sm text-temple-100 mt-0.5">{p.name}</h3>
+                      <span className="text-[10px] font-bold uppercase text-saffron-700">{p.propertyType}</span>
+                      <h3 className="font-extrabold text-sm text-temple-900 mt-0.5">{p.name}</h3>
                       <p className="text-[11px] text-temple-500 mt-0.5">{p.address}</p>
                     </div>
                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase whitespace-nowrap ${
                       p.status === 'Occupied'
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                        ? 'bg-emerald-500/20 text-emerald-700 border border-emerald-500/30'
                         : p.status === 'Vacant'
-                        ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                        : 'bg-red-500/20 text-red-300 border border-red-500/30'
+                        ? 'bg-amber-500/20 text-amber-700 border border-amber-500/30'
+                        : 'bg-red-500/20 text-red-600 border border-red-500/30'
                     }`}>
                       {p.status}
                     </span>
                   </div>
-                  <div className="py-2 space-y-1.5 text-xs text-temple-300">
+                  <div className="py-2 space-y-1.5 text-xs text-temple-600">
                     <p className="flex items-center gap-1.5">
-                      <IndianRupee className="w-3.5 h-3.5 text-saffron-400" />
-                      <span className="text-temple-400">Rent:</span>{' '}
-                      <span className="font-extrabold text-temple-100">{inr(p.monthlyRent)}/mo</span>
+                      <IndianRupee className="w-3.5 h-3.5 text-saffron-700" />
+                      <span className="text-temple-500">Rent:</span>{' '}
+                      <span className="font-extrabold text-temple-900">{inr(p.monthlyRent)}/mo</span>
                       {proj && <span className="text-[10px] text-temple-500">→ {inr(proj)} next yr ({p.escalationPercent}%)</span>}
                     </p>
                     {p.tenantName && (
                       <p className="flex items-center gap-1.5">
-                        <User className="w-3.5 h-3.5 text-saffron-400" />
-                        <span className="text-temple-400">Tenant:</span> <span className="font-medium text-temple-100">{p.tenantName}</span>
+                        <User className="w-3.5 h-3.5 text-saffron-700" />
+                        <span className="text-temple-500">Tenant:</span> <span className="font-medium text-temple-900">{p.tenantName}</span>
                         {p.tenantPhone && <span className="text-temple-500 flex items-center gap-0.5"><Phone className="w-3 h-3" />{p.tenantPhone}</span>}
                       </p>
                     )}
                     {p.leaseEndDate && (
                       <p className="flex items-center gap-1.5">
-                        <CalendarClock className="w-3.5 h-3.5 text-saffron-400" />
-                        <span className="text-temple-400">Lease ends:</span> <span className="text-temple-100">{p.leaseEndDate}</span>
+                        <CalendarClock className="w-3.5 h-3.5 text-saffron-700" />
+                        <span className="text-temple-500">Lease ends:</span> <span className="text-temple-900">{p.leaseEndDate}</span>
                         {leaseDays !== null && (
                           <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
-                            leaseDays < 0 ? 'bg-red-500/20 text-red-300'
-                            : leaseDays <= 60 ? 'bg-amber-500/20 text-amber-300'
-                            : 'bg-temple-800 text-temple-300'
+                            leaseDays < 0 ? 'bg-red-500/20 text-red-600'
+                            : leaseDays <= 60 ? 'bg-amber-500/20 text-amber-700'
+                            : 'bg-temple-100 text-temple-600'
                           }`}>
                             {leaseDays < 0 ? `Expired ${Math.abs(leaseDays)}d ago` : `${leaseDays}d left`}
                           </span>
@@ -429,12 +429,12 @@ export const BhoomiRealEstateDesk: React.FC = () => {
                     )}
                     {p.depositAmount !== undefined && (
                       <p className="flex items-center gap-1.5">
-                        <KeyRound className="w-3.5 h-3.5 text-saffron-400" />
-                        <span className="text-temple-400">Deposit:</span> <span className="text-temple-100">{inr(p.depositAmount)}</span>
+                        <KeyRound className="w-3.5 h-3.5 text-saffron-700" />
+                        <span className="text-temple-500">Deposit:</span> <span className="text-temple-900">{inr(p.depositAmount)}</span>
                       </p>
                     )}
                     {paidThisMonth && (
-                      <p className="flex items-center gap-1.5 text-emerald-300 text-[11px] font-bold">
+                      <p className="flex items-center gap-1.5 text-emerald-700 text-[11px] font-bold">
                         <CheckCircle2 className="w-3.5 h-3.5" /> {currentRentMonth()} rent collected
                       </p>
                     )}
@@ -445,7 +445,7 @@ export const BhoomiRealEstateDesk: React.FC = () => {
                     type="button"
                     onClick={() => openRentModal(p)}
                     disabled={p.status !== 'Occupied'}
-                    className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-500 disabled:bg-temple-800 disabled:text-temple-500 disabled:cursor-not-allowed text-temple-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-500 disabled:bg-temple-100 disabled:text-temple-500 disabled:cursor-not-allowed text-temple-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   >
                     <IndianRupee className="w-4 h-4" /> <span>Collect Rent</span>
                   </button>
@@ -453,7 +453,7 @@ export const BhoomiRealEstateDesk: React.FC = () => {
                     <Pencil className="w-4 h-4" />
                   </button>
                   <button type="button" onClick={() => handleDelete(p)} className={`${btnGhost} hover:!bg-red-900/60`} aria-label="Delete property">
-                    <Trash2 className="w-4 h-4 text-red-400" />
+                    <Trash2 className="w-4 h-4 text-red-600" />
                   </button>
                 </div>
               </div>
@@ -463,10 +463,10 @@ export const BhoomiRealEstateDesk: React.FC = () => {
       )}
 
       {/* Rent Ledger */}
-      <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg">
+      <div className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="font-extrabold text-temple-100 text-sm flex items-center gap-2">
-            <FileText className="w-4 h-4 text-saffron-400" />{t('org.finance.bhoomi.rentCollectionLedger')}</h3>
+          <h3 className="font-extrabold text-temple-900 text-sm flex items-center gap-2">
+            <FileText className="w-4 h-4 text-saffron-700" />{t('org.finance.bhoomi.rentCollectionLedger')}</h3>
           <span className="text-[11px] text-temple-500 font-mono">
             Total collected: {inr(rentReceipts.reduce((s, r) => s + r.amount, 0))}
           </span>
@@ -474,7 +474,7 @@ export const BhoomiRealEstateDesk: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-left text-temple-500 uppercase text-[10px] tracking-wider border-b border-temple-800">
+              <tr className="text-left text-temple-500 uppercase text-[10px] tracking-wider border-b border-temple-200">
                 <th className="py-2 pr-3">{t('org.finance.bhoomi.receipt')}</th>
                 <th className="py-2 pr-3">Property</th>
                 <th className="py-2 pr-3">Tenant</th>
@@ -490,12 +490,12 @@ export const BhoomiRealEstateDesk: React.FC = () => {
                 <tr><td colSpan={8} className="py-6 text-center text-temple-500">No rent collected yet.</td></tr>
               )}
               {rentReceipts.map((r) => (
-                <tr key={r.id} className="border-b border-temple-800/50 text-temple-200">
-                  <td className="py-2.5 pr-3 font-mono text-saffron-300">{r.receiptNo}</td>
+                <tr key={r.id} className="border-b border-temple-200/50 text-temple-700">
+                  <td className="py-2.5 pr-3 font-mono text-saffron-700">{r.receiptNo}</td>
                   <td className="py-2.5 pr-3 font-medium">{r.propertyName}</td>
                   <td className="py-2.5 pr-3">{r.tenantName}</td>
                   <td className="py-2.5 pr-3 font-mono">{r.rentMonth}</td>
-                  <td className="py-2.5 pr-3 text-right font-bold text-emerald-300">{inr(r.amount)}</td>
+                  <td className="py-2.5 pr-3 text-right font-bold text-emerald-700">{inr(r.amount)}</td>
                   <td className="py-2.5 pr-3">{r.paidDate}</td>
                   <td className="py-2.5 pr-3">{r.paymentMode}</td>
                   <td className="py-2.5">{r.collectedBy}</td>
@@ -509,10 +509,10 @@ export const BhoomiRealEstateDesk: React.FC = () => {
       {/* Add/Edit Property Modal */}
       {isPropertyModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setIsPropertyModalOpen(false)}>
-          <div className="bg-temple-900 border border-temple-700 rounded-3xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white border border-temple-200 rounded-3xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2 flex-wrap"><h3 className="text-lg font-extrabold text-temple-100">{editingProperty ? 'Edit Property' : 'Add Property'}</h3><LocalOnlyBadge /></div>
-              <button type="button" onClick={() => setIsPropertyModalOpen(false)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-temple-800 text-temple-300 hover:bg-temple-700" aria-label={t('org.finance.bhoomi.close')}>
+              <div className="flex items-center gap-2 flex-wrap"><h3 className="text-lg font-extrabold text-temple-900">{editingProperty ? 'Edit Property' : 'Add Property'}</h3><LocalOnlyBadge /></div>
+              <button type="button" onClick={() => setIsPropertyModalOpen(false)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-temple-100 text-temple-600 hover:bg-temple-700" aria-label={t('org.finance.bhoomi.close')}>
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -543,15 +543,15 @@ export const BhoomiRealEstateDesk: React.FC = () => {
       {/* Collect Rent Modal */}
       {isRentModalOpen && collectingFor && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setIsRentModalOpen(false)}>
-          <div className="bg-temple-900 border border-temple-700 rounded-3xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white border border-temple-200 rounded-3xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-1">
-              <h3 className="text-lg font-extrabold text-temple-100">Collect Rent</h3>
-              <button type="button" onClick={() => setIsRentModalOpen(false)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-temple-800 text-temple-300 hover:bg-temple-700" aria-label="Close">
+              <h3 className="text-lg font-extrabold text-temple-900">Collect Rent</h3>
+              <button type="button" onClick={() => setIsRentModalOpen(false)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-temple-100 text-temple-600 hover:bg-temple-700" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-xs text-temple-400 mb-4">
-              {collectingFor.name} • Tenant: <span className="text-temple-200 font-medium">{collectingFor.tenantName || '—'}</span>
+            <p className="text-xs text-temple-500 mb-4">
+              {collectingFor.name} • Tenant: <span className="text-temple-700 font-medium">{collectingFor.tenantName || '—'}</span>
             </p>
             <form onSubmit={handleCollectRent} className="space-y-4">
               <div><label className={labelCls}>Rent Month (YYYY-MM)</label><input type="month" value={rMonth} onChange={(e) => setRMonth(e.target.value)} className={inputCls} /></div>

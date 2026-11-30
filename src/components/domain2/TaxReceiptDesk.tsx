@@ -340,27 +340,27 @@ export const TaxReceiptDesk: React.FC = () => {
         </div>
       )}
       {/* Enterprise Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-gradient-to-r from-temple-950 via-temple-900 to-amber-950/70 border border-amber-500/30 p-6 rounded-3xl shadow-2xl">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-gradient-to-r from-sanctum-ivory via-white to-sanctum-sandal border border-amber-500/30 p-6 rounded-3xl shadow-2xl">
         <div>
           <div className="flex flex-wrap items-center gap-2.5 mb-2">
-            <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+            <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-700 text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
               Statutory Form 10BE & 80G
             </span>
-            <span className="text-xs text-temple-300 font-mono bg-temple-950/60 px-2.5 py-1 rounded-lg border border-temple-800">
+            <span className="text-xs text-temple-600 font-mono bg-temple-50 px-2.5 py-1 rounded-lg border border-temple-200">
               80G URN: {org80G.registered ? (org80G.identifier || 'Not recorded') : 'Not registered'}
             </span>
             {!org80G.officialCapable && (
-              <span className="px-3 py-1 rounded-full bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
+              <span className="px-3 py-1 rounded-full bg-red-500/20 border border-red-500/40 text-red-600 text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5" />
                 Sample mode — not statutory
               </span>
             )}
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-amber-300 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-black text-amber-700 tracking-tight">
             Section 80G Tax Exemption & Form 10BE Desk
           </h2>
-          <p className="text-xs sm:text-sm text-temple-400 mt-1 max-w-2xl">
+          <p className="text-xs sm:text-sm text-temple-500 mt-1 max-w-2xl">
             Enterprise compliance portal to issue statutory certificates under Section 80G(5)(vi) of the Income Tax Act, 1961, audit donor PANs, and prepare annual Form 10BD/10BE statements.
           </p>
         </div>
@@ -410,9 +410,9 @@ export const TaxReceiptDesk: React.FC = () => {
       {/* KPI Stats Cards */}
       {metrics.duplicateReceiptNumbers.length > 0 && (
         <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/40 flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+          <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
           <div className="text-xs leading-relaxed">
-            <p className="font-black text-red-300 uppercase tracking-wider mb-1">{t('org.finance.taxReceipts.duplicate80gReceiptNumbersDetected')}</p>
+            <p className="font-black text-red-600 uppercase tracking-wider mb-1">{t('org.finance.taxReceipts.duplicate80gReceiptNumbersDetected')}</p>
             <p className="text-red-200/90">
               {metrics.duplicateReceiptNumbers.length} receipt number{metrics.duplicateReceiptNumbers.length === 1 ? '' : 's'} appear{metrics.duplicateReceiptNumbers.length === 1 ? 's' : ''} more than once:{' '}
               <span className="font-mono font-bold">{metrics.duplicateReceiptNumbers.slice(0, 5).join(', ')}</span>
@@ -424,60 +424,60 @@ export const TaxReceiptDesk: React.FC = () => {
       )}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Deductible Amount */}
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-4 sm:p-5 shadow-lg relative overflow-hidden">
-          <p className="text-xs font-bold text-temple-400 uppercase tracking-wider">{t('org.finance.taxReceipts.total80gCollections')}</p>
-          <p className="text-xl sm:text-2xl font-black text-amber-400 mt-1">
+        <div className="bg-white border border-amber-100 rounded-2xl p-4 sm:p-5 shadow-lg relative overflow-hidden">
+          <p className="text-xs font-bold text-temple-500 uppercase tracking-wider">{t('org.finance.taxReceipts.total80gCollections')}</p>
+          <p className="text-xl sm:text-2xl font-black text-amber-700 mt-1">
             {fmtAmount(metrics.totalAmount)}
           </p>
-          <p className="text-[11px] text-temple-400 mt-1 font-mono">Eligible for 50% Tax Deduction</p>
+          <p className="text-[11px] text-temple-500 mt-1 font-mono">Eligible for 50% Tax Deduction</p>
         </div>
 
         {/* Total Receipts */}
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-4 sm:p-5 shadow-lg">
-          <p className="text-xs font-bold text-temple-400 uppercase tracking-wider">80G Eligible Receipts</p>
-          <p className="text-xl sm:text-2xl font-black text-temple-100 mt-1">{metrics.totalCount}</p>
-          <p className="text-[11px] text-temple-400 mt-1">{t('org.finance.taxReceipts.recordedInTreasuryLedger')}</p>
+        <div className="bg-white border border-amber-100 rounded-2xl p-4 sm:p-5 shadow-lg">
+          <p className="text-xs font-bold text-temple-500 uppercase tracking-wider">80G Eligible Receipts</p>
+          <p className="text-xl sm:text-2xl font-black text-temple-900 mt-1">{metrics.totalCount}</p>
+          <p className="text-[11px] text-temple-500 mt-1">{t('org.finance.taxReceipts.recordedInTreasuryLedger')}</p>
         </div>
 
         {/* 10BE Compliant (With PAN) */}
-        <div className="bg-temple-900/90 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 shadow-lg bg-emerald-950/20">
+        <div className="bg-white border border-emerald-500/30 rounded-2xl p-4 sm:p-5 shadow-lg bg-emerald-950/20">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-bold text-emerald-400 uppercase tracking-wider">10BE Compliant</p>
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <p className="text-xs font-bold text-emerald-600 uppercase tracking-wider">10BE Compliant</p>
+            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
           </div>
-          <p className="text-xl sm:text-2xl font-black text-emerald-300 mt-1">{metrics.compliantCount}</p>
-          <p className="text-[11px] text-emerald-400/80 mt-1">Ready for IT Department Filing</p>
+          <p className="text-xl sm:text-2xl font-black text-emerald-700 mt-1">{metrics.compliantCount}</p>
+          <p className="text-[11px] text-emerald-600/80 mt-1">Ready for IT Department Filing</p>
         </div>
 
         {/* Critical Alert: Missing PAN */}
-        <div className="bg-temple-900/90 border border-rose-500/40 rounded-2xl p-4 sm:p-5 shadow-lg bg-rose-950/25">
+        <div className="bg-white border border-rose-500/40 rounded-2xl p-4 sm:p-5 shadow-lg bg-rose-950/25">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-bold text-rose-400 uppercase tracking-wider">{t('org.finance.taxReceipts.missingDonorPan')}</p>
-            <AlertTriangle className="w-4 h-4 text-rose-400" />
+            <p className="text-xs font-bold text-rose-600 uppercase tracking-wider">{t('org.finance.taxReceipts.missingDonorPan')}</p>
+            <AlertTriangle className="w-4 h-4 text-rose-600" />
           </div>
-          <p className="text-xl sm:text-2xl font-black text-rose-300 mt-1">{metrics.missingPanCount}</p>
-          <p className="text-[11px] text-rose-400/80 mt-1 font-semibold">Action Required for Form 10BE</p>
+          <p className="text-xl sm:text-2xl font-black text-rose-600 mt-1">{metrics.missingPanCount}</p>
+          <p className="text-[11px] text-rose-600/80 mt-1 font-semibold">Action Required for Form 10BE</p>
         </div>
       </div>
 
       {/* Filters & Search Toolbar */}
-      <div className="bg-temple-900/95 border border-temple-800 p-4 rounded-2xl shadow-md space-y-3">
+      <div className="bg-white/95 border border-temple-200 p-4 rounded-2xl shadow-md space-y-3">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {/* Search bar */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-temple-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-temple-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search by Donor Name, Receipt No, PAN, or Category..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-temple-950/80 border border-temple-700/80 rounded-xl pl-10 pr-4 py-2 text-xs sm:text-sm text-temple-100 placeholder-temple-500 focus:outline-none focus:border-amber-500 font-medium"
+              className="w-full bg-temple-50 border border-temple-200/80 rounded-xl pl-10 pr-4 py-2 text-xs sm:text-sm text-temple-900 placeholder-stone-400 focus:outline-none focus:border-amber-500 font-medium"
             />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-temple-400 hover:text-temple-200"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-temple-500 hover:text-temple-700"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -486,25 +486,25 @@ export const TaxReceiptDesk: React.FC = () => {
 
           {/* Date Range Filters */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5 bg-temple-950/80 border border-temple-700/80 rounded-xl px-2.5 py-1.5 text-xs text-temple-300">
-              <Calendar className="w-3.5 h-3.5 text-amber-400" />
-              <span className="text-temple-400 text-[11px]">From:</span>
+            <div className="flex items-center gap-1.5 bg-temple-50 border border-temple-200/80 rounded-xl px-2.5 py-1.5 text-xs text-temple-600">
+              <Calendar className="w-3.5 h-3.5 text-amber-700" />
+              <span className="text-temple-500 text-[11px]">From:</span>
               <input
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="bg-transparent text-temple-100 text-xs focus:outline-none"
+                className="bg-transparent text-temple-900 text-xs focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center gap-1.5 bg-temple-950/80 border border-temple-700/80 rounded-xl px-2.5 py-1.5 text-xs text-temple-300">
-              <Calendar className="w-3.5 h-3.5 text-amber-400" />
-              <span className="text-temple-400 text-[11px]">To:</span>
+            <div className="flex items-center gap-1.5 bg-temple-50 border border-temple-200/80 rounded-xl px-2.5 py-1.5 text-xs text-temple-600">
+              <Calendar className="w-3.5 h-3.5 text-amber-700" />
+              <span className="text-temple-500 text-[11px]">To:</span>
               <input
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="bg-transparent text-temple-100 text-xs focus:outline-none"
+                className="bg-transparent text-temple-900 text-xs focus:outline-none"
               />
             </div>
 
@@ -515,24 +515,24 @@ export const TaxReceiptDesk: React.FC = () => {
                   setStartDate('');
                   setEndDate('');
                 }}
-                className="px-2.5 py-1.5 rounded-xl bg-temple-800 hover:bg-temple-750 text-temple-300 text-xs font-semibold"
+                className="px-2.5 py-1.5 rounded-xl bg-temple-100 hover:bg-temple-750 text-temple-600 text-xs font-semibold"
               >{t('org.finance.taxReceipts.clearDates')}</button>
             )}
           </div>
         </div>
 
         {/* PAN Compliance Quick Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-temple-800/80">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-temple-200/80">
           <div className="flex items-center gap-2">
-            <span className="text-xs text-temple-400 font-semibold flex items-center gap-1">
-              <Filter className="w-3.5 h-3.5 text-amber-400" />{t('org.finance.taxReceipts.filterBy')}</span>
+            <span className="text-xs text-temple-500 font-semibold flex items-center gap-1">
+              <Filter className="w-3.5 h-3.5 text-amber-700" />{t('org.finance.taxReceipts.filterBy')}</span>
             <button
               type="button"
               onClick={() => setPanFilter('all')}
               className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                 panFilter === 'all'
                   ? 'bg-amber-500 text-temple-950'
-                  : 'bg-temple-800 text-temple-300 hover:bg-temple-750'
+                  : 'bg-temple-100 text-temple-600 hover:bg-temple-750'
               }`}
             >
               All Records ({eligibleTransactions.length})
@@ -543,7 +543,7 @@ export const TaxReceiptDesk: React.FC = () => {
               className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                 panFilter === 'missing'
                   ? 'bg-rose-500 text-white'
-                  : 'bg-temple-800 text-rose-300 hover:bg-temple-750'
+                  : 'bg-temple-100 text-rose-600 hover:bg-temple-750'
               }`}
             >
               Missing PAN Only ({metrics.missingPanCount})
@@ -554,53 +554,53 @@ export const TaxReceiptDesk: React.FC = () => {
               className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                 panFilter === 'compliant'
                   ? 'bg-emerald-500 text-temple-950'
-                  : 'bg-temple-800 text-emerald-300 hover:bg-temple-750'
+                  : 'bg-temple-100 text-emerald-700 hover:bg-temple-750'
               }`}
             >
               Compliant (With PAN) ({metrics.compliantCount})
             </button>
           </div>
 
-          <div className="text-xs text-temple-400">
-            Showing <span className="font-bold text-amber-400">{eligibleTransactions.length}</span> receipts
+          <div className="text-xs text-temple-500">
+            Showing <span className="font-bold text-amber-700">{eligibleTransactions.length}</span> receipts
             {selectedTxIds.size > 0 && ` (${selectedTxIds.size} selected)`}
           </div>
         </div>
       </div>
 
       {/* High-Density Responsive Data Table */}
-      <div className="bg-temple-900/90 border border-temple-800 rounded-3xl shadow-xl overflow-hidden">
+      <div className="bg-white border border-amber-100 rounded-3xl shadow-xl overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-temple-200">
-            <thead className="bg-temple-950/80 text-temple-400 border-b border-temple-800 text-[11px] uppercase tracking-wider font-bold">
+          <table className="w-full text-left text-xs text-temple-700">
+            <thead className="bg-temple-50 text-temple-500 border-b border-temple-200 text-[11px] uppercase tracking-wider font-bold">
               <tr>
                 <th className="p-4 w-12 text-center">
                   <button
                     type="button"
                     onClick={handleToggleSelectAll}
-                    className="text-temple-400 hover:text-amber-400"
+                    className="text-temple-500 hover:text-amber-700"
                     title="Select All"
                   >
                     {selectedTxIds.size === eligibleTransactions.length && eligibleTransactions.length > 0 ? (
-                      <CheckSquare className="w-4 h-4 text-amber-400" />
+                      <CheckSquare className="w-4 h-4 text-amber-700" />
                     ) : (
                       <Square className="w-4 h-4" />
                     )}
                   </button>
                 </th>
-                <th className="py-4 px-3 font-extrabold text-temple-300">{t('org.finance.taxReceipts.date')}</th>
-                <th className="py-4 px-3 font-extrabold text-temple-300">{t('org.finance.taxReceipts.receiptNo')}</th>
-                <th className="py-4 px-3 font-extrabold text-temple-300">{t('org.finance.taxReceipts.donorName')}</th>
-                <th className="py-4 px-3 font-extrabold text-temple-300">{t('org.finance.taxReceipts.donorPanForm10be')}</th>
-                <th className="py-4 px-3 font-extrabold text-temple-300 text-right">{t('org.finance.taxReceipts.donationAmount')}</th>
-                <th className="py-4 px-3 font-extrabold text-temple-300 text-center">{t('org.finance.taxReceipts.complianceStatus')}</th>
-                <th className="py-4 px-4 font-extrabold text-temple-300 text-right">{t('org.finance.taxReceipts.actions')}</th>
+                <th className="py-4 px-3 font-extrabold text-temple-600">{t('org.finance.taxReceipts.date')}</th>
+                <th className="py-4 px-3 font-extrabold text-temple-600">{t('org.finance.taxReceipts.receiptNo')}</th>
+                <th className="py-4 px-3 font-extrabold text-temple-600">{t('org.finance.taxReceipts.donorName')}</th>
+                <th className="py-4 px-3 font-extrabold text-temple-600">{t('org.finance.taxReceipts.donorPanForm10be')}</th>
+                <th className="py-4 px-3 font-extrabold text-temple-600 text-right">{t('org.finance.taxReceipts.donationAmount')}</th>
+                <th className="py-4 px-3 font-extrabold text-temple-600 text-center">{t('org.finance.taxReceipts.complianceStatus')}</th>
+                <th className="py-4 px-4 font-extrabold text-temple-600 text-right">{t('org.finance.taxReceipts.actions')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-temple-800/60">
+            <tbody className="divide-y divide-temple-200">
               {eligibleTransactions.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="py-12 text-center text-temple-400">
+                  <td colSpan={8} className="py-12 text-center text-temple-500">
                     <Receipt className="w-10 h-10 mx-auto text-temple-600 mb-2" />
                     <p className="font-semibold text-sm">No 80G Eligible Receipts Found</p>
                     <p className="text-xs text-temple-500 mt-0.5">Try adjusting your search criteria or date filters.</p>
@@ -615,7 +615,7 @@ export const TaxReceiptDesk: React.FC = () => {
                   return (
                     <tr
                       key={tx.id}
-                      className={`hover:bg-temple-800/40 transition-colors ${
+                      className={`hover:bg-temple-100/40 transition-colors ${
                         isSelected ? 'bg-amber-500/10' : ''
                       }`}
                     >
@@ -624,10 +624,10 @@ export const TaxReceiptDesk: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleToggleSelectRow(tx.id)}
-                          className="text-temple-400 hover:text-amber-400"
+                          className="text-temple-500 hover:text-amber-700"
                         >
                           {isSelected ? (
-                            <CheckSquare className="w-4 h-4 text-amber-400" />
+                            <CheckSquare className="w-4 h-4 text-amber-700" />
                           ) : (
                             <Square className="w-4 h-4" />
                           )}
@@ -635,38 +635,38 @@ export const TaxReceiptDesk: React.FC = () => {
                       </td>
 
                       {/* Date */}
-                      <td className="py-3 px-3 font-mono text-temple-300 whitespace-nowrap">
+                      <td className="py-3 px-3 font-mono text-temple-600 whitespace-nowrap">
                         {tx.date}
                       </td>
 
                       {/* Receipt No */}
-                      <td className="py-3 px-3 font-mono font-bold text-amber-300 whitespace-nowrap">
+                      <td className="py-3 px-3 font-mono font-bold text-amber-700 whitespace-nowrap">
                         {receiptNo}
                       </td>
 
                       {/* Donor Name & Purpose */}
                       <td className="py-3 px-3">
-                        <div className="font-bold text-temple-100">{tx.devoteeName || 'Anonymous Devotee'}</div>
-                        <div className="text-[10px] text-temple-400 truncate max-w-xs">{tx.category} • {tx.purpose}</div>
+                        <div className="font-bold text-temple-900">{tx.devoteeName || 'Anonymous Devotee'}</div>
+                        <div className="text-[10px] text-temple-500 truncate max-w-xs">{tx.category} • {tx.purpose}</div>
                       </td>
 
                       {/* Donor PAN with Critical Missing Badge */}
                       <td className="py-3 px-3 whitespace-nowrap">
                         {hasPan ? (
-                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono font-bold text-[11px]">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 font-mono font-bold text-[11px]">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                             <span>{tx.devoteePan}</span>
                           </div>
                         ) : (
                           <div className="flex items-center gap-2">
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[10px] font-extrabold animate-pulse">
-                              <AlertTriangle className="w-3 h-3 text-rose-400" />
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-600 text-[10px] font-extrabold animate-pulse">
+                              <AlertTriangle className="w-3 h-3 text-rose-600" />
                               Missing PAN
                             </span>
                             <button
                               type="button"
                               onClick={() => handleOpenPanModal(tx)}
-                              className="text-[11px] text-amber-400 hover:text-amber-300 font-bold underline flex items-center gap-1"
+                              className="text-[11px] text-amber-700 hover:text-amber-700 font-bold underline flex items-center gap-1"
                               title="Add Donor PAN for Form 10BE"
                             >
                               <Edit3 className="w-3 h-3" />
@@ -677,18 +677,18 @@ export const TaxReceiptDesk: React.FC = () => {
                       </td>
 
                       {/* Amount */}
-                      <td className="py-3 px-3 text-right font-black font-mono text-emerald-400 text-sm whitespace-nowrap">
+                      <td className="py-3 px-3 text-right font-black font-mono text-emerald-600 text-sm whitespace-nowrap">
                         {fmtAmount(tx.amount || 0)}
                       </td>
 
                       {/* Status */}
                       <td className="py-3 px-3 text-center whitespace-nowrap">
                         {hasPan ? (
-                          <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">
+                          <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-700 border border-emerald-500/30 text-[10px] font-bold">
                             Form 10BE Ready
                           </span>
                         ) : (
-                          <span className="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-bold">
+                          <span className="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-700 border border-amber-500/30 text-[10px] font-bold">
                             PAN Required
                           </span>
                         )}
@@ -701,7 +701,7 @@ export const TaxReceiptDesk: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleOpenPanModal(tx)}
-                            className="p-1.5 rounded-lg bg-temple-800 hover:bg-temple-750 text-temple-300 hover:text-amber-300 transition-colors"
+                            className="p-1.5 rounded-lg bg-temple-100 hover:bg-temple-750 text-temple-600 hover:text-amber-700 transition-colors"
                             title="Update Donor PAN"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
@@ -711,7 +711,7 @@ export const TaxReceiptDesk: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handlePreviewSingle(tx)}
-                            className="p-1.5 rounded-lg bg-temple-800 hover:bg-temple-750 text-temple-300 hover:text-amber-300 transition-colors"
+                            className="p-1.5 rounded-lg bg-temple-100 hover:bg-temple-750 text-temple-600 hover:text-amber-700 transition-colors"
                             title="Preview 80G Certificate (SAMPLE when the 80G gate is not met)"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -741,16 +741,16 @@ export const TaxReceiptDesk: React.FC = () => {
       {/* UPDATE PAN MODAL */}
       {editingTx && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-temple-950/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-temple-900 border border-amber-500/40 rounded-t-3xl sm:rounded-2xl w-full max-w-md shadow-2xl flex flex-col overflow-hidden max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
-            <div className="flex items-center justify-between border-b border-temple-800 pb-3 px-6 pt-5 shrink-0">
+          <div className="bg-white border border-amber-500/40 rounded-t-3xl sm:rounded-2xl w-full max-w-md shadow-2xl flex flex-col overflow-hidden max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+            <div className="flex items-center justify-between border-b border-temple-200 pb-3 px-6 pt-5 shrink-0">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-amber-400" />
-                <h3 className="font-bold text-base text-temple-100">{t('org.finance.taxReceipts.updateDonorPanForm10be')}</h3>
+                <ShieldCheck className="w-5 h-5 text-amber-700" />
+                <h3 className="font-bold text-base text-temple-900">{t('org.finance.taxReceipts.updateDonorPanForm10be')}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingTx(null)}
-                className="text-temple-400 hover:text-temple-200"
+                className="text-temple-500 hover:text-temple-700"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -758,17 +758,17 @@ export const TaxReceiptDesk: React.FC = () => {
 
             <form onSubmit={handleSavePan} className="flex flex-col min-h-0 grow">
               <div className="overflow-y-auto min-h-0 px-6 py-4 space-y-4">
-              <div className="bg-temple-950/70 p-3 rounded-xl border border-temple-800 space-y-1">
-                <p className="text-xs text-temple-400">{t('org.finance.taxReceipts.donor')}<span className="font-bold text-temple-200">{editingTx.devoteeName}</span>
+              <div className="bg-temple-50 p-3 rounded-xl border border-temple-200 space-y-1">
+                <p className="text-xs text-temple-500">{t('org.finance.taxReceipts.donor')}<span className="font-bold text-temple-700">{editingTx.devoteeName}</span>
                 </p>
-                <p className="text-xs text-temple-400">{t('org.finance.taxReceipts.receiptNo2')}<span className="font-mono text-amber-400">{editingTx.taxReceiptNumber || editingTx.id}</span>
+                <p className="text-xs text-temple-500">{t('org.finance.taxReceipts.receiptNo2')}<span className="font-mono text-amber-700">{editingTx.taxReceiptNumber || editingTx.id}</span>
                 </p>
-                <p className="text-xs text-temple-400">{t('org.finance.taxReceipts.amount')}<span className="font-bold text-emerald-400">{fmtAmount(editingTx.amount || 0)}</span>
+                <p className="text-xs text-temple-500">{t('org.finance.taxReceipts.amount')}<span className="font-bold text-emerald-600">{fmtAmount(editingTx.amount || 0)}</span>
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-amber-300 mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-bold text-amber-700 mb-1.5 uppercase tracking-wider">
                   Permanent Account Number (PAN) *
                 </label>
                 <input
@@ -778,10 +778,10 @@ export const TaxReceiptDesk: React.FC = () => {
                   placeholder="e.g. ABCDE1234F"
                   value={newPan}
                   onChange={(e) => setNewPan(e.target.value.toUpperCase())}
-                  className="w-full bg-temple-800 border-2 border-amber-500/50 rounded-xl px-3 py-2.5 text-base font-mono font-bold uppercase text-amber-300 placeholder-temple-500 focus:outline-none focus:border-amber-400 tracking-wider"
+                  className="w-full bg-temple-100 border-2 border-amber-500/50 rounded-xl px-3 py-2.5 text-base font-mono font-bold uppercase text-amber-700 placeholder-stone-400 focus:outline-none focus:border-amber-400 tracking-wider"
                   autoFocus
                 />
-                <p className="text-[11px] text-temple-400 mt-1">
+                <p className="text-[11px] text-temple-500 mt-1">
                   10 alphanumeric characters required by CBDT for issuing certificate Form 10BE.
                 </p>
               </div>
@@ -791,7 +791,7 @@ export const TaxReceiptDesk: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setEditingTx(null)}
-                  className="px-4 py-2 rounded-xl bg-temple-800 hover:bg-temple-750 text-temple-300 text-xs font-semibold"
+                  className="px-4 py-2 rounded-xl bg-temple-100 hover:bg-temple-750 text-temple-600 text-xs font-semibold"
                 >{t('org.finance.taxReceipts.cancel')}</button>
                 <button
                   type="submit"

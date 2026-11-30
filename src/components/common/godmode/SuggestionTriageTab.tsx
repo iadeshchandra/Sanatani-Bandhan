@@ -55,7 +55,7 @@ const Card: React.FC<{ children: React.ReactNode; className?: string }> = ({
   children,
   className = '',
 }) => (
-  <div className={`rounded-2xl bg-slate-950/70 border border-slate-800 p-4 ${className}`}>
+  <div className={`rounded-2xl bg-temple-50 border border-temple-200 p-4 ${className}`}>
     {children}
   </div>
 );
@@ -176,8 +176,8 @@ export const SuggestionTriageTab: React.FC = () => {
       onClick={() => setFilter(id)}
       className={`min-h-[44px] rounded-full border px-3.5 py-2 text-xs font-bold transition ${
         filter === id
-          ? 'border-amber-400 bg-amber-500/20 text-amber-200'
-          : 'border-slate-700 bg-slate-900 text-slate-400 hover:border-slate-500'
+          ? 'border-amber-400 bg-amber-500/20 text-amber-800'
+          : 'border-temple-200 bg-white text-temple-500 hover:border-slate-500'
       }`}
     >
       {label}
@@ -190,10 +190,10 @@ export const SuggestionTriageTab: React.FC = () => {
       <Card>
         <div className="flex flex-wrap items-start gap-3">
           <div className="min-w-0 flex-1">
-            <h3 className="flex items-center gap-2 text-base font-black text-slate-100">
-              <Feather className="w-5 h-5 text-amber-400" /> Your Voice — Triage Desk
+            <h3 className="flex items-center gap-2 text-base font-black text-temple-900">
+              <Feather className="w-5 h-5 text-amber-700" /> Your Voice — Triage Desk
             </h3>
-            <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-400">
+            <p className="mt-1 max-w-3xl text-xs leading-5 text-temple-500">
               Every suggestion filed in Margdarshan lands here. Moving a
               suggestion records the step in its status history at once;
               the author's own device rings their Suchana with the news
@@ -207,7 +207,7 @@ export const SuggestionTriageTab: React.FC = () => {
             type="button"
             onClick={() => void seed()}
             disabled={seeding}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500/20 px-4 py-2 text-xs font-black text-amber-200 transition hover:bg-amber-500/30 disabled:opacity-50"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500/20 px-4 py-2 text-xs font-black text-amber-800 transition hover:bg-amber-500/30 disabled:opacity-50"
           >
             <Sprout className="w-4 h-4" />
             {seeding ? 'Seeding…' : 'Seed the board'}
@@ -222,18 +222,18 @@ export const SuggestionTriageTab: React.FC = () => {
 
       {error && (
         <Card className="border-red-500/40">
-          <p className="text-sm font-bold text-red-300">The queue could not be read</p>
+          <p className="text-sm font-bold text-red-600">The queue could not be read</p>
           <p className="mt-1 text-xs leading-5 text-red-200/70">{error}</p>
         </Card>
       )}
 
       {items === null && !error ? (
-        <div className="flex items-center justify-center py-16 text-sm text-slate-500">
+        <div className="flex items-center justify-center py-16 text-sm text-temple-500">
           <RefreshCw className="mr-2 h-5 w-5 animate-spin" /> Loading the queue…
         </div>
       ) : visible.length === 0 ? (
         <Card>
-          <p className="py-6 text-center text-sm text-slate-500">
+          <p className="py-6 text-center text-sm text-temple-500">
             Nothing in this part of the queue. When a voice is filed, it
             will stand here.
           </p>
@@ -242,27 +242,27 @@ export const SuggestionTriageTab: React.FC = () => {
         visible.map((item) => (
           <Card key={item.id}>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-slate-800 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-slate-300">
+              <span className="rounded-full bg-temple-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-temple-600">
                 {item.kind}
               </span>
-              <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-amber-300">
+              <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-amber-700">
                 {item.status}
               </span>
-              <span className="rounded-full bg-slate-800 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-slate-300">
+              <span className="rounded-full bg-temple-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-temple-600">
                 ♥ {item.supporterCount} supporters
               </span>
               {item.hidden && (
-                <span className="rounded-full bg-red-500/15 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-red-300">
+                <span className="rounded-full bg-red-500/15 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-red-600">
                   Hidden
                 </span>
               )}
               {item.shippedVersion && (
-                <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-emerald-300">
+                <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-emerald-700">
                   Shipped in {item.shippedVersion}
                 </span>
               )}
               {item.duplicateOf && (
-                <span className="rounded-full bg-slate-800 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-slate-400">
+                <span className="rounded-full bg-temple-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-temple-500">
                   Duplicate of {item.duplicateOf}
                 </span>
               )}
@@ -277,18 +277,18 @@ export const SuggestionTriageTab: React.FC = () => {
                     item.hidden ? 'Suggestion is visible again' : 'Suggestion hidden'
                   )
                 }
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-700 px-3 py-2 text-xs font-bold text-slate-300 transition hover:border-slate-500 disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-temple-200 px-3 py-2 text-xs font-bold text-temple-600 transition hover:border-slate-500 disabled:opacity-50"
               >
                 {item.hidden ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
                 {item.hidden ? 'Unhide' : 'Hide'}
               </button>
             </div>
 
-            <h4 className="mt-3 text-sm font-black text-slate-100">{item.title}</h4>
-            <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-slate-400">
+            <h4 className="mt-3 text-sm font-black text-temple-900">{item.title}</h4>
+            <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-temple-500">
               {item.body}
             </p>
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-temple-500">
               {item.authorName} · {item.language} ·{' '}
               {item.createdAtMs > 0
                 ? new Date(item.createdAtMs).toLocaleString()
@@ -296,8 +296,8 @@ export const SuggestionTriageTab: React.FC = () => {
               {' · '}history: {item.statusHistory.map((h) => h.status).join(' → ') || 'received'}
             </p>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-800 pt-3">
-              <span className="text-[11px] font-black uppercase tracking-wide text-slate-500">
+            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-temple-200 pt-3">
+              <span className="text-[11px] font-black uppercase tracking-wide text-temple-500">
                 Move to
               </span>
               {SUGGESTION_STATUSES.filter((s) => s !== item.status).map((s) => (
@@ -306,7 +306,7 @@ export const SuggestionTriageTab: React.FC = () => {
                   type="button"
                   disabled={busyId === item.id}
                   onClick={() => setStatus(item, s)}
-                  className="min-h-[44px] rounded-full border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:border-amber-500/60 hover:text-amber-200 disabled:opacity-50"
+                  className="min-h-[44px] rounded-full border border-temple-200 bg-white px-3 py-1.5 text-xs font-bold text-temple-600 transition hover:border-amber-500/60 hover:text-amber-800 disabled:opacity-50"
                 >
                   {s}
                 </button>
@@ -321,7 +321,7 @@ export const SuggestionTriageTab: React.FC = () => {
                     setVersionDraft((prev) => ({ ...prev, [item.id]: e.target.value }))
                   }
                   placeholder="Version stamp when marking shipped (e.g. v2026.11.01-xxxxxxx)"
-                  className="min-h-[44px] min-w-[260px] flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 outline-none placeholder:text-slate-600 focus:border-amber-500/60"
+                  className="min-h-[44px] min-w-[260px] flex-1 rounded-xl border border-temple-200 bg-white px-3 py-2 text-xs text-temple-700 outline-none placeholder:text-stone-400 focus:border-amber-500/60"
                 />
                 <input
                   type="text"
@@ -330,7 +330,7 @@ export const SuggestionTriageTab: React.FC = () => {
                     setDupDraft((prev) => ({ ...prev, [item.id]: e.target.value }))
                   }
                   placeholder="Canonical suggestion id when marking duplicate"
-                  className="min-h-[44px] min-w-[260px] flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 outline-none placeholder:text-slate-600 focus:border-amber-500/60"
+                  className="min-h-[44px] min-w-[260px] flex-1 rounded-xl border border-temple-200 bg-white px-3 py-2 text-xs text-temple-700 outline-none placeholder:text-stone-400 focus:border-amber-500/60"
                 />
             </div>
 
@@ -351,13 +351,13 @@ export const SuggestionTriageTab: React.FC = () => {
                   setReplyDraft((prev) => ({ ...prev, [item.id]: e.target.value }))
                 }
                 placeholder="Write an official reply — it is pinned to the suggestion, readable by everyone"
-                className="min-h-[44px] flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 outline-none placeholder:text-slate-600 focus:border-amber-500/60"
+                className="min-h-[44px] flex-1 rounded-xl border border-temple-200 bg-white px-3 py-2 text-xs text-temple-700 outline-none placeholder:text-stone-400 focus:border-amber-500/60"
               />
               <button
                 type="button"
                 disabled={busyId === item.id || !(replyDraft[item.id] || '').trim()}
                 onClick={() => postReply(item)}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-amber-500/20 px-4 py-2 text-xs font-black text-amber-200 transition hover:bg-amber-500/30 disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-amber-500/20 px-4 py-2 text-xs font-black text-amber-800 transition hover:bg-amber-500/30 disabled:opacity-50"
               >
                 <Send className="w-3.5 h-3.5" /> Reply
               </button>

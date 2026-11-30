@@ -38,11 +38,11 @@ import type { SangamPost } from '../../../sangam/types';
 import { useToast } from '../../../context/ToastContext';
 
 const Card: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <div className={`rounded-2xl bg-slate-950/70 border border-slate-800 p-4 ${className}`}>{children}</div>
+  <div className={`rounded-2xl bg-temple-50 border border-temple-200 p-4 ${className}`}>{children}</div>
 );
 
 const Loading: React.FC = () => (
-  <div className="flex items-center justify-center py-16 text-slate-500 text-sm">
+  <div className="flex items-center justify-center py-16 text-temple-500 text-sm">
     <RefreshCw className="w-5 h-5 animate-spin mr-2" /> Loading ranking config…
   </div>
 );
@@ -56,8 +56,8 @@ const WeightSlider: React.FC<{
 }> = ({ label, hint, value, onChange }) => (
   <div className="py-2">
     <div className="flex items-center justify-between mb-1">
-      <span className="text-sm text-slate-200">{label}</span>
-      <span className="text-sm font-mono text-amber-400">{Math.round(value * 100)}%</span>
+      <span className="text-sm text-temple-700">{label}</span>
+      <span className="text-sm font-mono text-amber-700">{Math.round(value * 100)}%</span>
     </div>
     <input
       type="range" min={0} max={1} step={0.05} value={value}
@@ -65,7 +65,7 @@ const WeightSlider: React.FC<{
       className="w-full h-2 accent-amber-500 min-h-[44px]"
       aria-label={label}
     />
-    <p className="text-xs text-slate-500 mt-0.5">{hint}</p>
+    <p className="text-xs text-temple-500 mt-0.5">{hint}</p>
   </div>
 );
 
@@ -202,15 +202,15 @@ export const RankingTab: React.FC = () => {
     <div className="space-y-4">
       <Card>
         <div className="flex items-center gap-2 mb-1">
-          <SlidersHorizontal className="w-5 h-5 text-amber-400" />
-          <h3 className="text-base font-semibold text-slate-100">Ranking Engines</h3>
+          <SlidersHorizontal className="w-5 h-5 text-amber-700" />
+          <h3 className="text-base font-semibold text-temple-900">Ranking Engines</h3>
         </div>
-        <p className="text-xs text-slate-400 mb-4">
+        <p className="text-xs text-temple-500 mb-4">
           Tune how the Sangam feed and Seva Bazar marketplace rank content.
           Changes apply within ~5 minutes. Every weight is explainable — no black boxes.
         </p>
 
-        <h4 className="text-sm font-medium text-amber-300 mb-2">📰 Sangam Feed</h4>
+        <h4 className="text-sm font-medium text-amber-700 mb-2">📰 Sangam Feed</h4>
         <WeightSlider label="Recency" hint="How much fresh posts are favored (48h gentle decay)" value={feedWeights.recency} onChange={(v) => updateFeed('recency', v)} />
         <WeightSlider label="Closeness" hint="Posts from people you interact with" value={feedWeights.closeness} onChange={(v) => updateFeed('closeness', v)} />
         <WeightSlider label="Meaningfulness" hint="Comments weigh 3×, shares 5× over Ashirvads" value={feedWeights.meaningfulness} onChange={(v) => updateFeed('meaningfulness', v)} />
@@ -218,7 +218,7 @@ export const RankingTab: React.FC = () => {
         <WeightSlider label="Diversity penalty" hint="Reduces same-author clustering in top 10" value={feedWeights.diversityPenalty} onChange={(v) => updateFeed('diversityPenalty', v)} />
         <WeightSlider label="Report penalty" hint="How much reported content sinks" value={feedWeights.reportPenalty} onChange={(v) => updateFeed('reportPenalty', v)} />
 
-        <h4 className="text-sm font-medium text-amber-300 mb-2 mt-6">🛕 Seva Bazar</h4>
+        <h4 className="text-sm font-medium text-amber-700 mb-2 mt-6">🛕 Seva Bazar</h4>
         <WeightSlider label="Relevance" hint="Keyword/category match to search" value={mpWeights.relevance} onChange={(v) => updateMp('relevance', v)} />
         <WeightSlider label="Trust tier" hint="TRUSTED > VERIFIED > REGISTERED" value={mpWeights.trustTier} onChange={(v) => updateMp('trustTier', v)} />
         <WeightSlider label="Performance" hint="Completion + on-time + gratitude" value={mpWeights.performance} onChange={(v) => updateMp('performance', v)} />
@@ -235,7 +235,7 @@ export const RankingTab: React.FC = () => {
           </button>
           <button
             type="button" onClick={handleReset}
-            className="min-h-[44px] px-4 rounded-xl border border-slate-700 text-slate-300 text-sm flex items-center gap-2"
+            className="min-h-[44px] px-4 rounded-xl border border-temple-200 text-temple-600 text-sm flex items-center gap-2"
           >
             <RotateCcw className="w-4 h-4" /> Reset
           </button>
@@ -244,14 +244,14 @@ export const RankingTab: React.FC = () => {
 
       <Card>
         <div className="flex items-center gap-2 mb-3">
-          <FlaskConical className="w-5 h-5 text-amber-400" />
-          <h3 className="text-base font-semibold text-slate-100">Preview with sample data</h3>
+          <FlaskConical className="w-5 h-5 text-amber-700" />
+          <h3 className="text-base font-semibold text-temple-900">Preview with sample data</h3>
         </div>
         <div className="flex gap-1.5 mb-3">
           {(['feed', 'marketplace'] as const).map((t) => (
             <button
               key={t} type="button" onClick={() => setPreviewTab(t)}
-              className={`px-4 min-h-[44px] rounded-xl text-sm ${previewTab === t ? 'bg-amber-600 text-white' : 'border border-slate-700 text-slate-300'}`}
+              className={`px-4 min-h-[44px] rounded-xl text-sm ${previewTab === t ? 'bg-amber-600 text-white' : 'border border-temple-200 text-temple-600'}`}
             >
               {t === 'feed' ? '📰 Feed' : '🛕 Marketplace'}
             </button>
@@ -261,30 +261,30 @@ export const RankingTab: React.FC = () => {
         {previewTab === 'feed' ? (
           <div className="space-y-2">
             {feedPreview.map((sp, i) => (
-              <div key={sp.post.id} className="rounded-xl bg-slate-900/60 border border-slate-800 p-3">
+              <div key={sp.post.id} className="rounded-xl bg-white border border-temple-200 p-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-200">#{i + 1} {sp.post.authorName}</span>
-                  <span className="text-xs font-mono text-amber-400">{sp.score.toFixed(3)}</span>
+                  <span className="text-sm text-temple-700">#{i + 1} {sp.post.authorName}</span>
+                  <span className="text-xs font-mono text-amber-700">{sp.score.toFixed(3)}</span>
                 </div>
-                <p className="text-xs text-slate-400 mt-1">{sp.post.text}</p>
-                <p className="text-xs text-slate-500 mt-1 italic">{explainFeedScore(sp)}</p>
+                <p className="text-xs text-temple-500 mt-1">{sp.post.text}</p>
+                <p className="text-xs text-temple-500 mt-1 italic">{explainFeedScore(sp)}</p>
               </div>
             ))}
           </div>
         ) : (
           <div className="space-y-2">
             {mpPreview.map((sp, i) => (
-              <div key={sp.provider.uid} className="rounded-xl bg-slate-900/60 border border-slate-800 p-3">
+              <div key={sp.provider.uid} className="rounded-xl bg-white border border-temple-200 p-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-200">#{i + 1} {sp.provider.name}</span>
-                  <span className="text-xs font-mono text-amber-400">{sp.score.toFixed(3)}</span>
+                  <span className="text-sm text-temple-700">#{i + 1} {sp.provider.name}</span>
+                  <span className="text-xs font-mono text-amber-700">{sp.score.toFixed(3)}</span>
                 </div>
-                <p className="text-xs text-slate-500 mt-1 italic">{explainScore(sp, i + 1)}</p>
+                <p className="text-xs text-temple-500 mt-1 italic">{explainScore(sp, i + 1)}</p>
               </div>
             ))}
           </div>
         )}
-        <p className="text-xs text-slate-500 mt-3">
+        <p className="text-xs text-temple-500 mt-3">
           Sample data only. Move the sliders above and watch the order change in real time.
         </p>
       </Card>

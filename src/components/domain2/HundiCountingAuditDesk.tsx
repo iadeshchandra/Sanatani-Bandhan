@@ -65,17 +65,17 @@ export interface NoteDenomination {
 }
 
 export const INR_DENOMINATIONS: NoteDenomination[] = [
-  { value: 500, label: '₹500 Note', color: 'bg-stone-700', textColor: 'text-stone-100', borderColor: 'border-stone-500', bgLight: 'bg-stone-800/40' },
-  { value: 200, label: '₹200 Note', color: 'bg-amber-600', textColor: 'text-amber-100', borderColor: 'border-amber-500', bgLight: 'bg-amber-950/30' },
-  { value: 100, label: '₹100 Note', color: 'bg-peacock-700', textColor: 'text-peacock-100', borderColor: 'border-peacock-500', bgLight: 'bg-peacock-900/30' },
+  { value: 500, label: '₹500 Note', color: 'bg-stone-700', textColor: 'text-stone-100', borderColor: 'border-stone-500', bgLight: 'bg-stone-500/10' },
+  { value: 200, label: '₹200 Note', color: 'bg-amber-600', textColor: 'text-amber-100', borderColor: 'border-amber-500', bgLight: 'bg-amber-50' },
+  { value: 100, label: '₹100 Note', color: 'bg-peacock-700', textColor: 'text-peacock-100', borderColor: 'border-peacock-500', bgLight: 'bg-peacock-500/10' },
   { value: 50, label: '₹50 Note', color: 'bg-brass-500', textColor: 'text-white', borderColor: 'border-brass-400', bgLight: 'bg-brass-100/10' },
-  { value: 20, label: '₹20 Note', color: 'bg-yellow-700', textColor: 'text-yellow-100', borderColor: 'border-yellow-500', bgLight: 'bg-yellow-950/30' },
-  { value: 10, label: '₹10 Note', color: 'bg-yellow-800', textColor: 'text-yellow-100', borderColor: 'border-yellow-600', bgLight: 'bg-yellow-950/30' },
-  { value: 20, label: '₹20 Coin', color: 'bg-amber-500/20', textColor: 'text-amber-300', borderColor: 'border-amber-400/40', bgLight: 'bg-stone-900/60', isCoin: true },
-  { value: 10, label: '₹10 Coin', color: 'bg-amber-500/20', textColor: 'text-amber-300', borderColor: 'border-amber-400/40', bgLight: 'bg-stone-900/60', isCoin: true },
-  { value: 5, label: '₹5 Coin', color: 'bg-stone-600/30', textColor: 'text-stone-300', borderColor: 'border-stone-500/40', bgLight: 'bg-stone-900/60', isCoin: true },
-  { value: 2, label: '₹2 Coin', color: 'bg-stone-600/30', textColor: 'text-stone-300', borderColor: 'border-stone-500/40', bgLight: 'bg-stone-900/60', isCoin: true },
-  { value: 1, label: '₹1 Coin', color: 'bg-stone-600/30', textColor: 'text-stone-300', borderColor: 'border-stone-500/40', bgLight: 'bg-stone-900/60', isCoin: true },
+  { value: 20, label: '₹20 Note', color: 'bg-yellow-700', textColor: 'text-yellow-100', borderColor: 'border-yellow-500', bgLight: 'bg-yellow-500/10' },
+  { value: 10, label: '₹10 Note', color: 'bg-yellow-800', textColor: 'text-yellow-100', borderColor: 'border-yellow-600', bgLight: 'bg-yellow-500/10' },
+  { value: 20, label: '₹20 Coin', color: 'bg-amber-500/20', textColor: 'text-amber-700', borderColor: 'border-amber-400/40', bgLight: 'bg-white/60', isCoin: true },
+  { value: 10, label: '₹10 Coin', color: 'bg-amber-500/20', textColor: 'text-amber-700', borderColor: 'border-amber-400/40', bgLight: 'bg-white/60', isCoin: true },
+  { value: 5, label: '₹5 Coin', color: 'bg-stone-600/30', textColor: 'text-temple-600', borderColor: 'border-stone-500/40', bgLight: 'bg-white/60', isCoin: true },
+  { value: 2, label: '₹2 Coin', color: 'bg-stone-600/30', textColor: 'text-temple-600', borderColor: 'border-stone-500/40', bgLight: 'bg-white/60', isCoin: true },
+  { value: 1, label: '₹1 Coin', color: 'bg-stone-600/30', textColor: 'text-temple-600', borderColor: 'border-stone-500/40', bgLight: 'bg-white/60', isCoin: true },
 ];
 
 export interface ForeignCurrencyEntry {
@@ -620,7 +620,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
           <div className="text-center border-b-2 border-black pb-4">
             <h1 className="text-2xl font-black uppercase tracking-wider">{activeWorkspace?.name || 'SHRI SANATAN MANDIR TRUST'}</h1>
             <p className="text-xs font-mono">Reg. No: {activeWorkspace?.trustRegNumber || 'TR/1985/ND-4412'} • 80G Approval: {activeWorkspace?.taxExemptionNumber || 'CIT(E)/80G/DEL-1029'}</p>
-            <h2 className="text-lg font-bold uppercase mt-2 bg-black text-white py-1">
+            <h2 className="text-lg font-bold uppercase mt-2 bg-temple-100 text-temple-900 py-1">
               HUNDI / GOLAK DUAL-CUSTODY AUDIT & TREASURY HANDOFF VOUCHER
             </h2>
           </div>
@@ -678,7 +678,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                     <td className="border border-black p-1 text-right">₹{totalForeignINR.toLocaleString('en-IN')}</td>
                   </tr>
                 )}
-                <tr className="bg-black text-white font-black text-sm">
+                <tr className="bg-temple-100 text-temple-900 font-black text-sm">
                   <td className="border border-black p-2 uppercase">{t('org.finance.hundiAudit.grandTotalDeposited')}</td>
                   <td className="border border-black p-2 text-right">--</td>
                   <td className="border border-black p-2 text-right">₹{grandTotalINR.toLocaleString('en-IN')}</td>
@@ -726,27 +726,27 @@ export const HundiCountingAuditDesk: React.FC = () => {
       ===================================================================== */}
       <div className="print:hidden space-y-6">
         {/* Desk Header Banner */}
-        <div className="bg-gradient-to-r from-temple-900 via-temple-950 to-temple-900 p-6 rounded-card border border-amber-500/30 shadow-card-sanctum relative overflow-hidden">
+        <div className="bg-gradient-to-r from-sanctum-ivory via-white to-sanctum-sandal p-6 rounded-card border border-amber-500/30 shadow-card relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
 
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 relative z-10">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shadow-inner shrink-0">
+              <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-700 shadow-inner shrink-0">
                 <Lock className="w-7 h-7" />
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
                     2-KEY DUAL CUSTODY
                   </span>
-                  <span className="text-[10px] text-rose-400 bg-rose-500/10 px-2.5 py-0.5 rounded-full border border-rose-500/30 flex items-center gap-1 animate-pulse">
+                  <span className="text-[10px] text-rose-600 bg-rose-500/10 px-2.5 py-0.5 rounded-full border border-rose-500/30 flex items-center gap-1 animate-pulse">
                     <span className="w-2 h-2 rounded-full bg-rose-500"></span>
                     CCTV ACTIVE • VAULT ROOM 1
                   </span>
                 </div>
-                <h1 className="text-xl sm:text-2xl font-black text-amber-100 tracking-tight mt-1">{t('org.finance.hundiAudit.hundiGolakDualcustodyCountingDesk')}</h1>
-                <p className="text-xs text-stone-400 mt-0.5">
+                <h1 className="text-xl sm:text-2xl font-black text-temple-900 tracking-tight mt-1">{t('org.finance.hundiAudit.hundiGolakDualcustodyCountingDesk')}</h1>
+                <p className="text-xs text-temple-500 mt-0.5">
                   Mandir Treasury Vault Security • Dual Keyholder Authentication • Real-Time Denomination Tally
                 </p>
               </div>
@@ -757,21 +757,21 @@ export const HundiCountingAuditDesk: React.FC = () => {
               <button
                 type="button"
                 onClick={() => openGuide('HUNDI_VAULT')}
-                className="px-3.5 py-2.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm active:scale-95"
+                className="px-3.5 py-2.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 border border-amber-500/40 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm active:scale-95"
                 title={t('org.finance.hundiAudit.openShastricStatutoryQuickGuideSopForHun')}
               >
                 <span className="text-sm">💡</span>
                 <span>{t('org.finance.hundiAudit.quickGuideSop')}</span>
               </button>
 
-              <div className="flex items-center gap-2 bg-stone-900/90 p-1.5 rounded-2xl border border-stone-800">
+              <div className="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-temple-200">
                 <button
                   type="button"
                   onClick={() => setActiveView('COUNTING')}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     activeView === 'COUNTING'
                       ? 'bg-amber-500 text-stone-950 font-black shadow'
-                      : 'text-stone-400 hover:text-white'
+                      : 'text-temple-500 hover:text-temple-900'
                   }`}
                 >
                   <Coins className="w-4 h-4" />
@@ -784,12 +784,12 @@ export const HundiCountingAuditDesk: React.FC = () => {
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     activeView === 'HISTORY'
                       ? 'bg-amber-500 text-stone-950 font-black shadow'
-                      : 'text-stone-400 hover:text-white'
+                      : 'text-temple-500 hover:text-temple-900'
                   }`}
                 >
                   <History className="w-4 h-4" />
                   <span>{t('org.finance.hundiAudit.auditHistory')}</span>
-                  <span className="px-1.5 py-0.2 rounded-full bg-stone-800 text-[10px] text-amber-300 tnum">
+                  <span className="px-1.5 py-0.2 rounded-full bg-temple-100 text-[10px] text-amber-700 tnum">
                     {pastSessions.length}
                   </span>
                 </button>
@@ -808,8 +808,8 @@ export const HundiCountingAuditDesk: React.FC = () => {
               <div
                 className={`p-3 rounded-2xl border transition-all ${
                   currentStep === 'LOCKED'
-                    ? 'bg-amber-500/20 border-amber-500 text-amber-300'
-                    : 'bg-stone-900/60 border-stone-800 text-stone-400'
+                    ? 'bg-amber-500/20 border-amber-500 text-amber-700'
+                    : 'bg-white/60 border-temple-200 text-temple-500'
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -823,8 +823,8 @@ export const HundiCountingAuditDesk: React.FC = () => {
               <div
                 className={`p-3 rounded-2xl border transition-all ${
                   currentStep === 'COUNTING_IN_PROGRESS'
-                    ? 'bg-amber-500/20 border-amber-500 text-amber-300'
-                    : 'bg-stone-900/60 border-stone-800 text-stone-400'
+                    ? 'bg-amber-500/20 border-amber-500 text-amber-700'
+                    : 'bg-white/60 border-temple-200 text-temple-500'
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -838,8 +838,8 @@ export const HundiCountingAuditDesk: React.FC = () => {
               <div
                 className={`p-3 rounded-2xl border transition-all ${
                   currentStep === 'REVIEW_AND_VERIFY'
-                    ? 'bg-amber-500/20 border-amber-500 text-amber-300'
-                    : 'bg-stone-900/60 border-stone-800 text-stone-400'
+                    ? 'bg-amber-500/20 border-amber-500 text-amber-700'
+                    : 'bg-white/60 border-temple-200 text-temple-500'
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -853,8 +853,8 @@ export const HundiCountingAuditDesk: React.FC = () => {
               <div
                 className={`p-3 rounded-2xl border transition-all ${
                   currentStep === 'POSTED_TO_TREASURY'
-                    ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
-                    : 'bg-stone-900/60 border-stone-800 text-stone-400'
+                    ? 'bg-emerald-500/20 border-emerald-500 text-emerald-700'
+                    : 'bg-white/60 border-temple-200 text-temple-500'
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -870,28 +870,28 @@ export const HundiCountingAuditDesk: React.FC = () => {
                 STEP 1: LOCKED VAULT & DUAL-CUSTODY AUTHENTICATION
             ------------------------------------------------------------- */}
             {currentStep === 'LOCKED' && (
-              <div className="bg-temple-900/90 rounded-card border border-temple-800 p-6 sm:p-8 space-y-8 shadow-card-sanctum relative">
+              <div className="bg-white rounded-card border border-temple-200 p-6 sm:p-8 space-y-8 shadow-card relative">
                 {/* Vault Door Top Visual */}
                 <div className="text-center space-y-2">
-                  <div className="w-20 h-20 mx-auto rounded-full bg-stone-950 border-4 border-amber-500/40 flex items-center justify-center text-amber-400 shadow-2xl shadow-amber-500/20">
+                  <div className="w-20 h-20 mx-auto rounded-full bg-temple-100 border-4 border-amber-500/40 flex items-center justify-center text-amber-700 shadow-2xl shadow-amber-500/20">
                     <KeyRound className="w-10 h-10 animate-bounce" />
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-white">
+                  <h2 className="text-xl sm:text-2xl font-black text-temple-900">
                     Mandir Vault Door Locked • 2-Key Custodial Protocol
                   </h2>
-                  <p className="text-xs text-stone-400 max-w-xl mx-auto">
+                  <p className="text-xs text-temple-500 max-w-xl mx-auto">
                     To maintain strict Shastric accountability and avoid audit disputes, Hundi boxes can only be opened when two distinct authorized officers verify their credentials concurrently.
                   </p>
                 </div>
 
                 {/* Hundi Box & Lead Seal Details */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-temple-950 p-5 rounded-card border border-temple-800">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-temple-100 p-5 rounded-card border border-temple-200">
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-stone-400">{t('org.finance.hundiAudit.selectHundiGolakBox')}</label>
+                    <label className="text-[11px] font-bold text-temple-500">{t('org.finance.hundiAudit.selectHundiGolakBox')}</label>
                     <select
                       value={selectedHundiId}
                       onChange={(e) => setSelectedHundiId(e.target.value)}
-                      className="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500"
+                      className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-xs font-bold text-temple-800 focus:outline-none focus:border-amber-500"
                     >
                       {visibleBoxes.map((box) => (
                         <option key={box.id} value={box.id}>
@@ -899,24 +899,24 @@ export const HundiCountingAuditDesk: React.FC = () => {
                         </option>
                       ))}
                     </select>
-                    <span className="text-[10px] text-amber-400 tnum">
+                    <span className="text-[10px] text-amber-700 tnum">
                       Location: {currentHundiBox.location} • Last Count: {currentHundiBox.lastCleared}
                     </span>
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-stone-400">{t('org.finance.hundiAudit.leadSealSerialNumber')}</label>
+                    <label className="text-[11px] font-bold text-temple-500">{t('org.finance.hundiAudit.leadSealSerialNumber')}</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="text"
                         value={leadSealNo}
                         onChange={(e) => setLeadSealNo(e.target.value)}
-                        className="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2 text-xs font-mono font-bold text-amber-300 focus:outline-none focus:border-amber-500"
+                        className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-xs font-mono font-bold text-amber-700 focus:outline-none focus:border-amber-500"
                       />
                       <button
                         type="button"
                         onClick={() => setLeadSealNo(`SL-${Math.floor(100000 + Math.random() * 900000)}`)}
-                        className="px-2 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs"
+                        className="px-2 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-600 text-xs"
                         title={t('org.finance.hundiAudit.generateRandomSealNo')}
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
@@ -926,9 +926,9 @@ export const HundiCountingAuditDesk: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-stone-400">{t('org.finance.hundiAudit.physicalSealIntegrity')}</label>
+                    <label className="text-[11px] font-bold text-temple-500">{t('org.finance.hundiAudit.physicalSealIntegrity')}</label>
                     <div className="flex items-center gap-3 pt-2">
-                      <label className="flex items-center gap-2 text-xs text-emerald-400 font-bold cursor-pointer">
+                      <label className="flex items-center gap-2 text-xs text-emerald-600 font-bold cursor-pointer">
                         <input
                           type="radio"
                           name="sealStatus"
@@ -938,7 +938,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                         />
                         <span>{t('org.finance.hundiAudit.intactUntampered')}</span>
                       </label>
-                      <label className="flex items-center gap-2 text-xs text-rose-400 font-bold cursor-pointer">
+                      <label className="flex items-center gap-2 text-xs text-rose-600 font-bold cursor-pointer">
                         <input
                           type="radio"
                           name="sealStatus"
@@ -958,27 +958,27 @@ export const HundiCountingAuditDesk: React.FC = () => {
                   <div className={`p-5 rounded-2xl border-2 transition-all ${
                     isKey1Unlocked
                       ? 'bg-emerald-950/20 border-emerald-500/60 shadow-lg shadow-emerald-500/10'
-                      : 'bg-stone-950 border-stone-800'
+                      : 'bg-temple-100 border-temple-200'
                   }`}>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                          isKey1Unlocked ? 'bg-emerald-500 text-stone-950' : 'bg-stone-800 text-stone-400'
+                          isKey1Unlocked ? 'bg-emerald-500 text-stone-950' : 'bg-temple-100 text-temple-500'
                         }`}>
                           <KeyRound className="w-4 h-4" />
                         </div>
                         <div>
-                          <h3 className="text-xs font-black uppercase tracking-wider text-white">{t('org.finance.hundiAudit.keyholder1PrimaryCustodian')}</h3>
-                          <span className="text-[10px] text-stone-400">{t('org.finance.hundiAudit.chiefAccountantAdmin')}</span>
+                          <h3 className="text-xs font-black uppercase tracking-wider text-temple-900">{t('org.finance.hundiAudit.keyholder1PrimaryCustodian')}</h3>
+                          <span className="text-[10px] text-temple-500">{t('org.finance.hundiAudit.chiefAccountantAdmin')}</span>
                         </div>
                       </div>
 
                       {isKey1Unlocked ? (
-                        <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold flex items-center gap-1">
+                        <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-700 text-[10px] font-bold flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" /> KEY 1 ENGAGED
                         </span>
                       ) : (
-                        <span className="px-2.5 py-1 rounded-full bg-stone-800 text-stone-400 text-[10px] font-bold">
+                        <span className="px-2.5 py-1 rounded-full bg-temple-100 text-temple-500 text-[10px] font-bold">
                           LOCKED
                         </span>
                       )}
@@ -986,18 +986,18 @@ export const HundiCountingAuditDesk: React.FC = () => {
 
                     <div className="space-y-3">
                       <div>
-                        <label className="text-[10px] font-bold text-stone-400 block mb-1">{t('org.finance.hundiAudit.custodianNameRole')}</label>
+                        <label className="text-[10px] font-bold text-temple-500 block mb-1">{t('org.finance.hundiAudit.custodianNameRole')}</label>
                         <input
                           type="text"
                           value={key1Name}
                           onChange={(e) => setKey1Name(e.target.value)}
                           disabled={isKey1Unlocked}
-                          className="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500 disabled:opacity-60"
+                          className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-xs font-bold text-temple-800 focus:outline-none focus:border-amber-500 disabled:opacity-60"
                         />
                       </div>
 
                       <div>
-                        <label className="text-[10px] font-bold text-stone-400 block mb-1">
+                        <label className="text-[10px] font-bold text-temple-500 block mb-1">
                           Security PIN
                         </label>
                         <div className="flex items-center gap-2">
@@ -1009,12 +1009,12 @@ export const HundiCountingAuditDesk: React.FC = () => {
                               disabled={isKey1Unlocked}
                               maxLength={6}
                               placeholder={t('org.finance.hundiAudit.enter4digitPin')}
-                              className="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2 text-sm font-mono tracking-widest text-amber-400 focus:outline-none focus:border-amber-500 disabled:opacity-60"
+                              className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-sm font-mono tracking-widest text-amber-700 focus:outline-none focus:border-amber-500 disabled:opacity-60"
                             />
                             <button
                               type="button"
                               onClick={() => setShowKey1Pin(!showKey1Pin)}
-                              className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white"
+                              className="absolute right-3 top-1/2 -translate-y-1/2 text-temple-500 hover:text-temple-900"
                             >
                               {showKey1Pin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                             </button>
@@ -1052,9 +1052,9 @@ export const HundiCountingAuditDesk: React.FC = () => {
                           <button
                             type="button"
                             onClick={handleBiometricKey1}
-                            className="w-full py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                            className="w-full py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-700 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
                           >
-                            <Fingerprint className="w-3.5 h-3.5 text-emerald-400" />
+                            <Fingerprint className="w-3.5 h-3.5 text-emerald-600" />
                             <span>{t('org.finance.hundiAudit.unlockWithFaceidTouchid')}</span>
                           </button>
                         </div>
@@ -1062,7 +1062,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => { setIsKey1Unlocked(false); setKey1Pin(''); }}
-                          className="text-[10px] text-stone-500 hover:text-stone-300 underline"
+                          className="text-[10px] text-stone-500 hover:text-temple-600 underline"
                         >
                           Change Keyholder 1
                         </button>
@@ -1074,27 +1074,27 @@ export const HundiCountingAuditDesk: React.FC = () => {
                   <div className={`p-5 rounded-2xl border-2 transition-all ${
                     isKey2Unlocked
                       ? 'bg-emerald-950/20 border-emerald-500/60 shadow-lg shadow-emerald-500/10'
-                      : 'bg-stone-950 border-stone-800'
+                      : 'bg-temple-100 border-temple-200'
                   }`}>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                          isKey2Unlocked ? 'bg-emerald-500 text-stone-950' : 'bg-stone-800 text-stone-400'
+                          isKey2Unlocked ? 'bg-emerald-500 text-stone-950' : 'bg-temple-100 text-temple-500'
                         }`}>
                           <KeyRound className="w-4 h-4" />
                         </div>
                         <div>
-                          <h3 className="text-xs font-black uppercase tracking-wider text-white">{t('org.finance.hundiAudit.keyholder2WitnessCustodian')}</h3>
-                          <span className="text-[10px] text-stone-400">{t('org.finance.hundiAudit.trusteeHeadSevadar')}</span>
+                          <h3 className="text-xs font-black uppercase tracking-wider text-temple-900">{t('org.finance.hundiAudit.keyholder2WitnessCustodian')}</h3>
+                          <span className="text-[10px] text-temple-500">{t('org.finance.hundiAudit.trusteeHeadSevadar')}</span>
                         </div>
                       </div>
 
                       {isKey2Unlocked ? (
-                        <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold flex items-center gap-1">
+                        <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-700 text-[10px] font-bold flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" /> KEY 2 ENGAGED
                         </span>
                       ) : (
-                        <span className="px-2.5 py-1 rounded-full bg-stone-800 text-stone-400 text-[10px] font-bold">
+                        <span className="px-2.5 py-1 rounded-full bg-temple-100 text-temple-500 text-[10px] font-bold">
                           LOCKED
                         </span>
                       )}
@@ -1102,7 +1102,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
 
                     <div className="space-y-3">
                       <div>
-                        <label className="text-[10px] font-bold text-stone-400 block mb-1">{t('org.finance.hundiAudit.selectWitnessTrustee')}</label>
+                        <label className="text-[10px] font-bold text-temple-500 block mb-1">{t('org.finance.hundiAudit.selectWitnessTrustee')}</label>
                         {visibleTrustees.length > 0 ? (
                           <select
                             value={key2Name}
@@ -1112,7 +1112,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                               if (found) setKey2Role(found.role);
                             }}
                             disabled={isKey2Unlocked}
-                            className="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500 disabled:opacity-60"
+                            className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-xs font-bold text-temple-800 focus:outline-none focus:border-amber-500 disabled:opacity-60"
                           >
                             {visibleTrustees.map((t) => (
                               <option key={t.name} value={t.name}>
@@ -1127,13 +1127,13 @@ export const HundiCountingAuditDesk: React.FC = () => {
                             onChange={(e) => setKey2Name(e.target.value)}
                             disabled={isKey2Unlocked}
                             placeholder={t('surfaces.hundi.enterWitnessCustodianSFullName')}
-                            className="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500 disabled:opacity-60"
+                            className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-xs font-bold text-temple-800 focus:outline-none focus:border-amber-500 disabled:opacity-60"
                           />
                         )}
                       </div>
 
                       <div>
-                        <label className="text-[10px] font-bold text-stone-400 block mb-1">
+                        <label className="text-[10px] font-bold text-temple-500 block mb-1">
                           Witness Security PIN
                         </label>
                         <div className="flex items-center gap-2">
@@ -1145,12 +1145,12 @@ export const HundiCountingAuditDesk: React.FC = () => {
                               disabled={isKey2Unlocked}
                               maxLength={6}
                               placeholder={t('org.finance.hundiAudit.enter4digitPin')}
-                              className="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2 text-sm font-mono tracking-widest text-amber-400 focus:outline-none focus:border-amber-500 disabled:opacity-60"
+                              className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-sm font-mono tracking-widest text-amber-700 focus:outline-none focus:border-amber-500 disabled:opacity-60"
                             />
                             <button
                               type="button"
                               onClick={() => setShowKey2Pin(!showKey2Pin)}
-                              className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white"
+                              className="absolute right-3 top-1/2 -translate-y-1/2 text-temple-500 hover:text-temple-900"
                             >
                               {showKey2Pin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                             </button>
@@ -1188,9 +1188,9 @@ export const HundiCountingAuditDesk: React.FC = () => {
                           <button
                             type="button"
                             onClick={handleBiometricKey2}
-                            className="w-full py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                            className="w-full py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-700 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
                           >
-                            <Fingerprint className="w-3.5 h-3.5 text-emerald-400" />
+                            <Fingerprint className="w-3.5 h-3.5 text-emerald-600" />
                             <span>{t('org.finance.hundiAudit.unlockWithFaceidTouchid')}</span>
                           </button>
                         </div>
@@ -1198,7 +1198,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => { setIsKey2Unlocked(false); setKey2Pin(''); }}
-                          className="text-[10px] text-stone-500 hover:text-stone-300 underline"
+                          className="text-[10px] text-stone-500 hover:text-temple-600 underline"
                         >
                           Change Keyholder 2
                         </button>
@@ -1216,7 +1216,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                     className={`px-8 py-4 rounded-2xl text-sm font-black transition-all cursor-pointer shadow-xl flex items-center gap-2 mx-auto ${
                       isKey1Unlocked && isKey2Unlocked
                         ? 'bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-stone-950 shadow-emerald-500/20 scale-105 animate-pulse'
-                        : 'bg-stone-800 text-stone-500 cursor-not-allowed border border-stone-700'
+                        : 'bg-temple-100 text-temple-500 cursor-not-allowed border border-temple-200'
                     }`}
                   >
                     <Unlock className="w-5 h-5" />
@@ -1237,35 +1237,35 @@ export const HundiCountingAuditDesk: React.FC = () => {
             {currentStep === 'COUNTING_IN_PROGRESS' && (
               <div className="space-y-6">
                 {/* Live Running Total Sticky Banner */}
-                <div className="bg-gradient-to-r from-amber-950/60 via-temple-900 to-amber-950/60 border-2 border-amber-500/40 rounded-card p-5 shadow-card-sanctum flex flex-col md:flex-row items-center justify-between gap-4">
+                <div className="bg-gradient-to-r from-amber-50 via-white to-amber-50 border-2 border-amber-500/40 rounded-card p-5 shadow-card flex flex-col md:flex-row items-center justify-between gap-4">
                   <div className="space-y-1 text-center md:text-left">
-                    <span className="text-[10px] uppercase font-black tracking-wider text-amber-400 flex items-center gap-1.5 justify-center md:justify-start">
-                      <Coins className="w-3.5 h-3.5 text-amber-400" />
+                    <span className="text-[10px] uppercase font-black tracking-wider text-amber-700 flex items-center gap-1.5 justify-center md:justify-start">
+                      <Coins className="w-3.5 h-3.5 text-amber-700" />
                       LIVE AUDIT RUNNING GRAND TOTAL
                     </span>
-                    <div className="text-2xl sm:text-4xl font-black text-amber-200  tracking-tight">
+                    <div className="text-2xl sm:text-4xl font-black text-amber-800  tracking-tight">
                       <Money value={`₹${grandTotalINR.toLocaleString('en-IN')}`} />
                     </div>
-                    <p className="text-xs text-stone-300 font-medium italic">
+                    <p className="text-xs text-temple-600 font-medium italic">
                       "{grandTotalWords}"
                     </p>
                   </div>
 
                   <div className="flex items-center gap-3 flex-wrap justify-center">
-                    <div className="px-3 py-1.5 rounded-xl bg-stone-950 border border-stone-800 text-center">
-                      <span className="text-[10px] text-stone-400 block">{t('org.finance.hundiAudit.notesValue')}</span>
-                      <strong className="text-xs text-white"><Money value={`₹${totalCashNotesINR.toLocaleString('en-IN')}`} /></strong>
+                    <div className="px-3 py-1.5 rounded-xl bg-temple-100 border border-temple-200 text-center">
+                      <span className="text-[10px] text-temple-500 block">{t('org.finance.hundiAudit.notesValue')}</span>
+                      <strong className="text-xs text-temple-900"><Money value={`₹${totalCashNotesINR.toLocaleString('en-IN')}`} /></strong>
                     </div>
 
-                    <div className="px-3 py-1.5 rounded-xl bg-stone-950 border border-stone-800 text-center">
-                      <span className="text-[10px] text-stone-400 block">{t('org.finance.hundiAudit.coinsValue')}</span>
-                      <strong className="text-xs text-white"><Money value={`₹${totalCoinsINR.toLocaleString('en-IN')}`} /></strong>
+                    <div className="px-3 py-1.5 rounded-xl bg-temple-100 border border-temple-200 text-center">
+                      <span className="text-[10px] text-temple-500 block">{t('org.finance.hundiAudit.coinsValue')}</span>
+                      <strong className="text-xs text-temple-900"><Money value={`₹${totalCoinsINR.toLocaleString('en-IN')}`} /></strong>
                     </div>
 
                     {totalForeignINR > 0 && (
-                      <div className="px-3 py-1.5 rounded-xl bg-stone-950 border border-stone-800 text-center">
-                        <span className="text-[10px] text-cyan-400 block">{t('org.finance.hundiAudit.foreignValue')}</span>
-                        <strong className="text-xs text-white"><Money value={`₹${totalForeignINR.toLocaleString('en-IN')}`} /></strong>
+                      <div className="px-3 py-1.5 rounded-xl bg-temple-100 border border-temple-200 text-center">
+                        <span className="text-[10px] text-cyan-700 block">{t('org.finance.hundiAudit.foreignValue')}</span>
+                        <strong className="text-xs text-temple-900"><Money value={`₹${totalForeignINR.toLocaleString('en-IN')}`} /></strong>
                       </div>
                     )}
 
@@ -1283,11 +1283,11 @@ export const HundiCountingAuditDesk: React.FC = () => {
                 {/* Currency Counting Grid (Indian Rupees) */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-black uppercase tracking-wider text-amber-400 flex items-center gap-2">
+                    <h3 className="text-sm font-black uppercase tracking-wider text-amber-700 flex items-center gap-2">
                       <Coins className="w-4 h-4" />
                       <span>{t('org.finance.hundiAudit.indianRupeeDenominationsNotesCoins')}</span>
                     </h3>
-                    <span className="text-xs text-stone-400">
+                    <span className="text-xs text-temple-500">
                       Tap bundle increment buttons or type count directly
                     </span>
                   </div>
@@ -1303,15 +1303,15 @@ export const HundiCountingAuditDesk: React.FC = () => {
                           key={denomKey}
                           className={`p-4 rounded-2xl border-2 transition-all ${
                             count > 0
-                              ? 'bg-stone-900 border-amber-500/50 shadow-md'
-                              : 'bg-stone-950/80 border-stone-800'
+                              ? 'bg-white border-amber-500/50 shadow-md'
+                              : 'bg-temple-50 border-temple-200'
                           }`}
                         >
                           <div className="flex items-center justify-between mb-2">
                             <span className={`px-2.5 py-1 rounded-xl text-xs font-black ${d.color} ${d.textColor} border ${d.borderColor}`}>
                               {d.label}
                             </span>
-                            <span className="text-sm font-black text-white">
+                            <span className="text-sm font-black text-temple-900">
                               <Money value={`₹${subtotal.toLocaleString('en-IN')}`} />
                             </span>
                           </div>
@@ -1323,7 +1323,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                                 type="button"
                                 onClick={() => handleUpdateQty(denomKey, -1)}
                                 disabled={count === 0}
-                                className="w-10 h-10 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-300 font-bold flex items-center justify-center border border-stone-800 disabled:opacity-40"
+                                className="w-10 h-10 rounded-xl bg-white hover:bg-temple-100 text-temple-600 font-bold flex items-center justify-center border border-temple-200 disabled:opacity-40"
                               >
                                 <Minus className="w-4 h-4" />
                               </button>
@@ -1334,13 +1334,13 @@ export const HundiCountingAuditDesk: React.FC = () => {
                                 value={count === 0 ? '' : count}
                                 placeholder="0"
                                 onChange={(e) => handleSetExactQty(denomKey, e.target.value)}
-                                className="w-full text-center bg-stone-900 border border-stone-800 rounded-xl h-10 text-base font-black tnum text-amber-300 focus:outline-none focus:border-amber-500 shadow-inner"
+                                className="w-full text-center bg-white border border-temple-200 rounded-xl h-10 text-base font-black tnum text-amber-700 focus:outline-none focus:border-amber-500 shadow-inner"
                               />
 
                               <button
                                 type="button"
                                 onClick={() => handleUpdateQty(denomKey, 1)}
-                                className="w-10 h-10 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-300 font-bold flex items-center justify-center border border-stone-800"
+                                className="w-10 h-10 rounded-xl bg-white hover:bg-temple-100 text-temple-600 font-bold flex items-center justify-center border border-temple-200"
                               >
                                 <Plus className="w-4 h-4" />
                               </button>
@@ -1351,28 +1351,28 @@ export const HundiCountingAuditDesk: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => handleUpdateQty(denomKey, 5)}
-                                className="py-1 rounded-lg bg-stone-900 hover:bg-stone-800 text-[10px] font-bold text-stone-400 hover:text-white border border-stone-800/60"
+                                className="py-1 rounded-lg bg-white hover:bg-temple-100 text-[10px] font-bold text-temple-500 hover:text-temple-900 border border-temple-200/60"
                               >
                                 +5
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleUpdateQty(denomKey, 10)}
-                                className="py-1 rounded-lg bg-stone-900 hover:bg-stone-800 text-[10px] font-bold text-stone-400 hover:text-white border border-stone-800/60"
+                                className="py-1 rounded-lg bg-white hover:bg-temple-100 text-[10px] font-bold text-temple-500 hover:text-temple-900 border border-temple-200/60"
                               >
                                 +10
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleUpdateQty(denomKey, 50)}
-                                className="py-1 rounded-lg bg-stone-900 hover:bg-stone-800 text-[10px] font-bold text-stone-400 hover:text-white border border-stone-800/60"
+                                className="py-1 rounded-lg bg-white hover:bg-temple-100 text-[10px] font-bold text-temple-500 hover:text-temple-900 border border-temple-200/60"
                               >
                                 +50
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleUpdateQty(denomKey, 100)}
-                                className="py-1 rounded-lg bg-stone-900 hover:bg-stone-800 text-[10px] font-bold text-amber-400 hover:text-amber-300 border border-stone-800/60"
+                                className="py-1 rounded-lg bg-white hover:bg-temple-100 text-[10px] font-bold text-amber-700 hover:text-amber-700 border border-temple-200/60"
                               >
                                 +100
                               </button>
@@ -1387,23 +1387,23 @@ export const HundiCountingAuditDesk: React.FC = () => {
                 {/* Sub-Sections: Foreign Currency & Bullion Offerings */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
                   {/* Foreign Currency */}
-                  <div className="bg-temple-950 p-5 rounded-card border border-temple-800 space-y-3">
+                  <div className="bg-temple-100 p-5 rounded-card border border-temple-200 space-y-3">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-black uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                      <h4 className="text-xs font-black uppercase tracking-wider text-cyan-700 flex items-center gap-1.5">
                         <DollarSign className="w-4 h-4" />
                         <span>{t('org.finance.hundiAudit.foreignCurrencyVideshiMudra')}</span>
                       </h4>
-                      <span className="text-[10px] text-stone-400">
+                      <span className="text-[10px] text-temple-500">
                         Total: <Money value={`₹${totalForeignINR.toLocaleString('en-IN')}`} />
                       </span>
                     </div>
 
                     <div className="space-y-2">
                       {foreignCurrencies.map((fc, index) => (
-                        <div key={fc.currency} className="flex items-center justify-between gap-3 p-2 rounded-xl bg-stone-900 border border-stone-800 text-xs">
+                        <div key={fc.currency} className="flex items-center justify-between gap-3 p-2 rounded-xl bg-white border border-temple-200 text-xs">
                           <div>
-                            <span className="font-bold text-white block">{fc.name}</span>
-                            <span className="text-[10px] text-stone-400">Rate: <Money value={`₹${fc.rate}`} /> / 1 {fc.currency}</span>
+                            <span className="font-bold text-temple-900 block">{fc.name}</span>
+                            <span className="text-[10px] text-temple-500">Rate: <Money value={`₹${fc.rate}`} /> / 1 {fc.currency}</span>
                           </div>
 
                           <div className="flex items-center gap-2">
@@ -1418,9 +1418,9 @@ export const HundiCountingAuditDesk: React.FC = () => {
                                   prev.map((item, idx) => (idx === index ? { ...item, quantity: val } : item))
                                 );
                               }}
-                              className="w-16 text-center bg-stone-950 border border-stone-800 rounded-lg py-1 text-xs tnum font-bold text-cyan-300 focus:outline-none focus:border-cyan-500"
+                              className="w-16 text-center bg-temple-100 border border-temple-200 rounded-lg py-1 text-xs tnum font-bold text-cyan-300 focus:outline-none focus:border-cyan-500"
                             />
-                            <span className="text-xs text-stone-300 w-20 text-right">
+                            <span className="text-xs text-temple-600 w-20 text-right">
                               <Money value={`₹${(fc.quantity * fc.rate).toLocaleString('en-IN')}`} />
                             </span>
                           </div>
@@ -1430,23 +1430,23 @@ export const HundiCountingAuditDesk: React.FC = () => {
                   </div>
 
                   {/* Bullion Offerings (Gold & Silver) */}
-                  <div className="bg-temple-950 p-5 rounded-card border border-temple-800 space-y-3">
+                  <div className="bg-temple-100 p-5 rounded-card border border-temple-200 space-y-3">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                      <h4 className="text-xs font-black uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
                         <Sparkles className="w-4 h-4" />
                         <span>{t('org.finance.hundiAudit.bullionOrnamentsSwarnaRajat')}</span>
                       </h4>
-                      <span className="text-[10px] text-stone-400 tnum">
+                      <span className="text-[10px] text-temple-500 tnum">
                         Weight: {totalBullionGrams.toFixed(2)}g
                       </span>
                     </div>
 
                     <div className="space-y-2">
                       {bullion.map((b, index) => (
-                        <div key={b.type} className="p-2.5 rounded-xl bg-stone-900 border border-stone-800 space-y-1.5 text-xs">
+                        <div key={b.type} className="p-2.5 rounded-xl bg-white border border-temple-200 space-y-1.5 text-xs">
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-white">{b.label}</span>
-                            <span className="text-[10px] text-stone-400"><Money value={`~₹${b.ratePerGram}/g`} /></span>
+                            <span className="font-bold text-temple-900">{b.label}</span>
+                            <span className="text-[10px] text-temple-500"><Money value={`~₹${b.ratePerGram}/g`} /></span>
                           </div>
 
                           <div className="grid grid-cols-2 gap-2">
@@ -1462,7 +1462,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                                   prev.map((item, idx) => (idx === index ? { ...item, grams: val } : item))
                                 );
                               }}
-                              className="bg-stone-950 border border-stone-800 rounded-lg px-2 py-1 text-xs tnum font-bold text-amber-300 focus:outline-none focus:border-amber-500"
+                              className="bg-temple-100 border border-temple-200 rounded-lg px-2 py-1 text-xs tnum font-bold text-amber-700 focus:outline-none focus:border-amber-500"
                             />
                             <input
                               type="text"
@@ -1474,7 +1474,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                                   prev.map((item, idx) => (idx === index ? { ...item, itemDescription: desc } : item))
                                 );
                               }}
-                              className="bg-stone-950 border border-stone-800 rounded-lg px-2 py-1 text-xs text-stone-300 focus:outline-none focus:border-amber-500"
+                              className="bg-temple-100 border border-temple-200 rounded-lg px-2 py-1 text-xs text-temple-600 focus:outline-none focus:border-amber-500"
                             />
                           </div>
                         </div>
@@ -1484,7 +1484,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                 </div>
 
                 {/* Bottom Navigation Buttons */}
-                <div className="flex items-center justify-between pt-4 border-t border-stone-800">
+                <div className="flex items-center justify-between pt-4 border-t border-temple-200">
                   <button
                     type="button"
                     onClick={() => {
@@ -1492,7 +1492,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                         handleStartNewSession();
                       }
                     }}
-                    className="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-white text-xs font-bold transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-white hover:bg-temple-100 text-temple-500 hover:text-temple-900 text-xs font-bold transition-colors cursor-pointer"
                   >{t('org.finance.hundiAudit.abortRelockVault')}</button>
 
                   <button
@@ -1511,17 +1511,17 @@ export const HundiCountingAuditDesk: React.FC = () => {
                 STEP 3: REVIEW & TREASURY HANDOFF
             ------------------------------------------------------------- */}
             {currentStep === 'REVIEW_AND_VERIFY' && (
-              <div className="bg-temple-900/90 rounded-card border-2 border-amber-500/30 p-6 sm:p-8 space-y-6 shadow-card-sanctum">
-                <div className="flex items-center justify-between border-b border-stone-800 pb-4">
+              <div className="bg-white rounded-card border-2 border-amber-500/30 p-6 sm:p-8 space-y-6 shadow-card">
+                <div className="flex items-center justify-between border-b border-temple-200 pb-4">
                   <div>
-                    <h2 className="text-lg font-black text-white">{t('org.finance.hundiAudit.physicalCountAuditVerificationTreasuryHa')}</h2>
-                    <p className="text-xs text-stone-400">
+                    <h2 className="text-lg font-black text-temple-900">{t('org.finance.hundiAudit.physicalCountAuditVerificationTreasuryHa')}</h2>
+                    <p className="text-xs text-temple-500">
                       Carefully verify denomination counts before co-signing and posting into the Central Mandir Treasury ledger.
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] text-stone-400 block">{t('org.finance.hundiAudit.totalNetOfferings')}</span>
-                    <strong className="text-2xl font-black text-amber-300 ">
+                    <span className="text-[10px] text-temple-500 block">{t('org.finance.hundiAudit.totalNetOfferings')}</span>
+                    <strong className="text-2xl font-black text-amber-700 ">
                       <Money value={`₹${grandTotalINR.toLocaleString('en-IN')}`} />
                     </strong>
                   </div>
@@ -1530,12 +1530,12 @@ export const HundiCountingAuditDesk: React.FC = () => {
                 {/* Trailing-average variance alert: count deviates >=50% from this box's history */}
                 {trailingVariance && (
                   <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/40 flex items-start gap-3">
-                    <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                    <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
                     <div className="text-xs leading-relaxed">
-                      <p className="font-black text-amber-300 uppercase tracking-wider mb-1">
+                      <p className="font-black text-amber-700 uppercase tracking-wider mb-1">
                         Count Variance Alert — Reconcile Before Posting
                       </p>
-                      <p className="text-amber-200/90">
+                      <p className="text-amber-800/90">
                         This count of <span className="font-bold"><Money value={`₹${grandTotalINR.toLocaleString('en-IN')}`} /></span> is{' '}
                         <span className="font-bold tnum">
                           {trailingVariance.devPct > 0 ? '+' : ''}{trailingVariance.devPct.toFixed(1)}%
@@ -1550,32 +1550,32 @@ export const HundiCountingAuditDesk: React.FC = () => {
 
                 {/* Audit Attestation Badges */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-3.5 rounded-card bg-temple-950 border border-temple-800 space-y-1">
-                    <span className="text-[10px] text-stone-400 uppercase font-black">{t('org.finance.hundiAudit.hundiBoxSeal')}</span>
-                    <p className="text-xs font-bold text-white">{currentHundiBox.name}</p>
-                    <span className="text-[10px] text-amber-400 font-mono">Lead Seal #{leadSealNo}</span>
+                  <div className="p-3.5 rounded-card bg-temple-100 border border-temple-200 space-y-1">
+                    <span className="text-[10px] text-temple-500 uppercase font-black">{t('org.finance.hundiAudit.hundiBoxSeal')}</span>
+                    <p className="text-xs font-bold text-temple-900">{currentHundiBox.name}</p>
+                    <span className="text-[10px] text-amber-700 font-mono">Lead Seal #{leadSealNo}</span>
                   </div>
 
-                  <div className="p-3.5 rounded-card bg-temple-950 border border-temple-800 space-y-1">
-                    <span className="text-[10px] text-stone-400 uppercase font-black">{t('org.finance.hundiAudit.custodian1Accountant')}</span>
-                    <p className="text-xs font-bold text-white">{key1Name}</p>
-                    <span className="text-[10px] text-emerald-400 flex items-center gap-1">
+                  <div className="p-3.5 rounded-card bg-temple-100 border border-temple-200 space-y-1">
+                    <span className="text-[10px] text-temple-500 uppercase font-black">{t('org.finance.hundiAudit.custodian1Accountant')}</span>
+                    <p className="text-xs font-bold text-temple-900">{key1Name}</p>
+                    <span className="text-[10px] text-emerald-600 flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3" /> {t('org.finance.hundiAudit.pinVerified')}
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-card bg-temple-950 border border-temple-800 space-y-1">
-                    <span className="text-[10px] text-stone-400 uppercase font-black">{t('org.finance.hundiAudit.custodian2Trustee')}</span>
-                    <p className="text-xs font-bold text-white">{key2Name}</p>
-                    <span className="text-[10px] text-emerald-400 flex items-center gap-1">
+                  <div className="p-3.5 rounded-card bg-temple-100 border border-temple-200 space-y-1">
+                    <span className="text-[10px] text-temple-500 uppercase font-black">{t('org.finance.hundiAudit.custodian2Trustee')}</span>
+                    <p className="text-xs font-bold text-temple-900">{key2Name}</p>
+                    <span className="text-[10px] text-emerald-600 flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3" /> {t('org.finance.hundiAudit.pinVerified')}
                     </span>
                   </div>
                 </div>
 
                 {/* Itemized Denomination Review Table */}
-                <div className="bg-stone-950 rounded-2xl border border-stone-800 overflow-hidden">
-                  <div className="p-3 bg-stone-900 border-b border-stone-800 flex items-center justify-between text-xs font-bold text-stone-300">
+                <div className="bg-temple-100 rounded-2xl border border-temple-200 overflow-hidden">
+                  <div className="p-3 bg-white border-b border-temple-200 flex items-center justify-between text-xs font-bold text-temple-600">
                     <span>{t('org.finance.hundiAudit.denomination')}</span>
                     <span>{t('org.finance.hundiAudit.piecesQty')}</span>
                     <span>{t('org.finance.hundiAudit.valueInr')}</span>
@@ -1589,9 +1589,9 @@ export const HundiCountingAuditDesk: React.FC = () => {
 
                       return (
                         <div key={denomKey} className="p-3 flex items-center justify-between text-xs tnum">
-                          <span className="text-stone-300 font-bold">{d.label}</span>
-                          <span className="text-stone-400">{count.toLocaleString('en-IN')} pcs</span>
-                          <span className="text-amber-300 font-bold"><Money value={`₹${(count * d.value).toLocaleString('en-IN')}`} /></span>
+                          <span className="text-temple-600 font-bold">{d.label}</span>
+                          <span className="text-temple-500">{count.toLocaleString('en-IN')} pcs</span>
+                          <span className="text-amber-700 font-bold"><Money value={`₹${(count * d.value).toLocaleString('en-IN')}`} /></span>
                         </div>
                       );
                     })}
@@ -1599,15 +1599,15 @@ export const HundiCountingAuditDesk: React.FC = () => {
                     {totalForeignINR > 0 && (
                       <div className="p-3 flex items-center justify-between text-xs tnum bg-cyan-950/20">
                         <span className="text-cyan-300 font-bold">{t('org.finance.hundiAudit.foreignCurrenciesUsdgbpeur')}</span>
-                        <span className="text-stone-400">Multiple</span>
+                        <span className="text-temple-500">Multiple</span>
                         <span className="text-cyan-300 font-bold"><Money value={`₹${totalForeignINR.toLocaleString('en-IN')}`} /></span>
                       </div>
                     )}
                   </div>
 
-                  <div className="p-3 bg-stone-900 border-t border-stone-800 flex items-center justify-between text-xs font-black">
-                    <span className="text-white uppercase">{t('org.finance.hundiAudit.grandTotalToPost')}</span>
-                    <span className="text-amber-300 text-base"><Money value={`₹${grandTotalINR.toLocaleString('en-IN')}`} /></span>
+                  <div className="p-3 bg-white border-t border-temple-200 flex items-center justify-between text-xs font-black">
+                    <span className="text-temple-900 uppercase">{t('org.finance.hundiAudit.grandTotalToPost')}</span>
+                    <span className="text-amber-700 text-base"><Money value={`₹${grandTotalINR.toLocaleString('en-IN')}`} /></span>
                   </div>
                 </div>
 
@@ -1615,13 +1615,13 @@ export const HundiCountingAuditDesk: React.FC = () => {
                     Posting is gated on this (see handlePostToTreasury):
                     the denomination MIX must match, or the mismatch must
                     be resolved and documented in the checker note. */}
-                <div className="bg-temple-950 rounded-card border border-peacock-500/30 overflow-hidden">
-                  <div className="p-3 bg-stone-900 border-b border-stone-800 flex items-center justify-between gap-2 flex-wrap">
+                <div className="bg-temple-100 rounded-card border border-peacock-500/30 overflow-hidden">
+                  <div className="p-3 bg-white border-b border-temple-200 flex items-center justify-between gap-2 flex-wrap">
                     <span className="text-xs font-bold text-peacock-300 flex items-center gap-1.5">
                       <UserCheck className="w-4 h-4" />
                       Independent Checker Recount — {key2Name} (Custodian 2)
                     </span>
-                    <span className="text-[11px] text-stone-400">
+                    <span className="text-[11px] text-temple-500">
                       Maker <Money value={`₹${checkerComparison.makerTotal.toLocaleString('en-IN')}`} /> · Checker <Money value={`₹${checkerComparison.checkerTotal.toLocaleString('en-IN')}`} />
                     </span>
                   </div>
@@ -1634,9 +1634,9 @@ export const HundiCountingAuditDesk: React.FC = () => {
                       return (
                         <label
                           key={denomKey}
-                          className={`block rounded-xl border p-2 ${mismatch ? 'border-red-500/60 bg-red-950/30' : 'border-stone-800 bg-stone-900/60'}`}
+                          className={`block rounded-xl border p-2 ${mismatch ? 'border-red-500/60 bg-red-950/30' : 'border-temple-200 bg-white/60'}`}
                         >
-                          <span className="text-[10px] font-bold text-stone-400 block">{d.label}</span>
+                          <span className="text-[10px] font-bold text-temple-500 block">{d.label}</span>
                           <input
                             type="number"
                             min={0}
@@ -1656,18 +1656,18 @@ export const HundiCountingAuditDesk: React.FC = () => {
                   </div>
                   <div className="px-3 pb-3">
                     {!checkerComparison.checkerStarted && (
-                      <p className="text-[11px] text-stone-400">
+                      <p className="text-[11px] text-temple-500">
                         Custodian 2 must count the cash independently and enter their own denomination counts here — without looking at the maker's figures. Foreign currency is verified against its documents, not recounted here.
                       </p>
                     )}
                     {checkerComparison.checkerStarted && checkerComparison.matches && (
-                      <p className="text-[11px] font-bold text-emerald-400 flex items-center gap-1">
+                      <p className="text-[11px] font-bold text-emerald-600 flex items-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5" /> Checker recount matches the maker count, denomination for denomination. Ready to co-sign &amp; post.
                       </p>
                     )}
                     {checkerComparison.checkerStarted && !checkerComparison.matches && (
                       <div className="space-y-2">
-                        <p className="text-[11px] font-bold text-red-400 flex items-start gap-1">
+                        <p className="text-[11px] font-bold text-red-600 flex items-start gap-1">
                           <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-px" />
                           <span>
                             Mismatch in {checkerComparison.mismatches.length} denomination(s):{' '}
@@ -1682,7 +1682,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                           value={checkerNote}
                           onChange={(e) => setCheckerNote(e.target.value)}
                           placeholder={t('surfaces.hundi.signedResolutionEGJointRecount')}
-                          className="w-full bg-stone-900 border border-red-500/40 rounded-xl px-3 py-2 text-xs text-stone-200 focus:outline-none focus:border-red-400"
+                          className="w-full bg-white border border-red-500/40 rounded-xl px-3 py-2 text-xs text-temple-700 focus:outline-none focus:border-red-400"
                         />
                       </div>
                     )}
@@ -1691,22 +1691,22 @@ export const HundiCountingAuditDesk: React.FC = () => {
 
                 {/* Audit & Discrepancy Observation Notes */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-stone-400">{t('org.finance.hundiAudit.auditorCustodianAttestationNotes')}</label>
+                  <label className="text-xs font-bold text-temple-500">{t('org.finance.hundiAudit.auditorCustodianAttestationNotes')}</label>
                   <textarea
                     rows={2}
                     value={auditNotes}
                     onChange={(e) => setAuditNotes(e.target.value)}
                     placeholder={t('org.finance.hundiAudit.enterAnyAuditObservationsSoilNotesNotedO')}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl p-3 text-xs text-stone-200 focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl p-3 text-xs text-temple-700 focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 {/* Final Actions */}
-                <div className="flex items-center justify-between pt-4 border-t border-stone-800">
+                <div className="flex items-center justify-between pt-4 border-t border-temple-200">
                   <button
                     type="button"
                     onClick={() => setCurrentStep('COUNTING_IN_PROGRESS')}
-                    className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-bold transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-600 text-xs font-bold transition-colors cursor-pointer"
                   >
                     ← Back to Edit Counts
                   </button>
@@ -1734,24 +1734,24 @@ export const HundiCountingAuditDesk: React.FC = () => {
                 STEP 4: POSTED TO TREASURY SUCCESS STATE & PRINT VOUCHER
             ------------------------------------------------------------- */}
             {currentStep === 'POSTED_TO_TREASURY' && (
-              <div className="bg-temple-900/90 rounded-card border-2 border-emerald-500/40 p-6 sm:p-8 space-y-6 text-center shadow-card-sanctum">
-                <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center text-emerald-400 shadow-xl shadow-emerald-500/20">
+              <div className="bg-white rounded-card border-2 border-emerald-500/40 p-6 sm:p-8 space-y-6 text-center shadow-card">
+                <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center text-emerald-600 shadow-xl shadow-emerald-500/20">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
 
                 <div className="space-y-1">
-                  <h2 className="text-xl sm:text-2xl font-black text-white">{t('org.finance.hundiAudit.hundiCashCountCertifiedPostedToTreasury')}</h2>
-                  <p className="text-xs text-stone-400 max-w-lg mx-auto">
+                  <h2 className="text-xl sm:text-2xl font-black text-temple-900">{t('org.finance.hundiAudit.hundiCashCountCertifiedPostedToTreasury')}</h2>
+                  <p className="text-xs text-temple-500 max-w-lg mx-auto">
                     The total amount of <strong>₹{grandTotalINR.toLocaleString('en-IN')}</strong>{' '}{t('surfaces.hundi.hasBeenPostedAsAVerified')}{' '}<code>HUNDI_COLLECTION</code>.
                   </p>
                 </div>
 
                 {/* Session Reference Box */}
-                <div className="inline-flex items-center gap-3 bg-stone-950 px-4 py-2 rounded-2xl border border-stone-800 text-xs font-mono">
-                  <span className="text-stone-400">{t('org.finance.hundiAudit.voucherRef')}</span>
-                  <strong className="text-amber-400">{postedSession?.sessionCode}</strong>
+                <div className="inline-flex items-center gap-3 bg-temple-100 px-4 py-2 rounded-2xl border border-temple-200 text-xs font-mono">
+                  <span className="text-temple-500">{t('org.finance.hundiAudit.voucherRef')}</span>
+                  <strong className="text-amber-700">{postedSession?.sessionCode}</strong>
                   <span className="text-stone-600">•</span>
-                  <span className="text-emerald-400 font-bold">{t('org.finance.hundiAudit.auditVerified')}</span>
+                  <span className="text-emerald-600 font-bold">{t('org.finance.hundiAudit.auditVerified')}</span>
                 </div>
 
                 {/* Primary Actions */}
@@ -1768,7 +1768,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleStartNewSession}
-                    className="px-6 py-3 rounded-2xl bg-stone-800 hover:bg-stone-700 text-stone-200 font-bold text-xs transition-colors cursor-pointer flex items-center gap-2"
+                    className="px-6 py-3 rounded-2xl bg-white hover:bg-temple-50 text-temple-700 font-bold text-xs transition-colors cursor-pointer flex items-center gap-2"
                   >
                     <Plus className="w-4 h-4" />
                     <span>{t('org.finance.hundiAudit.startNewHundiCount')}</span>
@@ -1786,19 +1786,19 @@ export const HundiCountingAuditDesk: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-black text-white">{t('org.finance.hundiAudit.historicalHundiCountingAuditRecords')}</h3>
-                <p className="text-xs text-stone-400">
+                <h3 className="text-base font-black text-temple-900">{t('org.finance.hundiAudit.historicalHundiCountingAuditRecords')}</h3>
+                <p className="text-xs text-temple-500">
                   Review previously locked and verified Hundi sessions, lead seal records, and reprint vouchers.
                 </p>
               </div>
 
-              <span className="text-xs tnum text-amber-400 bg-amber-500/10 px-3 py-1 rounded-xl border border-amber-500/20">
+              <span className="text-xs tnum text-amber-700 bg-amber-500/10 px-3 py-1 rounded-xl border border-amber-500/20">
                 {pastSessions.length} Total Audits Recorded
               </span>
               <DataExportButton
                 filename={`hundi_audit_history_${todayLocalYmd()}.csv`}
                 label="Export History"
-                className="!bg-stone-800 !border-stone-700 !text-stone-200 hover:!text-amber-300"
+                className="!bg-white !border-temple-200 !text-temple-700 hover:!text-amber-700"
                 records={pastSessions.map((s) => ({
                   sessionCode: s.sessionCode,
                   date: s.date,
@@ -1822,36 +1822,36 @@ export const HundiCountingAuditDesk: React.FC = () => {
               {pastSessions.map((session) => (
                 <div
                   key={session.id}
-                  className="p-5 rounded-card bg-temple-900/90 border border-temple-800 shadow-card-sanctum hover:border-amber-500/30 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+                  className="p-5 rounded-card bg-white border border-amber-100 shadow-card hover:border-amber-500/30 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-400 font-mono text-xs font-bold border border-amber-500/30">
+                      <span className="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-700 font-mono text-xs font-bold border border-amber-500/30">
                         {session.sessionCode}
                       </span>
-                      <span className="text-xs text-stone-400 flex items-center gap-1 tnum">
+                      <span className="text-xs text-temple-500 flex items-center gap-1 tnum">
                         <Calendar className="w-3.5 h-3.5 text-stone-500" />
                         {session.date} {session.timestamp}
                       </span>
-                      <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                      <span className="text-[10px] text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                         Lead Seal #{session.leadSealNo}
                       </span>
                     </div>
 
-                    <h4 className="text-sm font-bold text-white">
+                    <h4 className="text-sm font-bold text-temple-900">
                       {session.hundiBoxName}
                     </h4>
 
-                    <p className="text-[11px] text-stone-400">
+                    <p className="text-[11px] text-temple-500">
                       Custodians: <strong>{session.custodian1.name}</strong> ({session.custodian1.role}) &{' '}
                       <strong>{session.custodian2.name}</strong> ({session.custodian2.role})
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end border-t md:border-t-0 pt-3 md:pt-0 border-stone-800">
+                  <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end border-t md:border-t-0 pt-3 md:pt-0 border-temple-200">
                     <div className="text-left md:text-right">
                       <span className="text-[10px] text-stone-500 uppercase block">{t('org.finance.hundiAudit.depositedTotal')}</span>
-                      <span className="text-base font-black text-amber-300 ">
+                      <span className="text-base font-black text-amber-700 ">
                         <Money value={`₹${session.grandTotalINR.toLocaleString('en-IN')}`} />
                       </span>
                     </div>
@@ -1862,7 +1862,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                         setPostedSession(session);
                         setTimeout(() => window.print(), 100);
                       }}
-                      className="p-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white border border-stone-700 transition-colors cursor-pointer"
+                      className="p-2.5 rounded-xl bg-white hover:bg-temple-50 text-temple-600 hover:text-temple-900 border border-temple-200 transition-colors cursor-pointer"
                       title={t('org.finance.hundiAudit.reprintAuditVoucher')}
                     >
                       <Printer className="w-4 h-4" />

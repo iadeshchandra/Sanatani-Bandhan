@@ -295,7 +295,7 @@ export const DeskDirectory: React.FC<{
               </span>
             </span>
             <ArrowRight
-              className="h-4 w-4 shrink-0 text-amber-400 transition group-hover:text-orange-500"
+              className="h-4 w-4 shrink-0 text-amber-700 transition group-hover:text-orange-500"
               aria-hidden="true"
             />
           </button>
@@ -368,7 +368,7 @@ export const DeskDirectory: React.FC<{
             <section key={family.id} aria-label={t(family.dictKey)}>
               <h2 className="mb-3 flex items-baseline gap-2 text-xs font-black uppercase tracking-widest text-temple-600">
                 {t(family.dictKey)}
-                <span className="font-bold normal-case tracking-normal text-temple-300">
+                <span className="font-bold normal-case tracking-normal text-temple-600">
                   {items.length}
                 </span>
               </h2>
@@ -420,7 +420,7 @@ export const DeskDirectory: React.FC<{
                           </span>
                         </span>
                         <ArrowRight
-                          className="mt-1 h-4 w-4 shrink-0 text-temple-300 transition group-hover:text-orange-500"
+                          className="mt-1 h-4 w-4 shrink-0 text-temple-600 transition group-hover:text-orange-500"
                           aria-hidden="true"
                         />
                       </button>
@@ -444,7 +444,7 @@ export const DeskDirectory: React.FC<{
                                 {target ? labelFor(target) : door.targetDesk}
                               </span>
                             </span>
-                            <ArrowRight className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                            <ArrowRight className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
                           </button>
                         );
                       })}
@@ -477,7 +477,7 @@ export const DeskDirectory: React.FC<{
                           {getModuleName(door.targetDesk, currentLang)}
                         </span>
                       </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
                     </button>
                   ))}
               </div>
@@ -496,7 +496,7 @@ export const DeskDirectory: React.FC<{
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-temple-900 px-5 py-2.5 text-sm font-black text-white transition hover:bg-temple-800"
+              className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-white px-5 py-2.5 text-sm font-black text-temple-900 transition hover:bg-temple-100"
             >
               {t('suites.seva.directory.title')}
             </button>

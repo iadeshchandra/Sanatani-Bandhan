@@ -149,7 +149,7 @@ export const DonorCareDesk: React.FC = () => {
         <div className="flex items-start justify-between gap-2">
           <div>
             <p className="font-bold text-slate-900">{d.name}</p>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-temple-500 mt-0.5">
               {d.count} donation{d.count > 1 ? 's' : ''} · {inr(d.total)} total · last {new Date(d.lastDonation).toLocaleDateString('en-IN')}
             </p>
             {extra && <p className="text-xs font-bold text-rose-600 mt-1">{extra}</p>}
@@ -191,9 +191,9 @@ export const DonorCareDesk: React.FC = () => {
               </select>
               <button
                 onClick={() => logThanks(d.key)}
-                className="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold"
+                className="px-3.5 py-2 rounded-xl bg-white text-temple-900 text-xs font-bold"
               >{t('org.people.donorCare.save')}</button>
-              <button onClick={() => setLogFor(null)} className="text-xs font-bold text-slate-500 px-2">{t('org.people.donorCare.cancel')}</button>
+              <button onClick={() => setLogFor(null)} className="text-xs font-bold text-temple-500 px-2">{t('org.people.donorCare.cancel')}</button>
             </span>
           ) : (
             <button
@@ -205,7 +205,7 @@ export const DonorCareDesk: React.FC = () => {
           )}
         </div>
         {thanked && (
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-temple-500">
             Last thanked {new Date(thanked.at).toLocaleDateString('en-IN')} by {thanked.by} via {thanked.channel}.
           </p>
         )}
@@ -219,13 +219,13 @@ export const DonorCareDesk: React.FC = () => {
         <div className="flex items-center gap-3 mb-1">
           <div className="w-10 h-10 rounded-2xl bg-white border border-slate-200 flex items-center justify-center">{icon}</div>
           <div>
-            <h3 className="font-black text-slate-900">{title} <span className="text-slate-400">· {count}</span></h3>
-            <p className="text-xs text-slate-500">{sub}</p>
+            <h3 className="font-black text-slate-900">{title} <span className="text-temple-500">· {count}</span></h3>
+            <p className="text-xs text-temple-500">{sub}</p>
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
           {count === 0 ? (
-            <p className="text-sm text-slate-400 font-medium col-span-2 py-4 text-center">All clear — nothing here right now. 🙏</p>
+            <p className="text-sm text-temple-500 font-medium col-span-2 py-4 text-center">All clear — nothing here right now. 🙏</p>
           ) : children}
         </div>
       </section>
@@ -240,7 +240,7 @@ export const DonorCareDesk: React.FC = () => {
         <div>
           <h1 className="text-2xl font-black text-slate-900 flex items-center gap-2">
             <HeartHandshake className="w-7 h-7 text-rose-600" />{t('org.people.donorCare.donorCare')}</h1>
-          <p className="text-slate-500 text-sm mt-1">
+          <p className="text-temple-500 text-sm mt-1">
             Thank donors personally, win back the lapsed, and never miss an anniversary.
             Messages open as personal WhatsApp chats — no bulk automation, no spam.
           </p>

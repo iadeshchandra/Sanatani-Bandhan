@@ -67,18 +67,18 @@ export const GuestManagerDesk: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-temple-900/90 border border-temple-800 p-6 rounded-3xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-amber-100 p-6 rounded-3xl shadow-xl">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-[10px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-700 text-[10px] font-bold uppercase tracking-wider">
               Outreach & Visitor Pipeline
             </span>
-            <span className="text-xs text-temple-400 font-mono">
+            <span className="text-xs text-temple-500 font-mono">
               {guests.length} Logged Inquiries
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-100">{t('org.people.guestManager.guestVisitorCrmDesk')}</h2>
-          <p className="text-xs text-temple-400 mt-0.5">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-900">{t('org.people.guestManager.guestVisitorCrmDesk')}</h2>
+          <p className="text-xs text-temple-500 mt-0.5">
             Capture pilgrim footfall, track puja inquiries, and promote visitors to enrolled members
           </p>
         </div>
@@ -95,15 +95,15 @@ export const GuestManagerDesk: React.FC = () => {
       </div>
 
       {/* Search */}
-      <div className="bg-temple-900/90 border border-temple-800 p-4 rounded-2xl flex items-center justify-between gap-4">
+      <div className="bg-white border border-amber-100 p-4 rounded-2xl flex items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
-          <Search className="w-3.5 h-3.5 text-temple-400 absolute left-3 top-3" />
+          <Search className="w-3.5 h-3.5 text-temple-500 absolute left-3 top-3" />
           <input
             type="text"
             placeholder="Search visitors by name, city, phone..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-temple-800 border border-temple-700 rounded-xl pl-9 pr-3 py-2 text-xs text-temple-200 placeholder-temple-400 focus:outline-none focus:border-saffron-500"
+            className="w-full bg-temple-100 border border-temple-200 rounded-xl pl-9 pr-3 py-2 text-xs text-temple-700 placeholder-temple-400 focus:outline-none focus:border-saffron-500"
           />
         </div>
       </div>
@@ -113,46 +113,46 @@ export const GuestManagerDesk: React.FC = () => {
         {filteredGuests.map((guest, idx) => (
           <div
             key={`${guest.id}-${idx}`}
-            className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between space-y-4"
+            className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg flex flex-col justify-between space-y-4"
           >
             <div>
-              <div className="flex items-start justify-between gap-2 pb-3 border-b border-temple-800">
+              <div className="flex items-start justify-between gap-2 pb-3 border-b border-temple-200">
                 <div>
-                  <h3 className="font-extrabold text-sm text-temple-100">{guest.name}</h3>
-                  <p className="text-xs text-saffron-400">{guest.city}</p>
+                  <h3 className="font-extrabold text-sm text-temple-900">{guest.name}</h3>
+                  <p className="text-xs text-saffron-700">{guest.city}</p>
                 </div>
                 <span
                   className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                     guest.status === 'Promoted'
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                      ? 'bg-emerald-500/20 text-emerald-700 border border-emerald-500/30'
                       : guest.status === 'Follow-Up'
-                      ? 'bg-saffron-500/20 text-saffron-300 border border-saffron-500/30'
-                      : 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
+                      ? 'bg-saffron-500/20 text-saffron-700 border border-saffron-500/30'
+                      : 'bg-sky-500/20 text-sky-700 border border-sky-500/30'
                   }`}
                 >
                   {guest.status}
                 </span>
               </div>
 
-              <div className="py-3 space-y-1.5 text-xs text-temple-300">
+              <div className="py-3 space-y-1.5 text-xs text-temple-600">
                 <p>
-                  <span className="text-temple-400">{t('org.people.guestManager.phone')}</span>{' '}
-                  <span className="font-mono text-saffron-400">{guest.phone}</span>
+                  <span className="text-temple-500">{t('org.people.guestManager.phone')}</span>{' '}
+                  <span className="font-mono text-saffron-700">{guest.phone}</span>
                 </p>
                 <p>
-                  <span className="text-temple-400">Purpose:</span>{' '}
-                  <span className="font-semibold text-temple-100">{guest.purpose}</span>
+                  <span className="text-temple-500">Purpose:</span>{' '}
+                  <span className="font-semibold text-temple-900">{guest.purpose}</span>
                 </p>
                 <p>
-                  <span className="text-temple-400">{t('org.people.guestManager.visitDate')}</span>{' '}
-                  <span className="font-mono text-temple-300">{guest.visitDate}</span>
+                  <span className="text-temple-500">{t('org.people.guestManager.visitDate')}</span>{' '}
+                  <span className="font-mono text-temple-600">{guest.visitDate}</span>
                 </p>
                 <p>
-                  <span className="text-temple-400">Sevak Assigned:</span>{' '}
-                  <span className="text-temple-200">{guest.assignedSevadar}</span>
+                  <span className="text-temple-500">Sevak Assigned:</span>{' '}
+                  <span className="text-temple-700">{guest.assignedSevadar}</span>
                 </p>
                 {guest.notes && (
-                  <p className="text-[11px] text-temple-400 italic pt-1 border-t border-temple-800">
+                  <p className="text-[11px] text-temple-500 italic pt-1 border-t border-temple-200">
                     "{guest.notes}"
                   </p>
                 )}
@@ -160,8 +160,8 @@ export const GuestManagerDesk: React.FC = () => {
             </div>
 
             {/* Action */}
-            <div className="pt-3 border-t border-temple-800 flex items-center justify-between">
-              <span className="text-[10px] text-temple-400 font-mono">ID: {guest.id}</span>
+            <div className="pt-3 border-t border-temple-200 flex items-center justify-between">
+              <span className="text-[10px] text-temple-500 font-mono">ID: {guest.id}</span>
               {guest.status !== 'Promoted' && (
                 <button
                   type="button"
@@ -180,13 +180,13 @@ export const GuestManagerDesk: React.FC = () => {
       {/* Add Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-temple-950/80 backdrop-blur-md">
-          <div className="bg-temple-900 border border-temple-700 rounded-t-3xl sm:rounded-2xl w-full max-w-md shadow-2xl flex flex-col overflow-hidden text-temple-100 max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
-            <div className="flex items-center justify-between pb-3 border-b border-temple-800 px-6 pt-5 shrink-0">
+          <div className="bg-white border border-temple-200 rounded-t-3xl sm:rounded-2xl w-full max-w-md shadow-2xl flex flex-col overflow-hidden text-temple-900 max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+            <div className="flex items-center justify-between pb-3 border-b border-temple-200 px-6 pt-5 shrink-0">
               <div className="flex items-center gap-2 flex-wrap"><h3 className="font-bold text-sm">Record Visitor Inquiry</h3><LocalOnlyBadge /></div>
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-temple-400 hover:text-temple-100 min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="text-temple-500 hover:text-temple-900 min-w-[44px] min-h-[44px] flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -195,44 +195,44 @@ export const GuestManagerDesk: React.FC = () => {
             <form onSubmit={handleAddGuest} className="flex flex-col min-h-0 grow text-xs">
               <div className="overflow-y-auto min-h-0 px-6 py-4 space-y-3">
               <div>
-                <label className="block text-temple-300 font-semibold mb-1">Visitor Name *</label>
+                <label className="block text-temple-600 font-semibold mb-1">Visitor Name *</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-temple-300 font-semibold mb-1">Phone Number *</label>
+                  <label className="block text-temple-600 font-semibold mb-1">Phone Number *</label>
                   <input
                     type="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                   />
                 </div>
                 <div>
-                  <label className="block text-temple-300 font-semibold mb-1">City / State</label>
+                  <label className="block text-temple-600 font-semibold mb-1">City / State</label>
                   <input
                     type="text"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-temple-300 font-semibold mb-1">Purpose of Visit</label>
+                <label className="block text-temple-600 font-semibold mb-1">Purpose of Visit</label>
                 <select
                   value={purpose}
                   onChange={(e) => setPurpose(e.target.value)}
-                  className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                 >
                   <option>{t('org.people.guestManager.darshanPuja')}</option>
                   <option>Pooja Inquiry</option>
@@ -244,31 +244,31 @@ export const GuestManagerDesk: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-temple-300 font-semibold mb-1">Sevak In Charge</label>
+                <label className="block text-temple-600 font-semibold mb-1">Sevak In Charge</label>
                 <input
                   type="text"
                   value={assignedSevadar}
                   onChange={(e) => setAssignedSevadar(e.target.value)}
-                  className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                 />
               </div>
 
               <div>
-                <label className="block text-temple-300 font-semibold mb-1">Inquiry Details</label>
+                <label className="block text-temple-600 font-semibold mb-1">Inquiry Details</label>
                 <textarea
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   rows={2}
-                  className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                 />
               </div>
 
               </div>
-              <div className="flex items-center justify-end gap-3 border-t border-temple-800 shrink-0 px-6 py-4">
+              <div className="flex items-center justify-end gap-3 border-t border-temple-200 shrink-0 px-6 py-4">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-temple-800 text-temple-300 font-semibold"
+                  className="px-4 py-2 rounded-xl bg-temple-100 text-temple-600 font-semibold"
                 >{t('org.people.guestManager.cancel')}</button>
                 <button
                   type="submit"

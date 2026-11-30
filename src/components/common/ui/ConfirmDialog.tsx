@@ -71,12 +71,12 @@ export const ConfirmProvider: React.FC = () => {
       size="sm"
       footer={
         <>
-          {/* ConfirmDialog renders inside the dark Modal — pin tone so
-              secondary/ghost keep their dark-ground classes (E2). */}
-          <Button variant="secondary" tone="dark" onClick={() => settle(false)}>
+          {/* ConfirmDialog renders inside the Modal — pin tone so
+              secondary/ghost keep their ground classes (E2). */}
+          <Button variant="secondary" tone="light" onClick={() => settle(false)}>
             {current.cancelLabel || 'Cancel'}
           </Button>
-          <Button variant={current.danger ? 'danger' : 'primary'} tone="dark" onClick={() => settle(true)} autoFocus>
+          <Button variant={current.danger ? 'danger' : 'primary'} tone="light" onClick={() => settle(true)} autoFocus>
             {current.confirmLabel || 'Confirm'}
           </Button>
         </>
@@ -85,10 +85,10 @@ export const ConfirmProvider: React.FC = () => {
       <div className="flex items-start gap-3">
         {current.danger && (
           <span className="shrink-0 mt-0.5 w-9 h-9 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center">
-            <AlertTriangle className="w-4.5 h-4.5 text-red-400" aria-hidden="true" />
+            <AlertTriangle className="w-4.5 h-4.5 text-red-600" aria-hidden="true" />
           </span>
         )}
-        <div className="text-sm text-temple-300 leading-relaxed">{current.message}</div>
+        <div className="text-sm text-temple-600 leading-relaxed">{current.message}</div>
       </div>
     </Modal>
   );

@@ -45,13 +45,13 @@ import {
 } from '../../lib/auctionLive';
 
 const inputCls =
-  'w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-temple-950/80 border border-temple-800 text-temple-100 placeholder-temple-500 text-sm focus:border-saffron-500 focus:outline-none transition-colors';
-const labelCls = 'block text-[11px] font-bold uppercase tracking-wider text-temple-400 mb-1';
+  'w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-temple-50 border border-temple-200 text-temple-900 placeholder-stone-400 text-sm focus:border-saffron-500 focus:outline-none transition-colors';
+const labelCls = 'block text-[11px] font-bold uppercase tracking-wider text-temple-500 mb-1';
 const btnPrimary =
   'min-h-[44px] px-4 py-2.5 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-temple-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg shadow-saffron-600/20 transition-all cursor-pointer disabled:opacity-50';
 const btnGhost =
-  'min-h-[44px] px-3 py-2 rounded-xl bg-temple-800 hover:bg-temple-700 text-temple-200 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50';
-const cardCls = 'rounded-2xl bg-temple-900/70 border border-temple-800 p-4 sm:p-5 space-y-4';
+  'min-h-[44px] px-3 py-2 rounded-xl bg-temple-100 hover:bg-temple-700 text-temple-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50';
+const cardCls = 'rounded-2xl bg-white/70 border border-temple-200 p-4 sm:p-5 space-y-4';
 
 const fmtWhen = (ms?: number): string =>
   typeof ms === 'number' && ms > 0
@@ -199,53 +199,53 @@ export const NilamLiveArena: React.FC<Props> = ({ lot, actor, conductorOk, onUse
 
   return (
     <div className={cardCls}>
-      <h4 className="font-extrabold text-temple-100 flex items-center gap-2">
+      <h4 className="font-extrabold text-temple-900 flex items-center gap-2">
         <Radio size={16} className="text-saffron-500" /> {t('surfaces.nilam.liveTitle')}
       </h4>
-      <p className="text-xs text-temple-400">
-        {t('surfaces.nilam.lotRefLabel')}: <strong className="text-temple-200">{lot.id}</strong>
+      <p className="text-xs text-temple-500">
+        {t('surfaces.nilam.lotRefLabel')}: <strong className="text-temple-700">{lot.id}</strong>
       </p>
 
       {/* The standing stamps — the lot's own record, not a guess. */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div>
           <span className={labelCls}>{t('surfaces.nilam.liveHighest')}</span>
-          <p className="text-lg font-black text-temple-100">
+          <p className="text-lg font-black text-temple-900">
             {(lot.bidCount ?? 0) > 0 ? inr(lot.highestBid ?? 0) : '—'}
           </p>
           {(lot.bidCount ?? 0) > 0 && lot.highestBidderName && (
-            <p className="text-[11px] text-temple-400">{lot.highestBidderName}</p>
+            <p className="text-[11px] text-temple-500">{lot.highestBidderName}</p>
           )}
         </div>
         <div>
           <span className={labelCls}>{t('surfaces.nilam.liveBidCount')}</span>
-          <p className="text-lg font-black text-temple-100">{lot.bidCount ?? 0}</p>
+          <p className="text-lg font-black text-temple-900">{lot.bidCount ?? 0}</p>
         </div>
         <div>
           <span className={labelCls}>{t('surfaces.nilam.liveClosesAt')}</span>
-          <p className="text-sm font-bold text-temple-100">{fmtWhen(closeMs)}</p>
+          <p className="text-sm font-bold text-temple-900">{fmtWhen(closeMs)}</p>
           {(lot.extensions ?? 0) > 0 && (
-            <p className="text-[11px] text-temple-400">{t('surfaces.nilam.liveExtensions')}: {lot.extensions}</p>
+            <p className="text-[11px] text-temple-500">{t('surfaces.nilam.liveExtensions')}: {lot.extensions}</p>
           )}
         </div>
         <div>
           <span className={labelCls}>{t('surfaces.nilam.liveTimeLeft')}</span>
-          <p className="text-lg font-black text-temple-100">
+          <p className="text-lg font-black text-temple-900">
             {lot.status === 'open' && closeMs > 0 ? fmtLeft(closeMs - now) : '—'}
           </p>
         </div>
       </div>
 
-      {windowState === 'open' && <p className="text-sm text-emerald-300">{t('surfaces.nilam.liveOpen')}</p>}
-      {windowState === 'closed' && <p className="text-sm text-amber-300">{t('surfaces.nilam.liveClosed')}</p>}
+      {windowState === 'open' && <p className="text-sm text-emerald-700">{t('surfaces.nilam.liveOpen')}</p>}
+      {windowState === 'closed' && <p className="text-sm text-amber-700">{t('surfaces.nilam.liveClosed')}</p>}
       {(lot.bidCount ?? 0) === 0 && windowState !== 'closed' && (
-        <p className="text-sm text-temple-300">{t('surfaces.nilam.liveNoBids')}</p>
+        <p className="text-sm text-temple-600">{t('surfaces.nilam.liveNoBids')}</p>
       )}
 
       {/* The seed act, when the open's seed half did not land. */}
       {lot.status === 'open' && loaded && !arena && (
         <>
-          <p className="text-sm text-temple-300">{t('surfaces.nilam.liveArenaMissing')}</p>
+          <p className="text-sm text-temple-600">{t('surfaces.nilam.liveArenaMissing')}</p>
           <button type="button" className={btnGhost} disabled={busy !== ''} onClick={() => void run('seed', async () => { await seedLiveArena(lot); })}>
             {t('surfaces.nilam.liveSeedArena')}
           </button>
@@ -262,14 +262,14 @@ export const NilamLiveArena: React.FC<Props> = ({ lot, actor, conductorOk, onUse
             <Gavel size={16} /> {t('surfaces.nilam.liveUseWinner')} · {leader.bidderName} · {inr(leader.amount)}
           </button>
         ) : (
-          <p className="text-sm text-red-300">{t('surfaces.nilam.liveBelowReserve')}</p>
+          <p className="text-sm text-red-600">{t('surfaces.nilam.liveBelowReserve')}</p>
         )
       )}
 
       {/* Hall entry — labelled, on the conductor's name. */}
       {windowState === 'open' && (
-        <div className="space-y-2 pt-2 border-t border-temple-800">
-          <h5 className="text-xs font-bold uppercase tracking-wider text-temple-300">{t('surfaces.nilam.liveHallEntryTitle')}</h5>
+        <div className="space-y-2 pt-2 border-t border-temple-200">
+          <h5 className="text-xs font-bold uppercase tracking-wider text-temple-600">{t('surfaces.nilam.liveHallEntryTitle')}</h5>
           <div className="grid sm:grid-cols-3 gap-2">
             <div>
               <label className={labelCls}>{t('surfaces.nilam.liveHallBidder')}</label>
@@ -296,16 +296,16 @@ export const NilamLiveArena: React.FC<Props> = ({ lot, actor, conductorOk, onUse
 
       {/* The log — every bid, in the order it landed. */}
       <div className="space-y-2">
-        <h5 className="text-xs font-bold uppercase tracking-wider text-temple-300">{t('surfaces.nilam.liveLogTitle')}</h5>
+        <h5 className="text-xs font-bold uppercase tracking-wider text-temple-600">{t('surfaces.nilam.liveLogTitle')}</h5>
         {log.length === 0 ? (
-          <p className="text-sm text-temple-400">{t('surfaces.nilam.liveNoBids')}</p>
+          <p className="text-sm text-temple-500">{t('surfaces.nilam.liveNoBids')}</p>
         ) : (
           log.map((b) => (
-            <div key={b.id} className="flex flex-wrap items-center gap-2 rounded-xl bg-temple-950/60 border border-temple-800 px-3 py-2">
-              <span className="text-sm font-bold text-temple-100">{b.bidderName}</span>
-              <span className="text-sm text-temple-200">{inr(b.amount)}</span>
+            <div key={b.id} className="flex flex-wrap items-center gap-2 rounded-xl bg-temple-50 border border-temple-200 px-3 py-2">
+              <span className="text-sm font-bold text-temple-900">{b.bidderName}</span>
+              <span className="text-sm text-temple-700">{inr(b.amount)}</span>
               {b.entryMode === 'hall' && (
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-temple-800 text-amber-300">{t('surfaces.nilam.liveHallBadge')}</span>
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-temple-100 text-amber-700">{t('surfaces.nilam.liveHallBadge')}</span>
               )}
               <span className="text-[11px] text-temple-500 ml-auto">{fmtClock(b)}</span>
             </div>

@@ -108,7 +108,7 @@ export const TallyExportDesk: React.FC = () => {
             <FileCode2 className="w-8 h-8 text-emerald-600" />
             Tally Prime XML Export Engine
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-temple-500 mt-1">
             Automated double-entry voucher XML generation for temple auditors and Chartered Accountants (CAs).
           </p>
           <p className="text-xs text-emerald-700 font-semibold mt-1.5">
@@ -136,7 +136,7 @@ export const TallyExportDesk: React.FC = () => {
               Audit Date Range & Ledger Target
             </h3>
           </div>
-          <div className="text-xs text-slate-500 font-semibold">
+          <div className="text-xs text-temple-500 font-semibold">
             {filteredTransactions.length} Vouchers Ready &bull; Total: {inr(totalAmount)}
           </div>
         </div>
@@ -195,14 +195,14 @@ export const TallyExportDesk: React.FC = () => {
 
       {/* XML Schema Raw Preview (Collapsible) */}
       {showXmlPreview && (
-        <div className="bg-slate-900 rounded-2xl p-5 text-slate-100 shadow-md">
-          <div className="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
-            <span className="text-xs font-mono font-bold text-emerald-400">
+        <div className="bg-white rounded-2xl p-5 text-temple-900 shadow-md">
+          <div className="flex items-center justify-between mb-3 border-b border-temple-200 pb-2">
+            <span className="text-xs font-mono font-bold text-emerald-600">
               Sample Tally Prime Import Envelope Preview:
             </span>
-            <span className="text-[10px] text-slate-400">UTF-8 Encoded XML</span>
+            <span className="text-[10px] text-temple-500">UTF-8 Encoded XML</span>
           </div>
-          <pre className="text-xs font-mono overflow-x-auto p-2 bg-slate-950 rounded-xl max-h-60 text-slate-300">
+          <pre className="text-xs font-mono overflow-x-auto p-2 bg-temple-100 rounded-xl max-h-60 text-temple-600">
             {previewXmlSnippet}
           </pre>
         </div>
@@ -215,7 +215,7 @@ export const TallyExportDesk: React.FC = () => {
             <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
               Vouchers Ready for Tally Ingestion
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-temple-500">
               Each row maps to a Receipt Voucher with paired Debit (Bank/Cash) and Credit (Donation Corpus) legs.
             </p>
           </div>
@@ -243,7 +243,7 @@ export const TallyExportDesk: React.FC = () => {
                   <td className="px-4 py-4 text-slate-600 font-semibold">{t.date}</td>
                   <td className="px-4 py-4">
                     <div className="font-bold text-slate-900">{t.donorName}</div>
-                    {t.pan && <div className="text-[10px] text-slate-400 font-mono">PAN: {t.pan}</div>}
+                    {t.pan && <div className="text-[10px] text-temple-500 font-mono">PAN: {t.pan}</div>}
                   </td>
                   <td className="px-4 py-4">
                     <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">

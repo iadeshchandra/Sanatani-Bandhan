@@ -87,13 +87,13 @@ import { stampStallAllotment } from '../../lib/auctionStallBridge';
 import { NilamLiveArena } from './NilamLiveArena';
 
 const inputCls =
-  'w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-temple-950/80 border border-temple-800 text-temple-100 placeholder-temple-500 text-sm focus:border-saffron-500 focus:outline-none transition-colors';
-const labelCls = 'block text-[11px] font-bold uppercase tracking-wider text-temple-400 mb-1';
+  'w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-temple-50 border border-temple-200 text-temple-900 placeholder-stone-400 text-sm focus:border-saffron-500 focus:outline-none transition-colors';
+const labelCls = 'block text-[11px] font-bold uppercase tracking-wider text-temple-500 mb-1';
 const btnPrimary =
   'min-h-[44px] px-4 py-2.5 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-temple-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg shadow-saffron-600/20 transition-all cursor-pointer disabled:opacity-50';
 const btnGhost =
-  'min-h-[44px] px-3 py-2 rounded-xl bg-temple-800 hover:bg-temple-700 text-temple-200 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50';
-const cardCls = 'rounded-card bg-temple-900/70 border border-temple-800 shadow-card-sanctum p-4 sm:p-5 space-y-4';
+  'min-h-[44px] px-3 py-2 rounded-xl bg-temple-100 hover:bg-temple-700 text-temple-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50';
+const cardCls = 'rounded-card bg-white/70 border border-temple-200 shadow-card p-4 sm:p-5 space-y-4';
 
 const CLASSES: LotClass[] = ['rights-lease', 'movables', 'immovable-sale'];
 const AFFIX_PLACES = ['temple-board', 'panchayat-board', 'municipal-board', 'newspaper', 'other'] as const;
@@ -678,7 +678,7 @@ export const NilamDesk: React.FC = () => {
     return (
       <div className="space-y-4">
         {l.stallRef && (
-          <p className="text-xs text-temple-400">{t('surfaces.nilam.stallLinkedNote')}</p>
+          <p className="text-xs text-temple-500">{t('surfaces.nilam.stallLinkedNote')}</p>
         )}
         {/* Draft editor */}
         {(l.status === 'draft') && (
@@ -695,12 +695,12 @@ export const NilamDesk: React.FC = () => {
                 <ShieldCheck size={16} /> {t('surfaces.nilam.approvalFile')}
               </button>
             </div>
-            {approvePending && <p className="text-xs text-amber-300">{t('surfaces.nilam.approvalPending')}</p>}
+            {approvePending && <p className="text-xs text-amber-700">{t('surfaces.nilam.approvalPending')}</p>}
             {lotGateIssues(l, 'approved', Date.now()).includes('valuation') && (
-              <p className="text-xs text-red-300 flex items-center gap-1"><AlertTriangle size={14} /> {t('surfaces.nilam.valuationRequired')}</p>
+              <p className="text-xs text-red-600 flex items-center gap-1"><AlertTriangle size={14} /> {t('surfaces.nilam.valuationRequired')}</p>
             )}
             {sanctionNeeded && (
-              <p className="text-xs text-amber-300 flex items-center gap-1"><AlertTriangle size={14} /> {t('surfaces.nilam.sanctionRequired')}</p>
+              <p className="text-xs text-amber-700 flex items-center gap-1"><AlertTriangle size={14} /> {t('surfaces.nilam.sanctionRequired')}</p>
             )}
           </div>
         )}
@@ -708,7 +708,7 @@ export const NilamDesk: React.FC = () => {
         {/* Notice */}
         {(l.status === 'approved' || l.status === 'noticed') && (
           <div className={cardCls}>
-            <h4 className="font-extrabold text-temple-100">{t('surfaces.nilam.noticeTitle')}</h4>
+            <h4 className="font-extrabold text-temple-900">{t('surfaces.nilam.noticeTitle')}</h4>
             {l.status === 'approved' && (
               <>
                 <div className="grid sm:grid-cols-2 gap-3">
@@ -716,7 +716,7 @@ export const NilamDesk: React.FC = () => {
                     <label className={labelCls}>{t('surfaces.nilam.noticeAuctionAt')}</label>
                     <input type="datetime-local" className={inputCls} value={noticeForm.auctionAt}
                       onChange={(e) => setNoticeForm({ ...noticeForm, auctionAt: e.target.value })} />
-                    <p className="text-[11px] text-temple-400 mt-1">
+                    <p className="text-[11px] text-temple-500 mt-1">
                       {t('surfaces.nilam.noticeEarliest')}: {fmtWhen(earliestAuctionAt(l.lotClass, Date.now()))}
                     </p>
                   </div>
@@ -752,7 +752,7 @@ export const NilamDesk: React.FC = () => {
             )}
             {l.status === 'noticed' && l.notice && (
               <>
-                <p className="text-sm text-temple-200">
+                <p className="text-sm text-temple-700">
                   {t('surfaces.nilam.noticeAuctionAt')}: <strong>{fmtWhen(l.notice.auctionAt)}</strong>
                   {l.notice.auctionPlace ? ` · ${l.notice.auctionPlace}` : ''}
                   {' · '}{t('surfaces.nilam.noticeEmd')}: {inr(l.notice.emdAmount)}
@@ -767,9 +767,9 @@ export const NilamDesk: React.FC = () => {
                 </div>
                 {/* Affixtures */}
                 <div className="space-y-2">
-                  <h5 className="text-xs font-bold uppercase tracking-wider text-temple-300">{t('surfaces.nilam.affixtureTitle')}</h5>
+                  <h5 className="text-xs font-bold uppercase tracking-wider text-temple-600">{t('surfaces.nilam.affixtureTitle')}</h5>
                   {l.affixtures.map((a, i) => (
-                    <p key={i} className="text-xs text-temple-300">
+                    <p key={i} className="text-xs text-temple-600">
                       {t(`surfaces.nilam.affix_${a.place.replace('-', '_')}`)} · {a.date}{a.placeNote ? ` · ${a.placeNote}` : ''}
                     </p>
                   ))}
@@ -797,28 +797,28 @@ export const NilamDesk: React.FC = () => {
         {/* Registrations + objections (noticed / open / accepted) */}
         {['noticed', 'open', 'accepted'].includes(l.status) && (
           <div className={cardCls}>
-            <h4 className="font-extrabold text-temple-100">{t('surfaces.nilam.registrationsTitle')} · {totals.count}/{REGISTRATIONS_CAP}</h4>
-            <p className="text-xs text-temple-400">
+            <h4 className="font-extrabold text-temple-900">{t('surfaces.nilam.registrationsTitle')} · {totals.count}/{REGISTRATIONS_CAP}</h4>
+            <p className="text-xs text-temple-500">
               {t('surfaces.nilam.regEmdHeld')}: {inr(totals.emdHeld)} · {t('surfaces.nilam.regEmdRefunded')}: {inr(totals.emdRefunded)}
               {totals.relatedCount > 0 ? ` · ${totals.relatedCount} ${t('surfaces.nilam.regRelated')}` : ''}
             </p>
             <div className="space-y-2">
               {l.registrations.map((r) => (
-                <div key={r.id} className="flex flex-wrap items-center gap-2 rounded-xl bg-temple-950/60 border border-temple-800 px-3 py-2">
-                  <span className="text-sm font-bold text-temple-100">{r.name}</span>
-                  <span className="text-xs text-temple-400">{r.phone} · {r.idReference}</span>
-                  {r.bidderUid && isSealedLot(l) && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-temple-800 text-temple-300">{t('surfaces.nilam.mode_sealed')}</span>}
-                  {r.bidderUid && isLiveLot(l) && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-temple-800 text-temple-300">{t('surfaces.nilam.mode_live')}</span>}
-                  {r.relatedParty && <span className="text-[11px] font-bold text-amber-300">{t('surfaces.nilam.regRelated')}{r.relationNote ? `: ${r.relationNote}` : ''}</span>}
-                  <span className="text-xs text-temple-300">{t('surfaces.nilam.regEmd')}: {inr(r.emdAmount)} ({r.emdMode})</span>
+                <div key={r.id} className="flex flex-wrap items-center gap-2 rounded-xl bg-temple-50 border border-temple-200 px-3 py-2">
+                  <span className="text-sm font-bold text-temple-900">{r.name}</span>
+                  <span className="text-xs text-temple-500">{r.phone} · {r.idReference}</span>
+                  {r.bidderUid && isSealedLot(l) && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-temple-100 text-temple-600">{t('surfaces.nilam.mode_sealed')}</span>}
+                  {r.bidderUid && isLiveLot(l) && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-temple-100 text-temple-600">{t('surfaces.nilam.mode_live')}</span>}
+                  {r.relatedParty && <span className="text-[11px] font-bold text-amber-700">{t('surfaces.nilam.regRelated')}{r.relationNote ? `: ${r.relationNote}` : ''}</span>}
+                  <span className="text-xs text-temple-600">{t('surfaces.nilam.regEmd')}: {inr(r.emdAmount)} ({r.emdMode})</span>
                   {isLiveLot(l) && r.bidderUid && (
                     emdRecordedOk(r, l.notice?.emdAmount ?? 0)
-                      ? <span className="text-[11px] font-bold text-emerald-300">{t('surfaces.nilam.liveEmdOk')}</span>
-                      : <span className="text-[11px] font-bold text-red-300">{t('surfaces.nilam.liveEmdShort')}</span>
+                      ? <span className="text-[11px] font-bold text-emerald-700">{t('surfaces.nilam.liveEmdOk')}</span>
+                      : <span className="text-[11px] font-bold text-red-600">{t('surfaces.nilam.liveEmdShort')}</span>
                   )}
-                  {r.barredNote && <span className="text-[11px] font-bold text-red-300">{t('surfaces.nilam.regBarred')}: {r.barredNote}</span>}
+                  {r.barredNote && <span className="text-[11px] font-bold text-red-600">{t('surfaces.nilam.regBarred')}: {r.barredNote}</span>}
                   {r.bidderUid && barredUids.includes(r.bidderUid) && (
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-900/50 text-red-300">{t('surfaces.nilam.liveBarredChip')}</span>
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-900/50 text-red-600">{t('surfaces.nilam.liveBarredChip')}</span>
                   )}
                   <span className="ml-auto flex gap-1.5">
                     {r.bidderUid && barredUids.includes(r.bidderUid) && (
@@ -840,7 +840,7 @@ export const NilamDesk: React.FC = () => {
                         {t('surfaces.nilam.regRefund')}
                       </button>
                     )}
-                    {r.refundedAt && <span className="text-[11px] text-emerald-300 flex items-center gap-1"><CheckCircle2 size={13} /> {t('surfaces.nilam.regRefunded')}</span>}
+                    {r.refundedAt && <span className="text-[11px] text-emerald-700 flex items-center gap-1"><CheckCircle2 size={13} /> {t('surfaces.nilam.regRefunded')}</span>}
                     {!r.barredNote && (
                       <button type="button" className={btnGhost} disabled={busy !== ''}
                         onClick={() => {
@@ -881,7 +881,7 @@ export const NilamDesk: React.FC = () => {
                     </span>
                   </span>
                 )}
-                <label className="flex items-center gap-2 text-xs text-temple-200 min-h-[44px]">
+                <label className="flex items-center gap-2 text-xs text-temple-700 min-h-[44px]">
                   <input type="checkbox" checked={regForm.related}
                     onChange={(e) => setRegForm({ ...regForm, related: e.target.checked })} />
                   {t('surfaces.nilam.regRelated')}
@@ -897,17 +897,17 @@ export const NilamDesk: React.FC = () => {
             )}
 
             {/* Objections */}
-            <div className="space-y-2 pt-2 border-t border-temple-800">
-              <h5 className="text-xs font-bold uppercase tracking-wider text-temple-300">{t('surfaces.nilam.objectionsTitle')}</h5>
+            <div className="space-y-2 pt-2 border-t border-temple-200">
+              <h5 className="text-xs font-bold uppercase tracking-wider text-temple-600">{t('surfaces.nilam.objectionsTitle')}</h5>
               {openObjs.length > 0 && (
-                <p className="text-xs text-red-300 flex items-center gap-1"><AlertTriangle size={14} /> {t('surfaces.nilam.objectionsBlock')}</p>
+                <p className="text-xs text-red-600 flex items-center gap-1"><AlertTriangle size={14} /> {t('surfaces.nilam.objectionsBlock')}</p>
               )}
               {l.objections.map((o) => (
-                <div key={o.id} className="rounded-xl bg-temple-950/60 border border-temple-800 px-3 py-2 space-y-1">
-                  <p className="text-sm text-temple-100"><strong>{o.objectorName}</strong> · {o.receivedOn}</p>
-                  <p className="text-xs text-temple-300">{o.text}</p>
+                <div key={o.id} className="rounded-xl bg-temple-50 border border-temple-200 px-3 py-2 space-y-1">
+                  <p className="text-sm text-temple-900"><strong>{o.objectorName}</strong> · {o.receivedOn}</p>
+                  <p className="text-xs text-temple-600">{o.text}</p>
                   {o.response ? (
-                    <p className="text-xs text-emerald-300">{o.respondedBy} · {o.respondedOn}: {o.response}</p>
+                    <p className="text-xs text-emerald-700">{o.respondedBy} · {o.respondedOn}: {o.response}</p>
                   ) : (
                     <div className="flex gap-2">
                       <input className={inputCls} placeholder={t('surfaces.nilam.objectionRespond')} value={respondText[o.id] || ''}
@@ -937,22 +937,22 @@ export const NilamDesk: React.FC = () => {
         {/* A2 — sealed bids */}
         {isSealedLot(l) && ['noticed', 'open', 'accepted', 'settled', 'failed'].includes(l.status) && (
           <div className={cardCls}>
-            <h4 className="font-extrabold text-temple-100 flex items-center gap-2">
+            <h4 className="font-extrabold text-temple-900 flex items-center gap-2">
               <Lock size={16} className="text-saffron-500" /> {t('surfaces.nilam.sealedTitle')}
             </h4>
-            <p className="text-xs text-temple-400">
-              {t('surfaces.nilam.lotRefLabel')}: <strong className="text-temple-200">{l.id}</strong>
+            <p className="text-xs text-temple-500">
+              {t('surfaces.nilam.lotRefLabel')}: <strong className="text-temple-700">{l.id}</strong>
               {sealedCloseMs(l) > 0 ? ` · ${t('surfaces.nilam.sealedClosesAt')}: ${fmtWhen(sealedCloseMs(l))}` : ''}
             </p>
             {sealedWindowState(l, Date.now()) === 'not-open' && (
-              <p className="text-sm text-temple-300">{t('surfaces.nilam.sealedNotOpen')}</p>
+              <p className="text-sm text-temple-600">{t('surfaces.nilam.sealedNotOpen')}</p>
             )}
             {sealedWindowState(l, Date.now()) === 'open' && (
-              <p className="text-sm text-amber-300">{t('surfaces.nilam.sealedWaiting')}</p>
+              <p className="text-sm text-amber-700">{t('surfaces.nilam.sealedWaiting')}</p>
             )}
             {sealedWindowState(l, Date.now()) === 'closed' && !l.bidsOpenedAt && (
               <>
-                <p className="text-sm text-temple-200">{t('surfaces.nilam.sealedClosedAwaiting')}</p>
+                <p className="text-sm text-temple-700">{t('surfaces.nilam.sealedClosedAwaiting')}</p>
                 <button type="button" className={btnPrimary} disabled={busy !== ''} onClick={() => openSealedBids(l)}>
                   {t('surfaces.nilam.sealedOpenAction')}
                 </button>
@@ -960,25 +960,25 @@ export const NilamDesk: React.FC = () => {
             )}
             {l.bidsOpenedAt && (
               <>
-                <p className="text-xs text-emerald-300 flex items-center gap-1">
+                <p className="text-xs text-emerald-700 flex items-center gap-1">
                   <CheckCircle2 size={14} />
                   {t('surfaces.nilam.sealedOpenedAt')}: {fmtWhen(l.bidsOpenedAt)}
                   {l.bidsOpenedByName ? ` · ${l.bidsOpenedByName}` : ''}
                   {' · '}{sealedBids.length} {t('surfaces.nilam.sealedCount')}
                 </p>
                 {sealedBids.length === 0 ? (
-                  <p className="text-sm text-temple-300">{t('surfaces.nilam.sealedNone')}</p>
+                  <p className="text-sm text-temple-600">{t('surfaces.nilam.sealedNone')}</p>
                 ) : (
                   <div className="space-y-2">
                     {rankBids(sealedBids).map((b, i) => {
                       const reg = l.registrations.find((r) => r.bidderUid === b.bidderUid);
                       const isWinner = sealedSummary?.winner?.bid.bidderUid === b.bidderUid;
                       return (
-                        <div key={b.bidderUid} className="flex flex-wrap items-center gap-2 rounded-xl bg-temple-950/60 border border-temple-800 px-3 py-2">
-                          <span className="text-sm font-bold text-temple-100">{i + 1}. {reg?.name ?? b.bidderUid}</span>
-                          <span className="text-sm text-temple-200">{inr(b.amount)}</span>
-                          {i === 0 && <span className="text-[11px] font-bold text-saffron-400">{t('surfaces.nilam.sealedHighest')}</span>}
-                          <span className={`text-[11px] font-bold ${b.amount >= l.reservePrice ? 'text-emerald-300' : 'text-red-300'}`}>
+                        <div key={b.bidderUid} className="flex flex-wrap items-center gap-2 rounded-xl bg-temple-50 border border-temple-200 px-3 py-2">
+                          <span className="text-sm font-bold text-temple-900">{i + 1}. {reg?.name ?? b.bidderUid}</span>
+                          <span className="text-sm text-temple-700">{inr(b.amount)}</span>
+                          {i === 0 && <span className="text-[11px] font-bold text-saffron-700">{t('surfaces.nilam.sealedHighest')}</span>}
+                          <span className={`text-[11px] font-bold ${b.amount >= l.reservePrice ? 'text-emerald-700' : 'text-red-600'}`}>
                             {b.amount >= l.reservePrice ? t('surfaces.nilam.sealedAboveReserve') : t('surfaces.nilam.sealedBelowReserve')}
                           </span>
                           {isWinner && l.status === 'open' && !l.outcome && reg && (
@@ -1011,7 +1011,7 @@ export const NilamDesk: React.FC = () => {
         {/* Outcome */}
         {l.status === 'open' && (
           <div className={cardCls}>
-            <h4 className="font-extrabold text-temple-100">{t('surfaces.nilam.outcomeTitle')}</h4>
+            <h4 className="font-extrabold text-temple-900">{t('surfaces.nilam.outcomeTitle')}</h4>
             <div className="grid sm:grid-cols-2 gap-3">
               <div>
                 <label className={labelCls}>{t('surfaces.nilam.outcomeWinner')}</label>
@@ -1043,7 +1043,7 @@ export const NilamDesk: React.FC = () => {
                 <input type="number" min="0" className={inputCls} value={outcomeForm.attendance}
                   onChange={(e) => setOutcomeForm({ ...outcomeForm, attendance: e.target.value })} />
               </div>
-              <label className="flex items-center gap-2 text-xs text-temple-200 min-h-[44px]">
+              <label className="flex items-center gap-2 text-xs text-temple-700 min-h-[44px]">
                 <input type="checkbox" checked={outcomeForm.publishName}
                   onChange={(e) => setOutcomeForm({ ...outcomeForm, publishName: e.target.checked })} />
                 {t('surfaces.nilam.outcomePublishName')}
@@ -1052,15 +1052,15 @@ export const NilamDesk: React.FC = () => {
             <button type="button" className={btnPrimary} disabled={busy !== '' || !!acceptPending} onClick={recordOutcome}>
               <ShieldCheck size={16} /> {t('surfaces.nilam.outcomeRecord')}
             </button>
-            {acceptPending && <p className="text-xs text-amber-300">{t('surfaces.nilam.approvalPending')}</p>}
+            {acceptPending && <p className="text-xs text-amber-700">{t('surfaces.nilam.approvalPending')}</p>}
           </div>
         )}
 
         {/* Settlement */}
         {l.status === 'accepted' && l.outcome && (
           <div className={cardCls}>
-            <h4 className="font-extrabold text-temple-100">{t('surfaces.nilam.settleTitle')}</h4>
-            <p className="text-sm text-temple-200">
+            <h4 className="font-extrabold text-temple-900">{t('surfaces.nilam.settleTitle')}</h4>
+            <p className="text-sm text-temple-700">
               {l.outcome.winnerName} · {inr(l.outcome.winningAmount)}
               {' · '}{t('surfaces.nilam.settleDue')}: {inr(balanceDue(l))}
             </p>
@@ -1077,7 +1077,7 @@ export const NilamDesk: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <p className="text-xs text-emerald-300 flex items-center gap-1">
+              <p className="text-xs text-emerald-700 flex items-center gap-1">
                 <CheckCircle2 size={14} /> {t('surfaces.nilam.settleDeposit')}: {inr(l.settlement.depositAmount ?? 0)} · {l.settlement.depositTxId}
               </p>
             )}
@@ -1100,15 +1100,15 @@ export const NilamDesk: React.FC = () => {
         {/* Settled / closed record */}
         {(l.status === 'settled' || l.status === 'failed' || l.status === 'withdrawn') && (
           <div className={cardCls}>
-            <h4 className="font-extrabold text-temple-100">{statusLabel(l.status)}</h4>
+            <h4 className="font-extrabold text-temple-900">{statusLabel(l.status)}</h4>
             {l.outcome && (
-              <p className="text-sm text-temple-200">
+              <p className="text-sm text-temple-700">
                 {l.outcome.winnerName} · {inr(l.outcome.winningAmount)} · {l.outcome.auctionDate}
                 {l.settlement?.depositTxId ? ` · ${l.settlement.depositTxId}` : ''}
                 {l.settlement?.balanceTxId ? ` · ${l.settlement.balanceTxId}` : ''}
               </p>
             )}
-            {l.failReason && <p className="text-sm text-red-300">{l.failReason}</p>}
+            {l.failReason && <p className="text-sm text-red-600">{l.failReason}</p>}
             {l.status === 'settled' && (
               <button type="button" className={btnGhost} onClick={() => doPrint('result')}>
                 <Printer size={16} /> {t('surfaces.nilam.resultPrint')}
@@ -1162,10 +1162,10 @@ export const NilamDesk: React.FC = () => {
           <option value="live">{t('surfaces.nilam.mode_live')}</option>
         </select>
         {draft.lotMode === 'sealed' && (
-          <p className="text-[11px] text-temple-400 mt-1">{t('surfaces.nilam.modeSealedNote')}</p>
+          <p className="text-[11px] text-temple-500 mt-1">{t('surfaces.nilam.modeSealedNote')}</p>
         )}
         {draft.lotMode === 'live' && (
-          <p className="text-[11px] text-temple-400 mt-1">{t('surfaces.nilam.modeLiveNote')}</p>
+          <p className="text-[11px] text-temple-500 mt-1">{t('surfaces.nilam.modeLiveNote')}</p>
         )}
         {!creating && (
           <p className="text-[11px] text-temple-500 mt-1">{t('surfaces.nilam.modeFrozenNote')}</p>
@@ -1233,8 +1233,8 @@ export const NilamDesk: React.FC = () => {
         <input className={inputCls} value={draft.mediaRefs} onChange={(e) => setDraft({ ...draft, mediaRefs: e.target.value })} />
       </div>
       {/* Valuation */}
-      <div className="sm:col-span-2 pt-2 border-t border-temple-800">
-        <h5 className="text-xs font-bold uppercase tracking-wider text-temple-300 mb-2">{t('surfaces.nilam.valuationTitle')}</h5>
+      <div className="sm:col-span-2 pt-2 border-t border-temple-200">
+        <h5 className="text-xs font-bold uppercase tracking-wider text-temple-600 mb-2">{t('surfaces.nilam.valuationTitle')}</h5>
         <div className="grid sm:grid-cols-2 gap-3">
           <select className={inputCls} value={draft.valuationKind}
             onChange={(e) => setDraft({ ...draft, valuationKind: e.target.value as DraftForm['valuationKind'] })}>
@@ -1252,8 +1252,8 @@ export const NilamDesk: React.FC = () => {
         </div>
       </div>
       {/* Sanction */}
-      <div className="sm:col-span-2 pt-2 border-t border-temple-800">
-        <h5 className="text-xs font-bold uppercase tracking-wider text-temple-300 mb-2">{t('surfaces.nilam.sanctionTitle')}</h5>
+      <div className="sm:col-span-2 pt-2 border-t border-temple-200">
+        <h5 className="text-xs font-bold uppercase tracking-wider text-temple-600 mb-2">{t('surfaces.nilam.sanctionTitle')}</h5>
         <div className="grid sm:grid-cols-3 gap-3">
           <input className={inputCls} placeholder={t('surfaces.nilam.sanctionAuthority')} value={draft.sanctionAuthority}
             onChange={(e) => setDraft({ ...draft, sanctionAuthority: e.target.value })} />
@@ -1348,7 +1348,7 @@ export const NilamDesk: React.FC = () => {
       {creating && (
         <div className={cardCls}>
           <div className="flex items-center justify-between">
-            <h3 className="font-extrabold text-temple-100">{t('surfaces.nilam.newLot')}</h3>
+            <h3 className="font-extrabold text-temple-900">{t('surfaces.nilam.newLot')}</h3>
             <button type="button" className={btnGhost} onClick={() => setCreating(false)} aria-label="Close">
               <X size={16} />
             </button>
@@ -1366,19 +1366,19 @@ export const NilamDesk: React.FC = () => {
 
       <div className="space-y-3">
         {lots.map((l) => (
-          <div key={l.id} className="rounded-card bg-temple-900/70 border border-temple-800 shadow-card-sanctum">
+          <div key={l.id} className="rounded-card bg-white/70 border border-temple-200 shadow-card">
             <button
               type="button"
               className="w-full text-left px-4 sm:px-5 py-4 min-h-[44px] flex flex-wrap items-center gap-2"
               onClick={() => setSelectedId(selectedId === l.id ? null : l.id)}
               aria-expanded={selectedId === l.id}
             >
-              <span className="font-extrabold text-temple-100">{l.title}</span>
-              <span className="text-[11px] font-bold px-2 py-1 rounded-full bg-temple-800 text-temple-200">{classLabel(l.lotClass)}</span>
-              {isSealedLot(l) && <span className="text-[11px] font-bold px-2 py-1 rounded-full bg-temple-800 text-temple-200 flex items-center gap-1"><Lock size={11} /> {t('surfaces.nilam.mode_sealed')}</span>}
-              {isLiveLot(l) && <span className="text-[11px] font-bold px-2 py-1 rounded-full bg-temple-800 text-temple-200">{t('surfaces.nilam.mode_live')}</span>}
-              <span className="text-[11px] font-bold px-2 py-1 rounded-full bg-saffron-600/20 text-saffron-400">{statusLabel(l.status)}</span>
-              <span className="text-xs text-temple-400 ml-auto">{t('surfaces.nilam.fieldReserve')}: {inr(l.reservePrice)}</span>
+              <span className="font-extrabold text-temple-900">{l.title}</span>
+              <span className="text-[11px] font-bold px-2 py-1 rounded-full bg-temple-100 text-temple-700">{classLabel(l.lotClass)}</span>
+              {isSealedLot(l) && <span className="text-[11px] font-bold px-2 py-1 rounded-full bg-temple-100 text-temple-700 flex items-center gap-1"><Lock size={11} /> {t('surfaces.nilam.mode_sealed')}</span>}
+              {isLiveLot(l) && <span className="text-[11px] font-bold px-2 py-1 rounded-full bg-temple-100 text-temple-700">{t('surfaces.nilam.mode_live')}</span>}
+              <span className="text-[11px] font-bold px-2 py-1 rounded-full bg-saffron-600/20 text-saffron-700">{statusLabel(l.status)}</span>
+              <span className="text-xs text-temple-500 ml-auto">{t('surfaces.nilam.fieldReserve')}: {inr(l.reservePrice)}</span>
             </button>
             {selectedId === l.id && (
               <div className="px-4 sm:px-5 pb-5">{renderLotDetail(l)}</div>

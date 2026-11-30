@@ -599,44 +599,44 @@ export const FederationMultiBranchDesk: React.FC = () => {
   // =========================================================================
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 flex flex-col font-sans selection:bg-amber-500 selection:text-stone-950 p-4 sm:p-6 lg:p-8 space-y-6">
+    <div className="min-h-screen bg-temple-100 text-temple-900 flex flex-col font-sans selection:bg-amber-500 selection:text-stone-950 p-4 sm:p-6 lg:p-8 space-y-6">
       
       {/* =====================================================================
           TOP INSTITUTIONAL HEADER & FEDERATION STATUS BANNER
       ===================================================================== */}
-      <section className="bg-gradient-to-r from-stone-900 via-stone-900/90 to-amber-950/40 border border-amber-500/30 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+      <section className="bg-gradient-to-r from-sanctum-ivory via-white to-sanctum-sandal border border-amber-500/30 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div>
             <div className="flex items-center gap-2 mb-2 flex-wrap">
-              <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
-                <Network className="w-3.5 h-3.5 text-amber-400" />
+              <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-700 text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                <Network className="w-3.5 h-3.5 text-amber-700" />
                 Domain 1 • Parent-Child Federation Command Center
               </span>
-              <span className="text-xs text-stone-400 font-mono">{t('org.people.federation.motherMandirHq')}<span className="text-amber-200 font-bold">{activeWorkspace?.name || 'Sri Sanatan Dharma Mandir'}</span>
+              <span className="text-xs text-temple-500 font-mono">{t('org.people.federation.motherMandirHq')}<span className="text-amber-800 font-bold">{activeWorkspace?.name || 'Sri Sanatan Dharma Mandir'}</span>
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-black text-amber-100 tracking-tight flex items-center gap-3">
+            <h1 className="text-2xl sm:text-3xl font-black text-temple-900 tracking-tight flex items-center gap-3">
               <span>{t('org.people.federation.federationMultibranchGlobalTreasuryRollu')}</span>
             </h1>
 
-            <p className="text-sm text-stone-300 mt-1 max-w-3xl leading-relaxed">
+            <p className="text-sm text-temple-600 mt-1 max-w-3xl leading-relaxed">
               Consolidated financial oversight, multi-branch liquidity sweeps, and centralized governance across all regional ashrams, annakshetras, goshala kendras, and daughter mandirs.
             </p>
           </div>
 
           {/* Quick Federation Badges & Action */}
-          <div className="flex flex-wrap items-center gap-3 bg-stone-950/80 p-3 rounded-2xl border border-stone-800 backdrop-blur-md shrink-0">
-            <div className="text-center px-3 border-r border-stone-800">
-              <span className="text-[10px] text-stone-400 uppercase font-black block">Federation Units</span>
-              <span className="text-lg font-black text-amber-300">{globalRollup.totalEntities} Kendras</span>
+          <div className="flex flex-wrap items-center gap-3 bg-temple-50 p-3 rounded-2xl border border-temple-200 backdrop-blur-md shrink-0">
+            <div className="text-center px-3 border-r border-temple-200">
+              <span className="text-[10px] text-temple-500 uppercase font-black block">Federation Units</span>
+              <span className="text-lg font-black text-amber-700">{globalRollup.totalEntities} Kendras</span>
             </div>
 
-            <div className="text-center px-3 border-r border-stone-800">
-              <span className="text-[10px] text-stone-400 uppercase font-black block">Consolidated Reserves</span>
-              <span className="text-lg font-black text-emerald-400">
+            <div className="text-center px-3 border-r border-temple-200">
+              <span className="text-[10px] text-temple-500 uppercase font-black block">Consolidated Reserves</span>
+              <span className="text-lg font-black text-emerald-600">
                 {wsCurrency.symbol}{(globalRollup.totalLiquidReserves / 10000000).toFixed(2)} Cr
               </span>
             </div>
@@ -660,7 +660,7 @@ export const FederationMultiBranchDesk: React.FC = () => {
             className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'TREASURY_ROLLUP'
                 ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 shadow-lg shadow-amber-500/30'
-                : 'bg-stone-900/80 text-stone-300 hover:text-white hover:bg-stone-800 border border-stone-800'
+                : 'bg-white text-temple-600 hover:text-temple-900 hover:bg-temple-100 border border-temple-200'
             }`}
           >
             <Landmark className="w-4 h-4" />
@@ -673,13 +673,13 @@ export const FederationMultiBranchDesk: React.FC = () => {
             className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'BRANCH_DIRECTORY'
                 ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 shadow-lg shadow-amber-500/30'
-                : 'bg-stone-900/80 text-stone-300 hover:text-white hover:bg-stone-800 border border-stone-800'
+                : 'bg-white text-temple-600 hover:text-temple-900 hover:bg-temple-100 border border-temple-200'
             }`}
           >
             <Building2 className="w-4 h-4" />
             <span>2. Branch Directory & Governance</span>
             <span className={`text-[10px] px-2 py-0.5 rounded-full font-black ${
-              activeTab === 'BRANCH_DIRECTORY' ? 'bg-stone-950 text-amber-300' : 'bg-stone-800 text-stone-400'
+              activeTab === 'BRANCH_DIRECTORY' ? 'bg-cta text-white' : 'bg-white text-temple-600 border border-temple-200'
             }`}>
               {branches.length} Branches
             </span>
@@ -691,13 +691,13 @@ export const FederationMultiBranchDesk: React.FC = () => {
             className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'CASH_SWEEPS'
                 ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 shadow-lg shadow-amber-500/30'
-                : 'bg-stone-900/80 text-stone-300 hover:text-white hover:bg-stone-800 border border-stone-800'
+                : 'bg-white text-temple-600 hover:text-temple-900 hover:bg-temple-100 border border-temple-200'
             }`}
           >
             <ArrowRightLeft className="w-4 h-4" />
             <span>3. Inter-Branch Cash Sweeps & Transfers</span>
             <span className={`text-[10px] px-2 py-0.5 rounded-full font-black ${
-              activeTab === 'CASH_SWEEPS' ? 'bg-stone-950 text-amber-300' : 'bg-stone-800 text-stone-400'
+              activeTab === 'CASH_SWEEPS' ? 'bg-cta text-white' : 'bg-white text-temple-600 border border-temple-200'
             }`}>
               {sweeps.length} Sweeps
             </span>
@@ -713,98 +713,98 @@ export const FederationMultiBranchDesk: React.FC = () => {
           {/* Top Macro Metric Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Metric 1: Total Federation Revenue */}
-            <div className="bg-stone-900/90 rounded-2xl border border-stone-800 p-5 shadow-xl flex items-center justify-between">
+            <div className="bg-white rounded-2xl border border-temple-200 p-5 shadow-xl flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">{t('org.people.federation.totalFederationRevenue')}</span>
-                <div className="text-xl sm:text-2xl font-black text-white">
+                <span className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">{t('org.people.federation.totalFederationRevenue')}</span>
+                <div className="text-xl sm:text-2xl font-black text-temple-900">
                   {inr(globalRollup.totalRevenue)}
                 </div>
-                <span className="text-[11px] text-emerald-400 font-mono mt-0.5 block flex items-center gap-1">
+                <span className="text-[11px] text-emerald-600 font-mono mt-0.5 block flex items-center gap-1">
                   <TrendingUp className="w-3 h-3" />
                   Across HQ & {branches.length} Daughter Branches
                 </span>
               </div>
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-700 shrink-0">
                 <DollarSign className="w-6 h-6" />
               </div>
             </div>
 
             {/* Metric 2: Total Federation Expenses */}
-            <div className="bg-stone-900/90 rounded-2xl border border-stone-800 p-5 shadow-xl flex items-center justify-between">
+            <div className="bg-white rounded-2xl border border-temple-200 p-5 shadow-xl flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">{t('org.people.federation.totalFederationExpenses')}</span>
-                <div className="text-xl sm:text-2xl font-black text-rose-300">
+                <span className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">{t('org.people.federation.totalFederationExpenses')}</span>
+                <div className="text-xl sm:text-2xl font-black text-rose-600">
                   {inr(globalRollup.totalExpenses)}
                 </div>
-                <span className="text-[11px] text-stone-400 font-mono mt-0.5 block">
+                <span className="text-[11px] text-temple-500 font-mono mt-0.5 block">
                   Consolidated Operational Burn
                 </span>
               </div>
-              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-600 shrink-0">
                 <ArrowDownLeft className="w-6 h-6" />
               </div>
             </div>
 
             {/* Metric 3: Net Consolidated Surplus */}
-            <div className="bg-stone-900/90 rounded-2xl border border-stone-800 p-5 shadow-xl flex items-center justify-between">
+            <div className="bg-white rounded-2xl border border-temple-200 p-5 shadow-xl flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">
+                <span className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">
                   Net Consolidated Surplus
                 </span>
-                <div className="text-xl sm:text-2xl font-black text-emerald-400">
+                <div className="text-xl sm:text-2xl font-black text-emerald-600">
                   {inr(globalRollup.netSurplus)}
                 </div>
-                <span className="text-[11px] text-stone-300 font-mono mt-0.5 block">
-                  Surplus Margin: <strong className="text-amber-300">{globalRollup.surplusMargin}%</strong>
+                <span className="text-[11px] text-temple-600 font-mono mt-0.5 block">
+                  Surplus Margin: <strong className="text-amber-700">{globalRollup.surplusMargin}%</strong>
                 </span>
               </div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-600 shrink-0">
                 <ShieldCheck className="w-6 h-6" />
               </div>
             </div>
 
             {/* Metric 4: Liquid Reserves Runway */}
-            <div className="bg-stone-900/90 rounded-2xl border border-stone-800 p-5 shadow-xl flex items-center justify-between">
+            <div className="bg-white rounded-2xl border border-temple-200 p-5 shadow-xl flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-stone-400 block mb-1">{t('org.people.federation.liquidTreasuryFloat')}</span>
-                <div className="text-xl sm:text-2xl font-black text-amber-300">
+                <span className="text-[10px] font-black uppercase tracking-wider text-temple-500 block mb-1">{t('org.people.federation.liquidTreasuryFloat')}</span>
+                <div className="text-xl sm:text-2xl font-black text-amber-700">
                   {inr(globalRollup.totalLiquidReserves)}
                 </div>
-                <span className="text-[11px] text-stone-400 font-mono mt-0.5 block">
+                <span className="text-[11px] text-temple-500 font-mono mt-0.5 block">
                   Reserve Runway: ~{globalRollup.reserveRunwayMonths} Months
                 </span>
               </div>
-              <div className="w-12 h-12 rounded-2xl bg-stone-800 border border-stone-700 flex items-center justify-center text-stone-300 shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-temple-100 border border-temple-200 flex items-center justify-center text-temple-600 shrink-0">
                 <Landmark className="w-6 h-6" />
               </div>
             </div>
           </div>
 
           {/* Comparative Multi-Branch Treasury Breakdown */}
-          <div className="bg-stone-900/90 rounded-3xl border border-stone-800 shadow-2xl p-6 space-y-4">
+          <div className="bg-white rounded-3xl border border-temple-200 shadow-2xl p-6 space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <h3 className="text-base font-black text-white flex items-center gap-2">
-                  <Landmark className="w-4 h-4 text-amber-400" />
+                <h3 className="text-base font-black text-temple-900 flex items-center gap-2">
+                  <Landmark className="w-4 h-4 text-amber-700" />
                   <span>{t('org.people.federation.entitybyentityComparativeMasterLedger')}</span>
                 </h3>
-                <p className="text-xs text-stone-400 mt-0.5">
+                <p className="text-xs text-temple-500 mt-0.5">
                   Side-by-side performance review comparing mother temple HQ and all affiliated regional branches.
                 </p>
               </div>
 
               <div className="flex items-center gap-2 text-xs">
                 <span className="w-3 h-3 rounded-full bg-emerald-500"></span>
-                <span className="text-stone-300">Inflow / Revenue</span>
+                <span className="text-temple-600">Inflow / Revenue</span>
                 <span className="w-3 h-3 rounded-full bg-rose-500 ml-2"></span>
-                <span className="text-stone-300">Outflow / Expense</span>
+                <span className="text-temple-600">Outflow / Expense</span>
               </div>
             </div>
 
             <div className="overflow-x-auto custom-scrollbar">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-stone-950 border-b border-stone-800 text-stone-400 uppercase font-black tracking-wider text-[10px]">
+                  <tr className="bg-temple-100 border-b border-temple-200 text-temple-500 uppercase font-black tracking-wider text-[10px]">
                     <th className="py-3 px-4">Entity & Branch Code</th>
                     <th className="py-3 px-4">Classification</th>
                     <th className="py-3 px-4">Location</th>
@@ -816,45 +816,45 @@ export const FederationMultiBranchDesk: React.FC = () => {
                     <th className="py-3 px-4 text-center">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-800/60">
+                <tbody className="divide-y divide-temple-200/60">
                   {/* Row 0: Mother Mandir HQ */}
-                  <tr className="bg-amber-950/20 font-bold hover:bg-amber-950/30 transition-colors">
+                  <tr className="bg-amber-50 font-bold hover:bg-amber-50 transition-colors">
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-2">
                         <span className="px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[10px] font-black uppercase">
                           HQ
                         </span>
-                        <span className="text-amber-200">{hqFinancials.name}</span>
+                        <span className="text-amber-800">{hqFinancials.name}</span>
                       </div>
-                      <span className="text-[10px] text-stone-400 font-mono ml-8">{hqFinancials.branchCode}</span>
+                      <span className="text-[10px] text-temple-500 font-mono ml-8">{hqFinancials.branchCode}</span>
                     </td>
-                    <td className="py-3.5 px-4 text-amber-300 font-semibold">{hqFinancials.classification}</td>
-                    <td className="py-3.5 px-4 text-stone-300">{hqFinancials.city}, {hqFinancials.state}</td>
-                    <td className="py-3.5 px-4 text-right font-mono text-emerald-400">
+                    <td className="py-3.5 px-4 text-amber-700 font-semibold">{hqFinancials.classification}</td>
+                    <td className="py-3.5 px-4 text-temple-600">{hqFinancials.city}, {hqFinancials.state}</td>
+                    <td className="py-3.5 px-4 text-right font-mono text-emerald-600">
                       {inr(hqFinancials.income)}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-rose-300">
+                    <td className="py-3.5 px-4 text-right font-mono text-rose-600">
                       {inr(hqFinancials.expense)}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-emerald-300 font-black">
+                    <td className="py-3.5 px-4 text-right font-mono text-emerald-700 font-black">
                       {inr(hqFinancials.surplus)}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-amber-300 font-bold">
+                    <td className="py-3.5 px-4 text-right font-mono text-amber-700 font-bold">
                       {inr(hqFinancials.liquidBalance)}
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="w-full bg-stone-800 rounded-full h-2 overflow-hidden">
+                      <div className="w-full bg-temple-100 rounded-full h-2 overflow-hidden">
                         <div
                           className="bg-amber-500 h-full rounded-full"
                           style={{ width: `${Math.round((hqFinancials.expense / hqFinancials.income) * 100)}%` }}
                         ></div>
                       </div>
-                      <span className="text-[10px] text-stone-400 font-mono mt-0.5 block text-right">
+                      <span className="text-[10px] text-temple-500 font-mono mt-0.5 block text-right">
                         {Math.round((hqFinancials.expense / hqFinancials.income) * 100)}% Burn
                       </span>
                     </td>
                     <td className="py-3.5 px-4 text-center">
-                      <span className="text-[10px] px-2 py-1 rounded-lg bg-stone-800 text-stone-400 font-mono">
+                      <span className="text-[10px] px-2 py-1 rounded-lg bg-temple-100 text-temple-500 font-mono">
                         Primary HQ
                       </span>
                     </td>
@@ -866,37 +866,37 @@ export const FederationMultiBranchDesk: React.FC = () => {
                     const surplus = branch.totalIncome - branch.totalExpense;
 
                     return (
-                      <tr key={branch.id} className="hover:bg-stone-800/40 transition-colors">
+                      <tr key={branch.id} className="hover:bg-temple-100/40 transition-colors">
                         <td className="py-3.5 px-4">
-                          <div className="font-bold text-white">{branch.name}</div>
-                          <span className="text-[10px] text-stone-400 font-mono">{branch.branchCode}</span>
+                          <div className="font-bold text-temple-900">{branch.name}</div>
+                          <span className="text-[10px] text-temple-500 font-mono">{branch.branchCode}</span>
                         </td>
                         <td className="py-3.5 px-4">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-800 text-stone-300">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-temple-100 text-temple-600">
                             {branch.classification}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-stone-300">{branch.city}, {branch.state}</td>
-                        <td className="py-3.5 px-4 text-right font-mono text-emerald-400 font-bold">
+                        <td className="py-3.5 px-4 text-temple-600">{branch.city}, {branch.state}</td>
+                        <td className="py-3.5 px-4 text-right font-mono text-emerald-600 font-bold">
                           {inr(branch.totalIncome)}
                         </td>
-                        <td className="py-3.5 px-4 text-right font-mono text-rose-300">
+                        <td className="py-3.5 px-4 text-right font-mono text-rose-600">
                           {inr(branch.totalExpense)}
                         </td>
-                        <td className={`py-3.5 px-4 text-right font-mono font-black ${surplus >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                        <td className={`py-3.5 px-4 text-right font-mono font-black ${surplus >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
                           {inr(surplus)}
                         </td>
-                        <td className="py-3.5 px-4 text-right font-mono text-amber-300 font-bold">
+                        <td className="py-3.5 px-4 text-right font-mono text-amber-700 font-bold">
                           {inr(branch.liquidBalance)}
                         </td>
                         <td className="py-3.5 px-4">
-                          <div className="w-full bg-stone-800 rounded-full h-2 overflow-hidden">
+                          <div className="w-full bg-temple-100 rounded-full h-2 overflow-hidden">
                             <div
                               className={`h-full rounded-full ${burnPct > 90 ? 'bg-rose-500' : 'bg-emerald-500'}`}
                               style={{ width: `${Math.min(burnPct, 100)}%` }}
                             ></div>
                           </div>
-                          <span className="text-[10px] text-stone-400 font-mono mt-0.5 block text-right">
+                          <span className="text-[10px] text-temple-500 font-mono mt-0.5 block text-right">
                             {burnPct}% Burn
                           </span>
                         </td>
@@ -904,7 +904,7 @@ export const FederationMultiBranchDesk: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleInitiateSweepForBranch(branch)}
-                            className="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[10px] font-bold transition-colors cursor-pointer"
+                            className="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-700 border border-amber-500/40 text-[10px] font-bold transition-colors cursor-pointer"
                           >{t('org.people.federation.sweepFunds')}</button>
                         </td>
                       </tr>
@@ -923,16 +923,16 @@ export const FederationMultiBranchDesk: React.FC = () => {
       {activeTab === 'BRANCH_DIRECTORY' && (
         <section className="space-y-6 animate-fadeIn">
           {/* Header Controls */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-stone-900/80 p-4 rounded-3xl border border-stone-800">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-3xl border border-temple-200">
             <div className="flex flex-wrap items-center gap-3 flex-1">
               <div className="relative flex-1 min-w-[220px]">
-                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-temple-500" />
                 <input
                   type="text"
                   placeholder="Search branch by name, code, city, admin..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl pl-9 pr-4 py-2 text-xs text-temple-800 placeholder-stone-400 focus:outline-none focus:border-amber-500 transition-colors"
                 />
               </div>
 
@@ -940,7 +940,7 @@ export const FederationMultiBranchDesk: React.FC = () => {
               <select
                 value={selectedClassification}
                 onChange={(e) => setSelectedClassification(e.target.value)}
-                className="bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs text-stone-300 focus:outline-none focus:border-amber-500 cursor-pointer"
+                className="bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-600 focus:outline-none focus:border-amber-500 cursor-pointer"
               >
                 <option value="ALL">{t('org.people.federation.allClassifications')}</option>
                 <option value="Mandir Branch">{t('org.people.federation.mandirBranch')}</option>
@@ -966,62 +966,62 @@ export const FederationMultiBranchDesk: React.FC = () => {
             {filteredBranches.map((branch) => (
               <div
                 key={branch.id}
-                className="bg-stone-900/90 rounded-3xl border border-stone-800 p-5 shadow-xl flex flex-col justify-between space-y-4 hover:border-amber-500/40 transition-colors"
+                className="bg-white rounded-3xl border border-temple-200 p-5 shadow-xl flex flex-col justify-between space-y-4 hover:border-amber-500/40 transition-colors"
               >
                 <div>
                   {/* Card Top */}
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <div>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-700 border border-amber-500/30">
                         {branch.classification}
                       </span>
-                      <h3 className="text-base font-black text-white mt-1.5">{branch.name}</h3>
-                      <span className="text-[11px] text-stone-400 font-mono">{branch.branchCode}</span>
+                      <h3 className="text-base font-black text-temple-900 mt-1.5">{branch.name}</h3>
+                      <span className="text-[11px] text-temple-500 font-mono">{branch.branchCode}</span>
                     </div>
 
-                    <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold">
+                    <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 text-[10px] font-bold">
                       <CheckCircle2 className="w-3 h-3" />
                       <span>{branch.status}</span>
                     </div>
                   </div>
 
                   {/* Metadata & Location */}
-                  <div className="space-y-1.5 text-xs bg-stone-950 p-3 rounded-2xl border border-stone-800 mt-3">
-                    <div className="flex items-center gap-2 text-stone-300">
-                      <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <div className="space-y-1.5 text-xs bg-temple-100 p-3 rounded-2xl border border-temple-200 mt-3">
+                    <div className="flex items-center gap-2 text-temple-600">
+                      <MapPin className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                       <span className="truncate">{branch.address}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-stone-300">
-                      <User className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                      <span>Admin: <strong className="text-white">{branch.adminName}</strong></span>
+                    <div className="flex items-center gap-2 text-temple-600">
+                      <User className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                      <span>Admin: <strong className="text-temple-900">{branch.adminName}</strong></span>
                     </div>
-                    <div className="flex items-center gap-2 text-stone-400 font-mono text-[11px]">
+                    <div className="flex items-center gap-2 text-temple-500 font-mono text-[11px]">
                       <Phone className="w-3 h-3 text-stone-500 shrink-0" />
                       <span>{branch.adminPhone}</span>
                     </div>
                   </div>
 
                   {/* Financial Snapshot */}
-                  <div className="grid grid-cols-2 gap-2 text-xs bg-stone-950/70 p-3 rounded-2xl border border-stone-800/80 mt-3">
+                  <div className="grid grid-cols-2 gap-2 text-xs bg-temple-50 p-3 rounded-2xl border border-temple-200 mt-3">
                     <div>
                       <span className="text-[10px] text-stone-500 uppercase font-bold block">{t('org.people.federation.cashinhandFloat')}</span>
-                      <span className="font-black text-amber-300 text-sm">
+                      <span className="font-black text-amber-700 text-sm">
                         {inr(branch.liquidBalance)}
                       </span>
                     </div>
                     <div>
                       <span className="text-[10px] text-stone-500 uppercase font-bold block">{safeTranslate('fed_enrolled', 'Enrolled', 'ভর্তি', 'नामांकित')} {taxonomy.memberNoun}</span>
-                      <span className="font-bold text-stone-200 text-sm">{branch.memberCount} {taxonomy.memberNoun}</span>
+                      <span className="font-bold text-temple-700 text-sm">{branch.memberCount} {taxonomy.memberNoun}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Actions */}
-                <div className="pt-3 border-t border-stone-800 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-temple-200 flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => handleSwitchToBranch(branch)}
-                    className="flex-1 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="flex-1 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>Enter Workspace</span>
@@ -1030,7 +1030,7 @@ export const FederationMultiBranchDesk: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleInitiateSweepForBranch(branch)}
-                    className="flex-1 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="flex-1 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-700 border border-amber-500/40 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <ArrowRightLeft className="w-3.5 h-3.5" />
                     <span>{t('org.people.federation.sweepFloat')}</span>
@@ -1048,15 +1048,15 @@ export const FederationMultiBranchDesk: React.FC = () => {
       {activeTab === 'CASH_SWEEPS' && (
         <section className="space-y-6 animate-fadeIn">
           {/* RBAC Safeguard Notice */}
-          <div className="bg-stone-900/80 border border-amber-500/30 rounded-2xl p-4 flex items-start gap-3">
-            <ShieldAlert className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+          <div className="bg-white border border-amber-500/30 rounded-2xl p-4 flex items-start gap-3">
+            <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
             <div className="space-y-1 text-xs">
-              <span className="font-bold text-amber-300">{t('org.people.federation.federationTreasuryGovernanceSweepAuthori')}</span>
-              <p className="text-stone-300 leading-relaxed">
+              <span className="font-bold text-amber-700">{t('org.people.federation.federationTreasuryGovernanceSweepAuthori')}</span>
+              <p className="text-temple-600 leading-relaxed">
                 Inter-branch fund sweeps consolidate surplus donations from daughter units into the Mother Temple’s master endowment vault. Under Trust Governance Bylaws, <strong>only Master Trustees (SuperAdmin)</strong> possess authorized signing power to execute live sweeps.
               </p>
               {!isMasterTrustee && (
-                <div className="text-rose-400 font-bold mt-1">
+                <div className="text-rose-600 font-bold mt-1">
                   ⚠️ Current session is logged in as {currentRole || 'Manager'}. You may draft transfers, but execution requires Master Trustee PIN authorization.
                 </div>
               )}
@@ -1066,19 +1066,19 @@ export const FederationMultiBranchDesk: React.FC = () => {
           {/* Sweeps Execution Form & History Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Left: Execution Form */}
-            <div className="bg-stone-900/90 rounded-3xl border border-stone-800 p-6 shadow-2xl space-y-4">
+            <div className="bg-white rounded-3xl border border-temple-200 p-6 shadow-2xl space-y-4">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30">{t('org.people.federation.treasurySweepEngine')}</span>
-                <h3 className="text-lg font-black text-white mt-1">{t('org.people.federation.executeFundTransfer')}</h3>
+                <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30">{t('org.people.federation.treasurySweepEngine')}</span>
+                <h3 className="text-lg font-black text-temple-900 mt-1">{t('org.people.federation.executeFundTransfer')}</h3>
               </div>
 
               <form onSubmit={handleExecuteCashSweep} className="space-y-3.5 text-xs">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('org.people.federation.transferArchetype')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('org.people.federation.transferArchetype')}</label>
                   <select
                     value={sweepForm.transferType}
                     onChange={(e) => setSweepForm({ ...sweepForm, transferType: e.target.value as any })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-900 font-medium focus:outline-none focus:border-amber-500"
                   >
                     <option value="SWEEP_TO_HQ">{t('org.people.federation.sweepToHqMasterVaultSurplusPull')}</option>
                     <option value="HQ_DISPERSAL">HQ Capital Dispersal (Festival / Disaster Grant)</option>
@@ -1087,11 +1087,11 @@ export const FederationMultiBranchDesk: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Source Account / Branch</label>
+                  <label className="text-temple-600 font-bold block mb-1">Source Account / Branch</label>
                   <select
                     value={sweepForm.sourceBranchId}
                     onChange={(e) => setSweepForm({ ...sweepForm, sourceBranchId: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-900 font-medium focus:outline-none focus:border-amber-500"
                   >
                     <option value={activeWorkspace?.id || 'DEMO_ws-mandir'}>
                       {activeWorkspace?.name || 'Mother Mandir HQ'} (Master Vault)
@@ -1105,11 +1105,11 @@ export const FederationMultiBranchDesk: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Destination Account / Branch</label>
+                  <label className="text-temple-600 font-bold block mb-1">Destination Account / Branch</label>
                   <select
                     value={sweepForm.destinationBranchId}
                     onChange={(e) => setSweepForm({ ...sweepForm, destinationBranchId: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-900 font-medium focus:outline-none focus:border-amber-500"
                   >
                     <option value={activeWorkspace?.id || 'DEMO_ws-mandir'}>
                       {activeWorkspace?.name || 'Mother Mandir HQ'} (Master Vault)
@@ -1123,7 +1123,7 @@ export const FederationMultiBranchDesk: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Transfer Amount ({wsCurrency.symbol}) *</label>
+                  <label className="text-temple-600 font-bold block mb-1">Transfer Amount ({wsCurrency.symbol}) *</label>
                   <input
                     type="number"
                     min={1000}
@@ -1131,7 +1131,7 @@ export const FederationMultiBranchDesk: React.FC = () => {
                     required
                     value={sweepForm.amount}
                     onChange={(e) => setSweepForm({ ...sweepForm, amount: Number(e.target.value) })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-amber-300 font-mono font-black text-sm focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3.5 py-2 text-amber-700 font-mono font-black text-sm focus:outline-none focus:border-amber-500"
                   />
                   {/* Amount Quick Presets */}
                   <div className="flex flex-wrap gap-1.5 mt-2">
@@ -1140,7 +1140,7 @@ export const FederationMultiBranchDesk: React.FC = () => {
                         key={amt}
                         type="button"
                         onClick={() => setSweepForm({ ...sweepForm, amount: amt })}
-                        className="px-2 py-0.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-[10px] font-mono cursor-pointer"
+                        className="px-2 py-0.5 rounded-lg bg-white hover:bg-temple-50 text-temple-600 text-[10px] font-mono cursor-pointer"
                       >
                         {wsCurrency.symbol}{(amt / 100000).toFixed(0)} Lakh
                       </button>
@@ -1149,11 +1149,11 @@ export const FederationMultiBranchDesk: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('org.people.federation.bankPaymentRail')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('org.people.federation.bankPaymentRail')}</label>
                   <select
                     value={sweepForm.transferMode}
                     onChange={(e) => setSweepForm({ ...sweepForm, transferMode: e.target.value as any })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-900 font-medium focus:outline-none focus:border-amber-500"
                   >
                     <option value="NEFT">{t('org.people.federation.neftNationalElectronicFundsTransfer')}</option>
                     <option value="RTGS">RTGS (Real Time Gross Settlement)</option>
@@ -1163,12 +1163,12 @@ export const FederationMultiBranchDesk: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('org.people.federation.justificationNotes')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('org.people.federation.justificationNotes')}</label>
                   <textarea
                     rows={2}
                     value={sweepForm.purpose}
                     onChange={(e) => setSweepForm({ ...sweepForm, purpose: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl p-3 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl p-3 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
@@ -1183,19 +1183,19 @@ export const FederationMultiBranchDesk: React.FC = () => {
             </div>
 
             {/* Right: Sweeps Audit Ledger */}
-            <div className="lg:col-span-2 bg-stone-900/90 rounded-3xl border border-stone-800 p-6 shadow-2xl space-y-4">
+            <div className="lg:col-span-2 bg-white rounded-3xl border border-temple-200 p-6 shadow-2xl space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-base font-black text-white flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-amber-400" />
+                  <h3 className="text-base font-black text-temple-900 flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-amber-700" />
                     <span>{t('org.people.federation.interbranchSweepTransferJournal')}</span>
                   </h3>
-                  <p className="text-xs text-stone-400 mt-0.5">
+                  <p className="text-xs text-temple-500 mt-0.5">
                     Immutable statutory log of internal fund movements and bank transit vouchers.
                   </p>
                 </div>
 
-                <span className="text-xs text-stone-400 font-mono">
+                <span className="text-xs text-temple-500 font-mono">
                   {sweeps.length} Recorded Transfers
                 </span>
               </div>
@@ -1203,7 +1203,7 @@ export const FederationMultiBranchDesk: React.FC = () => {
               <div className="overflow-x-auto custom-scrollbar">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="bg-stone-950 border-b border-stone-800 text-stone-400 uppercase font-black tracking-wider text-[10px]">
+                    <tr className="bg-temple-100 border-b border-temple-200 text-temple-500 uppercase font-black tracking-wider text-[10px]">
                       <th className="py-3 px-3">{t('org.people.federation.sweepId')}</th>
                       <th className="py-3 px-3">{t('org.people.federation.dateTime')}</th>
                       <th className="py-3 px-3">Route (From → To)</th>
@@ -1213,27 +1213,27 @@ export const FederationMultiBranchDesk: React.FC = () => {
                       <th className="py-3 px-3 text-center">{t('org.people.federation.voucher')}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-800/60 font-sans">
+                  <tbody className="divide-y divide-temple-200/60 font-sans">
                     {sweeps.map((swp) => (
-                      <tr key={swp.id} className="hover:bg-stone-800/40 transition-colors">
-                        <td className="py-3 px-3 font-mono text-amber-400 font-bold">{swp.id}</td>
-                        <td className="py-3 px-3 text-stone-300 font-mono text-[11px]">{swp.date}</td>
+                      <tr key={swp.id} className="hover:bg-temple-100/40 transition-colors">
+                        <td className="py-3 px-3 font-mono text-amber-700 font-bold">{swp.id}</td>
+                        <td className="py-3 px-3 text-temple-600 font-mono text-[11px]">{swp.date}</td>
                         <td className="py-3 px-3 max-w-[200px]">
-                          <div className="font-bold text-white truncate">{swp.sourceBranchName}</div>
-                          <div className="text-[10px] text-amber-300 font-semibold flex items-center gap-1">
+                          <div className="font-bold text-temple-900 truncate">{swp.sourceBranchName}</div>
+                          <div className="text-[10px] text-amber-700 font-semibold flex items-center gap-1">
                             <span>→</span>
                             <span className="truncate">{swp.destinationBranchName}</span>
                           </div>
                         </td>
-                        <td className="py-3 px-3 text-right font-mono font-black text-emerald-400 text-sm">
+                        <td className="py-3 px-3 text-right font-mono font-black text-emerald-600 text-sm">
                           {inr(swp.amount)}
                         </td>
                         <td className="py-3 px-3">
-                          <span className="font-semibold text-stone-200 block">{swp.transferMode}</span>
+                          <span className="font-semibold text-temple-700 block">{swp.transferMode}</span>
                           <span className="text-[10px] font-mono text-stone-500">{swp.utrReference}</span>
                         </td>
                         <td className="py-3 px-3">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-600 border border-emerald-500/40">
                             {swp.status}
                           </span>
                         </td>
@@ -1241,7 +1241,7 @@ export const FederationMultiBranchDesk: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setSelectedVoucher(swp)}
-                            className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-amber-400 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg bg-white hover:bg-temple-50 text-temple-600 hover:text-amber-700 transition-colors cursor-pointer"
                             title="Print / View Transfer Voucher"
                           >
                             <FileText className="w-3.5 h-3.5" />
@@ -1262,55 +1262,55 @@ export const FederationMultiBranchDesk: React.FC = () => {
       ===================================================================== */}
       {isAddBranchModalOpen && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar text-xs">
+          <div className="bg-white border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar text-xs">
             <button
               type="button"
               onClick={() => setIsAddBranchModalOpen(false)}
-              className="absolute top-5 right-5 text-stone-400 hover:text-white"
+              className="absolute top-5 right-5 text-temple-500 hover:text-temple-900"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded-full">
                 Multi-Tenant Expansion
               </span>
-              <h3 className="text-lg font-black text-white mt-1">Provision New Daughter Branch</h3>
-              <p className="text-stone-400">
+              <h3 className="text-lg font-black text-temple-900 mt-1">Provision New Daughter Branch</h3>
+              <p className="text-temple-500">
                 Register a regional center into the {activeWorkspace?.name || 'Sanatan'} Federation network.
               </p>
             </div>
 
             <form onSubmit={handleProvisionBranch} className="space-y-3.5">
               <div>
-                <label className="text-stone-300 font-bold block mb-1">Branch Legal Name *</label>
+                <label className="text-temple-600 font-bold block mb-1">Branch Legal Name *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Sri Krishna Mandir & Annakshetra - Mathura"
                   value={newBranchForm.name}
                   onChange={(e) => setNewBranchForm({ ...newBranchForm, name: e.target.value })}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3.5 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Branch Code / Tag</label>
+                  <label className="text-temple-600 font-bold block mb-1">Branch Code / Tag</label>
                   <input
                     type="text"
                     required
                     value={newBranchForm.branchCode}
                     onChange={(e) => setNewBranchForm({ ...newBranchForm, branchCode: e.target.value.toUpperCase() })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-amber-300 font-mono font-bold uppercase focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-amber-700 font-mono font-bold uppercase focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Classification</label>
+                  <label className="text-temple-600 font-bold block mb-1">Classification</label>
                   <select
                     value={newBranchForm.classification}
                     onChange={(e) => setNewBranchForm({ ...newBranchForm, classification: e.target.value as any })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   >
                     <option value="Mandir Branch">Mandir Branch</option>
                     <option value="Ashram">Ashram</option>
@@ -1323,84 +1323,84 @@ export const FederationMultiBranchDesk: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">City *</label>
+                  <label className="text-temple-600 font-bold block mb-1">City *</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Mathura"
                     value={newBranchForm.city}
                     onChange={(e) => setNewBranchForm({ ...newBranchForm, city: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">State *</label>
+                  <label className="text-temple-600 font-bold block mb-1">State *</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Uttar Pradesh"
                     value={newBranchForm.state}
                     onChange={(e) => setNewBranchForm({ ...newBranchForm, state: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-stone-300 font-bold block mb-1">{t('org.people.federation.physicalAddress')}</label>
+                <label className="text-temple-600 font-bold block mb-1">{t('org.people.federation.physicalAddress')}</label>
                 <input
                   type="text"
                   placeholder="e.g. Near Vishram Ghat, Mathura, UP - 281001"
                   value={newBranchForm.address}
                   onChange={(e) => setNewBranchForm({ ...newBranchForm, address: e.target.value })}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Branch Head / Admin Name *</label>
+                  <label className="text-temple-600 font-bold block mb-1">Branch Head / Admin Name *</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Pt. Jagannath Shastri"
                     value={newBranchForm.adminName}
                     onChange={(e) => setNewBranchForm({ ...newBranchForm, adminName: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('org.people.federation.adminContactPhone')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('org.people.federation.adminContactPhone')}</label>
                   <input
                     type="text"
                     placeholder="e.g. +91 94120 55443"
                     value={newBranchForm.adminPhone}
                     onChange={(e) => setNewBranchForm({ ...newBranchForm, adminPhone: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Seed Float Capital ({wsCurrency.symbol})</label>
+                  <label className="text-temple-600 font-bold block mb-1">Seed Float Capital ({wsCurrency.symbol})</label>
                   <input
                     type="number"
                     min={0}
                     step={10000}
                     value={newBranchForm.initialFloat}
                     onChange={(e) => setNewBranchForm({ ...newBranchForm, initialFloat: Number(e.target.value) })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-amber-300 font-mono font-bold focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-amber-700 font-mono font-bold focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">80G / URN (Optional)</label>
+                  <label className="text-temple-600 font-bold block mb-1">80G / URN (Optional)</label>
                   <input
                     type="text"
                     placeholder="e.g. CIT(E)/MTH/80G-102"
                     value={newBranchForm.taxExemptionNumber}
                     onChange={(e) => setNewBranchForm({ ...newBranchForm, taxExemptionNumber: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-900 font-mono focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
@@ -1409,7 +1409,7 @@ export const FederationMultiBranchDesk: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAddBranchModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-600 font-bold cursor-pointer"
                 >{t('org.people.federation.cancel')}</button>
                 <button
                   type="submit"
@@ -1428,57 +1428,57 @@ export const FederationMultiBranchDesk: React.FC = () => {
       ===================================================================== */}
       {selectedVoucher && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/50 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative text-xs">
+          <div className="bg-white border border-amber-500/50 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative text-xs">
             <button
               type="button"
               onClick={() => setSelectedVoucher(null)}
-              className="absolute top-5 right-5 text-stone-400 hover:text-white"
+              className="absolute top-5 right-5 text-temple-500 hover:text-temple-900"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="text-center pb-3 border-b border-stone-800">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">{t('org.people.federation.statutoryInterbranchVoucher')}</span>
-              <h3 className="text-base font-black text-white mt-1">{t('org.people.federation.cashSweepTransferVoucher')}</h3>
-              <span className="font-mono text-stone-400 text-[11px]">{selectedVoucher.id}</span>
+            <div className="text-center pb-3 border-b border-temple-200">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded-full">{t('org.people.federation.statutoryInterbranchVoucher')}</span>
+              <h3 className="text-base font-black text-temple-900 mt-1">{t('org.people.federation.cashSweepTransferVoucher')}</h3>
+              <span className="font-mono text-temple-500 text-[11px]">{selectedVoucher.id}</span>
             </div>
 
-            <div className="bg-stone-950 p-4 rounded-2xl border border-stone-800 space-y-2">
+            <div className="bg-temple-100 p-4 rounded-2xl border border-temple-200 space-y-2">
               <div className="flex justify-between">
-                <span className="text-stone-400">{t('org.people.federation.dateTimestamp')}</span>
-                <span className="font-mono text-stone-200">{selectedVoucher.date}</span>
+                <span className="text-temple-500">{t('org.people.federation.dateTimestamp')}</span>
+                <span className="font-mono text-temple-700">{selectedVoucher.date}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-400">Source Entity:</span>
-                <span className="font-bold text-amber-300 text-right">{selectedVoucher.sourceBranchName}</span>
+                <span className="text-temple-500">Source Entity:</span>
+                <span className="font-bold text-amber-700 text-right">{selectedVoucher.sourceBranchName}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-400">Destination Entity:</span>
-                <span className="font-bold text-emerald-300 text-right">{selectedVoucher.destinationBranchName}</span>
+                <span className="text-temple-500">Destination Entity:</span>
+                <span className="font-bold text-emerald-700 text-right">{selectedVoucher.destinationBranchName}</span>
               </div>
-              <div className="flex justify-between pt-1 border-t border-stone-800">
-                <span className="text-stone-400 font-bold">{t('org.people.federation.transferAmount')}</span>
-                <span className="font-mono font-black text-emerald-400 text-sm">
+              <div className="flex justify-between pt-1 border-t border-temple-200">
+                <span className="text-temple-500 font-bold">{t('org.people.federation.transferAmount')}</span>
+                <span className="font-mono font-black text-emerald-600 text-sm">
                   {inr(selectedVoucher.amount)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-400">{t('org.people.federation.paymentRail')}</span>
-                <span className="text-stone-200 font-bold">{selectedVoucher.transferMode}</span>
+                <span className="text-temple-500">{t('org.people.federation.paymentRail')}</span>
+                <span className="text-temple-700 font-bold">{selectedVoucher.transferMode}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-400">UTR / Reference No:</span>
-                <span className="font-mono text-stone-200 font-semibold">{selectedVoucher.utrReference}</span>
+                <span className="text-temple-500">UTR / Reference No:</span>
+                <span className="font-mono text-temple-700 font-semibold">{selectedVoucher.utrReference}</span>
               </div>
             </div>
 
-            <div className="p-3 bg-stone-950/60 rounded-xl border border-stone-800 text-[11px] text-stone-400 italic">
+            <div className="p-3 bg-temple-50 rounded-xl border border-temple-200 text-[11px] text-temple-500 italic">
               "{selectedVoucher.purpose}"
             </div>
 
-            <div className="flex justify-between text-[11px] text-stone-400 pt-1">
+            <div className="flex justify-between text-[11px] text-temple-500 pt-1">
               <span>Signatory: {selectedVoucher.authorizedBy}</span>
-              <span className="text-emerald-400 font-bold">Status: {selectedVoucher.status}</span>
+              <span className="text-emerald-600 font-bold">Status: {selectedVoucher.status}</span>
             </div>
 
             <div className="pt-2 flex justify-end gap-2">
@@ -1487,7 +1487,7 @@ export const FederationMultiBranchDesk: React.FC = () => {
                 onClick={() => {
                   window.print();
                 }}
-                className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 font-bold flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-700 font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>{t('org.people.federation.printVoucher')}</span>
@@ -1507,27 +1507,27 @@ export const FederationMultiBranchDesk: React.FC = () => {
       ===================================================================== */}
       {isSweepModalOpen && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar text-xs">
+          <div className="bg-white border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar text-xs">
             <button
               type="button"
               onClick={() => setIsSweepModalOpen(false)}
-              className="absolute top-5 right-5 text-stone-400 hover:text-white"
+              className="absolute top-5 right-5 text-temple-500 hover:text-temple-900"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">{t('org.people.federation.multibranchTreasuryManagement')}</span>
-              <h3 className="text-lg font-black text-white mt-1">{t('org.people.federation.initiateInterbranchCashSweep')}</h3>
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded-full">{t('org.people.federation.multibranchTreasuryManagement')}</span>
+              <h3 className="text-lg font-black text-temple-900 mt-1">{t('org.people.federation.initiateInterbranchCashSweep')}</h3>
             </div>
 
             <form onSubmit={handleExecuteCashSweep} className="space-y-3.5">
               <div>
-                <label className="text-stone-300 font-bold block mb-1">{t('org.people.federation.transferType')}</label>
+                <label className="text-temple-600 font-bold block mb-1">{t('org.people.federation.transferType')}</label>
                 <select
                   value={sweepForm.transferType}
                   onChange={(e) => setSweepForm({ ...sweepForm, transferType: e.target.value as any })}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-900 font-medium focus:outline-none focus:border-amber-500"
                 >
                   <option value="SWEEP_TO_HQ">Sweep to HQ Master Vault (Surplus Pull)</option>
                   <option value="HQ_DISPERSAL">HQ Capital Dispersal (Festival / Disaster Grant)</option>
@@ -1537,11 +1537,11 @@ export const FederationMultiBranchDesk: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Source Entity</label>
+                  <label className="text-temple-600 font-bold block mb-1">Source Entity</label>
                   <select
                     value={sweepForm.sourceBranchId}
                     onChange={(e) => setSweepForm({ ...sweepForm, sourceBranchId: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-900 font-medium focus:outline-none focus:border-amber-500"
                   >
                     <option value={activeWorkspace?.id || 'DEMO_ws-mandir'}>
                       {activeWorkspace?.name || 'Mother Mandir HQ'} (Master Vault)
@@ -1555,11 +1555,11 @@ export const FederationMultiBranchDesk: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Destination Entity</label>
+                  <label className="text-temple-600 font-bold block mb-1">Destination Entity</label>
                   <select
                     value={sweepForm.destinationBranchId}
                     onChange={(e) => setSweepForm({ ...sweepForm, destinationBranchId: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-900 font-medium focus:outline-none focus:border-amber-500"
                   >
                     <option value={activeWorkspace?.id || 'DEMO_ws-mandir'}>
                       {activeWorkspace?.name || 'Mother Mandir HQ'} (Master Vault)
@@ -1574,7 +1574,7 @@ export const FederationMultiBranchDesk: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-stone-300 font-bold block mb-1">Sweep Amount ({wsCurrency.symbol}) *</label>
+                <label className="text-temple-600 font-bold block mb-1">Sweep Amount ({wsCurrency.symbol}) *</label>
                 <input
                   type="number"
                   min={1000}
@@ -1582,16 +1582,16 @@ export const FederationMultiBranchDesk: React.FC = () => {
                   required
                   value={sweepForm.amount}
                   onChange={(e) => setSweepForm({ ...sweepForm, amount: Number(e.target.value) })}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-amber-300 font-mono font-black text-sm focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3.5 py-2 text-amber-700 font-mono font-black text-sm focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="text-stone-300 font-bold block mb-1">{t('org.people.federation.transferMode')}</label>
+                <label className="text-temple-600 font-bold block mb-1">{t('org.people.federation.transferMode')}</label>
                 <select
                   value={sweepForm.transferMode}
                   onChange={(e) => setSweepForm({ ...sweepForm, transferMode: e.target.value as any })}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-900 font-medium focus:outline-none focus:border-amber-500"
                 >
                   <option value="NEFT">NEFT (Standard Settlement)</option>
                   <option value="RTGS">RTGS (Instant High-Value)</option>
@@ -1601,12 +1601,12 @@ export const FederationMultiBranchDesk: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-stone-300 font-bold block mb-1">{t('org.people.federation.transferPurpose')}</label>
+                <label className="text-temple-600 font-bold block mb-1">{t('org.people.federation.transferPurpose')}</label>
                 <textarea
                   rows={2}
                   value={sweepForm.purpose}
                   onChange={(e) => setSweepForm({ ...sweepForm, purpose: e.target.value })}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl p-3 text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl p-3 text-temple-800 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
@@ -1614,7 +1614,7 @@ export const FederationMultiBranchDesk: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsSweepModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-600 font-bold cursor-pointer"
                 >
                   Cancel
                 </button>

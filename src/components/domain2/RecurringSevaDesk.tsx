@@ -52,11 +52,11 @@ const monthlyValue = (s: SevaSubscription): number => {
 };
 
 const planBadge: Record<string, string> = {
-  'Nitya Annadanam': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-  'Gau Seva Monthly': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  'Nitya Annadanam': 'bg-amber-500/15 text-amber-700 border-amber-500/30',
+  'Gau Seva Monthly': 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
   'Deep Seva': 'bg-orange-500/15 text-orange-300 border-orange-500/30',
-  'Nitya Pushpanjali': 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-  Custom: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+  'Nitya Pushpanjali': 'bg-rose-500/15 text-rose-600 border-rose-500/30',
+  Custom: 'bg-sky-500/15 text-sky-700 border-sky-500/30',
 };
 
 export const RecurringSevaDesk: React.FC = () => {
@@ -254,25 +254,25 @@ export const RecurringSevaDesk: React.FC = () => {
   };
 
   const inputCls =
-    'w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2.5 text-sm text-temple-100 placeholder-temple-500 focus:outline-none focus:border-saffron-500 min-h-[44px]';
-  const labelCls = 'block text-xs font-bold text-temple-300 uppercase tracking-wider mb-1.5';
+    'w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2.5 text-sm text-temple-900 placeholder-stone-400 focus:outline-none focus:border-saffron-500 min-h-[44px]';
+  const labelCls = 'block text-xs font-bold text-temple-600 uppercase tracking-wider mb-1.5';
 
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-temple-900/90 border border-temple-800 p-6 rounded-3xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-amber-100 p-6 rounded-3xl shadow-xl">
         <div>
           <div className="flex items-center gap-2 mb-1 flex-wrap">
-            <span className="px-2.5 py-0.5 rounded-full bg-saffron-500/10 border border-saffron-500/30 text-saffron-400 text-[10px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-saffron-500/10 border border-saffron-500/30 text-saffron-700 text-[10px] font-bold uppercase tracking-wider">
               Nitya Seva · Standing Mandates
             </span>
-            <span className="text-xs text-temple-400 font-mono">
+            <span className="text-xs text-temple-500 font-mono">
               {sevaSubscriptions.length} subscriptions · auto-posted to Treasury
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-100 flex items-center gap-2">
-            <Repeat className="w-6 h-6 text-saffron-400" />{t('org.finance.recurringSeva.recurringSevaSubscriptions')}</h2>
-          <p className="text-xs text-temple-400 mt-0.5">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-900 flex items-center gap-2">
+            <Repeat className="w-6 h-6 text-saffron-700" />{t('org.finance.recurringSeva.recurringSevaSubscriptions')}</h2>
+          <p className="text-xs text-temple-500 mt-0.5">
             Monthly annadanam, gau seva & deep seva mandates — predictable temple income, collected on schedule
           </p>
         </div>
@@ -280,7 +280,7 @@ export const RecurringSevaDesk: React.FC = () => {
           <button
             type="button"
             onClick={handleExport}
-            className="px-4 py-2.5 rounded-xl bg-temple-800 hover:bg-temple-700 border border-temple-700 text-temple-200 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer min-h-[44px]"
+            className="px-4 py-2.5 rounded-xl bg-temple-100 hover:bg-temple-700 border border-temple-200 text-temple-700 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer min-h-[44px]"
           >
             <Download className="w-4 h-4" />
             <span>{t('org.finance.recurringSeva.exportCsv')}</span>
@@ -298,60 +298,60 @@ export const RecurringSevaDesk: React.FC = () => {
 
       {/* KPI cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg">
+        <div className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg">
           <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-saffron-400" />
-            <p className="text-xs text-temple-400 font-bold uppercase tracking-wider">Active Mandates</p>
+            <Users className="w-4 h-4 text-saffron-700" />
+            <p className="text-xs text-temple-500 font-bold uppercase tracking-wider">Active Mandates</p>
           </div>
-          <p className="text-2xl font-black text-temple-100 mt-2">{kpis.activeCount}</p>
-          <p className="text-[11px] text-temple-400 mt-1">{kpis.churned} paused / cancelled</p>
+          <p className="text-2xl font-black text-temple-900 mt-2">{kpis.activeCount}</p>
+          <p className="text-[11px] text-temple-500 mt-1">{kpis.churned} paused / cancelled</p>
         </div>
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg">
+        <div className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg">
           <div className="flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-emerald-400" />
-            <p className="text-xs text-temple-400 font-bold uppercase tracking-wider">Monthly Recurring</p>
+            <TrendingUp className="w-4 h-4 text-emerald-600" />
+            <p className="text-xs text-temple-500 font-bold uppercase tracking-wider">Monthly Recurring</p>
           </div>
-          <p className="text-2xl font-black text-emerald-400 mt-2">{inr(Math.round(kpis.mrr))}</p>
-          <p className="text-[11px] text-temple-400 mt-1">From active monthly mandates</p>
+          <p className="text-2xl font-black text-emerald-600 mt-2">{inr(Math.round(kpis.mrr))}</p>
+          <p className="text-[11px] text-temple-500 mt-1">From active monthly mandates</p>
         </div>
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg">
+        <div className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg">
           <div className="flex items-center gap-2">
-            <CalendarClock className="w-4 h-4 text-sky-400" />
-            <p className="text-xs text-temple-400 font-bold uppercase tracking-wider">Due This Week</p>
+            <CalendarClock className="w-4 h-4 text-sky-700" />
+            <p className="text-xs text-temple-500 font-bold uppercase tracking-wider">Due This Week</p>
           </div>
-          <p className="text-2xl font-black text-sky-300 mt-2">{kpis.dueWeek}</p>
-          <p className="text-[11px] text-temple-400 mt-1">Collections to chase</p>
+          <p className="text-2xl font-black text-sky-700 mt-2">{kpis.dueWeek}</p>
+          <p className="text-[11px] text-temple-500 mt-1">Collections to chase</p>
         </div>
-        <div className={`bg-temple-900/90 border rounded-2xl p-5 shadow-lg ${kpis.overdueCount > 0 ? 'border-red-500/50' : 'border-temple-800'}`}>
+        <div className={`bg-white border rounded-2xl p-5 shadow-lg ${kpis.overdueCount > 0 ? 'border-red-500/50' : 'border-temple-200'}`}>
           <div className="flex items-center gap-2">
-            <AlertTriangle className={`w-4 h-4 ${kpis.overdueCount > 0 ? 'text-red-400' : 'text-temple-400'}`} />
-            <p className="text-xs text-temple-400 font-bold uppercase tracking-wider">Overdue</p>
+            <AlertTriangle className={`w-4 h-4 ${kpis.overdueCount > 0 ? 'text-red-600' : 'text-temple-500'}`} />
+            <p className="text-xs text-temple-500 font-bold uppercase tracking-wider">Overdue</p>
           </div>
-          <p className={`text-2xl font-black mt-2 ${kpis.overdueCount > 0 ? 'text-red-400' : 'text-temple-100'}`}>
+          <p className={`text-2xl font-black mt-2 ${kpis.overdueCount > 0 ? 'text-red-600' : 'text-temple-900'}`}>
             {kpis.overdueCount}
           </p>
-          <p className="text-[11px] text-temple-400 mt-1">
+          <p className="text-[11px] text-temple-500 mt-1">
             {kpis.overdueCount > 0 ? `${inr(kpis.overdueValue)} pending` : 'All caught up 🎉'}
           </p>
         </div>
       </div>
 
       {/* Search & filters */}
-      <div className="bg-temple-900/90 border border-temple-800 p-4 rounded-2xl flex flex-col sm:flex-row items-stretch sm:items-center gap-3 text-xs">
+      <div className="bg-white border border-amber-100 p-4 rounded-2xl flex flex-col sm:flex-row items-stretch sm:items-center gap-3 text-xs">
         <div className="relative flex-1">
-          <Search className="w-3.5 h-3.5 text-temple-400 absolute left-3 top-3.5" />
+          <Search className="w-3.5 h-3.5 text-temple-500 absolute left-3 top-3.5" />
           <input
             type="text"
             placeholder="Search devotee, plan, phone..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-temple-800 border border-temple-700 rounded-xl pl-9 pr-3 py-2.5 text-xs text-temple-200 placeholder-temple-500 focus:outline-none focus:border-saffron-500 min-h-[44px]"
+            className="w-full bg-temple-100 border border-temple-200 rounded-xl pl-9 pr-3 py-2.5 text-xs text-temple-700 placeholder-stone-400 focus:outline-none focus:border-saffron-500 min-h-[44px]"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as any)}
-          className="bg-temple-800 border border-temple-700 rounded-xl px-3 py-2.5 text-xs text-temple-200 min-h-[44px]"
+          className="bg-temple-100 border border-temple-200 rounded-xl px-3 py-2.5 text-xs text-temple-700 min-h-[44px]"
           aria-label="Filter by status"
         >
           {STATUSES.map((s) => (
@@ -361,7 +361,7 @@ export const RecurringSevaDesk: React.FC = () => {
         <select
           value={planFilter}
           onChange={(e) => setPlanFilter(e.target.value)}
-          className="bg-temple-800 border border-temple-700 rounded-xl px-3 py-2.5 text-xs text-temple-200 min-h-[44px]"
+          className="bg-temple-100 border border-temple-200 rounded-xl px-3 py-2.5 text-xs text-temple-700 min-h-[44px]"
           aria-label="Filter by plan"
         >
           <option value="all">{t('org.finance.recurringSeva.allPlans')}</option>
@@ -373,12 +373,12 @@ export const RecurringSevaDesk: React.FC = () => {
 
       {/* Subscription cards */}
       {filtered.length === 0 ? (
-        <div className="bg-temple-900/90 border border-dashed border-temple-700 rounded-2xl p-12 text-center">
+        <div className="bg-white border border-dashed border-temple-200 rounded-2xl p-12 text-center">
           <Repeat className="w-10 h-10 text-temple-600 mx-auto mb-3" />
-          <h3 className="text-temple-200 font-bold">
+          <h3 className="text-temple-700 font-bold">
             {sevaSubscriptions.length === 0 ? 'No seva subscriptions yet' : 'No matches for these filters'}
           </h3>
-          <p className="text-xs text-temple-400 mt-1 mb-4">
+          <p className="text-xs text-temple-500 mt-1 mb-4">
             {sevaSubscriptions.length === 0
               ? 'Create the first Nitya Seva mandate — recurring income starts here.'
               : 'Try clearing the search or choosing a different status.'}
@@ -395,7 +395,7 @@ export const RecurringSevaDesk: React.FC = () => {
             <button
               type="button"
               onClick={() => { setSearchTerm(''); setStatusFilter('all'); setPlanFilter('all'); }}
-              className="px-5 py-2.5 rounded-xl bg-temple-800 hover:bg-temple-700 border border-temple-700 text-temple-200 font-bold text-xs cursor-pointer min-h-[44px]"
+              className="px-5 py-2.5 rounded-xl bg-temple-100 hover:bg-temple-700 border border-temple-200 text-temple-700 font-bold text-xs cursor-pointer min-h-[44px]"
             >{t('org.finance.recurringSeva.clearFilters')}</button>
           )}
         </div>
@@ -408,13 +408,13 @@ export const RecurringSevaDesk: React.FC = () => {
             return (
               <div
                 key={s.id}
-                className={`bg-temple-900/90 border rounded-2xl p-5 shadow-lg flex flex-col justify-between gap-4 transition-all hover:border-saffron-500/40 ${isOverdue ? 'border-red-500/50' : 'border-temple-800'}`}
+                className={`bg-white border rounded-2xl p-5 shadow-lg flex flex-col justify-between gap-4 transition-all hover:border-saffron-500/40 ${isOverdue ? 'border-red-500/50' : 'border-temple-200'}`}
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2 pb-3 border-b border-temple-800">
+                  <div className="flex items-start justify-between gap-2 pb-3 border-b border-temple-200">
                     <div className="min-w-0">
-                      <h3 className="font-extrabold text-sm text-temple-100 truncate">{s.devoteeName}</h3>
-                      <p className="text-[11px] text-temple-400">{s.devoteePhone || 'No phone on file'}</p>
+                      <h3 className="font-extrabold text-sm text-temple-900 truncate">{s.devoteeName}</h3>
+                      <p className="text-[11px] text-temple-500">{s.devoteePhone || 'No phone on file'}</p>
                     </div>
                     <div className="flex flex-col items-end gap-1 shrink-0">
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${planBadge[s.planName] || planBadge.Custom}`}>
@@ -430,15 +430,15 @@ export const RecurringSevaDesk: React.FC = () => {
 
                   <div className="py-3 space-y-1.5 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="text-temple-400 flex items-center gap-1.5">
+                      <span className="text-temple-500 flex items-center gap-1.5">
                         <IndianRupee className="w-3.5 h-3.5" /> Mandate
                       </span>
-                      <span className="text-temple-100 font-extrabold">{inr(s.amount)} <span className="font-medium text-temple-400">/ {s.frequency}</span></span>
+                      <span className="text-temple-900 font-extrabold">{inr(s.amount)} <span className="font-medium text-temple-500">/ {s.frequency}</span></span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-temple-400 flex items-center gap-1.5">
+                      <span className="text-temple-500 flex items-center gap-1.5">
                         <CalendarClock className="w-3.5 h-3.5" />{t('org.finance.recurringSeva.nextDue')}</span>
-                      <span className={`font-bold ${isOverdue ? 'text-red-400' : dueSoon ? 'text-amber-300' : 'text-temple-100'}`}>
+                      <span className={`font-bold ${isOverdue ? 'text-red-600' : dueSoon ? 'text-amber-700' : 'text-temple-900'}`}>
                         {s.nextDueDate}
                         {s.status === 'Active' && (
                           <span className="ml-1.5 text-[10px]">
@@ -448,19 +448,19 @@ export const RecurringSevaDesk: React.FC = () => {
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-temple-400 flex items-center gap-1.5">
+                      <span className="text-temple-500 flex items-center gap-1.5">
                         <Wallet className="w-3.5 h-3.5" /> Collected
                       </span>
-                      <span className="text-emerald-300 font-bold">
-                        {inr(s.totalCollected)} <span className="font-medium text-temple-400">· {s.paymentsCount} payments</span>
+                      <span className="text-emerald-700 font-bold">
+                        {inr(s.totalCollected)} <span className="font-medium text-temple-500">· {s.paymentsCount} payments</span>
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-temple-400">{t('org.finance.recurringSeva.status')}</span>
+                      <span className="text-temple-500">{t('org.finance.recurringSeva.status')}</span>
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                        s.status === 'Active' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                        : s.status === 'Paused' ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-                        : 'bg-temple-800 text-temple-400 border border-temple-700'
+                        s.status === 'Active' ? 'bg-emerald-500/15 text-emerald-700 border border-emerald-500/30'
+                        : s.status === 'Paused' ? 'bg-amber-500/15 text-amber-700 border border-amber-500/30'
+                        : 'bg-temple-100 text-temple-500 border border-temple-200'
                       }`}>
                         {s.status}
                       </span>
@@ -482,7 +482,7 @@ export const RecurringSevaDesk: React.FC = () => {
                       type="button"
                       onClick={() => handlePauseResume(s)}
                       title={s.status === 'Paused' ? 'Resume' : 'Pause'}
-                      className="p-2.5 rounded-xl bg-temple-800 hover:bg-temple-700 border border-temple-700 text-temple-300 transition-all cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
+                      className="p-2.5 rounded-xl bg-temple-100 hover:bg-temple-700 border border-temple-200 text-temple-600 transition-all cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
                     >
                       {s.status === 'Paused' ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
                     </button>
@@ -492,7 +492,7 @@ export const RecurringSevaDesk: React.FC = () => {
                       type="button"
                       onClick={() => handleCancel(s)}
                       title="Cancel subscription"
-                      className="p-2.5 rounded-xl bg-temple-800 hover:bg-red-900/40 border border-temple-700 text-temple-300 hover:text-red-300 transition-all cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
+                      className="p-2.5 rounded-xl bg-temple-100 hover:bg-red-900/40 border border-temple-200 text-temple-600 hover:text-red-600 transition-all cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
                     >
                       <XCircle className="w-4 h-4" />
                     </button>
@@ -508,17 +508,17 @@ export const RecurringSevaDesk: React.FC = () => {
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-sm" onClick={() => setShowAddModal(false)}>
           <div
-            className="bg-temple-900 border border-temple-700 rounded-t-3xl sm:rounded-2xl w-full max-w-lg max-h-[calc(100dvh-1rem)] sm:max-h-[90vh] overflow-y-auto p-6 shadow-2xl"
+            className="bg-white border border-temple-200 rounded-t-3xl sm:rounded-2xl w-full max-w-lg max-h-[calc(100dvh-1rem)] sm:max-h-[90vh] overflow-y-auto p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
             aria-label="New seva subscription"
           >
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-extrabold text-temple-100 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-saffron-400" />{t('org.finance.recurringSeva.newSevaSubscription')}<LocalOnlyBadge />
+              <h3 className="text-lg font-extrabold text-temple-900 flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-saffron-700" />{t('org.finance.recurringSeva.newSevaSubscription')}<LocalOnlyBadge />
               </h3>
-              <button type="button" onClick={() => setShowAddModal(false)} className="p-2 rounded-lg text-temple-400 hover:text-white hover:bg-temple-800 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label={t('org.finance.recurringSeva.close')}>
+              <button type="button" onClick={() => setShowAddModal(false)} className="p-2 rounded-lg text-temple-500 hover:text-temple-900 hover:bg-temple-100 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label={t('org.finance.recurringSeva.close')}>
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -583,21 +583,21 @@ export const RecurringSevaDesk: React.FC = () => {
       {payingSub && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-sm" onClick={() => setPayingSub(null)}>
           <div
-            className="bg-temple-900 border border-temple-700 rounded-t-3xl sm:rounded-2xl w-full max-w-md flex flex-col overflow-hidden shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]"
+            className="bg-white border border-temple-200 rounded-t-3xl sm:rounded-2xl w-full max-w-md flex flex-col overflow-hidden shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
             aria-label="Record seva payment"
           >
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-extrabold text-temple-100">Record Payment</h3>
-              <button type="button" onClick={() => setPayingSub(null)} className="p-2 rounded-lg text-temple-400 hover:text-white hover:bg-temple-800 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label="Close">
+              <h3 className="text-lg font-extrabold text-temple-900">Record Payment</h3>
+              <button type="button" onClick={() => setPayingSub(null)} className="p-2 rounded-lg text-temple-500 hover:text-temple-900 hover:bg-temple-100 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-xs text-temple-400 mb-4">
-              <span className="text-temple-100 font-bold">{payingSub.devoteeName}</span> · {payingSub.planName} · {payingSub.frequency}
-              <br />This auto-posts an <span className="text-emerald-300 font-bold">Income</span> entry to the Treasury Ledger.
+            <p className="text-xs text-temple-500 mb-4">
+              <span className="text-temple-900 font-bold">{payingSub.devoteeName}</span> · {payingSub.planName} · {payingSub.frequency}
+              <br />This auto-posts an <span className="text-emerald-700 font-bold">Income</span> entry to the Treasury Ledger.
             </p>
             <form onSubmit={handlePay} className="flex flex-col min-h-0 grow">
               <div className="overflow-y-auto min-h-0 px-6 py-4 space-y-4">

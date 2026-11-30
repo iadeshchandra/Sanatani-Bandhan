@@ -122,20 +122,20 @@ export const PitruShradhDesk: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-temple-900/90 border border-temple-800 p-6 rounded-3xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-amber-100 p-6 rounded-3xl shadow-xl">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-saffron-500/10 border border-saffron-500/30 text-saffron-400 text-[10px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-saffron-500/10 border border-saffron-500/30 text-saffron-700 text-[10px] font-bold uppercase tracking-wider">
               Pitru Rin Mukti & Tarpan
             </span>
-            <span className="text-xs text-temple-400 font-mono">
+            <span className="text-xs text-temple-500 font-mono">
               Lunar Tithi Automatic Sync
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-100">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-900">
             Pitru Paksha & Shradh Alert Desk
           </h2>
-          <p className="text-xs text-temple-400 mt-0.5">
+          <p className="text-xs text-temple-500 mt-0.5">
             Automated ancestral Shradh tithi tracking, Pinda Daan tirtha booking, and automated Karta notifications
           </p>
         </div>
@@ -155,38 +155,38 @@ export const PitruShradhDesk: React.FC = () => {
         {records.map((r, idx) => (
           <div
             key={`${r.id}-${idx}`}
-            className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between space-y-4"
+            className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg flex flex-col justify-between space-y-4"
           >
             <div>
-              <div className="flex items-start justify-between gap-2 pb-3 border-b border-temple-800">
+              <div className="flex items-start justify-between gap-2 pb-3 border-b border-temple-200">
                 <div>
-                  <h3 className="font-extrabold text-sm text-temple-100">{r.ancestorName}</h3>
-                  <p className="text-xs text-saffron-400 font-medium">
+                  <h3 className="font-extrabold text-sm text-temple-900">{r.ancestorName}</h3>
+                  <p className="text-xs text-saffron-700 font-medium">
                     {r.relationship} • Gotra: <span className="font-bold">{r.gotra}</span>
                   </p>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-temple-800 border border-temple-700 text-[10px] text-temple-300 font-mono">
+                <span className="px-2 py-0.5 rounded-full bg-temple-100 border border-temple-200 text-[10px] text-temple-600 font-mono">
                   {r.status}
                 </span>
               </div>
 
-              <div className="py-2 space-y-1.5 text-xs text-temple-300">
+              <div className="py-2 space-y-1.5 text-xs text-temple-600">
                 <p>
-                  <span className="text-temple-400">{t('ritual.shradh.lunarTithiLabel')}</span>{' '}
-                  <span className="font-bold text-saffron-300">{r.tithiLunar}</span>
+                  <span className="text-temple-500">{t('ritual.shradh.lunarTithiLabel')}</span>{' '}
+                  <span className="font-bold text-saffron-700">{r.tithiLunar}</span>
                 </p>
                 <p>
-                  <span className="text-temple-400">{t('ritual.shradh.masaPaksha')}</span>{' '}
-                  <span className="text-temple-200">{r.hinduMonth}, {r.paksha}</span>
+                  <span className="text-temple-500">{t('ritual.shradh.masaPaksha')}</span>{' '}
+                  <span className="text-temple-700">{r.hinduMonth}, {r.paksha}</span>
                 </p>
                 <p>
-                  <span className="text-temple-400">{t('ritual.shradh.kartaLabel')}</span>{' '}
-                  <span className="font-semibold text-temple-100">{r.kartaName}</span>{' '}
-                  <span className="text-temple-400 font-mono text-[11px]">({r.kartaPhone})</span>
+                  <span className="text-temple-500">{t('ritual.shradh.kartaLabel')}</span>{' '}
+                  <span className="font-semibold text-temple-900">{r.kartaName}</span>{' '}
+                  <span className="text-temple-500 font-mono text-[11px]">({r.kartaPhone})</span>
                 </p>
                 <p>
-                  <span className="text-temple-400">{t('ritual.shradh.tirthaLabel')}</span>{' '}
-                  <span className="text-temple-200">{r.preferredTirtha}</span>
+                  <span className="text-temple-500">{t('ritual.shradh.tirthaLabel')}</span>{' '}
+                  <span className="text-temple-700">{r.preferredTirtha}</span>
                 </p>
               </div>
             </div>
@@ -194,7 +194,7 @@ export const PitruShradhDesk: React.FC = () => {
             <button
               type="button"
               onClick={() => handleTriggerAlert(r)}
-              className="w-full py-2 rounded-xl bg-temple-800 hover:bg-temple-750 border border-temple-700 text-saffron-400 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="w-full py-2 rounded-xl bg-temple-100 hover:bg-temple-750 border border-temple-200 text-saffron-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               <BellRing className="w-3.5 h-3.5" />
               <span>{t('ritual.shradh.sendReminder')}</span>
@@ -206,13 +206,13 @@ export const PitruShradhDesk: React.FC = () => {
       {/* Add Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-temple-950/80 backdrop-blur-md">
-          <div className="bg-temple-900 border border-temple-700 rounded-t-3xl sm:rounded-2xl max-w-md w-full flex flex-col overflow-hidden text-temple-100 shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
-            <div className="flex items-center justify-between pb-3 border-b border-temple-800 px-6 pt-5 shrink-0">
+          <div className="bg-white border border-temple-200 rounded-t-3xl sm:rounded-2xl max-w-md w-full flex flex-col overflow-hidden text-temple-900 shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+            <div className="flex items-center justify-between pb-3 border-b border-temple-200 px-6 pt-5 shrink-0">
               <div className="flex items-center gap-2 flex-wrap"><h3 className="font-bold text-sm">{t('ritual.shradh.formTitle')}</h3><LocalOnlyBadge /></div>
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-temple-400 hover:text-temple-100 min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="text-temple-500 hover:text-temple-900 min-w-[44px] min-h-[44px] flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -221,24 +221,24 @@ export const PitruShradhDesk: React.FC = () => {
             <form onSubmit={handleAdd} className="flex flex-col min-h-0 grow text-xs">
               <div className="overflow-y-auto min-h-0 px-6 py-4 space-y-3">
               <div>
-                <label className="block text-temple-300 font-semibold mb-1">{t('ritual.shradh.ancestorName')}</label>
+                <label className="block text-temple-600 font-semibold mb-1">{t('ritual.shradh.ancestorName')}</label>
                 <input
                   type="text"
                   required
                   value={ancestorName}
                   onChange={(e) => setAncestorName(e.target.value)}
                   placeholder="e.g. Late Pt. Ramnarayan Shastri"
-                  className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-temple-300 font-semibold mb-1">{t('ritual.shradh.relationship')}</label>
+                  <label className="block text-temple-600 font-semibold mb-1">{t('ritual.shradh.relationship')}</label>
                   <select
                     value={relationship}
                     onChange={(e) => setRelationship(e.target.value)}
-                    className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                   >
                     <option>{t('ritual.shradh.relPita')}</option>
                     <option>{t('ritual.shradh.relMata')}</option>
@@ -249,66 +249,66 @@ export const PitruShradhDesk: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-temple-300 font-semibold mb-1">{t('ritual.shradh.gotra')}</label>
+                  <label className="block text-temple-600 font-semibold mb-1">{t('ritual.shradh.gotra')}</label>
                   <input
                     type="text"
                     value={gotra}
                     onChange={(e) => setGotra(e.target.value)}
-                    className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-temple-300 font-semibold mb-1">{t('ritual.shradh.kartaName')}</label>
+                  <label className="block text-temple-600 font-semibold mb-1">{t('ritual.shradh.kartaName')}</label>
                   <input
                     type="text"
                     required
                     value={kartaName}
                     onChange={(e) => setKartaName(e.target.value)}
-                    className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-temple-300 font-semibold mb-1">{t('ritual.shradh.kartaPhone')}</label>
+                  <label className="block text-temple-600 font-semibold mb-1">{t('ritual.shradh.kartaPhone')}</label>
                   <input
                     type="tel"
                     required
                     value={kartaPhone}
                     onChange={(e) => setKartaPhone(e.target.value)}
-                    className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-temple-300 font-semibold mb-1">{t('ritual.shradh.lunarTithi')}</label>
+                <label className="block text-temple-600 font-semibold mb-1">{t('ritual.shradh.lunarTithi')}</label>
                 <input
                   type="text"
                   value={tithiLunar}
                   onChange={(e) => setTithiLunar(e.target.value)}
-                  className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                 />
               </div>
 
               <div>
-                <label className="block text-temple-300 font-semibold mb-1">{t('ritual.shradh.tirtha')}</label>
+                <label className="block text-temple-600 font-semibold mb-1">{t('ritual.shradh.tirtha')}</label>
                 <input
                   type="text"
                   value={preferredTirtha}
                   onChange={(e) => setPreferredTirtha(e.target.value)}
-                  className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                 />
               </div>
 
               </div>
-              <div className="flex items-center justify-end gap-3 border-t border-temple-800 shrink-0 px-6 py-4">
+              <div className="flex items-center justify-end gap-3 border-t border-temple-200 shrink-0 px-6 py-4">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-temple-800 text-temple-300 font-semibold"
+                  className="px-4 py-2 rounded-xl bg-temple-100 text-temple-600 font-semibold"
                 >
                   Cancel
                 </button>

@@ -121,20 +121,20 @@ export const Modal: React.FC<ModalProps> = ({
         aria-describedby={subtitle ? descId : undefined}
         tabIndex={-1}
         className={[
-          'relative w-full bg-temple-900 border border-temple-700 rounded-t-3xl sm:rounded-2xl shadow-2xl',
+          'relative w-full bg-white border border-temple-200 rounded-t-3xl sm:rounded-2xl shadow-2xl',
           'max-h-[calc(100dvh-1rem)] sm:max-h-[90vh] flex flex-col outline-none',
           'focus-visible:ring-2 focus-visible:ring-saffron-500',
           'anim-modal',
           SIZE_CLASSES[size],
         ].join(' ')}
       >
-        <div className="flex items-start justify-between gap-3 px-5 sm:px-6 py-4 border-b border-temple-800 shrink-0">
+        <div className="flex items-start justify-between gap-3 px-5 sm:px-6 py-4 border-b border-temple-200 shrink-0">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-base sm:text-lg font-extrabold text-temple-100">
+            <h2 id={titleId} className="text-base sm:text-lg font-extrabold text-temple-900">
               {title}
             </h2>
             {subtitle && (
-              <p id={descId} className="text-xs text-temple-400 mt-0.5">
+              <p id={descId} className="text-xs text-temple-500 mt-0.5">
                 {subtitle}
               </p>
             )}
@@ -143,14 +143,14 @@ export const Modal: React.FC<ModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="min-h-[44px] min-w-[44px] -m-1 flex items-center justify-center rounded-xl text-temple-400 hover:text-white hover:bg-temple-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron-500"
+            className="min-h-[44px] min-w-[44px] -m-1 flex items-center justify-center rounded-xl text-temple-500 hover:text-temple-900 hover:bg-temple-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron-500"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
         <div className="px-5 sm:px-6 py-5 overflow-y-auto custom-scrollbar grow">{children}</div>
         {footer && (
-          <div className="px-5 sm:px-6 py-4 border-t border-temple-800 flex flex-col-reverse sm:flex-row sm:justify-end gap-2 shrink-0">
+          <div className="px-5 sm:px-6 py-4 border-t border-temple-200 flex flex-col-reverse sm:flex-row sm:justify-end gap-2 shrink-0">
             {footer}
           </div>
         )}

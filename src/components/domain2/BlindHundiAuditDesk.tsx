@@ -174,14 +174,14 @@ export const BlindHundiAuditDesk: React.FC = () => {
               <EyeOff className="w-3 h-3" />
               <span>Anti-Collusion Maker-Checker Protocol</span>
             </span>
-            <span className="text-xs text-slate-500 font-mono">{t('org.finance.hundiAudit.auditSessionHndvar202609bBullBoxGolakmai')}</span>
+            <span className="text-xs text-temple-500 font-mono">{t('org.finance.hundiAudit.auditSessionHndvar202609bBullBoxGolakmai')}</span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
             <Scale className="w-8 h-8 text-amber-600" />
             <span>{t('org.finance.hundiAudit.dualblindHundiPhysicalAudit')}</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-temple-500 mt-1">
             Independent parallel counting terminals for Sevadar Maker and Trustee Checker with automated zero-variance reconciliation.
           </p>
         </div>
@@ -193,7 +193,7 @@ export const BlindHundiAuditDesk: React.FC = () => {
               onClick={handleUnlockRecount}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors cursor-pointer shadow-xs"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-slate-500" />
+              <RefreshCw className="w-3.5 h-3.5 text-temple-500" />
               <span>Unlock & Recount</span>
             </button>
           )}
@@ -212,7 +212,7 @@ export const BlindHundiAuditDesk: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider">{t('org.finance.hundiAudit.counterAMaker1')}</h3>
-                  <p className="text-[11px] text-slate-400 font-mono">Sevadar Terminal ID: SEV-014</p>
+                  <p className="text-[11px] text-temple-500 font-mono">Sevadar Terminal ID: SEV-014</p>
                 </div>
               </div>
 
@@ -223,7 +223,7 @@ export const BlindHundiAuditDesk: React.FC = () => {
                 </span>
               ) : (
                 <span className="flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-100 text-slate-600">
-                  <Unlock className="w-3 h-3 text-slate-400" />
+                  <Unlock className="w-3 h-3 text-temple-500" />
                   Active Input
                 </span>
               )}
@@ -235,7 +235,7 @@ export const BlindHundiAuditDesk: React.FC = () => {
                   <EyeOff className="w-7 h-7" />
                 </div>
                 <h4 className="text-sm font-bold text-slate-800">{t('org.finance.hundiAudit.counterAInputConcealed')}</h4>
-                <p className="text-xs text-slate-500 max-w-xs mx-auto">{t('org.finance.hundiAudit.tallySubmittedAndCryptographicallyBlinde')}</p>
+                <p className="text-xs text-temple-500 max-w-xs mx-auto">{t('org.finance.hundiAudit.tallySubmittedAndCryptographicallyBlinde')}</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -251,7 +251,7 @@ export const BlindHundiAuditDesk: React.FC = () => {
                         <span className="text-xs font-black text-slate-800 block">
                           {denom.label}
                         </span>
-                        <span className="text-[10px] text-slate-400 font-mono">
+                        <span className="text-[10px] text-temple-500 font-mono">
                           Multiplier: &times;{denom.multiplier}
                         </span>
                       </div>
@@ -266,7 +266,7 @@ export const BlindHundiAuditDesk: React.FC = () => {
                             placeholder="0"
                             className="w-24 px-3 py-2 bg-white border border-slate-300 rounded-xl text-right font-mono font-bold text-slate-900 text-sm focus:outline-none focus:border-amber-500"
                           />
-                          <span className="text-xs text-slate-400 font-mono">pcs</span>
+                          <span className="text-xs text-temple-500 font-mono">pcs</span>
                         </div>
                         <div className="w-24 text-right">
                           <span className="text-xs font-mono font-black text-slate-700">
@@ -282,7 +282,7 @@ export const BlindHundiAuditDesk: React.FC = () => {
           </div>
 
           <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
-            <span className="text-xs font-mono text-slate-400">
+            <span className="text-xs font-mono text-temple-500">
               {isALocked ? 'Total Hidden' : `Subtotal: ${inr(calculateTotal(counterAData))}`}
             </span>
             {!isALocked && (
@@ -311,7 +311,7 @@ export const BlindHundiAuditDesk: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider">{t('org.finance.hundiAudit.counterBChecker2')}</h3>
-                  <p className="text-[11px] text-slate-400 font-mono">{t('org.finance.hundiAudit.trusteeTerminalIdTru003')}</p>
+                  <p className="text-[11px] text-temple-500 font-mono">{t('org.finance.hundiAudit.trusteeTerminalIdTru003')}</p>
                 </div>
               </div>
 
@@ -322,7 +322,7 @@ export const BlindHundiAuditDesk: React.FC = () => {
                 </span>
               ) : (
                 <span className="flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-100 text-slate-600">
-                  <Unlock className="w-3 h-3 text-slate-400" />
+                  <Unlock className="w-3 h-3 text-temple-500" />
                   Active Input
                 </span>
               )}
@@ -334,7 +334,7 @@ export const BlindHundiAuditDesk: React.FC = () => {
                   <EyeOff className="w-7 h-7" />
                 </div>
                 <h4 className="text-sm font-bold text-slate-800">{t('org.finance.hundiAudit.counterBInputConcealed')}</h4>
-                <p className="text-xs text-slate-500 max-w-xs mx-auto">{t('org.finance.hundiAudit.tallySubmittedAndCryptographicallyBlinde2')}</p>
+                <p className="text-xs text-temple-500 max-w-xs mx-auto">{t('org.finance.hundiAudit.tallySubmittedAndCryptographicallyBlinde2')}</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -350,7 +350,7 @@ export const BlindHundiAuditDesk: React.FC = () => {
                         <span className="text-xs font-black text-slate-800 block">
                           {denom.label}
                         </span>
-                        <span className="text-[10px] text-slate-400 font-mono">
+                        <span className="text-[10px] text-temple-500 font-mono">
                           Multiplier: &times;{denom.multiplier}
                         </span>
                       </div>
@@ -365,7 +365,7 @@ export const BlindHundiAuditDesk: React.FC = () => {
                             placeholder="0"
                             className="w-24 px-3 py-2 bg-white border border-slate-300 rounded-xl text-right font-mono font-bold text-slate-900 text-sm focus:outline-none focus:border-indigo-500"
                           />
-                          <span className="text-xs text-slate-400 font-mono">pcs</span>
+                          <span className="text-xs text-temple-500 font-mono">pcs</span>
                         </div>
                         <div className="w-24 text-right">
                           <span className="text-xs font-mono font-black text-slate-700">
@@ -381,7 +381,7 @@ export const BlindHundiAuditDesk: React.FC = () => {
           </div>
 
           <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
-            <span className="text-xs font-mono text-slate-400">
+            <span className="text-xs font-mono text-temple-500">
               {isBLocked ? 'Total Hidden' : `Subtotal: ${inr(calculateTotal(counterBData))}`}
             </span>
             {!isBLocked && (
@@ -405,13 +405,13 @@ export const BlindHundiAuditDesk: React.FC = () => {
       <div className="pt-2">
         {!bothLocked ? (
           <div className="p-8 rounded-3xl border border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-center">
-            <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-slate-400 mb-3 shadow-xs">
+            <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-temple-500 mb-3 shadow-xs">
               <Users className="w-6 h-6" />
             </div>
             <h3 className="text-base font-bold text-slate-800">
               Awaiting Dual-Blind Submission
             </h3>
-            <p className="text-xs text-slate-500 max-w-md mt-1 font-sans">
+            <p className="text-xs text-temple-500 max-w-md mt-1 font-sans">
               Both Counter A (Maker) and Counter B (Checker) must independently lock their physical counts. The automated reconciliation engine will cross-compare inputs bundle-by-bundle once both sides submit.
             </p>
           </div>
@@ -420,20 +420,20 @@ export const BlindHundiAuditDesk: React.FC = () => {
           <div className="p-6 sm:p-7 rounded-3xl bg-emerald-950 border border-emerald-500/40 text-emerald-100 shadow-2xl relative overflow-hidden animate-in fade-in duration-200">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center shrink-0">
+                <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-600 border border-emerald-500/40 flex items-center justify-center shrink-0">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold uppercase bg-emerald-500/30 text-emerald-300 border border-emerald-500/40">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold uppercase bg-emerald-500/30 text-emerald-700 border border-emerald-500/40">
                       ZERO VARIANCE CONFIRMED
                     </span>
-                    <span className="text-xs text-emerald-400 font-mono">100% Matching Tally</span>
+                    <span className="text-xs text-emerald-600 font-mono">100% Matching Tally</span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight mt-1">
+                  <h2 className="text-2xl sm:text-3xl font-black text-temple-900 tracking-tight mt-1">
                     {inr(totalAmount)} Verified
                   </h2>
-                  <p className="text-xs text-emerald-300/80 mt-0.5">
+                  <p className="text-xs text-emerald-700/80 mt-0.5">
                     Both Counter A and Counter B inputs matched with zero denomination discrepancy. Ready for ledger entry.
                   </p>
                 </div>
@@ -461,19 +461,19 @@ export const BlindHundiAuditDesk: React.FC = () => {
           <div className="p-6 sm:p-7 rounded-3xl bg-rose-950 border border-rose-500/40 text-rose-100 shadow-2xl relative overflow-hidden animate-in fade-in duration-200">
             <div className="flex items-start justify-between gap-4 mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-400 border border-rose-500/40 flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-600 border border-rose-500/40 flex items-center justify-center shrink-0">
                   <AlertTriangle className="w-6 h-6" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold uppercase bg-rose-500/30 text-rose-300 border border-rose-500/40">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold uppercase bg-rose-500/30 text-rose-600 border border-rose-500/40">
                       DISCREPANCY FLAGGED
                     </span>
-                    <span className="text-xs text-rose-300 font-mono">
+                    <span className="text-xs text-rose-600 font-mono">
                       {variances.length} Denomination Mismatch(es)
                     </span>
                   </div>
-                  <h3 className="text-xl font-black text-white tracking-tight mt-1">{t('org.finance.hundiAudit.varianceDetectedInDualblindPhysicalCount')}</h3>
+                  <h3 className="text-xl font-black text-temple-900 tracking-tight mt-1">{t('org.finance.hundiAudit.varianceDetectedInDualblindPhysicalCount')}</h3>
                 </div>
               </div>
 
@@ -488,21 +488,21 @@ export const BlindHundiAuditDesk: React.FC = () => {
             </div>
 
             {/* Detailed Variance Table */}
-            <div className="p-4 rounded-2xl bg-slate-950/80 border border-rose-500/30 space-y-2 font-mono text-xs">
+            <div className="p-4 rounded-2xl bg-temple-50 border border-rose-500/30 space-y-2 font-mono text-xs">
               {variances.map((v) => (
                 <div
                   key={v.denom.key}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded-xl bg-rose-950/40 border border-rose-500/20 text-slate-200"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded-xl bg-rose-950/40 border border-rose-500/20 text-temple-700"
                 >
-                  <span className="font-bold text-rose-300">
+                  <span className="font-bold text-rose-600">
                     ⚠️ Variance in {v.denom.label}:
                   </span>
-                  <div className="flex items-center gap-3 text-slate-300 mt-1 sm:mt-0">
+                  <div className="flex items-center gap-3 text-temple-600 mt-1 sm:mt-0">
                     <span>{t('org.finance.hundiAudit.counterA')}<strong>{v.countA}</strong></span>
                     <span>&bull;</span>
                     <span>{t('org.finance.hundiAudit.counterB')}<strong>{v.countB}</strong></span>
                     <span>&bull;</span>
-                    <span className="text-rose-400 font-bold">
+                    <span className="text-rose-600 font-bold">
                       Discrepancy: {v.diff > 0 ? `+${v.diff}` : v.diff} Note(s) ({v.cashDiff > 0 ? `+₹${v.cashDiff}` : `-₹${Math.abs(v.cashDiff)}`})
                     </span>
                   </div>
@@ -510,7 +510,7 @@ export const BlindHundiAuditDesk: React.FC = () => {
               ))}
             </div>
 
-            <p className="text-xs text-rose-300/80 mt-3 font-sans">
+            <p className="text-xs text-rose-600/80 mt-3 font-sans">
               Ledger posting is automatically locked under Section 11 internal controls. Trustee supervisor must review the physical bundle count with CCTV verification before unlocking.
             </p>
           </div>

@@ -150,7 +150,7 @@ export const TatkalKioskDesk: React.FC = () => {
               <Zap className="w-3 h-3 fill-amber-500" />
               <span>Sub-5-Second Throughput Mode</span>
             </span>
-            <span className="text-xs text-slate-500 font-mono">
+            <span className="text-xs text-temple-500 font-mono">
               Kiosk Station: KSK-NORTH-01 &bull; Auto-Sync: Active
             </span>
           </div>
@@ -159,7 +159,7 @@ export const TatkalKioskDesk: React.FC = () => {
             <Ticket className="w-8 h-8 text-amber-600" />
             <span>Tatkal (Instant) Registration Kiosk</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-temple-500 mt-1">
             High-velocity touchscreen desk for rapid devotee enrollment, ESC/POS thermal pass printing, and automated WhatsApp delivery.
           </p>
         </div>
@@ -170,7 +170,7 @@ export const TatkalKioskDesk: React.FC = () => {
             onClick={handleClearAll}
             className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors cursor-pointer shadow-xs"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
+            <RotateCcw className="w-3.5 h-3.5 text-temple-500" />
             <span>Reset Kiosk</span>
           </button>
         </div>
@@ -182,18 +182,18 @@ export const TatkalKioskDesk: React.FC = () => {
         <div className="lg:col-span-6 bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col justify-between">
           <div className="space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-temple-500 flex items-center gap-1.5">
                 <Smartphone className="w-4 h-4 text-amber-600" />
                 Step 1: Devotee Identification
               </span>
-              <span className="text-xs font-mono font-semibold text-slate-400">
+              <span className="text-xs font-mono font-semibold text-temple-500">
                 Digits: {phoneNumber.length}/{maxDigits}
               </span>
             </div>
 
             {/* Mobile Number Display Box */}
             <div>
-              <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
+              <label className="text-[11px] font-bold text-temple-500 uppercase tracking-wider block mb-1">
                 Pilgrim Mobile Number
               </label>
               <div className="flex gap-1.5 mb-1.5">
@@ -205,7 +205,7 @@ export const TatkalKioskDesk: React.FC = () => {
                     className={`min-h-[36px] px-3 rounded-lg border text-xs font-extrabold transition-colors cursor-pointer ${
                       dialCode === code
                         ? 'bg-amber-500/15 border-amber-400 text-amber-700'
-                        : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-amber-300'
+                        : 'bg-slate-50 border-slate-200 text-temple-500 hover:border-amber-300'
                     }`}
                   >
                     {code === '+91' ? '🇮🇳 +91' : '🇧🇩 +880'}
@@ -214,15 +214,15 @@ export const TatkalKioskDesk: React.FC = () => {
               </div>
               <div className="relative">
                 <div className="w-full px-4 py-3.5 bg-slate-50 border-2 border-slate-200 rounded-2xl text-xl sm:text-2xl font-black font-mono tracking-wider text-slate-900 flex items-center justify-between shadow-inner focus-within:border-amber-500 transition-colors">
-                  <span className="text-slate-400 text-base font-normal">{dialCode}</span>
+                  <span className="text-temple-500 text-base font-normal">{dialCode}</span>
                   <span className="tracking-widest flex-1 text-center font-bold">
-                    {phoneNumber || <span className="text-slate-300 font-sans text-lg font-medium">Tap numbers below</span>}
+                    {phoneNumber || <span className="text-temple-600 font-sans text-lg font-medium">Tap numbers below</span>}
                   </span>
                   {phoneNumber && (
                     <button
                       type="button"
                       onClick={handleBackspace}
-                      className="p-1 rounded-lg text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
+                      className="p-1 rounded-lg text-temple-500 hover:text-rose-600 transition-colors cursor-pointer"
                     >
                       <Delete className="w-5 h-5" />
                     </button>
@@ -269,7 +269,7 @@ export const TatkalKioskDesk: React.FC = () => {
 
             {/* Full Name Input */}
             <div className="pt-2">
-              <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
+              <label className="text-[11px] font-bold text-temple-500 uppercase tracking-wider block mb-1">
                 Pilgrim Full Name / Yajaman
               </label>
               <div className="relative">
@@ -278,7 +278,7 @@ export const TatkalKioskDesk: React.FC = () => {
                   placeholder="e.g. Anand Kumar Sharma"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full px-4 py-3.5 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm sm:text-base font-bold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
+                  className="w-full px-4 py-3.5 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm sm:text-base font-bold text-slate-800 placeholder:text-temple-500 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
                 />
               </div>
             </div>
@@ -286,17 +286,17 @@ export const TatkalKioskDesk: React.FC = () => {
         </div>
 
         {/* SECTION 4: RIGHT PANEL - SHASTRIC GOTRA CLOUD & REAL-TIME PASS PREVIEW */}
-        <div className="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between text-slate-100 relative overflow-hidden">
+        <div className="lg:col-span-6 bg-white border border-temple-200 rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between text-temple-900 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-                <Flame className="w-4 h-4 text-amber-400" />
+            <div className="flex items-center justify-between pb-3 border-b border-temple-200 mb-4">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
+                <Flame className="w-4 h-4 text-amber-700" />
                 Step 2: Quick-Select Gotra
               </span>
-              <span className="text-xs font-mono text-slate-400">
-                Selected: <strong className="text-white">{selectedGotra}</strong>
+              <span className="text-xs font-mono text-temple-500">
+                Selected: <strong className="text-temple-900">{selectedGotra}</strong>
               </span>
             </div>
 
@@ -312,7 +312,7 @@ export const TatkalKioskDesk: React.FC = () => {
                     className={`py-2 px-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer border text-center truncate ${
                       isSelected
                         ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-md shadow-amber-500/30 scale-102 font-black'
-                        : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:border-amber-400/50 hover:bg-slate-800'
+                        : 'bg-temple-100 text-temple-600 border-temple-200 hover:border-amber-400/50 hover:bg-temple-100'
                     }`}
                   >
                     {gotra}
@@ -322,9 +322,9 @@ export const TatkalKioskDesk: React.FC = () => {
             </div>
 
             {/* Live Pass Preview Card */}
-            <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 relative overflow-hidden">
-              <div className="flex items-center justify-between pb-2 border-b border-slate-800/80 mb-3 text-[11px] font-mono text-slate-400">
-                <span className="flex items-center gap-1 text-emerald-400 font-bold">
+            <div className="p-4 rounded-2xl bg-temple-100 border border-temple-200 relative overflow-hidden">
+              <div className="flex items-center justify-between pb-2 border-b border-temple-200 mb-3 text-[11px] font-mono text-temple-500">
+                <span className="flex items-center gap-1 text-emerald-600 font-bold">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   TATKAL ADMIT PASS PREVIEW
                 </span>
@@ -333,16 +333,16 @@ export const TatkalKioskDesk: React.FC = () => {
 
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="text-lg font-black text-white">
+                  <div className="text-lg font-black text-temple-900">
                     {fullName || 'Sri Devotee'}
                   </div>
-                  <div className="text-xs text-amber-300 font-mono flex items-center gap-1.5">
+                  <div className="text-xs text-amber-700 font-mono flex items-center gap-1.5">
                     <span>Gotra: <strong>{selectedGotra}</strong></span>
                     <span>&bull;</span>
                     <span>Mobile: {phoneNumber ? (parsedPhone.e164 || `${dialCode} ${phoneNumber}`) : 'Pending'}</span>
                   </div>
-                  <div className="text-[11px] text-slate-400 font-mono pt-1">
-                    Entry Corridor: <strong className="text-emerald-400">Gate 2 Sugam Sanctum</strong>
+                  <div className="text-[11px] text-temple-500 font-mono pt-1">
+                    Entry Corridor: <strong className="text-emerald-600">Gate 2 Sugam Sanctum</strong>
                   </div>
                 </div>
 
@@ -355,12 +355,12 @@ export const TatkalKioskDesk: React.FC = () => {
 
           {/* Last Printed Banner */}
           {lastPrintedPass && (
-            <div className="mt-4 p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-xs flex items-center justify-between">
+            <div className="mt-4 p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-700 text-xs flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>Last Issued: <strong>{lastPrintedPass.name}</strong> ({lastPrintedPass.id})</span>
               </div>
-              <span className="font-mono text-[10px] text-emerald-400">{lastPrintedPass.time}</span>
+              <span className="font-mono text-[10px] text-emerald-600">{lastPrintedPass.time}</span>
             </div>
           )}
         </div>
