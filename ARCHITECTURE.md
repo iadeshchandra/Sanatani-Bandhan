@@ -598,3 +598,41 @@ The GodMode API Keys desk still could not load or save after F2 shipped: the des
 ## Audit Batch 1.5 — Demo truthfulness, second pass (2026-11-30)
 
 Extends Batch 1's settle-truth pattern across the app. (a) Sibling mutators: `pushToFirestore` gained an optional `onSuccess` fired at write settle; `addDevotee`/`addPoojaBooking` skip the Firestore write in DEMO_ workspaces and announce success at settle (rollback + reverted-audit + "Not Saved" catch unchanged); `updateDevotee`/`updatePoojaStatus`/`updatePoojaLiveUrl`/`addResolution` settle-gate their success toasts; `voteOnResolution`, the resolution conclusion sweep, `deleteDevotee`, `updateTreasuryTransaction`, `clearSampleData`, `clearPracticeData` demo-skip their writes. (b) Vivah: new device-local plane `src/lib/demoVivah.ts` — in DEMO_ the desk never subscribes to Firestore; profiles/connections live in localStorage (seeded with the desk's two demo profiles); org Sadhana desk #71 needed no build (Batch 1's workspace-keyed fix already covers it). (c) Demo audit trail: `AuditRecorder` gained an opt-in `allowDemo` flag (default false — the DEMO_-skip law and its pinning test stand); a localStorage-backed store (`src/context/data/demoAuditStore.ts`) holds the demo's hash-chained events on-device; the exported `auditRecorder` is a routing facade and the Audit Log desk's fetch functions serve DEMO_ from the local trail (list + Verify-chain work; demo events never reach Firestore; no new collection). (d) Eight export-filename sites across seven files now use `todayLocalYmd()` instead of the UTC day. (e) Command Center KPI: both Net Treasury cards in RoleHome hold a skeleton placeholder while `isDataLoading` — treasury hydrates in stages and the snapshot-sync effects persist intermediate states, so ungated cards rendered partial sums as final figures. No rules change; surfaces pin unchanged (1536); demo seed amounts unchanged.
+
+
+## Audit Batch 2 — Public proof shelf (2026-11-30)
+
+The marketing shelf now names what the manual already documented and the code
+already did. Diagnosis: the landing's body copy lives in hardcoded English
+constants in `src/pages/LandingPage.tsx`; the Margdarshan manual already
+covered the Form 10BD desk and custody counting in depth — the gap was purely
+the public shelf. Every shelf claim was proven from code before it shipped
+(denomination counting: `src/cashcustody/types.ts` + `CountingTab.tsx`; 10BD:
+`TaxReceiptDesk.tsx` + `auditPack.ts`; 10BE + PAN register: `TaxReceiptDesk`;
+Tally XML: `src/utils/tallyXmlGenerator.ts`; maker-checker default 10,000:
+`src/lib/approvals.ts:188`).
+
+- Landing compliance section 4 → 8 cards (denomination-wise hundi counting;
+  Form 10BD & 10BE ready by 31 May; donor-wise PAN register; two-person
+  money); the Tally card renamed "Tally XML export"; FAQ +2.
+- Commission strip in pricing renders the rates from `terms.commission` —
+  the same live terms object the app charges by, so the published table
+  cannot drift from the charged rates.
+- Payout timing: no commitment existed anywhere in code or copy. The shelf
+  first published the mechanism-truth (every settlement attempt recorded on
+  the payout itself, with the bank's reason, until release); the owner then
+  decided (2026-11-30) to publish the promise — "Payouts are processed
+  within 3 working days of your request" — added to the commission strip,
+  the Seva Bazar FAQ, `public/llms.txt`, `public/llms-full.txt` and
+  `public/ai-facts.json`.
+- `src/pages/ForInstitutionsPage.tsx`: trust list +1 (two-person money),
+  FAQ +1 (the CA question). Facts files gained the compliance vocabulary;
+  dates bumped to 2026-11-30.
+- No fabricated proof: the testimonials section stays absent until real
+  quotes exist. Zero new dictionary leaves — the surfaces pin stands at
+  1536; the shelf follows the landing's own in-file-constant pattern and
+  full landing i18n remains Batch 3's sweep. firestore.rules untouched.
+- Flags: pre-existing rail-descriptor variance between the facts files
+  ("pay now / platform-collected") and `termsConfig.ts` comments
+  ("platform-processed / direct") — the shelf names rails by number + rate
+  only; one canonical wording is a later copy-pass call.
