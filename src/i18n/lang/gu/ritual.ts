@@ -538,7 +538,7 @@ export const ritual: RitualFragment = {
       checkCompatibility: "સુસંગતતા ચકાસો",
       dateOfDemise: "પ્રયાણ તારીખ:",
       dateOfDemise2: "પ્રયાણ તારીખ",
-      escrowLocked: "એસ્ક્રો લોક",
+      dakshinaLocked: "દક્ષિણા લોક",
       familyRootsAncestralMemorialSacredVivah: "પારિવારિક મૂળ, પૈતૃક સ્મારક અને પવિત્ર વિવાહ ડેસ્ક",
       femaleStree: "સ્ત્રી (સ્ત્રી)",
       fullName: "પૂરું નામ *",
