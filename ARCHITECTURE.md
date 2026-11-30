@@ -745,3 +745,27 @@ geometry only — no behaviour, data or rules changes.
   dropped anywhere; the surfaces pin itself moved 1536 -> 2447 as the
   sanctioned consequence. The 7 draft languages' new leaves are
   flagged for the standing native-speaker proofread queue.
+
+
+## Theme Unification — the whole app on the Personal theme (2026-12-01)
+
+- Owner decision 2026-12-01 00:29, superseding the One System DS-5 call
+  that had kept the dark desks dark under one sanctum recipe: EVERY
+  desk and workspace surface now takes the Personal (Solo) theme —
+  warm cream ground, white DS-standard cards, temple-brown text,
+  saffron --cta as the one accent. 161 files converted (census +
+  verdicts + conversion mapping: staging/theme-unify/NOTES.md).
+- Dark survives ONLY as sanctioned cards/moments/overlays: the Smart
+  Pass and identity cards, the SoloHome night card, the SOS surfaces,
+  the blessing overlay, camera/map/media overlays, scrims — and the
+  thin dark chrome rails (sidebars, header bars, the Personal tab bar),
+  which are the Personal theme's own frame. The Card `sanctum` variant
+  primitive remains for those cards; desks no longer use it.
+- The conversion rode with a contrast sweep: pale text steps raised on
+  every converted surface and on already-light offenders (faint gold,
+  pale semantic small print, washed-out muted labels); white text
+  stranded on converted white grounds reworked to the cta recipe.
+  Semantic DATA colours kept their hues throughout — Hundi
+  denomination tiles stay dark data tiles with their paired text.
+- The solo AppShell selected tab converged from amber to the DS-2
+  saffron pill, closing the One System pass's last flagged residue.
