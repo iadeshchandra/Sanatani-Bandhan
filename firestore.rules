@@ -1,5 +1,6 @@
 // Redeploy touch 2026-11-30 (Batch 0 rules retry after 503s).
 // Redeploy touch 2 — 2026-11-30 (Batch 0 rules retry after the firebaserules 503 outage)
+// Redeploy touch 3 — 2026-11-30 (Batch 0 rules retry; firebaserules 503 outage still open at the 09:19 run)
 // Sanatani Bandhan — Hardened Firestore Security Rules. DENY-BY-DEFAULT.
 // Redeploy touch 2026-11-28: rules content is the F2-approved file; the F2 rules deploy never reached production (live ruleset stayed the 2026-11-27 pre-F2 set) and the pipeline skip-if-unchanged logic stranded it. This comment forces the rules step to publish the current file.
 // Source-dieted 2026-11-24 (comments stripped to fit the 262,144-byte source cap;
