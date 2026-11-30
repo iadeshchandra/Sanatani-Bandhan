@@ -155,10 +155,10 @@ export const AjkerSuchana: React.FC<{
           <span className="text-2xl" aria-hidden>🪔</span>
           <div>
             <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-200/90">
-              <T en="Ajker Suchana" bn="আজকের সূচনা" hi="आज की सूचना" />
+              <T k="solo.labels.ajkerSuchana" />
             </div>
             <div className="text-[11px] text-amber-200/70">
-              <T en="Today's briefing, with blessings" bn="আশীর্বাদসহ আজকের বার্তা" hi="आशीर्वाद सहित आज का संदेश" />
+              <T k="solo.labels.todaySBriefingWithBlessings" />
             </div>
           </div>
         </div>
@@ -176,8 +176,8 @@ export const AjkerSuchana: React.FC<{
         )}
         {abhijit && (
           <p className="mt-2 text-xs text-amber-200/90">
-            ☀️ <T en="Abhijit muhurat" bn="অভিজিৎ মুহূর্ত" hi="अभिजित मुहूर्त" /> {abhijit} —{' '}
-            <T en="ideal for new beginnings" bn="নতুন শুরুর জন্য আদর্শ" hi="नई शुरुआत हेतु आदर्श" />
+            ☀️ <T k="solo.labels.abhijitMuhurat" /> {abhijit} —{' '}
+            <T k="solo.labels.idealForNewBeginnings" />
           </p>
         )}
       </div>
@@ -239,7 +239,7 @@ export const AjkerSuchana: React.FC<{
           onClick={() => goTab('panjika')}
           className="w-full text-center text-xs font-bold text-stone-500 py-1.5 min-h-[44px]"
         >
-          <T en="Open full Panjika 🗓️" bn="পূর্ণ পঞ্জিকা খুলুন 🗓️" hi="पूर्ण पंजिका खोलें 🗓️" />
+          <T k="solo.labels.openFullPanjika" />
         </button>
       </div>
     </div>

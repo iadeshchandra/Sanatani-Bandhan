@@ -84,14 +84,10 @@ export const MySamskaras: React.FC = () => {
   return (
     <Card>
       <h3 className="font-extrabold text-stone-900 mb-1">
-        🌸 <T en="My Samskaras" bn="আমার সংস্কার" hi="मेरे संस्कार" />
+        🌸 <T k="solo.labels.mySamskaras" />
       </h3>
       <p className="text-xs text-stone-500 mb-3">
-        <T
-          en="Save sacred dates — each year the tithi returns, Suchana brings a blessing."
-          bn="পবিত্র তারিখ সংরক্ষণ করুন — প্রতি বছর তিথি ফিরলে সূচনা আশীর্বাদ নিয়ে আসবে।"
-          hi="पवित्र तिथियां सहेजें — हर वर्ष तिथि लौटने पर सूचना आशीर्वाद लाएगी।"
-        />
+        <T k="solo.labels.saveSacredDatesEachYear" />
       </p>
 
       {list.length > 0 && (
@@ -119,23 +115,23 @@ export const MySamskaras: React.FC = () => {
       )}
 
       <div className="grid sm:grid-cols-3 gap-2">
-        <Field label={<T en="Samskara" bn="সংস্কার" hi="संस्कार" />}>
+        <Field label={<T k="solo.labels.samskara" />}>
           <select value={kind} onChange={(e) => setKind(e.target.value as UserSamskara['kind'])} className={inputCls}>
             {KINDS.map((k) => (
               <option key={k.id} value={k.id}>{k.en}</option>
             ))}
           </select>
         </Field>
-        <Field label={<T en="Label" bn="নাম" hi="नाम" />}>
+        <Field label={<T k="solo.labels.label" />}>
           <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. Our wedding" className={inputCls} />
         </Field>
-        <Field label={<T en="Date" bn="তারিখ" hi="तिथि" />}>
+        <Field label={<T k="solo.labels.date" />}>
           <input type="date" value={dateISO} onChange={(e) => setDateISO(e.target.value)} className={inputCls} />
         </Field>
       </div>
       <div className="mt-3">
         <Btn onClick={save}>
-          <T en="Save samskara 🌸" bn="সংস্কার সংরক্ষণ 🌸" hi="संस्कार सहेजें 🌸" />
+          <T k="solo.labels.saveSamskara" />
         </Btn>
       </div>
     </Card>

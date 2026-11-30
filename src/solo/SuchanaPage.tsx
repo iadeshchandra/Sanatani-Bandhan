@@ -91,14 +91,10 @@ export const SuchanaPage: React.FC = () => {
           🪔
         </div>
         <h1 className="text-xl font-black text-stone-900 mt-2">
-          <T en="Suchana" bn="সূচনা" hi="सूचना" />
+          <T k="solo.labels.suchana" />
         </h1>
         <p className="text-xs text-stone-500 mt-1 max-w-md mx-auto">
-          <T
-            en="What needs you — your practice and your organisations, in one calm stream."
-            bn="আপনার কী প্রয়োজন — আপনার সাধনা ও সংগঠন, এক শান্ত ধারায়।"
-            hi="आपको क्या चाहिए — आपकी साधना व संगठन, एक शांत धारा में।"
-          />
+          <T k="solo.labels.whatNeedsYouYourPractice" />
         </p>
         {counts.org > 0 && (
           <p className="text-[11px] text-stone-400 mt-1">

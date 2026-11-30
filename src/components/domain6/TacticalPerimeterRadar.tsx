@@ -18,9 +18,11 @@ import {
 } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import { useAuthWorkspace } from '../../context/AuthWorkspaceContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const TacticalPerimeterRadar: React.FC = () => {
   const { showToast } = useToast();
+  const { t } = useLanguage();
   const { currentRole } = useAuthWorkspace();
   const [isLockdownActive, setIsLockdownActive] = useState<boolean>(false);
   const [csoPinInput, setCsoPinInput] = useState<string>('');
@@ -30,22 +32,22 @@ export const TacticalPerimeterRadar: React.FC = () => {
   const handleInitiateLockdown = () => {
     setIsLockdownActive(true);
     showToast(
-      '🚨 EMERGENCY PERIMETER LOCKDOWN ENGAGED: All digital turnstiles locked. Tatkal ticket issuance suspended across all kiosks.',
+      t('surfaces.tacticalRadar.toastLockdownMsg'),
       'error',
-      'Crisis Command'
+      t('surfaces.tacticalRadar.toastLockdownTitle')
     );
   };
 
   const handleDisengageLockdown = () => {
     if (csoPinInput !== '9999' && csoPinInput !== '1234' && csoPinInput.length < 4) {
-      showToast('Invalid CSO Authentication PIN. Authorized security clearance required.', 'error', 'Security Barrier');
+      showToast(t('surfaces.tacticalRadar.toastPinMsg'), 'error', t('surfaces.tacticalRadar.toastPinTitle'));
       return;
     }
 
     setIsLockdownActive(false);
     setCsoPinInput('');
     setShowPinModal(false);
-    showToast('Perimeter Lockdown Disengaged. Digital turnstiles and kiosk ticketing restored to Normal Operations.', 'success', 'Perimeter Restored');
+    showToast(t('surfaces.tacticalRadar.toastDisengagedMsg'), 'success', t('surfaces.tacticalRadar.toastDisengagedTitle'));
   };
 
   return (
@@ -56,19 +58,19 @@ export const TacticalPerimeterRadar: React.FC = () => {
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-rose-500/20 text-rose-500 border border-rose-500/30 flex items-center gap-1">
               <Siren className="w-3 h-3 text-rose-500 animate-pulse" />
-              <span>YatraNet Tactical Perimeter Defense</span>
+              <span>{t('surfaces.tacticalRadar.badge')}</span>
             </span>
             <span className="text-xs text-slate-500 font-mono">
-              CSO Station: COMMAND-ALPHA-01 &bull; Perimeter Grid: 20-Acre Mandir Core
+              {t('surfaces.tacticalRadar.stationLine')}
             </span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
             <ShieldAlert className="w-8 h-8 text-rose-600" />
-            <span>Tactical Perimeter Radar & Crisis Command</span>
+            <span>{t('surfaces.tacticalRadar.title')}</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Live choke-point velocity radar, physical architectural nodes, and authoritative God-Mode perimeter turnstile override.
+            {t('surfaces.tacticalRadar.subtitle')}
           </p>
         </div>
 
@@ -77,7 +79,7 @@ export const TacticalPerimeterRadar: React.FC = () => {
               mesh exists; show honest connectivity state instead. */}
           <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-mono font-bold text-slate-600 shadow-xs">
             <Wifi className="w-3.5 h-3.5 text-emerald-500" />
-            <span>{typeof navigator !== 'undefined' && navigator.onLine ? 'Online' : 'Offline — local mode'}</span>
+            <span>{typeof navigator !== 'undefined' && navigator.onLine ? t('surfaces.tacticalRadar.online') : t('surfaces.tacticalRadar.offlineLocal')}</span>
           </span>
         </div>
       </div>
@@ -93,15 +95,15 @@ export const TacticalPerimeterRadar: React.FC = () => {
               <div>
                 <div className="flex items-center gap-2">
                   <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-black uppercase bg-emerald-500/30 text-emerald-300">
-                    PERIMETER SECURE
+                    {t('surfaces.tacticalRadar.secureBadge')}
                   </span>
-                  <span className="text-xs font-mono text-emerald-400">All Turnstiles In Safe Flow</span>
+                  <span className="text-xs font-mono text-emerald-400">{t('surfaces.tacticalRadar.safeFlow')}</span>
                 </div>
                 <h3 className="text-xl font-black text-white mt-1">
-                  Normal Ingress &amp; Egress Active (24,800 Devotees Inside)
+                  {t('surfaces.tacticalRadar.normalIngress')}
                 </h3>
                 <p className="text-xs text-emerald-300/80 mt-0.5">
-                  Tatkal Pass Desks: Online &bull; Turnstiles: Directional &bull; Emergency Exits: Primed
+                  {t('surfaces.tacticalRadar.statusLine')}
                 </p>
               </div>
             </div>
@@ -112,7 +114,7 @@ export const TacticalPerimeterRadar: React.FC = () => {
               className="px-6 py-4 rounded-2xl bg-rose-600 hover:bg-rose-700 active:scale-98 text-white font-black text-xs sm:text-sm shadow-xl shadow-rose-600/30 transition-all cursor-pointer flex items-center justify-center gap-2.5 shrink-0"
             >
               <PowerOff className="w-4 h-4" />
-              <span>INITIATE EMERGENCY PERIMETER LOCKDOWN</span>
+              <span>{t('surfaces.tacticalRadar.initiateBtn')}</span>
             </button>
           </div>
         ) : (
@@ -125,15 +127,15 @@ export const TacticalPerimeterRadar: React.FC = () => {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="px-3 py-0.5 rounded-full text-[11px] font-mono font-black uppercase bg-rose-500 text-slate-950 animate-bounce">
-                      PERIMETER LOCKDOWN ACTIVE
+                      {t('surfaces.tacticalRadar.lockdownBadge')}
                     </span>
-                    <span className="text-xs font-mono text-rose-300">RED ALERT LEVEL 4</span>
+                    <span className="text-xs font-mono text-rose-300">{t('surfaces.tacticalRadar.redAlert')}</span>
                   </div>
                   <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight mt-1">
-                    LOCKDOWN ACTIVE: ALL TURNSTILES FROZEN. TICKETING HALTED.
+                    {t('surfaces.tacticalRadar.lockdownTitle')}
                   </h2>
                   <p className="text-xs sm:text-sm text-rose-200 mt-1 max-w-2xl font-sans">
-                    Inward digital gates sealed. Emergency egress routes forced open. Live Darshan queues held in outer staging pens.
+                    {t('surfaces.tacticalRadar.lockdownSub')}
                   </p>
                 </div>
               </div>
@@ -144,7 +146,7 @@ export const TacticalPerimeterRadar: React.FC = () => {
                 className="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 active:scale-98 text-rose-950 font-black text-xs sm:text-sm shadow-2xl transition-all cursor-pointer flex items-center justify-center gap-2 shrink-0"
               >
                 <Unlock className="w-4 h-4 text-rose-700" />
-                <span>DISENGAGE LOCKDOWN</span>
+                <span>{t('surfaces.tacticalRadar.disengageBtn')}</span>
               </button>
             </div>
 
@@ -154,7 +156,7 @@ export const TacticalPerimeterRadar: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <Lock className="w-4 h-4 text-amber-400" />
                   <span className="text-xs font-mono font-bold">
-                    Enter Chief Security Officer (CSO) Authorization PIN:
+                    {t('surfaces.tacticalRadar.pinPrompt')}
                   </span>
                 </div>
 
@@ -164,7 +166,7 @@ export const TacticalPerimeterRadar: React.FC = () => {
                     maxLength={4}
                     value={csoPinInput}
                     onChange={(e) => setCsoPinInput(e.target.value)}
-                    placeholder="PIN (9999)"
+                    placeholder={t('surfaces.tacticalRadar.pinPlaceholder')}
                     className="w-28 px-3 py-2 bg-slate-900 border border-rose-500/40 rounded-xl text-center font-mono font-black text-white text-sm focus:outline-none focus:border-amber-400"
                   />
                   <button
@@ -172,14 +174,14 @@ export const TacticalPerimeterRadar: React.FC = () => {
                     onClick={handleDisengageLockdown}
                     className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer shadow-xs"
                   >
-                    Verify &amp; Unlock
+                    {t('surfaces.tacticalRadar.verifyUnlock')}
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowPinModal(false)}
                     className="px-3 py-2 rounded-xl border border-slate-700 hover:bg-slate-800 text-xs text-slate-400 cursor-pointer"
                   >
-                    Cancel
+                    {t('surfaces.tacticalRadar.cancel')}
                   </button>
                 </div>
               </div>
@@ -191,11 +193,11 @@ export const TacticalPerimeterRadar: React.FC = () => {
           <div className="flex items-center gap-3">
             <Lock className="w-5 h-5 text-slate-400 shrink-0" />
             <span className="text-xs sm:text-sm font-mono font-bold text-slate-600">
-              ⚠️ Emergency Perimeter Lockdown Authority Restricted to Chief Security Command (CSO Override).
+              {t('surfaces.tacticalRadar.restrictedLine')}
             </span>
           </div>
           <span className="text-[10px] font-mono uppercase bg-slate-200 border border-slate-300 px-2.5 py-1 rounded-lg text-slate-600 font-bold shrink-0">
-            CSO Override Clearance Required
+            {t('surfaces.tacticalRadar.clearanceChip')}
           </span>
         </div>
       )}
@@ -206,22 +208,22 @@ export const TacticalPerimeterRadar: React.FC = () => {
           <div>
             <span className="text-xs font-mono font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
               <Map className="w-4 h-4 text-amber-400" />
-              Temple Micro-Perimeter Vector Blueprint
+              {t('surfaces.tacticalRadar.blueprintTitle')}
             </span>
             <p className="text-xs text-slate-400 mt-0.5">
-              Real-time crowd velocity, queue density sensor nodes, and emergency exit chutes.
+              {t('surfaces.tacticalRadar.blueprintSub')}
             </p>
           </div>
 
           <div className="flex items-center gap-3 text-[11px] font-mono">
             <span className="flex items-center gap-1 text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" /> Normal Flow (&lt;50/min)
+              <span className="w-2 h-2 rounded-full bg-emerald-400" /> {t('surfaces.tacticalRadar.legendNormal')}
             </span>
             <span className="flex items-center gap-1 text-amber-400">
-              <span className="w-2 h-2 rounded-full bg-amber-400" /> Heavy Density (50-90/min)
+              <span className="w-2 h-2 rounded-full bg-amber-400" /> {t('surfaces.tacticalRadar.legendHeavy')}
             </span>
             <span className="flex items-center gap-1 text-rose-400">
-              <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" /> Choke Point (&gt;90/min)
+              <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" /> {t('surfaces.tacticalRadar.legendChoke')}
             </span>
           </div>
         </div>
@@ -240,12 +242,12 @@ export const TacticalPerimeterRadar: React.FC = () => {
               }`}
             >
               <div className="flex items-center justify-between text-xs font-mono mb-1">
-                <span className="font-bold text-slate-300">GATE 1 (EAST GOPURAM)</span>
+                <span className="font-bold text-slate-300">{t('surfaces.tacticalRadar.gate1Name')}</span>
                 <span className="text-emerald-400 font-bold">42/min</span>
               </div>
-              <p className="text-[11px] text-slate-400">General Darshan Ingress &bull; Turnstiles 1-4</p>
+              <p className="text-[11px] text-slate-400">{t('surfaces.tacticalRadar.gate1Desc')}</p>
               <span className="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300">
-                🟢 Fluid Flow
+                {t('surfaces.tacticalRadar.chipFluid')}
               </span>
             </div>
 
@@ -262,12 +264,12 @@ export const TacticalPerimeterRadar: React.FC = () => {
                 <span className="w-3 h-3 rounded-full bg-rose-500 animate-ping inline-block" />
               </div>
               <div className="flex items-center justify-between text-xs font-mono mb-1">
-                <span className="font-bold text-rose-300">GATE 2 (VIP & SUGAM)</span>
+                <span className="font-bold text-rose-300">{t('surfaces.tacticalRadar.gate2Name')}</span>
                 <span className="text-rose-400 font-black animate-pulse">138/min</span>
               </div>
-              <p className="text-[11px] text-slate-300">Tatkal & Special Pass Entry &bull; Turnstiles 5-8</p>
+              <p className="text-[11px] text-slate-300">{t('surfaces.tacticalRadar.gate2Desc')}</p>
               <span className="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-black bg-rose-500 text-white animate-pulse">
-                ⚠️ CRITICAL CHOKE POINT
+                {t('surfaces.tacticalRadar.chipChoke')}
               </span>
             </div>
 
@@ -281,12 +283,12 @@ export const TacticalPerimeterRadar: React.FC = () => {
               }`}
             >
               <div className="flex items-center justify-between text-xs font-mono mb-1">
-                <span className="font-bold text-slate-300">GATE 3 (BHANDAR LOGISTICS)</span>
+                <span className="font-bold text-slate-300">{t('surfaces.tacticalRadar.gate3Name')}</span>
                 <span className="text-emerald-400 font-bold">12/min</span>
               </div>
-              <p className="text-[11px] text-slate-400">Prasadam Rations & Kitchen Supply</p>
+              <p className="text-[11px] text-slate-400">{t('surfaces.tacticalRadar.gate3Desc')}</p>
               <span className="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300">
-                🟢 Operational
+                {t('surfaces.tacticalRadar.chipOperational')}
               </span>
             </div>
           </div>
@@ -303,12 +305,12 @@ export const TacticalPerimeterRadar: React.FC = () => {
               }`}
             >
               <div className="flex items-center justify-between text-xs font-mono mb-1">
-                <span className="font-black text-amber-300">CORRIDOR ALPHA CHUTE</span>
+                <span className="font-black text-amber-300">{t('surfaces.tacticalRadar.corridorName')}</span>
                 <span className="text-amber-400 font-mono font-bold animate-pulse">88/min</span>
               </div>
-              <p className="text-[11px] text-slate-300">Serpentine Holding Chute leading to Sanctum</p>
+              <p className="text-[11px] text-slate-300">{t('surfaces.tacticalRadar.corridorDesc')}</p>
               <span className="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/30 text-amber-300 font-bold">
-                🟡 High Density (Queue Static)
+                {t('surfaces.tacticalRadar.chipHighDensity')}
               </span>
             </div>
 
@@ -322,12 +324,12 @@ export const TacticalPerimeterRadar: React.FC = () => {
               }`}
             >
               <div className="flex items-center justify-between text-xs font-mono mb-1">
-                <span className="font-bold text-slate-300">HOLDING PEN B (RESERVE)</span>
-                <span className="text-emerald-400 font-bold">Capacity: 1,500</span>
+                <span className="font-bold text-slate-300">{t('surfaces.tacticalRadar.penName')}</span>
+                <span className="text-emerald-400 font-bold">{t('surfaces.tacticalRadar.penCapacity').replace('{n}', '1,500')}</span>
               </div>
-              <p className="text-[11px] text-slate-400">Emergency buffer pen to vent Corridor Alpha</p>
+              <p className="text-[11px] text-slate-400">{t('surfaces.tacticalRadar.penDesc')}</p>
               <span className="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300">
-                🟢 Ready for Queue Diversion
+                {t('surfaces.tacticalRadar.chipReady')}
               </span>
             </div>
           </div>
@@ -343,12 +345,12 @@ export const TacticalPerimeterRadar: React.FC = () => {
               }`}
             >
               <div className="flex items-center justify-between text-xs font-mono mb-1">
-                <span className="font-black text-amber-200">SANCTUM CORE (GARBHAGRIHA)</span>
+                <span className="font-black text-amber-200">{t('surfaces.tacticalRadar.sanctumName')}</span>
                 <span className="text-amber-400 font-bold">60/min</span>
               </div>
-              <p className="text-[11px] text-slate-400">Main Deity Darshan Chute & Aarti Mandap</p>
+              <p className="text-[11px] text-slate-400">{t('surfaces.tacticalRadar.sanctumDesc')}</p>
               <span className="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/20 text-amber-300">
-                Controlled Flow
+                {t('surfaces.tacticalRadar.chipControlled')}
               </span>
             </div>
 
@@ -361,12 +363,12 @@ export const TacticalPerimeterRadar: React.FC = () => {
               }`}
             >
               <div className="flex items-center justify-between text-xs font-mono mb-1">
-                <span className="font-bold text-slate-300">GATE 4 (SOUTH EGRESS & SHOE DROP)</span>
+                <span className="font-bold text-slate-300">{t('surfaces.tacticalRadar.gate4Name')}</span>
                 <span className="text-emerald-400 font-bold">110/min</span>
               </div>
-              <p className="text-[11px] text-slate-400">Wide Egress Walkway to Outer Plaza</p>
+              <p className="text-[11px] text-slate-400">{t('surfaces.tacticalRadar.gate4Desc')}</p>
               <span className="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300">
-                🟢 Unhindered Egress
+                {t('surfaces.tacticalRadar.chipEgress')}
               </span>
             </div>
           </div>
@@ -376,10 +378,10 @@ export const TacticalPerimeterRadar: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-slate-400 pt-2 border-t border-slate-800">
           <span className="flex items-center gap-2">
             <Radio className="w-3.5 h-3.5 text-rose-500 animate-pulse" />
-            <span>Telemetry: Live Sensor Feed (Sampling Rate: 2.4 GHz)</span>
+            <span>{t('surfaces.tacticalRadar.telemetryLine')}</span>
           </span>
           <span>
-            Selected Zone: <strong className="text-amber-300 uppercase">{selectedNode}</strong>
+            {t('surfaces.tacticalRadar.selectedZone')} <strong className="text-amber-300 uppercase">{selectedNode}</strong>
           </span>
         </div>
       </div>

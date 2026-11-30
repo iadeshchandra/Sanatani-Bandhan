@@ -140,14 +140,10 @@ export const SafetySection: React.FC = () => {
     <>
       <Card>
         <h3 className="mb-1 font-extrabold text-stone-900">
-          🛡️ <T en="Safety" bn="নিরাপত্তা" hi="सुरक्षा" />
+          🛡️ <T k="solo.labels.safety" />
         </h3>
         <p className="mb-2 text-sm text-stone-500">
-          <T
-            en="The people who'll be there for you — and your own safety story, kept with care."
-            bn="যাঁরা আপনার পাশে থাকবেন — আর আপনার নিজের নিরাপত্তার গল্প, যত্নে রাখা।"
-            hi="जो लोग आपके साथ होंगे — और आपकी अपनी सुरक्षा की कहानी, सँभालकर रखी गई।"
-          />
+          <T k="solo.labels.thePeopleWhoLlBe" />
         </p>
 
         {showNudge && (
@@ -167,38 +163,26 @@ export const SafetySection: React.FC = () => {
         <div className="divide-y divide-stone-100">
           <SafetyRow
             icon={<Phone className="h-5 w-5" aria-hidden />}
-            title={<T en="Family Circle" bn="পরিবার বৃত্ত" hi="पारिवारिक मंडल" />}
+            title={<T k="solo.labels.familyCircle" />}
             subtitle={
-              <T
-                en="Who should we call if you are in danger?"
-                bn="বিপদে পড়লে আমরা কাকে ফোন করব?"
-                hi="खतरे में हों तो हम किसे बुलाएँ?"
-              />
+              <T k="solo.labels.whoShouldWeCallIf" />
             }
             badge={contactsCount !== null && contactsCount > 0 ? String(contactsCount) : undefined}
             onClick={() => setSheet('contacts')}
           />
           <SafetyRow
             icon={<Heart className="h-5 w-5" aria-hidden />}
-            title={<T en="Family safety circle" bn="পরিবার নিরাপত্তা বৃত্ত" hi="पारिवारिक सुरक्षा मंडल" />}
+            title={<T k="solo.labels.familySafetyCircle" />}
             subtitle={
-              <T
-                en="People you trust, linked with their permission. Nothing is visible without consent — ever."
-                bn="যাদের আপনি বিশ্বাস করেন, তাদের সম্মতিতে যুক্ত। সম্মতি ছাড়া কিছুই দৃশ্যমান নয় — কখনোই নয়।"
-                hi="जिन पर आप भरोसा करते हैं, उनकी अनुमति से जुड़े। सहमति के बिना कुछ भी दृश्य नहीं — कभी नहीं।"
-              />
+              <T k="solo.labels.peopleYouTrustLinkedWith" />
             }
             onClick={() => setSheet('family')}
           />
           <SafetyRow
             icon={<History className="h-5 w-5" aria-hidden />}
-            title={<T en="My safety log" bn="আমার নিরাপত্তা লগ" hi="मेरा सुरक्षा लॉग" />}
+            title={<T k="solo.labels.mySafetyLog" />}
             subtitle={
-              <T
-                en="A quiet record of moments that mattered. Nothing here is scored or shared."
-                bn="গুরুত্বপূর্ণ মুহূর্তগুলোর শান্ত রেকর্ড। এখানে কিছুই স্কোর বা শেয়ার করা হয় না।"
-                hi="महत्वपूर्ण क्षणों का शांत रिकॉर्ड। यहाँ कुछ भी स्कोर या साझा नहीं किया जाता।"
-              />
+              <T k="solo.labels.aQuietRecordOfMoments" />
             }
             onClick={() => setSheet('history')}
           />
@@ -207,7 +191,7 @@ export const SafetySection: React.FC = () => {
 
       {sheet === 'contacts' && (
         <SheetShell
-          title={<T en="Family Circle" bn="পরিবার বৃত্ত" hi="पारिवारिक मंडल" />}
+          title={<T k="solo.labels.familyCircle" />}
           onClose={closeSheet}
         >
           <div className="mx-auto max-w-2xl p-4">
@@ -217,7 +201,7 @@ export const SafetySection: React.FC = () => {
       )}
       {sheet === 'family' && (
         <SheetShell
-          title={<T en="Family safety circle" bn="পরিবার নিরাপত্তা বৃত্ত" hi="पारिवारिक सुरक्षा मंडल" />}
+          title={<T k="solo.labels.familySafetyCircle" />}
           onClose={closeSheet}
         >
           <FamilySafety />
@@ -225,7 +209,7 @@ export const SafetySection: React.FC = () => {
       )}
       {sheet === 'history' && (
         <SheetShell
-          title={<T en="My safety log" bn="আমার নিরাপত্তা লগ" hi="मेरा सुरक्षा लॉग" />}
+          title={<T k="solo.labels.mySafetyLog" />}
           onClose={closeSheet}
         >
           <PersonalHistory />

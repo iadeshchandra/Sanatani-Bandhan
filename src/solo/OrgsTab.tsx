@@ -108,7 +108,7 @@ export const OrgsTab: React.FC = () => {
             {ws.city ? ` · ${ws.city}` : ''}
             {isActive && (
               <span className="ml-2 inline-block rounded-full bg-emerald-100 text-emerald-700 font-bold px-2 py-0.5">
-                <T en="Current" bn="বর্তমান" hi="वर्तमान" />
+                <T k="solo.labels.current" />
               </span>
             )}
           </div>
@@ -122,7 +122,7 @@ export const OrgsTab: React.FC = () => {
             onClick={() => navigate(`/org/${ws.id}`)}
             className="shrink-0 px-3 py-2 min-h-[44px] rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-black transition-colors"
           >
-            <T en="View public page" bn="পাবলিক পেজ দেখুন" hi="सार्वजनिक पेज देखें" />
+            <T k="solo.labels.viewPublicPage" />
           </button>
         )}
         <button
@@ -131,7 +131,7 @@ export const OrgsTab: React.FC = () => {
           disabled={busy}
           className="shrink-0 px-4 py-2 min-h-[44px] rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-temple-950 text-xs font-black transition-colors"
         >
-          {busy ? '…' : <T en="Open" bn="খুলুন" hi="खोलें" />}
+          {busy ? '…' : <T k="solo.labels.open" />}
         </button>
       </li>
     );
@@ -149,14 +149,10 @@ export const OrgsTab: React.FC = () => {
     <div className="max-w-5xl mx-auto px-4 pt-5 pb-0 space-y-5">
       <div>
         <h1 className="text-xl font-black text-stone-900">
-          🏛️ <T en="My Organisations" bn="আমার সংগঠনসমূহ" hi="मेरे संगठन" />
+          🏛️ <T k="solo.labels.myOrganisations" />
         </h1>
         <p className="text-xs text-stone-500 mt-1">
-          <T
-            en="Your temples, ashrams and institutions — opening one switches you to its workspace."
-            bn="আপনার মন্দির, আশ্রম ও প্রতিষ্ঠান — একটি খুললে সেই কর্মক্ষেত্রে চলে যাবেন।"
-            hi="आपके मंदिर, आश्रम व संस्थान — किसी एक को खोलने पर आप उसके कार्यक्षेत्र में चले जाएँगे।"
-          />
+          <T k="solo.labels.yourTemplesAshramsAndInstitutions" />
         </p>
         {/* Cross-org search */}
         <div className="mt-3 relative">
@@ -179,11 +175,7 @@ export const OrgsTab: React.FC = () => {
       ) : q ? (
         <Card>
           <p className="text-sm text-stone-500 text-center py-4">
-            <T
-              en="No organisations match your search."
-              bn="আপনার খোঁজের সঙ্গে কোনো সংগঠন মেলেনি।"
-              hi="आपकी खोज से कोई संगठन नहीं मिला।"
-            />
+            <T k="solo.labels.noOrganisationsMatchYourSearch" />
           </p>
         </Card>
       ) : (
@@ -193,23 +185,15 @@ export const OrgsTab: React.FC = () => {
               🏛️
             </div>
             <p className="font-extrabold text-stone-900 text-sm">
-              <T
-                en="Your sangha awaits"
-                bn="আপনার সংঘ অপেক্ষা করছে"
-                hi="आपका संघ प्रतीक्षा कर रहा है"
-              />
+              <T k="solo.labels.yourSanghaAwaits" />
             </p>
             <p className="text-xs text-stone-500 mt-2 max-w-sm mx-auto leading-relaxed">
-              <T
-                en="Join your temple, ashram or institution to see its life here — festivals, announcements and what needs you, all in one glance."
-                bn="আপনার মন্দির, আশ্রম বা প্রতিষ্ঠানে যোগ দিন — উৎসব, ঘোষণা ও আপনার প্রয়োজনীয় সবকিছু এক নজরে দেখুন।"
-                hi="अपने मंदिर, आश्रम या संस्थान से जुड़ें — उत्सव, घोषणाएँ व आपको क्या चाहिए, सब एक नज़र में देखें।"
-              />
+              <T k="solo.labels.joinYourTempleAshramOr" />
             </p>
             {suggested.length > 0 && (
               <div className="mt-4 space-y-2 text-left">
                 <div className="text-[11px] font-black uppercase tracking-widest text-stone-400">
-                  <T en="Suggested for you" bn="আপনার জন্য প্রস্তাবিত" hi="आपके लिए सुझाव" />
+                  <T k="solo.labels.suggestedForYou" />
                 </div>
                 {suggested.map((s) => (
                   <button
@@ -239,7 +223,7 @@ export const OrgsTab: React.FC = () => {
       {demoWorkspaces.length > 0 && (
         <div>
           <h2 className="text-xs font-black uppercase tracking-widest text-stone-400 mb-2">
-            <T en="Demo sandboxes" bn="ডেমো স্যান্ডবক্স" hi="डेमो सैंडबॉक्स" />
+            <T k="solo.labels.demoSandboxes" />
           </h2>
           <ul className="space-y-2">{demoWorkspaces.map(renderRow)}</ul>
         </div>
@@ -249,22 +233,18 @@ export const OrgsTab: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
           <div>
             <div className="font-extrabold text-stone-900 text-sm">
-              <T en="Looking for another organisation?" bn="আরেকটি সংগঠন খুঁজছেন?" hi="कोई और संगठन खोज रहे हैं?" />
+              <T k="solo.labels.lookingForAnotherOrganisation" />
             </div>
             <div className="text-xs text-stone-500 mt-0.5">
-              <T
-                en="Search the directory and request membership — or register your own institution."
-                bn="নির্দেশিকা থেকে খুঁজে সদস্যতার অনুরোধ করুন — অথবা নিজের প্রতিষ্ঠান নিবন্ধন করুন।"
-                hi="निर्देशिका में खोजकर सदस्यता अनुरोध भेजें — या अपना संस्थान पंजीकृत करें।"
-              />
+              <T k="solo.labels.searchTheDirectoryAndRequest" />
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
             <Btn variant="ghost" onClick={() => navigate('/app/orgs/join')}>
-              <T en="Find an organisation" bn="সংগঠন খুঁজুন" hi="संगठन खोजें" />
+              <T k="solo.labels.findAnOrganisation" />
             </Btn>
             <Btn onClick={() => navigate('/register-org')}>
-              <T en="Register an organisation" bn="সংগঠন নিবন্ধন" hi="संगठन पंजीकृत करें" />
+              <T k="solo.labels.registerAnOrganisation" />
             </Btn>
           </div>
         </div>

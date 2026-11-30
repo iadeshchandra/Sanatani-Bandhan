@@ -252,6 +252,13 @@ export interface TranslationSchema {
   // signatures keep each bucket open as the sweep wires more strings;
   // en/hi/bn are authored, the 7 draft languages ride the fallback chain.
   surfaces?: {
+    godmode?: { [key: string]: string };
+    tacticalRadar?: { [key: string]: string };
+    yatraCommand?: { [key: string]: string };
+    yatraDesk?: { [key: string]: string };
+    vivahDesk?: { [key: string]: string };
+    panchangSolo?: { [key: string]: string };
+    panchangDesk?: { [key: string]: string };
     landing?: { [key: string]: string };
     institutions?: { [key: string]: string };
     contact?: { [key: string]: string };
@@ -423,6 +430,7 @@ export interface TranslationSchema {
     deleteRecord: string;
   };
   solo: {
+    labels?: { [key: string]: string };
     minting: string;
     tabs: {
       home: string;
@@ -1353,7 +1361,7 @@ export interface TranslationSchema {
       searchPlaceholder: string;
       step2: string;
       submitDispute: string;
-      escrowNote: string;
+      dakshinaNote: string;
     };
   };
   devotee: {

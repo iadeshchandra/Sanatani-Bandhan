@@ -92,12 +92,12 @@ export const SHASTRIC_TERMINOLOGY: ShastricTerm[] = [
     canonicalReference: 'Income Tax Rules, 1962 (Rule 18AB) Sec 80G(5)(viii)',
   },
   {
-    termKey: 'DAKSHINA_ESCROW',
+    termKey: 'DAKSHINA_HELD',
     category: 'FINANCE',
     label: {
-      en: 'Dakshina Escrow',
-      hi: 'दक्षिणा एस्क्रो (सुरक्षित पुरोहित मानदेय कोष)',
-      bn: 'দক্ষিণা এসক্রো (সুরক্ষিত পুরোহিত সাম্মানিক তহবিল)',
+      en: 'Dakshina Held Safely',
+      hi: 'दक्षिणा (सुरक्षित पुरोहित मानदेय कोष)',
+      bn: 'দক্ষিণা (সুরক্ষিত পুরোহিত সাম্মানিক তহবিল)',
       sa: 'दक्षिणा-न्यासः (सुरक्षिताचार्यवेतनम्)',
     },
     definition: {
@@ -106,7 +106,7 @@ export const SHASTRIC_TERMINOLOGY: ShastricTerm[] = [
       bn: 'পূজা সম্পন্ন না হওয়া পর্যন্ত প্ল্যাটফর্মে সুরক্ষিত পুরোহিত দক্ষিণা।',
       sa: 'अनुष्ठान-समाप्तिपर्यन्तं सुरक्षिता आचार्य-दक्षिणा-राशिः।',
     },
-    synonyms: ['Priest Honorarium Vault', 'Pooja Escrow', 'दक्षिणाधनम्'],
+    synonyms: ['Priest Honorarium Vault', 'Dakshina Vault', 'दक्षिणाधनम्'],
     canonicalReference: 'Dharmic Fair-Wage & Trust Treasury Guarantee',
   },
   {

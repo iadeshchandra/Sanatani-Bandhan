@@ -1,4 +1,5 @@
 import React, { useMemo, useState, useEffect } from 'react';
+import { formatMoney } from '../lib/money';
 import { useSolo } from './SoloContext';
 import { useSoloStore, todayISO } from './soloStore';
 import { currentPeriod } from './receipts';
@@ -60,7 +61,7 @@ const VdaHomeNudge: React.FC<{ profile: { vdaAlias?: string } | null; goProfile:
       <div className="text-3xl shrink-0" aria-hidden>🪔</div>
       <div className="min-w-0 flex-1">
         <div className="text-sm font-extrabold">
-          <T en="Claim your spoken ID" bn="আপনার কথ্য আইডি নিন" hi="अपनी कथ्य आईडी लें" />
+          <T k="solo.labels.claimYourSpokenId" />
         </div>
         <div className="text-[11px] text-temple-200/80 mt-0.5">
           <T
@@ -75,7 +76,7 @@ const VdaHomeNudge: React.FC<{ profile: { vdaAlias?: string } | null; goProfile:
         onClick={goProfile}
         className="shrink-0 min-h-[44px] px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 text-xs font-black transition-colors"
       >
-        <T en="Claim →" bn="নিন →" hi="लें →" />
+        <T k="solo.labels.claim" />
       </button>
       <button
         type="button"
@@ -344,10 +345,10 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
         >
           <div className="text-2xl" aria-hidden>🪔</div>
           <div className="text-sm font-extrabold mt-1">
-            <T en="All Suchana" bn="সব সূচনা" hi="सभी सूचनाएं" />
+            <T k="solo.labels.allSuchana" />
           </div>
           <div className="text-[11px] text-amber-200/80">
-            <T en="Guidance for your path" bn="আপনার পথের নির্দেশনা" hi="आपके मार्ग का मार्गदर्शन" />
+            <T k="solo.labels.guidanceForYourPath" />
           </div>
         </button>
         <button
@@ -357,10 +358,10 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
         >
           <div className="text-2xl" aria-hidden>📖</div>
           <div className="text-sm font-extrabold text-stone-800 mt-1">
-            <T en="Guides" bn="নির্দেশিকা" hi="मार्गदर्शिका" />
+            <T k="solo.labels.guides" />
           </div>
           <div className="text-[11px] text-stone-500">
-            <T en="Every module in 30 seconds" bn="৩০ সেকেন্ডে প্রতিটি মডিউল" hi="30 सेकंड में हर मॉड्यूल" />
+            <T k="solo.labels.everyModuleIn30Seconds" />
           </div>
         </button>
       </div>
@@ -389,14 +390,10 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
             🪙
           </div>
           <div className="text-sm font-extrabold mt-1">
-            <T en="🤝 My obligations" bn="🤝 আমার দেনা-পাওনা" hi="🤝 मेरे लेन-देन" />
+            <T k="solo.labels.myObligations" />
           </div>
           <div className="text-[11px] text-emerald-100/80">
-            <T
-              en="Private P2P obligations — only you can see"
-              bn="ব্যক্তিগত P2P হিসাব — শুধু আপনি দেখতে পাবেন"
-              hi="निजी P2P हिसाब — केवल आप देख सकते हैं"
-            />
+            <T k="solo.labels.privateP2pObligationsOnlyYou" />
           </div>
         </button>
       )}
@@ -420,21 +417,21 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
       {/* Sadhana at a glance */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <Stat
-          label={<T en="Japa today" bn="আজকের জপ" hi="आज का जप" />}
+          label={<T k="solo.labels.japaToday" />}
           value={japaToday.toLocaleString('en-IN')}
-          sub={<T en="mantras" bn="মন্ত্র" hi="मंत्र" />}
+          sub={<T k="solo.labels.mantras" />}
           tone="amber"
         />
         <Stat
-          label={<T en="Total japa" bn="মোট জপ" hi="कुल जप" />}
+          label={<T k="solo.labels.totalJapa" />}
           value={japaTotal.toLocaleString('en-IN')}
-          sub={<T en="all time" bn="সর্বকাল" hi="सदैव" />}
+          sub={<T k="solo.labels.allTime" />}
           tone="emerald"
         />
         <Stat
-          label={<T en="Active sankalpa" bn="সক্রিয় সংকল্প" hi="सक्रिय संकल्प" />}
+          label={<T k="solo.labels.activeSankalpa" />}
           value={activeSankalpa.length}
-          sub={<T en="vows" bn="ব্রত" hi="व्रत" />}
+          sub={<T k="solo.labels.vows" />}
           tone="sky"
         />
         <button
@@ -444,9 +441,9 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
           aria-label={tr('solo.home.givingGo', 'View your dana ledger', 'আপনার দানের খাতা দেখুন', 'आपका दान-खाता देखें')}
         >
           <Stat
-            label={<T en="Total giving" bn="মোট দান" hi="कुल दान" />}
-            value={`₹${givingTotal.toLocaleString('en-IN')}`}
-            sub={<T en="dana →" bn="দান →" hi="दान →" />}
+            label={<T k="solo.labels.totalGiving" />}
+            value={`${formatMoney(givingTotal)}`}
+            sub={<T k="solo.labels.dana" />}
             tone="amber"
           />
         </button>
@@ -468,21 +465,17 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
         </div>
         <div className="flex-1 min-w-0">
           <div className="text-sm font-extrabold text-stone-800">
-            <T en="My giving & receipts" bn="আমার দান ও রসিদ" hi="मेरा दान और रसीदें" />
+            <T k="solo.labels.myGivingReceipts" />
           </div>
           <div className="text-[11px] text-stone-500 mt-0.5">
             {givingThisFY.count > 0 ? (
               <T
-                en={`₹${givingThisFY.total.toLocaleString('en-IN')} given in ${givingThisFY.label} · ${givingThisFY.count} offering${givingThisFY.count === 1 ? '' : 's'} — receipts ready for tax time`}
-                bn={`${givingThisFY.label}-এ ₹${givingThisFY.total.toLocaleString('en-IN')} দান · ${givingThisFY.count}টি দান — করের সময়ের জন্য রসিদ প্রস্তুত`}
-                hi={`${givingThisFY.label} में ₹${givingThisFY.total.toLocaleString('en-IN')} दान · ${givingThisFY.count} भेंटें — कर के समय हेतु रसीदें तैयार`}
+                en={`${formatMoney(givingThisFY.total)} given in ${givingThisFY.label} · ${givingThisFY.count} offering${givingThisFY.count === 1 ? '' : 's'} — receipts ready for tax time`}
+                bn={`${givingThisFY.label}-এ ${formatMoney(givingThisFY.total)} দান · ${givingThisFY.count}টি দান — করের সময়ের জন্য রসিদ প্রস্তুত`}
+                hi={`${givingThisFY.label} में ${formatMoney(givingThisFY.total)} दान · ${givingThisFY.count} भेंटें — कर के समय हेतु रसीदें तैयार`}
               />
             ) : (
-              <T
-                en="Your dana receipts will gather here — ready for tax time"
-                bn="আপনার দানের রসিদ এখানে জমা হবে — করের সময়ের জন্য প্রস্তুত"
-                hi="आपकी दान रसीदें यहाँ एकत्र होंगी — कर के समय हेतु तैयार"
-              />
+              <T k="solo.labels.yourDanaReceiptsWillGather" />
             )}
           </div>
         </div>
@@ -500,15 +493,15 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
         <Card>
           <div className="flex items-center justify-between mb-3">
             <h3 className="font-extrabold text-stone-900">
-              <T en="Upcoming" bn="আসন্ন" hi="आगामी" />
+              <T k="solo.labels.upcoming" />
             </h3>
             <button onClick={() => goTab('panchang')} className="text-xs font-bold text-amber-700 hover:underline min-h-[44px] px-2">
-              <T en="Manage →" bn="পরিচালনা →" hi="प्रबंधित →" />
+              <T k="solo.labels.manage" />
             </button>
           </div>
           {upcoming.length === 0 ? (
             <p className="text-sm text-stone-400">
-              <T en="No reminders yet — add Ekadashi, Purnima or a shraddha date." bn="এখনও কোনো রিমাইন্ডার নেই — একাদশী, পূর্ণিমা বা শ্রাদ্ধের তারিখ যোগ করুন।" hi="अभी कोई रिमाइंडर नहीं — एकादशी, पूर्णिमा या श्राद्ध तिथि जोड़ें।" />
+              <T k="solo.labels.noRemindersYetAddEkadashi" />
             </p>
           ) : (
             <ul className="space-y-2">
@@ -525,7 +518,7 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
         {/* Quick actions */}
         <Card>
           <h3 className="font-extrabold text-stone-900 mb-3">
-            <T en="Quick actions" bn="দ্রুত কাজ" hi="त्वरित कार्य" />
+            <T k="solo.labels.quickActions" />
           </h3>
           <div className="grid grid-cols-2 gap-2">
             {(
@@ -574,7 +567,7 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
           </div>
           <div className="flex-1">
             <div className="text-sm font-extrabold">
-              <T en="Messages" bn="বার্তা" hi="संदेश" />
+              <T k="solo.labels.messages" />
             </div>
             <div className="text-[11px] text-amber-200/80">
               {unreadTotal > 0 ? (
@@ -584,11 +577,7 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
                   hi={`${unreadTotal} अपठित — आपका संघ बोल रहा है`}
                 />
               ) : (
-                <T
-                  en="Calm conversations with verified Sanatanis"
-                  bn="যাচাইকৃত সনাতনীদের সঙ্গে শান্ত কথোপকথন"
-                  hi="सत्यापित सनातनियों के साथ शांत बातचीत"
-                />
+                <T k="solo.labels.calmConversationsWithVerifiedSanatanis" />
               )}
             </div>
           </div>

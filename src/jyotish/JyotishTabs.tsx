@@ -381,7 +381,7 @@ export const EarningsTab: React.FC = () => {
         </p>
         <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-3">
           ⚠️ Workflow record only — devotees pay you directly. No money moves through this app;
-          real escrow needs a licensed payment partner.
+          holding dakshina in between would need a licensed payment partner.
         </p>
       </Card>
       <Card>

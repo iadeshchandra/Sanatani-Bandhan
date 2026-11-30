@@ -98,7 +98,7 @@ export const GUIDES: Record<GuideId, GuideDef> = {
         bodyKey: 'guide.booking.s1b',
       },
       {
-        anchor: 'booking-escrow',
+        anchor: 'booking-dakshina',
         titleKey: 'guide.booking.s2t',
         bodyKey: 'guide.booking.s2b',
       },

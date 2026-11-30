@@ -67,36 +67,28 @@ export const JoinUpgrade: React.FC = () => {
   return (
     <Card>
       <h3 className="font-extrabold text-stone-900 mb-1">
-        <T en="Grow your journey" bn="যাত্রা এগিয়ে নিন" hi="यात्रा आगे बढ़ाएँ" />
+        <T k="solo.labels.growYourJourney" />
       </h3>
       <p className="text-xs text-stone-500 mb-4">
-        <T
-          en="One account, many roles. Everything personal stays yours."
-          bn="একটি অ্যাকাউন্ট, অনেক ভূমিকা। ব্যক্তিগত সবকিছু আপনারই থাকবে।"
-          hi="एक खाता, अनेक भूमिकाएँ। आपकी व्यक्तिगत चीज़ें आपकी ही रहेंगी।"
-        />
+        <T k="solo.labels.oneAccountManyRolesEverything" />
       </p>
       <div className="grid sm:grid-cols-3 gap-3">
         <div className="rounded-2xl border border-stone-200 p-4 flex flex-col">
           <div className="text-2xl mb-2">🏛️</div>
           <div className="font-bold text-sm text-stone-900">
-            <T en="Join an Organisation" bn="সংগঠনে যোগ দিন" hi="संगठन से जुड़ें" />
+            <T k="solo.labels.joinAnOrganisation" />
           </div>
           <p className="text-xs text-stone-500 mt-1 mb-3 flex-1">
-            <T
-              en="Become a member/devotee of a Mandir, Goshala, Ashram or Sangha."
-              bn="মন্দির, গোশালা, আশ্রম বা সংঘের সদস্য/ভক্ত হোন।"
-              hi="मंदिर, गोशाला, आश्रम या संघ के सदस्य/भक्त बनें।"
-            />
+            <T k="solo.labels.becomeAMemberDevoteeOf" />
           </p>
           <Btn variant="ghost" onClick={goJoinOrg}>
-            <T en="Browse organisations" bn="সংগঠন দেখুন" hi="संगठन देखें" />
+            <T k="solo.labels.browseOrganisations" />
           </Btn>
         </div>
         <div className="rounded-2xl border border-stone-200 p-4 flex flex-col">
           <div className="text-2xl mb-2">🕉️</div>
           <div className="font-bold text-sm text-stone-900">
-            <T en="Become a Purohit" bn="পুরোহিত হোন" hi="पुरोहित बनें" />
+            <T k="solo.labels.becomeAPurohit" />
           </div>
           <p className="text-xs text-stone-500 mt-1 mb-3 flex-1">
             {hasPurohit ? (
@@ -106,38 +98,30 @@ export const JoinUpgrade: React.FC = () => {
                 hi={`${profile?.roles?.purohitId || purohitIdentity?.id} जुड़ा है। ⇄ मेनू से कभी भी बदलें।`}
               />
             ) : (
-              <T
-                en="Get your Universal Purohit ID and a personal purohit workspace."
-                bn="ইউনিভার্সাল পুরোহিত আইডি ও ব্যক্তিগত ওয়ার্কস্পেস পান।"
-                hi="यूनिवर्सल पुरोहित आईडी और व्यक्तिगत वर्कस्पेस पाएं।"
-              />
+              <T k="solo.labels.getYourUniversalPurohitId" />
             )}
           </p>
           {!hasPurohit && (
             <Btn variant="ghost" onClick={() => setPurohitOpen(true)}>
-              <T en="Start application" bn="আবেদন শুরু করুন" hi="आवेदन शुरू करें" />
+              <T k="solo.labels.startApplication" />
             </Btn>
           )}
         </div>
         <div className="rounded-2xl border border-dashed border-stone-300 p-4 flex flex-col bg-stone-50/50">
           <div className="text-2xl mb-2">🔮</div>
           <div className="font-bold text-sm text-stone-900">
-            <T en="Become a Jyotishi" bn="জ্যোতিষী হোন" hi="ज्योतिषी बनें" />
+            <T k="solo.labels.becomeAJyotishi" />
           </div>
           <p className="text-xs text-stone-500 mt-1 mb-3 flex-1">
             {hasJyotish ? (
               <T en={`Attached: ${profile?.roles?.jyotishId}.`} bn={`${profile?.roles?.jyotishId} সংযুক্ত।`} hi={`${profile?.roles?.jyotishId} जुड़ा है।`} />
             ) : (
-              <T
-                en="Get your Universal Jyotish ID and a personal jyotishi workspace."
-                bn="ইউনিভার্সাল জ্যোতিষ আইডি ও ব্যক্তিগত ওয়ার্কস্পেস পান।"
-                hi="यूनिवर्सल ज्योतिष आईडी और व्यक्तिगत वर्कस्पेस पाएं।"
-              />
+              <T k="solo.labels.getYourUniversalJyotishId" />
             )}
           </p>
           {!hasJyotish && (
             <Btn variant="ghost" onClick={() => setJyotishOpen(true)}>
-              <T en="Start application" bn="আবেদন শুরু করুন" hi="आवेदन शुरू करें" />
+              <T k="solo.labels.startApplication" />
             </Btn>
           )}
         </div>

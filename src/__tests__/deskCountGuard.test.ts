@@ -81,7 +81,12 @@ describe('D-08 — one desk count, from the catalog', () => {
     // (String(MODULE_CATALOG.length) + a domain count derived from the
     // same rows), so the pair can never drift from the registry again.
     expect(landing).toContain('String(MODULE_CATALOG.length)');
-    expect(landing).toContain('Desks across ${DESK_DOMAIN_COUNT} domains');
+    // AUDIT BATCH 3 (2026-12-01): the stat label moved into the
+    // dictionary (surfaces.landing.trustDesks; '{n}' is still filled
+    // from the catalog derivation in the page) — pin the wiring in
+    // the page AND the label in its dictionary home (both-homes rule).
+    expect(landing).toContain("t('surfaces.landing.trustDesks').replace('{n}', String(DESK_DOMAIN_COUNT))");
+    expect(landingDict).toContain("trustDesks: 'Desks across {n} domains'");
     expect(landing).not.toContain(`'${DESK_COUNT}', 'Desks across`);
     // The spelled-out prose line follows the same truth.
     expect(landingCopy).toContain('Seventy-three desks');

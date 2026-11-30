@@ -21,7 +21,7 @@ const QUICK_VRATAS = [
 
 export const PanchangTab: React.FC = () => {
   const { state, add, remove } = useSoloStore();
-  const { tr } = useLocaleText();
+  const { tr, t } = useLocaleText();
   const { showToast } = useToast();
   const [form, setForm] = useState({ title: '', date: todayISO(), kind: 'vrata' as ReminderKind, notes: '' });
 
@@ -39,7 +39,7 @@ export const PanchangTab: React.FC = () => {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.title.trim()) {
-      showToast(tr('solo.panchang.need', 'Enter a title', 'শিরোনাম দিন', 'शीर्षक दें'), 'warning');
+      showToast(t('surfaces.panchangSolo.reminderNeedTitle'), 'warning');
       return;
     }
     add('reminders', {
@@ -51,7 +51,7 @@ export const PanchangTab: React.FC = () => {
       createdAt: Date.now(),
     });
     setForm({ title: '', date: todayISO(), kind: 'vrata', notes: '' });
-    showToast(tr('solo.panchang.added', 'Reminder added', 'রিমাইন্ডার যোগ হয়েছে', 'रिमाइंडर जुड़ा'), 'success');
+    showToast(t('surfaces.panchangSolo.reminderAdded'), 'success');
   };
 
   const quickAdd = (name: { en: string; bn: string; hi: string }) => {
@@ -62,7 +62,7 @@ export const PanchangTab: React.FC = () => {
       kind: 'vrata',
       createdAt: Date.now(),
     });
-    showToast(tr('solo.panchang.added', 'Reminder added', 'রিমাইন্ডার যোগ হয়েছে', 'रिमाइंडर जुड़ा'), 'success');
+    showToast(t('surfaces.panchangSolo.reminderAdded'), 'success');
   };
 
   return (
@@ -70,7 +70,7 @@ export const PanchangTab: React.FC = () => {
       {/* Today's panchang */}
       <Card>
         <h2 className="text-lg font-extrabold text-stone-900 mb-3">
-          <T en="Today's panchang" bn="আজকের পঞ্জিকা" hi="आज का पञ्चाङ्ग" />
+          <T k="solo.labels.todaySPanchang" />
         </h2>
         {panchang ? (
           <dl className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
@@ -93,11 +93,11 @@ export const PanchangTab: React.FC = () => {
             ))}
           </dl>
         ) : (
-          <Empty text={tr('solo.panchang.unavailable', 'Panchang unavailable right now.', 'পঞ্জিকা এখন পাওয়া যাচ্ছে না।', 'पञ्चाङ्ग अभी उपलब्ध नहीं।')} />
+          <Empty text={t('surfaces.panchangSolo.panchangUnavailable')} />
         )}
         <div className="mt-4">
           <h3 className="text-xs font-black text-stone-500 uppercase tracking-widest mb-2">
-            <T en="Quick-add vrata" bn="দ্রুত ব্রত যোগ" hi="त्वरित व्रत जोड़ें" />
+            <T k="solo.labels.quickAddVrata" />
           </h3>
           <div className="flex flex-wrap gap-2">
             {QUICK_VRATAS.map((q) => (
@@ -112,28 +112,28 @@ export const PanchangTab: React.FC = () => {
       {/* Personal reminders */}
       <Card>
         <h2 className="text-lg font-extrabold text-stone-900 mb-3">
-          <T en="My reminders" bn="আমার রিমাইন্ডার" hi="मेरे रिमाइंडर" />
+          <T k="solo.labels.myReminders" />
         </h2>
         <form onSubmit={submit} className="grid sm:grid-cols-4 gap-3 mb-4">
-          <Field label={<T en="Title" bn="শিরোনাম" hi="शीर्षक" />}>
+          <Field label={<T k="solo.labels.title" />}>
             <input className={inputCls} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Pitru shraddha" />
           </Field>
-          <Field label={<T en="Date" bn="তারিখ" hi="तिथि" />}>
+          <Field label={<T k="solo.labels.date" />}>
             <input type="date" className={inputCls} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
           </Field>
-          <Field label={<T en="Kind" bn="ধরন" hi="प्रकार" />}>
+          <Field label={<T k="solo.labels.kind" />}>
             <select className={inputCls} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value as ReminderKind })}>
-              <option value="vrata">{tr('solo.panchang.vrata', 'Vrata', 'ব্রত', 'व्रत')}</option>
-              <option value="shraddha">{tr('solo.panchang.shraddha', 'Shraddha', 'শ্রাদ্ধ', 'श्राद्ध')}</option>
-              <option value="personal">{tr('solo.panchang.personal', 'Personal', 'ব্যক্তিগত', 'व्यक्तिगत')}</option>
+              <option value="vrata">{t('surfaces.panchangSolo.kindVrata')}</option>
+              <option value="shraddha">{t('surfaces.panchangSolo.kindShraddha')}</option>
+              <option value="personal">{t('surfaces.panchangSolo.kindPersonal')}</option>
             </select>
           </Field>
           <div className="flex items-end">
-            <Btn type="submit"><T en="Add" bn="যোগ" hi="जोड़ें" /></Btn>
+            <Btn type="submit"><T k="solo.labels.add" /></Btn>
           </div>
         </form>
         {upcoming.length === 0 ? (
-          <Empty text={tr('solo.panchang.none', 'No reminders yet.', 'এখনও কোনো রিমাইন্ডার নেই।', 'अभी कोई रिमाइंडर नहीं।')} />
+          <Empty text={t('surfaces.panchangSolo.noRemindersYet')} />
         ) : (
           <ul className="space-y-1">
             {upcoming.map((r) => (

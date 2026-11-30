@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { formatMoney } from '../lib/money';
 import { useSoloStore, uid, todayISO } from './soloStore';
 import { T, Btn, Field, inputCls, useLocaleText } from './ui';
 import { useToast } from '../context/ToastContext';
@@ -139,7 +140,7 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
         : tr('solo.dana.methodTemple', 'at the temple', 'মন্দিরে', 'मंदिर में');
 
   const recordDana = (method: DanaMethod) => {
-    const purposeBits = [purpose.trim(), extra > 0 ? `+₹${extra.toLocaleString('en-IN')} shradhā 🪔` : '']
+    const purposeBits = [purpose.trim(), extra > 0 ? `+${formatMoney(extra)} shradhā 🪔` : '']
       .filter(Boolean)
       .join(' · ');
     const rec = {
@@ -205,13 +206,13 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
         <div className="sticky top-0 bg-white/95 backdrop-blur rounded-t-3xl border-b border-amber-100 px-5 pt-4 pb-3 flex items-start justify-between z-10">
           <div>
             <h2 className="text-lg font-extrabold text-stone-900">
-              {screen === 'form' && <T en="Offer dana 🪔" bn="দান দিন 🪔" hi="दान अर्पित करें 🪔" />}
-              {screen === 'pay' && <T en="How will you offer?" bn="কীভাবে দেবেন?" hi="कैसे अर्पित करेंगे?" />}
-              {screen === 'done' && <T en="Dhanyavaad 🙏" bn="ধন্যবাদ 🙏" hi="धन्यवाद 🙏" />}
+              {screen === 'form' && <T k="solo.labels.offerDanaLamp" />}
+              {screen === 'pay' && <T k="solo.labels.howWillYouOffer" />}
+              {screen === 'done' && <T k="solo.labels.dhanyavaad" />}
             </h2>
             {screen !== 'done' && (
               <p className="text-xs text-stone-500 mt-0.5">
-                <T en="Fifteen seconds, no account needed" bn="পনেরো সেকেন্ড, অ্যাকাউন্ট লাগে না" hi="पंद्रह सेकंड, खाता नहीं चाहिए" />
+                <T k="solo.labels.fifteenSecondsNoAccountNeeded" />
               </p>
             )}
           </div>
@@ -228,7 +229,7 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
           {screen === 'form' && (
             <div className="space-y-5">
               <div data-guide-anchor="dana-amount">
-                <Field label={<T en="Amount" bn="পরিমাণ" hi="राशि" />}>
+                <Field label={<T k="solo.labels.amount" />}>
                   <div className="grid grid-cols-4 gap-2 mb-2">
                     {PRESETS.map((p) => (
                       <button
@@ -245,7 +246,7 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
                             : 'border-stone-200 bg-white text-stone-600'
                         }`}
                       >
-                        ₹{p}
+                        {formatMoney(p)}
                       </button>
                     ))}
                   </div>
@@ -261,7 +262,7 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
                 </Field>
               </div>
 
-              <Field label={<T en={`${templeTitle} / organisation`} bn="মন্দির / সংগঠন" hi="मंदिर / संगठन" />}>
+              <Field label={<T k="solo.labels.templeOrganisation" fill={{ name: templeTitle }} />}>
                 {recentOrgs.length > 0 && (
                   <div className="flex flex-wrap gap-2 mb-2">
                     {recentOrgs.map((o) => (
@@ -294,7 +295,7 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
                 />
               </Field>
 
-              <Field label={<T en="Purpose (optional)" bn="উদ্দেশ্য (ঐচ্ছিক)" hi="उद्देश्य (वैकल्पिक)" />}>
+              <Field label={<T k="solo.labels.purposeOptional" />}>
                 <input
                   className={inputCls}
                   value={purpose}
@@ -303,7 +304,7 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
                 />
               </Field>
 
-              <Field label={<T en="Temple's UPI ID (optional)" bn="মন্দিরের ইউপিআই আইডি (ঐচ্ছিক)" hi="मंदिर की यूपीआई आईडी (वैकल्पिक)" />}>
+              <Field label={<T k="solo.labels.templeSUpiIdOptional" />}>
                 <input
                   className={inputCls}
                   value={upiId}
@@ -312,27 +313,19 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
                   autoComplete="off"
                 />
                 <p className="text-xs text-stone-500 mt-1.5">
-                  <T
-                    en="From the temple's board or QR — remembered on this device only, for your next offering."
-                    bn="মন্দিরের বোর্ড বা কিউআর থেকে — শুধু এই ডিভাইসে মনে রাখা হবে, পরের দানের জন্য।"
-                    hi="मंदिर के बोर्ड या क्यूआर से — केवल इसी डिवाइस पर याद रहेगा, अगली भेंट के लिए।"
-                  />
+                  <T k="solo.labels.fromTheTempleSBoard" />
                 </p>
               </Field>
 
               <div data-guide-anchor="dana-shradha" className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4">
                 <div className="flex items-baseline justify-between mb-1">
                   <span className="text-sm font-extrabold text-amber-900">
-                    <T en="Add a little extra as shradhā" bn="শ্রদ্ধা হিসেবে একটু বাড়তি দিন" hi="श्रद्धा के रूप में थोड़ा अतिरिक्त दें" />
+                    <T k="solo.labels.addALittleExtraAs" />
                   </span>
                   <span className="text-sm font-black text-amber-700">+{shradhaPct}%</span>
                 </div>
                 <p className="text-xs text-stone-600 mb-3">
-                  <T
-                    en="A little extra love for the temple's lamp oil 🪔 — more, never less, and always your choice."
-                    bn="মন্দিরের প্রদীপের তেলের জন্য একটু বাড়তি ভালোবাসা 🪔 — বেশিই, কখনও কম নয়, আর সবসময় আপনার ইচ্ছা।"
-                    hi="मंदिर के दीपक के तेल के लिए थोड़ा अतिरिक्त स्नेह 🪔 — अधिक ही, कभी कम नहीं, और हमेशा आपकी इच्छा।"
-                  />
+                  <T k="solo.labels.aLittleExtraLoveFor" />
                 </p>
                 <input
                   type="range"
@@ -361,16 +354,16 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
 
               <div className="rounded-2xl bg-stone-900 text-amber-50 p-4 flex items-center justify-between">
                 <span className="text-sm font-bold opacity-80">
-                  <T en="Your offering" bn="আপনার দান" hi="आपकी भेंट" />
+                  <T k="solo.labels.yourOffering" />
                 </span>
                 <span className="text-2xl font-black">
-                  ₹{total.toLocaleString('en-IN')}
-                  {extra > 0 && <span className="block text-[11px] font-bold opacity-70 text-right">₹{base.toLocaleString('en-IN')} + ₹{extra.toLocaleString('en-IN')} shradhā</span>}
+                  {formatMoney(total)}
+                  {extra > 0 && <span className="block text-[11px] font-bold opacity-70 text-right">{formatMoney(base)} + {formatMoney(extra)} shradhā</span>}
                 </span>
               </div>
 
               <Btn onClick={goPay} className="w-full !py-3.5 !text-base">
-                <T en="Continue →" bn="এগিয়ে যান →" hi="आगे बढ़ें →" />
+                <T k="solo.labels.continueArrow" />
               </Btn>
             </div>
           )}
@@ -378,7 +371,7 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
           {screen === 'pay' && (
             <div className="space-y-3">
               <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-center">
-                <div className="text-3xl font-black text-amber-900">₹{total.toLocaleString('en-IN')}</div>
+                <div className="text-3xl font-black text-amber-900">{formatMoney(total)}</div>
                 <div className="text-sm font-bold text-stone-600 mt-1">
                   {orgName.trim()}
                   {purpose.trim() && <span className="text-stone-400"> · {purpose.trim()}</span>}
@@ -386,11 +379,7 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
               </div>
 
               <p className="text-xs text-stone-500 text-center px-2">
-                <T
-                  en="We only coordinate — your money moves through your own app or the temple's own QR. We never hold a rupee of your dana."
-                  bn="আমরা শুধু সমন্বয় করি — আপনার টাকা আপনার নিজের অ্যাপ বা মন্দিরের নিজস্ব কিউআর দিয়ে যায়। আপনার দানের এক টাকাও আমরা ধরি না।"
-                  hi="हम केवल समन्वय करते हैं — आपका धन आपके अपने ऐप या मंदिर के अपने क्यूआर से जाता है। आपकी भेंट का एक रुपया भी हम नहीं रखते।"
-                />
+                <T k="solo.labels.weOnlyCoordinateYourMoney" />
               </p>
 
               {/* (a) UPI intent — only when the temple's UPI ID is known */}
@@ -404,20 +393,12 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
                     : 'border-stone-200 bg-stone-50 opacity-70'
                 }`}
               >
-                <div className="font-extrabold text-stone-900">📱 <T en="Pay in your UPI app" bn="আপনার ইউপিআই অ্যাপে দিন" hi="अपने यूपीआई ऐप में दें" /></div>
+                <div className="font-extrabold text-stone-900">📱 <T k="solo.labels.payInYourUpiApp" /></div>
                 <div className="text-xs text-stone-600 mt-1">
                   {upiId.trim() ? (
-                    <T
-                      en="Opens with the temple's ID and amount prefilled — zero typing."
-                      bn="মন্দিরের আইডি ও পরিমাণ আগে থেকে ভরা — টাইপিং লাগে না।"
-                      hi="मंदिर की आईडी और राशि पहले से भरी — टाइपिंग नहीं।"
-                    />
+                    <T k="solo.labels.opensWithTheTempleS" />
                   ) : (
-                    <T
-                      en="Add the temple's UPI ID on the previous screen to use this — or offer another way below."
-                      bn="এটি ব্যবহার করতে আগের স্ক্রিনে মন্দিরের ইউপিআই আইডি দিন — অথবা নিচে অন্য উপায়ে দিন।"
-                      hi="इसे इस्तेमाल करने के लिए पिछली स्क्रीन पर मंदिर की यूपीआई आईडी डालें — या नीचे किसी और तरह से दें।"
-                    />
+                    <T k="solo.labels.addTheTempleSUpi" />
                   )}
                 </div>
               </button>
@@ -425,18 +406,14 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
               {upiLaunched && (
                 <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-4">
                   <p className="text-sm font-bold text-emerald-900 mb-3">
-                    <T
-                      en="Did your offering go through in the UPI app?"
-                      bn="ইউপিআই অ্যাপে আপনার দান সম্পন্ন হয়েছে?"
-                      hi="क्या यूपीआई ऐप में आपकी भेंट पूरी हो गई?"
-                    />
+                    <T k="solo.labels.didYourOfferingGoThrough" />
                   </p>
                   <div className="flex gap-2">
                     <Btn onClick={() => recordDana('upi')} className="flex-1">
-                      <T en="Yes — record my dana 🙏" bn="হ্যাঁ — দান লিখুন 🙏" hi="हाँ — दान दर्ज करें 🙏" />
+                      <T k="solo.labels.yesRecordMyDana" />
                     </Btn>
                     <Btn variant="ghost" onClick={() => setUpiLaunched(false)}>
-                      <T en="Not yet" bn="এখনও না" hi="अभी नहीं" />
+                      <T k="solo.labels.notYet" />
                     </Btn>
                   </div>
                 </div>
@@ -448,13 +425,9 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
                 onClick={() => recordDana('qr')}
                 className="w-full min-h-[68px] rounded-2xl border-2 border-sky-200 bg-sky-50 hover:bg-sky-100 p-4 text-left transition-colors"
               >
-                <div className="font-extrabold text-stone-900">🔳 <T en="Scan the temple's own QR" bn="মন্দিরের নিজস্ব কিউআর স্ক্যান করুন" hi="मंदिर का अपना क्यूआर स्कैन करें" /></div>
+                <div className="font-extrabold text-stone-900">🔳 <T k="solo.labels.scanTheTempleSOwn" /></div>
                 <div className="text-xs text-stone-600 mt-1">
-                  <T
-                    en="On the hundi or notice board — bKash, Nagad, UPI. Offer there, then tap to record."
-                    bn="হুন্ডি বা নোটিশ বোর্ডে — বিকাশ, নগদ, ইউপিআই। সেখানে দিন, তারপর লিখতে ট্যাপ করুন।"
-                    hi="हुंडी या नोटिस बोर्ड पर — bKash, Nagad, UPI। वहाँ दें, फिर दर्ज करने के लिए टैप करें।"
-                  />
+                  <T k="solo.labels.onTheHundiOrNotice" />
                 </div>
               </button>
 
@@ -464,13 +437,9 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
                 onClick={() => recordDana('temple')}
                 className="w-full min-h-[68px] rounded-2xl border-2 border-amber-200 bg-white hover:bg-amber-50 p-4 text-left transition-colors"
               >
-                <div className="font-extrabold text-stone-900">🪔 <T en="Offered at the temple — record only" bn="মন্দিরে দিয়েছেন — শুধু লিখুন" hi="मंदिर में दिया — केवल दर्ज करें" /></div>
+                <div className="font-extrabold text-stone-900">🪔 <T k="solo.labels.offeredAtTheTempleRecord" /></div>
                 <div className="text-xs text-stone-600 mt-1">
-                  <T
-                    en="Already gave in person? Keep your dana journal honest — no payment, just the record."
-                    bn="সশরীরে ইতিমধ্যে দিয়েছেন? আপনার দান-পঞ্জি সৎ রাখুন — পেমেন্ট নয়, শুধু লেখা।"
-                    hi="व्यक्तिगत रूप से पहले ही दे चुके? अपनी दान-पंजी ईमानदार रखें — कोई भुगतान नहीं, केवल रिकॉर्ड।"
-                  />
+                  <T k="solo.labels.alreadyGaveInPersonKeep" />
                 </div>
               </button>
 
@@ -479,7 +448,7 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
                 onClick={() => setScreen('form')}
                 className="w-full min-h-[44px] text-sm font-bold text-stone-500 hover:text-stone-700"
               >
-                ← <T en="Back" bn="পেছনে" hi="पीछे" />
+                ← <T k="solo.labels.back" />
               </button>
             </div>
           )}
@@ -488,14 +457,10 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
             <div className="space-y-4 text-center py-2">
               <div className="text-5xl">🙏</div>
               <p className="text-sm text-stone-600 max-w-xs mx-auto">
-                <T
-                  en="May your generosity return to you a hundredfold. The lamp you lit burns on."
-                  bn="আপনার উদারতা শতগুণে ফিরে আসুক। আপনি যে প্রদীপ জ্বালালেন তা জ্বলতেই থাকুক।"
-                  hi="आपकी उदारता सौ गुना लौटे। आपने जो दीप जलाया वह जलता रहे।"
-                />
+                <T k="solo.labels.mayYourGenerosityReturnTo" />
               </p>
               <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4">
-                <div className="text-3xl font-black text-amber-900">₹{lastDana.amount.toLocaleString('en-IN')}</div>
+                <div className="text-3xl font-black text-amber-900">{formatMoney(lastDana.amount)}</div>
                 <div className="text-sm font-bold text-stone-700 mt-1">
                   {lastDana.org} <span className="text-stone-400 font-normal">{methodLabel(lastDana.method)}</span>
                 </div>
@@ -504,31 +469,31 @@ export const ExpressDanaSheet: React.FC<{ open: boolean; onClose: () => void; pr
 
               {!giveAgainConfirm ? (
                 <Btn onClick={() => setGiveAgainConfirm(true)} className="w-full !py-3.5 !text-base">
-                  🙏 <T en="Give again" bn="আবার দিন" hi="फिर से दें" />
+                  🙏 <T k="solo.labels.giveAgain" />
                 </Btn>
               ) : (
                 <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 text-left">
                   <p className="text-sm font-bold text-stone-800 mb-3">
                     {tr(
                       'solo.dana.giveAgainLine',
-                      `Offer ₹${lastDana.amount.toLocaleString('en-IN')} to ${lastDana.org} again?`,
-                      `আবার ${lastDana.org}-কে ₹${lastDana.amount.toLocaleString('en-IN')} দেবেন?`,
-                      `फिर से ${lastDana.org} को ₹${lastDana.amount.toLocaleString('en-IN')} देंगे?`
+                      `Offer ${formatMoney(lastDana.amount)} to ${lastDana.org} again?`,
+                      `আবার ${lastDana.org}-কে ${formatMoney(lastDana.amount)} দেবেন?`,
+                      `फिर से ${lastDana.org} को ${formatMoney(lastDana.amount)} देंगे?`
                     )}
                   </p>
                   <div className="flex gap-2">
                     <Btn onClick={confirmGiveAgain} className="flex-1">
-                      <T en="Yes, offer again 🙏" bn="হ্যাঁ, আবার দিন 🙏" hi="हाँ, फिर से दें 🙏" />
+                      <T k="solo.labels.yesOfferAgain" />
                     </Btn>
                     <Btn variant="ghost" onClick={() => setGiveAgainConfirm(false)}>
-                      <T en="Not now" bn="এখন না" hi="अभी नहीं" />
+                      <T k="solo.labels.notNow" />
                     </Btn>
                   </div>
                 </div>
               )}
 
               <Btn variant="ghost" onClick={onClose} className="w-full">
-                <T en="Done" bn="সম্পন্ন" hi="पूर्ण" />
+                <T k="solo.labels.done" />
               </Btn>
             </div>
           )}

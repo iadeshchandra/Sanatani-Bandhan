@@ -91,14 +91,10 @@ export const SoloSetupWizard: React.FC<{
             <div>
               <div className="text-4xl mb-3" aria-hidden>🌐</div>
               <h2 className="text-lg font-black text-stone-900">
-                <T en="Your language, your region" bn="আপনার ভাষা, আপনার অঞ্চল" hi="आपकी भाषा, आपका क्षेत्र" />
+                <T k="solo.labels.yourLanguageYourRegion" />
               </h2>
               <p className="text-xs text-stone-500 mt-1 mb-4">
-                <T
-                  en="Everything — festivals, guidance, community — speaks in your words."
-                  bn="সবকিছু — উৎসব, পথনির্দেশ, সম্প্রদায় — আপনার ভাষায় কথা বলবে।"
-                  hi="सब कुछ — त्योहार, मार्गदर्शन, समुदाय — आपकी भाषा में बोलेगा।"
-                />
+                <T k="solo.labels.everythingFestivalsGuidanceCommunitySpeaks" />
               </p>
               <div className="space-y-2">
                 <button
@@ -107,9 +103,9 @@ export const SoloSetupWizard: React.FC<{
                   className="w-full flex items-center justify-between p-3.5 min-h-[56px] rounded-2xl border border-stone-200 hover:border-amber-400 text-left transition-colors"
                 >
                   <span className="text-sm font-extrabold text-stone-900">
-                    <T en="Language" bn="ভাষা" hi="भाषा" />
+                    <T k="solo.labels.language" />
                   </span>
-                  <span className="text-sm font-bold text-amber-700">{currentLang.toUpperCase()} · <T en="Change" bn="বদলান" hi="बदलें" /></span>
+                  <span className="text-sm font-bold text-amber-700">{currentLang.toUpperCase()} · <T k="solo.labels.change" /></span>
                 </button>
                 <button
                   type="button"
@@ -117,9 +113,9 @@ export const SoloSetupWizard: React.FC<{
                   className="w-full flex items-center justify-between p-3.5 min-h-[56px] rounded-2xl border border-stone-200 hover:border-amber-400 text-left transition-colors"
                 >
                   <span className="text-sm font-extrabold text-stone-900">
-                    <T en="Region" bn="অঞ্চল" hi="क्षेत्र" />
+                    <T k="solo.labels.region" />
                   </span>
-                  <span className="text-sm font-bold text-amber-700">{region} · <T en="Change" bn="বদলান" hi="बदलें" /></span>
+                  <span className="text-sm font-bold text-amber-700">{region} · <T k="solo.labels.change" /></span>
                 </button>
               </div>
               <button
@@ -127,7 +123,7 @@ export const SoloSetupWizard: React.FC<{
                 onClick={() => setStep(1)}
                 className="mt-5 w-full px-4 py-3 min-h-[48px] rounded-2xl bg-amber-500 hover:bg-amber-400 text-temple-950 text-sm font-black transition-colors"
               >
-                <T en="Continue" bn="এগিয়ে যান" hi="आगे बढ़ें" />
+                <T k="solo.labels.continue" />
               </button>
             </div>
           )}
@@ -136,14 +132,10 @@ export const SoloSetupWizard: React.FC<{
             <div>
               <div className="text-4xl mb-3" aria-hidden>🙏</div>
               <h2 className="text-lg font-black text-stone-900">
-                <T en="What brings you here?" bn="আপনাকে এখানে কী এনেছে?" hi="आप यहाँ क्यों आए हैं?" />
+                <T k="solo.labels.whatBringsYouHere" />
               </h2>
               <p className="text-xs text-stone-500 mt-1 mb-4">
-                <T
-                  en="Suchana will gently guide you toward what matters most to you."
-                  bn="সূচনা আপনাকে সবচেয়ে গুরুত্বপূর্ণ বিষয়ের দিকে মৃদুভাবে পথ দেখাবে।"
-                  hi="सूचना आपको सबसे महत्वपूर्ण बातों की ओर सौम्य मार्गदर्शन देगी।"
-                />
+                <T k="solo.labels.suchanaWillGentlyGuideYou" />
               </p>
               <div className="space-y-2">
                 {INTENTS.map((o) => (
@@ -177,24 +169,16 @@ export const SoloSetupWizard: React.FC<{
               </button>
               <h2 className="text-lg font-black text-stone-900">
                 {diyaLit ? (
-                  <T en="Shubharambha! 🪔" bn="শুভারম্ভ! 🪔" hi="शुभारंभ! 🪔" />
+                  <T k="solo.labels.shubharambhaLamp" />
                 ) : (
-                  <T en="Light your first diya" bn="আপনার প্রথম প্রদীপ জ্বালান" hi="अपना पहला दीया जलाएँ" />
+                  <T k="solo.labels.lightYourFirstDiya" />
                 )}
               </h2>
               <p className="text-sm text-stone-600 mt-2 leading-relaxed">
                 {diyaLit ? (
-                  <T
-                    en="Your sacred space is ready. Suchana will guide you gently — festivals, observances and timely reminders, all in one calm stream."
-                    bn="আপনার পবিত্র স্থান প্রস্তুত। সূচনা আপনাকে মৃদুভাবে পথ দেখাবে — উৎসব, ব্রত ও সময়োপযোগী স্মরণ, এক শান্ত ধারায়।"
-                    hi="आपका पवित्र स्थान तैयार है। सूचना आपको सौम्य मार्गदर्शन देगी — उत्सव, व्रत व समयोचित स्मरण, एक शांत धारा में।"
-                  />
+                  <T k="solo.labels.yourSacredSpaceIsReady" />
                 ) : (
-                  <T
-                    en="Tap the diya to begin your journey with light."
-                    bn="আলো নিয়ে যাত্রা শুরু করতে প্রদীপটি স্পর্শ করুন।"
-                    hi="प्रकाश के साथ अपनी यात्रा आरंभ करने के लिए दीया स्पर्श करें।"
-                  />
+                  <T k="solo.labels.tapTheDiyaToBegin" />
                 )}
               </p>
               {diyaLit && (
@@ -203,7 +187,7 @@ export const SoloSetupWizard: React.FC<{
                   onClick={finish}
                   className="mt-5 w-full px-4 py-3 min-h-[48px] rounded-2xl bg-amber-500 hover:bg-amber-400 text-temple-950 text-sm font-black transition-colors"
                 >
-                  <T en="Begin my journey" bn="আমার যাত্রা শুরু" hi="मेरी यात्रा आरंभ करें" />
+                  <T k="solo.labels.beginMyJourney" />
                 </button>
               )}
             </div>
@@ -215,7 +199,7 @@ export const SoloSetupWizard: React.FC<{
             onClick={finish}
             className="mt-4 w-full text-center text-xs font-bold text-stone-400 hover:text-stone-600 py-2 min-h-[44px] transition-colors"
           >
-            <T en="Skip for now" bn="এখন এড়িয়ে যান" hi="अभी छोड़ें" />
+            <T k="solo.labels.skipForNow" />
           </button>
         </div>
       </div>

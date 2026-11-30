@@ -27,6 +27,17 @@ const app = readFileSync(resolve(root, 'src', 'App.tsx'), 'utf8');
 // RT-FIX (RT-06): the public path set moved out of App.tsx into the
 // single canonical list in src/lib/publicPaths.ts (exact-match law).
 const publicPaths = readFileSync(resolve(root, 'src', 'lib', 'publicPaths.ts'), 'utf8');
+// AUDIT BATCH 3 (2026-12-01): the page's body copy moved into the
+// dictionary (surfaces.institutions.* in the en core fragment). The
+// canonical-facts guards below read the copy at its new home — the
+// facts guarded are unchanged, and deleting or drifting a leaf still
+// fails them.
+const enCore = readFileSync(resolve(root, 'src', 'i18n', 'lang', 'en', 'core.ts'), 'utf8');
+function leaf(key: string): string {
+  const m = enCore.match(new RegExp(`${key}: '([^']*)'`));
+  expect(m).not.toBeNull();
+  return (m as RegExpMatchArray)[1];
+}
 
 /** The page's <h1> block, for the framing guard. */
 function headlineOf(source: string): string {
@@ -39,13 +50,20 @@ function headlineOf(source: string): string {
 
 describe('ForInstitutionsPage — canonical facts', () => {
   it('carries the canonical prices (Standard and Premium, monthly + annual)', () => {
+    // Prices now live in the page's literals (pricing strip) and in
+    // the dictionary leaves the page renders (hero line + cost FAQ).
+    const carried = `${page}\n${leaf('heroPrice')}\n${leaf('ifaq0_a')}`;
     for (const price of ['₹499', '৳700', '$6', '₹4,999', '৳7,000', '$60', '₹1,999', '৳2,800', '$24', '₹19,999', '৳28,000', '$240', '₹0']) {
-      expect(page).toContain(price);
+      expect(carried).toContain(price);
     }
   });
 
   it('headline is institution-neutral — software for many institution kinds, never one venue only', () => {
-    const headline = headlineOf(page).toLowerCase();
+    // The <h1> renders two dictionary leaves (Batch 3); guard the
+    // leaf text + the wiring in the page's h1 block.
+    expect(headlineOf(page)).toContain("t('surfaces.institutions.heroTitleA')");
+    expect(headlineOf(page)).toContain("t('surfaces.institutions.heroTitleB')");
+    const headline = `${leaf('heroTitleA')} ${leaf('heroTitleB')}`.toLowerCase();
     expect(headline).toContain('institution management software');
     for (const kind of ['trusts', 'schools', 'charities', 'non-profits']) {
       expect(headline).toContain(kind);
@@ -58,7 +76,10 @@ describe('ForInstitutionsPage — canonical facts', () => {
   it('has exactly one conversion destination: the /contact inquiry', () => {
     expect(page).toContain("navigate('/contact')");
     // The ContactCta component is the only body CTA and it points at /contact.
-    expect(page).toContain('Talk to us about your institution');
+    // The CTA's default label is the surfaces.institutions.ctaDefault
+    // leaf (Batch 3) — guard the label's home + the key wiring.
+    expect(page).toContain("label = 'ctaDefault'");
+    expect(leaf('ctaDefault')).toBe('Talk to us about your institution');
     expect(page).not.toContain('wa.me');
     expect(page).not.toContain('startDemo');
   });

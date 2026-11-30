@@ -65,17 +65,13 @@ export const WalletVdaCard: React.FC = () => {
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-[11px] font-bold text-stone-400 uppercase tracking-widest">
-            <T en="Your spoken ID" bn="আপনার কথ্য আইডি" hi="आपकी কথ्य आईडी" />
+            <T k="solo.labels.yourSpokenId" />
           </p>
           {view.state === 'claimed' && (
             <>
               <p className="font-mono font-bold text-stone-900 truncate">{view.alias}</p>
               <p className="text-[11px] text-stone-500">
-                <T
-                  en="People can pay you by saying this — no numbers to share."
-                  bn="মানুষ এটি বলেই আপনাকে টাকা পাঠাতে পারে — নম্বর ভাগ করতে হয় না।"
-                  hi="लोग यही बोलकर आपको भुगतान कर सकते हैं — नंबर साझा नहीं करना पड़ता।"
-                />
+                <T k="solo.labels.peopleCanPayYouBy" />
               </p>
             </>
           )}
@@ -97,11 +93,7 @@ export const WalletVdaCard: React.FC = () => {
       {view.state !== 'claimed' && (
         <>
           <p className="text-sm text-stone-600 mt-2.5 break-words">
-            <T
-              en="Claim a name@scope — say it instead of numbers when someone pays you."
-              bn="একটি name@scope নিন — কেউ টাকা পাঠালে নম্বরের বদলে এটাই বলুন।"
-              hi="एक name@scope लें — कोई भुगतान करे तो नंबर की जगह यही बोलें।"
-            />
+            <T k="solo.labels.claimANameScopeSay" />
           </p>
           <button
             type="button"

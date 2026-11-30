@@ -54,7 +54,7 @@ export const ProfileOrgHub: React.FC<ProfileOrgHubProps> = ({
     <Card>
       <div className="flex items-center justify-between mb-3">
         <h3 className="font-extrabold text-stone-900">
-          <T en="My organisations" bn="আমার সংগঠনসমূহ" hi="मेरे संगठन" />
+          <T k="solo.labels.myOrganisations2" />
         </h3>
         {myOrgs.length > 0 && (
           <span className="text-[11px] font-bold text-stone-400">{myOrgs.length}</span>
@@ -62,11 +62,7 @@ export const ProfileOrgHub: React.FC<ProfileOrgHubProps> = ({
       </div>
       {myOrgs.length === 0 ? (
         <p className="text-xs text-stone-500 text-center py-2">
-          <T
-            en="No organisations yet — join one below, or register your own."
-            bn="এখনও কোনো সংগঠন নেই — নিচে যোগ দিন, অথবা নিজেরটি নিবন্ধন করুন।"
-            hi="अभी कोई संगठन नहीं — नीचे जुड़ें, या अपना पंजीकृत करें।"
-          />
+          <T k="solo.labels.noOrganisationsYetJoinOne" />
         </p>
       ) : (
         <ul className="space-y-2">
@@ -84,11 +80,7 @@ export const ProfileOrgHub: React.FC<ProfileOrgHubProps> = ({
                   hi={`${orgMembersCount} सदस्य · ${pendingRequestsCount} लंबित अनुरोध`}
                 />
               ) : (
-                <T
-                  en={`Member since ${memberSince(membership.joinedAt)}`}
-                  bn={`${memberSince(membership.joinedAt)} থেকে সদস্য`}
-                  hi={`${memberSince(membership.joinedAt)} से सदस्य`}
-                />
+                <T k="solo.labels.memberSinceDate" fill={{ date: memberSince(membership.joinedAt) }} />
               );
             const busy = openingOrgId === ws.id;
             return (
@@ -107,7 +99,7 @@ export const ProfileOrgHub: React.FC<ProfileOrgHubProps> = ({
                       {ws.name}
                       {isActiveOrg && (
                         <span className="ml-2 inline-block rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 align-middle">
-                          <T en="Current" bn="বর্তমান" hi="वर्तमान" />
+                          <T k="solo.labels.current" />
                         </span>
                       )}
                     </div>
@@ -135,7 +127,7 @@ export const ProfileOrgHub: React.FC<ProfileOrgHubProps> = ({
         className="mt-3 w-full flex items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-stone-300 hover:border-amber-400 hover:bg-amber-50/50 px-4 py-3 text-sm font-bold text-stone-600 transition-colors min-h-[56px]"
       >
         <span aria-hidden className="text-lg leading-none">＋</span>
-        <T en="Join or create an organisation" bn="সংগঠনে যোগ দিন বা তৈরি করুন" hi="संगठन से जुड़ें या बनाएँ" />
+        <T k="solo.labels.joinOrCreateAnOrganisation" />
       </button>
     </Card>
   );

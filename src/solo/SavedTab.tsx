@@ -43,29 +43,29 @@ export const SavedTab: React.FC = () => {
     <div className="space-y-4">
       <Card>
         <h2 className="text-lg font-extrabold text-stone-900 mb-3">
-          <T en="Save a text" bn="পাঠ সংরক্ষণ" hi="पाठ संग्रहीत करें" />
+          <T k="solo.labels.saveAText" />
         </h2>
         <form onSubmit={submit} className="grid sm:grid-cols-2 gap-3">
-          <Field label={<T en="Kind" bn="ধরন" hi="प्रकार" />}>
+          <Field label={<T k="solo.labels.kind" />}>
             <select className={inputCls} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value as SavedItemKind })}>
               {KINDS.map((k) => (
                 <option key={k} value={k}>{k}</option>
               ))}
             </select>
           </Field>
-          <Field label={<T en="Title" bn="শিরোনাম" hi="शीर्षक" />}>
+          <Field label={<T k="solo.labels.title" />}>
             <input className={inputCls} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Gayatri Mantra" />
           </Field>
           <div className="sm:col-span-2">
-            <Field label={<T en="Text" bn="পাঠ" hi="पाठ" />}>
+            <Field label={<T k="solo.labels.text" />}>
               <textarea className={`${inputCls} min-h-[90px]`} value={form.text} onChange={(e) => setForm({ ...form, text: e.target.value })} placeholder="ॐ भूर्भुवः स्वः …" />
             </Field>
           </div>
-          <Field label={<T en="Source" bn="উৎস" hi="स्रोत" />}>
+          <Field label={<T k="solo.labels.source" />}>
             <input className={inputCls} value={form.source} onChange={(e) => setForm({ ...form, source: e.target.value })} placeholder="Rig Veda 3.62.10" />
           </Field>
           <div className="flex items-end">
-            <Btn type="submit"><T en="Save" bn="সংরক্ষণ" hi="संग्रहीत करें" /></Btn>
+            <Btn type="submit"><T k="solo.labels.save" /></Btn>
           </div>
         </form>
       </Card>
@@ -73,7 +73,7 @@ export const SavedTab: React.FC = () => {
       <Card>
         <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
           <h2 className="text-lg font-extrabold text-stone-900">
-            <T en="My sacred shelf" bn="আমার পবিত্র তাক" hi="मेरी पवित्र ताक" /> ({filtered.length})
+            <T k="solo.labels.mySacredShelf" /> ({filtered.length})
           </h2>
           <select className={`${inputCls} !w-40`} value={filter} onChange={(e) => setFilter(e.target.value as SavedItemKind | '')}>
             <option value="">{tr('solo.saved.all', 'All', 'সব', 'सभी')}</option>
@@ -86,17 +86,17 @@ export const SavedTab: React.FC = () => {
           <div className="text-center py-10">
             <div className="text-4xl mb-3" aria-hidden>🪔</div>
             <p className="text-sm font-bold text-stone-700">
-              <T en="Your sacred shelf is waiting for its first treasure." bn="আপনার পবিত্র তাকে প্রথম রত্নের অপেক্ষা।" hi="आपकी पवित्र ताक अपने पहले रत्न की प्रतीक्षा में है।" />
+              <T k="solo.labels.yourSacredShelfIsWaiting" />
             </p>
             <p className="text-xs text-stone-500 mt-1 max-w-xs mx-auto">
-              <T en="Save the shlokas and stotras you love — they stay with you, on this device and beyond." bn="প্রিয় শ্লোক ও স্তোত্র সংরক্ষণ করুন — এই ডিভাইসে এবং তার বাইরেও আপনার সঙ্গে থাকবে।" hi="अपने प्रिय श्लोक और स्तोत्र संग्रहीत करें — इस डिवाइस पर और उसके पार भी आपके साथ रहेंगे।" />
+              <T k="solo.labels.saveTheShlokasAndStotras" />
             </p>
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="mt-4 min-h-[48px] px-6 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white text-sm font-black shadow-sm"
             >
-              <T en="Save your first text" bn="প্রথম পাঠ সংরক্ষণ করুন" hi="अपना पहला पाठ संग्रहीत करें" />
+              <T k="solo.labels.saveYourFirstText" />
             </button>
           </div>
         ) : (

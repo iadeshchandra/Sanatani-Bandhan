@@ -53,14 +53,10 @@ export const SuchanaCenter: React.FC<SuchanaCenterProps> = ({ isOpen, onClose, o
               </span>
               <div>
                 <h2 className="text-lg font-extrabold">
-                  <T en="Suchana" bn="সূচনা" hi="सूचना" />
+                  <T k="solo.labels.suchana" />
                 </h2>
                 <p className="text-xs text-amber-200/80">
-                  <T
-                    en="From your sangha — blessings, replies and notes"
-                    bn="আপনার সঙ্গ থেকে — আশীর্বাদ, উত্তর ও বার্তা"
-                    hi="आपके संघ से — आशीर्वाद, उत्तर और संदेश"
-                  />
+                  <T k="solo.labels.fromYourSanghaBlessingsReplies" />
                 </p>
               </div>
             </div>
@@ -84,11 +80,7 @@ export const SuchanaCenter: React.FC<SuchanaCenterProps> = ({ isOpen, onClose, o
                 🪔
               </div>
               <p className="text-sm font-semibold text-stone-600">
-                <T
-                  en="All calm — nothing new from your sangha right now."
-                  bn="সব শান্ত — এই মুহূর্তে আপনার সঙ্গ থেকে নতুন কিছু নেই।"
-                  hi="सब शांत — इस समय आपके संघ से कुछ नया नहीं।"
-                />
+                <T k="solo.labels.allCalmNothingNewFrom" />
               </p>
             </div>
           )}
@@ -98,11 +90,7 @@ export const SuchanaCenter: React.FC<SuchanaCenterProps> = ({ isOpen, onClose, o
             onClick={onGuidance}
             className="w-full mt-6 min-h-[44px] rounded-2xl border border-stone-200 bg-white hover:border-amber-400 text-sm font-semibold text-amber-700 hover:text-amber-900 transition-colors"
           >
-            <T
-              en="See today's guidance →"
-              bn="আজকের নির্দেশনা দেখুন →"
-              hi="आज का मार्गदर्शन देखें →"
-            />
+            <T k="solo.labels.seeTodaySGuidance" />
           </button>
         </div>
       </div>

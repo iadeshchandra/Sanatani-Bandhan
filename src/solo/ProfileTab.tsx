@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { formatMoney } from '../lib/money';
 import { useSolo } from './SoloContext';
 import { useSoloStore } from './soloStore';
 import { Card, T, Btn, Field, inputCls, useLocaleText } from './ui';
@@ -331,7 +332,7 @@ export const ProfileTab: React.FC = () => {
 
       {/* ═══════════ 🪔 Who I am ═══════════ */}
       <GroupHeader>
-        <T en="🪔 Who I am" bn="🪔 আমি কে" hi="🪔 मैं कौन हूँ" />
+        <T k="solo.labels.whoIAm" />
       </GroupHeader>
 
       {/* ID card — spec §2 hierarchy starts with the photo.
@@ -362,7 +363,7 @@ export const ProfileTab: React.FC = () => {
           </button>
           <div className="min-w-0">
             <div className="text-[10px] font-black uppercase tracking-widest text-amber-400/80">
-              ॥ <T en="Universal Sanatani ID" bn="ইউনিভার্সাল সনাতনী আইডি" hi="यूनिवर्सल सनातनी आईडी" /> ॥
+              ॥ <T k="solo.labels.universalSanataniId" /> ॥
             </div>
             <button
               onClick={() => { if (longFired.current) { longFired.current = false; return; } copyId(); }}
@@ -390,7 +391,7 @@ export const ProfileTab: React.FC = () => {
           <VerificationBadge tier={profile?.verificationTier === 'VERIFIED' ? 'PLATFORM_VERIFIED' : 'REGISTERED'} />
           {!profile?.synced && (
             <span className="text-[10px] font-bold text-amber-200/70 border border-amber-200/30 rounded-full px-2 py-0.5">
-              <T en="Saved on this device" bn="এই ডিভাইসে সংরক্ষিত" hi="इस डिवाइस पर सहेजा" />
+              <T k="solo.labels.savedOnThisDevice" />
             </span>
           )}
         </div>
@@ -406,62 +407,62 @@ export const ProfileTab: React.FC = () => {
       <div data-guide-anchor="profile-identities">
       <Card>
         <h3 className="font-extrabold text-stone-900 mb-3">
-          <T en="My roles & workspaces" bn="আমার ভূমিকা ও কর্মক্ষেত্র" hi="मेरी भूमिकाएँ व कार्यक्षेत्र" />
+          <T k="solo.labels.myRolesWorkspaces" />
         </h3>
         <ul className="space-y-2 text-sm">
           <li className="flex items-center justify-between rounded-xl bg-stone-50 border border-stone-100 px-3 py-2 min-h-[56px]">
-            <span className="font-bold text-stone-700">🪔 <T en="Sanatani" bn="সনাতনী" hi="सनातनी" /></span>
+            <span className="font-bold text-stone-700">🪔 <T k="solo.labels.sanatani" /></span>
             <span className="font-mono text-xs text-emerald-700 font-bold">{profile?.id}</span>
           </li>
           <li className="flex items-center justify-between gap-3 rounded-xl bg-stone-50 border border-stone-100 px-3 py-2 min-h-[56px]">
             <span className="font-bold text-stone-700 min-w-0">
-              🕉️ <T en="Purohit" bn="পুরোহিত" hi="पुरोहित" />
+              🕉️ <T k="solo.labels.purohit" />
               {!purohitIdentity && (
                 <span className="block text-[11px] font-medium text-stone-400">
-                  <T en="Not attached yet" bn="এখনও সংযুক্ত নয়" hi="अभी जुड़ा नहीं" />
+                  <T k="solo.labels.notAttachedYet" />
                 </span>
               )}
             </span>
             {purohitIdentity ? (
               <Btn variant="ghost" onClick={openPurohitWorkspace}>
-                <T en="Open" bn="খুলুন" hi="खोलें" />
+                <T k="solo.labels.open" />
               </Btn>
             ) : (
               <span className="font-mono text-xs font-bold text-stone-400">
-                {profile?.roles?.purohitId || <T en="Not attached" bn="সংযুক্ত নয়" hi="जुड़ा नहीं" />}
+                {profile?.roles?.purohitId || <T k="solo.labels.notAttached" />}
               </span>
             )}
           </li>
           <li className="flex items-center justify-between gap-3 rounded-xl bg-stone-50 border border-stone-100 px-3 py-2 min-h-[56px]">
             <span className="font-bold text-stone-700 min-w-0">
-              🔮 <T en="Jyotishi" bn="জ্যোতিষী" hi="ज्योतिषी" />
+              🔮 <T k="solo.labels.jyotishi" />
               {!jyotishIdentity && (
                 <span className="block text-[11px] font-medium text-stone-400">
-                  <T en="Not attached yet" bn="এখনও সংযুক্ত নয়" hi="अभी जुड़ा नहीं" />
+                  <T k="solo.labels.notAttachedYet" />
                 </span>
               )}
             </span>
             {jyotishIdentity ? (
               <Btn variant="ghost" onClick={openJyotishWorkspace}>
-                <T en="Open" bn="খুলুন" hi="खोलें" />
+                <T k="solo.labels.open" />
               </Btn>
             ) : (
               <span className="font-mono text-xs font-bold text-stone-400">
-                {profile?.roles?.jyotishId || <T en="Not attached" bn="সংযুক্ত নয়" hi="जुड़ा नहीं" />}
+                {profile?.roles?.jyotishId || <T k="solo.labels.notAttached" />}
               </span>
             )}
           </li>
           <li className="flex items-center justify-between gap-3 rounded-xl bg-stone-50 border border-stone-100 px-3 py-2 min-h-[56px]">
             <span className="font-bold text-stone-700 min-w-0">
-              🏛️ <T en="Organisation view" bn="সংগঠন দৃশ্য" hi="संगठन दृश्य" />
+              🏛️ <T k="solo.labels.organisationView" />
             </span>
             <Btn variant="ghost" onClick={() => navigate('/app/orgs')}>
-              <T en="My organisations" bn="আমার সংগঠন" hi="मेरे संगठन" />
+              <T k="solo.labels.myOrganisations2" />
             </Btn>
           </li>
         </ul>
         <p className="text-[11px] text-stone-400 mt-2">
-          <T en="One account, many roles — your personal data never moves." bn="একটি অ্যাকাউন্ট, অনেক ভূমিকা — ব্যক্তিগত তথ্য কখনও সরবে না।" hi="एक खाता, अनेक भूमिकाएँ — आपका व्यक्तिगत डेटा कभी नहीं हटेगा।" />
+          <T k="solo.labels.oneAccountManyRolesYour" />
         </p>
       </Card>
       </div>
@@ -481,7 +482,7 @@ export const ProfileTab: React.FC = () => {
 
       {/* ═══════════ 📿 My details ═══════════ */}
       <GroupHeader>
-        <T en="📿 My details" bn="📿 আমার তথ্য" hi="📿 मेरा विवरण" />
+        <T k="solo.labels.myDetails" />
       </GroupHeader>
 
       {/* Account Integrity P1 — the essential-fields completeness card.
@@ -493,7 +494,7 @@ export const ProfileTab: React.FC = () => {
       {/* Edit details */}
       <Card>
         <h3 className="font-extrabold text-stone-900 mb-3">
-          <T en="Personal details" bn="ব্যক্তিগত তথ্য" hi="व्यक्तिगत विवरण" />
+          <T k="solo.labels.personalDetails" />
         </h3>
         <form onSubmit={save} className="grid sm:grid-cols-2 gap-3">
           {/* Profile photo — device-local upload */}
@@ -507,10 +508,10 @@ export const ProfileTab: React.FC = () => {
             )}
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold text-stone-800">
-                <T en="Profile photo" bn="প্রোফাইল ছবি" hi="प्रोफ़ाइल फ़ोटो" />
+                <T k="solo.labels.profilePhoto" />
               </p>
               <p className="text-[11px] text-stone-500">
-                <T en="Only you see it — stored on this device." bn="শুধু আপনি দেখতে পাবেন — এই ডিভাইসে সংরক্ষিত।" hi="केवल आप देख सकते हैं — इस डिवाइस पर संग्रहीत।" />
+                <T k="solo.labels.onlyYouSeeItStored" />
               </p>
               <div className="flex gap-2 mt-2">
                 <button
@@ -518,7 +519,7 @@ export const ProfileTab: React.FC = () => {
                   onClick={() => photoRef.current?.click()}
                   className="min-h-[44px] px-4 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-black"
                 >
-                  <T en="Upload photo" bn="ছবি আপলোড" hi="फ़ोटो अपलोड" />
+                  <T k="solo.labels.uploadPhoto" />
                 </button>
                 {photo && (
                   <button
@@ -526,7 +527,7 @@ export const ProfileTab: React.FC = () => {
                     onClick={removePhoto}
                     className="min-h-[44px] px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 text-xs font-bold"
                   >
-                    <T en="Remove" bn="সরান" hi="हटाएँ" />
+                    <T k="solo.labels.remove" />
                   </button>
                 )}
               </div>
@@ -539,25 +540,25 @@ export const ProfileTab: React.FC = () => {
               />
             </div>
           </div>
-          <Field label={<T en="Name" bn="নাম" hi="नाम" />}>
+          <Field label={<T k="solo.labels.name" />}>
             <input id={profileFieldElementId('displayName')} className={inputCls} value={form.displayName} onChange={(e) => setForm({ ...form, displayName: e.target.value })} />
           </Field>
-          <Field label={<T en="Phone" bn="ফোন" hi="फ़ोन" />}>
+          <Field label={<T k="solo.labels.phone" />}>
             <input id={profileFieldElementId('phone')} className={inputCls} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
           </Field>
-          <Field label={<T en="City" bn="শহর" hi="नगर" />}>
+          <Field label={<T k="solo.labels.city" />}>
             <input className={inputCls} value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
           </Field>
-          <Field label={<T en="Home region" bn="নিজ এলাকা" hi="गृह क्षेत्र" />}>
+          <Field label={<T k="solo.labels.homeRegion" />}>
             <input className={inputCls} value={form.homeRegion} onChange={(e) => setForm({ ...form, homeRegion: e.target.value })} />
           </Field>
-          <Field label={<><WhatsThis compact term="gotra" label={tr('solo.profile.gotra', 'Gotra', 'গোত্র', 'गोत्र')} /> <span className="text-stone-400 font-normal"><T en="(private)" bn="(গোপন)" hi="(निजी)" /></span></>}>
+          <Field label={<><WhatsThis compact term="gotra" label={tr('solo.profile.gotra', 'Gotra', 'গোত্র', 'गोत्र')} /> <span className="text-stone-400 font-normal"><T k="solo.labels.private" /></span></>}>
             <input id={profileFieldElementId('gotra')} className={inputCls} value={form.gotra} onChange={(e) => setForm({ ...form, gotra: e.target.value })} />
           </Field>
           {/* Language — the proper picker (own-script list), not free text. */}
           <div className="flex flex-col gap-1.5">
             <span className="text-xs font-bold text-stone-600">
-              <T en="Language" bn="ভাষা" hi="भाषा" />
+              <T k="solo.labels.language" />
             </span>
             <button
               type="button"
@@ -570,7 +571,7 @@ export const ProfileTab: React.FC = () => {
           </div>
           <div className="sm:col-span-2">
             <Btn type="submit" disabled={saving}>
-              {saving ? <T en="Saving…" bn="সংরক্ষণ…" hi="सहेज रहे…" /> : <T en="Save details" bn="সংরক্ষণ করুন" hi="सहेजें" />}
+              {saving ? <T k="solo.labels.saving" /> : <T k="solo.labels.saveDetails" />}
             </Btn>
           </div>
         </form>
@@ -588,7 +589,7 @@ export const ProfileTab: React.FC = () => {
 
       {/* ═══════════ 🗣️ How we speak with you ═══════════ */}
       <GroupHeader>
-        <T en="🗣️ How we speak with you" bn="🗣️ আমরা আপনার সঙ্গে কীভাবে কথা বলি" hi="🗣️ हम आपसे कैसे बात करते हैं" />
+        <T k="solo.labels.howWeSpeakWithYou" />
       </GroupHeader>
 
       {/* Language & region — the devotee's words, their choice, never overridden */}
@@ -610,14 +611,10 @@ export const ProfileTab: React.FC = () => {
           <span className="text-2xl shrink-0" aria-hidden>🛡️</span>
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-extrabold text-stone-900">
-              <T en="Your privacy, in plain words" bn="আপনার গোপনীয়তা, সহজ ভাষায়" hi="आपकी गोपनीयता, सरल शब्दों में" />
+              <T k="solo.labels.yourPrivacyInPlainWords" />
             </span>
             <span className="block text-xs text-stone-500">
-              <T
-                en="What the app keeps, where it lives, and what is never public."
-                bn="অ্যাপ যা রাখে, যেখানে থাকে, এবং যা কখনো প্রকাশ্য নয়।"
-                hi="ऐप क्या रखता है, कहाँ रहता है, और क्या कभी सार्वजनिक नहीं होता।"
-              />
+              <T k="solo.labels.whatTheAppKeepsWhere" />
             </span>
           </span>
           <span className="text-stone-400 shrink-0" aria-hidden>{privacyOpen ? '▾' : '▸'}</span>
@@ -646,14 +643,10 @@ export const ProfileTab: React.FC = () => {
           <span className="text-2xl shrink-0" aria-hidden>🙏</span>
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-extrabold text-stone-900">
-              <T en="Ask — your assistant" bn="জিজ্ঞাসা — আপনার সহকারী" hi="पूछें — आपका सहायक" />
+              <T k="solo.labels.askYourAssistant" />
             </span>
             <span className="block text-[11px] text-stone-500 mt-0.5">
-              <T
-                en="Questions about the app, tithi, or your sadhana"
-                bn="অ্যাপ, তিথি বা আপনার সাধনা সম্পর্কে প্রশ্ন"
-                hi="ऐप, तिथि या आपकी साधना के बारे में प्रश्न"
-              />
+              <T k="solo.labels.questionsAboutTheAppTithi" />
             </span>
           </span>
           <span className="text-amber-700 text-xl shrink-0" aria-hidden>→</span>
@@ -662,14 +655,14 @@ export const ProfileTab: React.FC = () => {
 
       {/* ═══════════ 🪔 Giving & system ═══════════ */}
       <GroupHeader>
-        <T en="🪔 Giving & system" bn="🪔 দান ও ব্যবস্থা" hi="🪔 दान व व्यवस्था" />
+        <T k="solo.labels.givingSystem" />
       </GroupHeader>
 
       {/* 🪔 Dana & wallet — the account page's money glance. Read-only;
           the Giving and Wallet tabs own their detail. */}
       <Card>
         <h3 className="font-extrabold text-stone-900 mb-2">
-          <T en="🪔 Dana & wallet" bn="🪔 দান ও ওয়ালেট" hi="🪔 दान व वॉलेट" />
+          <T k="solo.labels.danaWallet" />
         </h3>
         <button
           type="button"
@@ -678,9 +671,9 @@ export const ProfileTab: React.FC = () => {
         >
           <span className="min-w-0">
             <span className="block text-[11px] font-bold text-stone-500 uppercase tracking-widest">
-              <T en="Lifetime dana" bn="সর্বমোট দান" hi="कुल दान" />
+              <T k="solo.labels.lifetimeDana" />
             </span>
-            <span className="block text-lg font-extrabold text-stone-900">₹{danaTotal.toLocaleString('en-IN')}</span>
+            <span className="block text-lg font-extrabold text-stone-900">{formatMoney(danaTotal)}</span>
           </span>
           <span className="text-amber-700 text-xl shrink-0" aria-hidden>→</span>
         </button>
@@ -691,7 +684,7 @@ export const ProfileTab: React.FC = () => {
         >
           <span className="min-w-0">
             <span className="block text-[11px] font-bold text-stone-500 uppercase tracking-widest">
-              <T en="Seva Wallet" bn="সেবা ওয়ালেট" hi="सेवा वॉलेट" />
+              <T k="solo.labels.sevaWallet" />
             </span>
             <span className="block text-lg font-extrabold text-stone-900">
               {walletBalance === null ? '…' : fmtWallet(walletBalance, walletCurrency)}
@@ -704,7 +697,7 @@ export const ProfileTab: React.FC = () => {
           onClick={() => navigate('/app/home/giving')}
           className="mt-1 w-full text-left text-xs font-bold text-amber-700 hover:underline min-h-[44px] px-1"
         >
-          <T en="Giving history →" bn="দানের ইতিহাস →" hi="दान इतिहास →" />
+          <T k="solo.labels.givingHistory" />
         </button>
       </Card>
 
@@ -723,14 +716,10 @@ export const ProfileTab: React.FC = () => {
           <span className="text-2xl shrink-0" aria-hidden>🌱</span>
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-extrabold text-stone-900">
-              <T en="Grow with Sanatani Bandhan" bn="সনাতনী বন্ধনের সঙ্গে এগিয়ে যান" hi="सनातनी बंधन के साथ आगे बढ़ें" />
+              <T k="solo.labels.growWithSanataniBandhan" />
             </span>
             <span className="block text-[11px] text-stone-500 mt-0.5">
-              <T
-                en="Standard, Premium & Purohit Pro — more room for your sadhana, sangha and seva."
-                bn="স্ট্যান্ডার্ড, প্রিমিয়াম ও পুরোহিত প্রো — আপনার সাধনা, সঙ্গ ও সেবার জন্য আরও সুযোগ।"
-                hi="स्टैंडर्ड, प्रीमियम व पुरोहित प्रो — आपकी साधना, संग व सेवा के लिए अधिक अवसर।"
-              />
+              <T k="solo.labels.standardPremiumPurohitProMore" />
             </span>
           </span>
           <span className="text-amber-700 text-xl shrink-0" aria-hidden>→</span>
@@ -771,11 +760,11 @@ export const ProfileTab: React.FC = () => {
         >
           <span className="min-w-0">
             <span className="block text-sm font-extrabold text-stone-900">
-              <T en="🪔 My Tirtha Diary" bn="🪔 আমার তীর্থ ডায়েরি" hi="🪔 मेरी तीर्थ डायरी" />
+              <T k="solo.labels.myTirthaDiary" />
             </span>
             <span className="block text-xs text-stone-500 mt-0.5">
               {tirthaStats.visitCount === 0 ? (
-                <T en="Your personal pilgrimage journal — only you can see it" bn="আপনার ব্যক্তিগত তীর্থ ডায়েরি — শুধু আপনিই দেখতে পারবেন" hi="आपकी व्यक्तिगत तीर्थ डायरी — केवल आप देख सकते हैं" />
+                <T k="solo.labels.yourPersonalPilgrimageJournalOnly" />
               ) : (
                 <T
                   en={`${tirthaStats.templeCount} temples · ${tirthaStats.visitCount} visits`}
@@ -798,14 +787,10 @@ export const ProfileTab: React.FC = () => {
         >
           <span className="min-w-0">
             <span className="block text-sm font-extrabold text-stone-900">
-              🔔 <T en="Notifications" bn="বিজ্ঞপ্তি" hi="सूचनाएँ" />
+              🔔 <T k="solo.labels.notifications" />
             </span>
             <span className="block text-[11px] text-stone-500 mt-0.5">
-              <T
-                en="Gentle pings only, when you want them"
-                bn="শুধু কোমল বার্তা, যখন আপনি চান"
-                hi="केवल कोमल संदेश, जब आप चाहें"
-              />
+              <T k="solo.labels.gentlePingsOnlyWhenYou" />
             </span>
           </span>
           <span className="text-stone-400 text-xl shrink-0" aria-hidden>→</span>
@@ -823,19 +808,15 @@ export const ProfileTab: React.FC = () => {
       {/* Preferences — small comforts, the user's own choice */}
       <Card>
         <h3 className="font-extrabold text-stone-900 mb-3">
-          <T en="Preferences" bn="পছন্দ" hi="वरीयताएँ" />
+          <T k="solo.labels.preferences" />
         </h3>
         <div className="flex items-center justify-between gap-3 rounded-xl bg-stone-50 border border-stone-100 px-3 py-2.5">
           <div className="min-w-0">
             <div className="text-sm font-bold text-stone-800">
-              🔔 <T en="Temple bell on japa completion" bn="জপ শেষে মন্দিরের ঘণ্টা" hi="जप पूर्णता पर मंदिर घंटी" />
+              🔔 <T k="solo.labels.templeBellOnJapaCompletion" />
             </div>
             <p className="text-[11px] text-stone-500 mt-0.5">
-              <T
-                en="A soft bell sounds when you complete a mala (108 / 1008)."
-                bn="মালা (১০৮ / ১০০৮) শেষ হলে মৃদু ঘণ্টা বাজবে।"
-                hi="माला (108 / 1008) पूर्ण होने पर मृदु घंटी बजेगी।"
-              />
+              <T k="solo.labels.aSoftBellSoundsWhen" />
             </p>
           </div>
           <button
@@ -862,21 +843,21 @@ export const ProfileTab: React.FC = () => {
       {/* Backup / sign out */}
       <Card>
         <h3 className="font-extrabold text-stone-900 mb-3">
-          <T en="Data & session" bn="তথ্য ও সেশন" hi="डेटा व सत्र" />
+          <T k="solo.labels.dataSession" />
         </h3>
 
       {/* Step 5 (safety): blocked & muted management */}
       {tirthaUid && <SafetyList uid={tirthaUid} />}
         <div className="flex flex-wrap gap-2">
           <Btn variant="ghost" onClick={doBackup}>
-            ⬇ <T en="Download backup" bn="ব্যাকআপ নিন" hi="बैकअप लें" />
+            ⬇ <T k="solo.labels.downloadBackup" />
           </Btn>
           <Btn variant="ghost" onClick={() => fileRef.current?.click()}>
-            ⬆ <T en="Restore backup" bn="ব্যাকআপ ফেরান" hi="बैकअप लाएं" />
+            ⬆ <T k="solo.labels.restoreBackup" />
           </Btn>
           <input ref={fileRef} type="file" accept="application/json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) doRestore(f); e.target.value = ''; }} />
           <Btn variant="danger" onClick={() => logout()}>
-            <T en="Sign out" bn="সাইন আউট" hi="साइन आउट" />
+            <T k="solo.labels.signOut" />
           </Btn>
         </div>
         {/* App version — lets support instantly tell if a user is on stale code */}

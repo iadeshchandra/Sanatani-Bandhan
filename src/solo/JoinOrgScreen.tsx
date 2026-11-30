@@ -176,11 +176,11 @@ export const JoinOrgScreen: React.FC = () => {
           <span className="text-[11px] font-bold text-stone-500 min-w-0">
             {role}
             {since && (
-              <T en={` · since ${since}`} bn={` · ${since} থেকে`} hi={` · ${since} से`} />
+              <T k="solo.labels.sinceDate" fill={{ date: since }} />
             )}
           </span>
           <Btn onClick={() => openOrg(page.orgId, displayNameFor(page))} disabled={busy}>
-            {busy ? '…' : <T en="Open" bn="খুলুন" hi="खोलें" />}
+            {busy ? '…' : <T k="solo.labels.open" />}
           </Btn>
         </div>
       );
@@ -189,7 +189,7 @@ export const JoinOrgScreen: React.FC = () => {
     if (pending) {
       return (
         <span className="inline-flex items-center rounded-full bg-stone-100 border border-stone-200 text-stone-500 text-xs font-bold px-4 py-2 min-h-[44px]">
-          <T en="Request pending" bn="অনুরোধ বিচারাধীন" hi="अनुरोध लंबित" />
+          <T k="solo.labels.requestPending" />
         </span>
       );
     }
@@ -198,17 +198,17 @@ export const JoinOrgScreen: React.FC = () => {
       return (
         <div className="flex flex-wrap items-center gap-2 min-w-0">
           <span className="text-[11px] font-bold text-emerald-700 min-w-0">
-            <T en={`Invited as ${invite.role}`} bn={`${invite.role} হিসেবে আমন্ত্রিত`} hi={`${invite.role} हेतु आमंत्रित`} />
+            <T k="solo.labels.invitedAsRole" fill={{ role: invite.role }} />
           </span>
           <Btn onClick={() => acceptInvite(invite)} disabled={busy}>
-            {busy ? '…' : <T en="Accept" bn="গ্রহণ" hi="स्वीकार" />}
+            {busy ? '…' : <T k="solo.labels.accept" />}
           </Btn>
         </div>
       );
     }
     return (
       <Btn variant="ghost" onClick={() => sendRequest(page)} disabled={busy}>
-        {busy ? '…' : <T en="Request to join" bn="যোগদানের অনুরোধ" hi="जुड़ने का अनुरोध" />}
+        {busy ? '…' : <T k="solo.labels.requestToJoin" />}
       </Btn>
     );
   };
@@ -217,14 +217,10 @@ export const JoinOrgScreen: React.FC = () => {
     <div className="max-w-5xl mx-auto px-4 py-5 space-y-5">
       <div>
         <h1 className="text-xl font-black text-stone-900">
-          🔍 <T en="Find an organisation" bn="সংগঠন খুঁজুন" hi="संगठन खोजें" />
+          🔍 <T k="solo.labels.findAnOrganisation" />
         </h1>
         <p className="text-xs text-stone-500 mt-1">
-          <T
-            en="Search the directory, request membership, or accept an invitation."
-            bn="নির্দেশিকা থেকে খুঁজুন, সদস্যতার অনুরোধ পাঠান বা আমন্ত্রণ গ্রহণ করুন।"
-            hi="निर्देशिका में खोजें, सदस्यता अनुरोध भेजें या आमंत्रण स्वीकार करें।"
-          />
+          <T k="solo.labels.searchTheDirectoryRequestMembership" />
         </p>
       </div>
 
@@ -232,7 +228,7 @@ export const JoinOrgScreen: React.FC = () => {
       {myInvites.length > 0 && (
         <Card className="!border-emerald-200 !bg-emerald-50/60">
           <h2 className="font-extrabold text-stone-900 text-sm mb-3">
-            ✉️ <T en="Your invitations" bn="আপনার আমন্ত্রণ" hi="आपके आमंत्रण" /> ({myInvites.length})
+            ✉️ <T k="solo.labels.yourInvitations" /> ({myInvites.length})
           </h2>
           <ul className="space-y-2">
             {myInvites.map((inv) => {
@@ -248,16 +244,16 @@ export const JoinOrgScreen: React.FC = () => {
                   <div className="min-w-0 flex-1">
                     <div className="font-extrabold text-stone-900 text-sm truncate">{inv.orgName}</div>
                     <div className="text-[11px] text-stone-500 truncate">
-                      <T en="Invited as" bn="আমন্ত্রিত" hi="आमंत्रित" /> {inv.role}
+                      <T k="solo.labels.invitedAs" /> {inv.role}
                       {inv.invitedByName ? ` · ${inv.invitedByName}` : ''}
                     </div>
                   </div>
                   <div className="flex gap-2 shrink-0">
                     <Btn variant="ghost" onClick={() => declineInvite(inv)} disabled={busy}>
-                      <T en="Decline" bn="প্রত্যাখ্যান" hi="अस्वीकार" />
+                      <T k="solo.labels.decline" />
                     </Btn>
                     <Btn onClick={() => acceptInvite(inv)} disabled={busy}>
-                      {busy ? '…' : <T en="Accept" bn="গ্রহণ" hi="स्वीकार" />}
+                      {busy ? '…' : <T k="solo.labels.accept" />}
                     </Btn>
                   </div>
                 </li>
@@ -282,17 +278,13 @@ export const JoinOrgScreen: React.FC = () => {
       {loading ? (
         <Card>
           <p className="text-sm text-stone-500 text-center py-6">
-            <T en="Searching…" bn="খোঁজা হচ্ছে…" hi="खोज जारी…" />
+            <T k="solo.labels.searching" />
           </p>
         </Card>
       ) : pages.length === 0 ? (
         <Card>
           <p className="text-sm text-stone-500 text-center py-6">
-            <T
-              en="No organisations found. Try a different search."
-              bn="কোনো সংগঠন পাওয়া যায়নি। অন্য কিছু লিখে দেখুন।"
-              hi="कोई संगठन नहीं मिला। कुछ और खोजें।"
-            />
+            <T k="solo.labels.noOrganisationsFoundTryA" />
           </p>
         </Card>
       ) : (
@@ -316,7 +308,7 @@ export const JoinOrgScreen: React.FC = () => {
                         {displayNameFor(page)}
                         {page.verified && (
                           <span className="ml-2 inline-block rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 align-middle">
-                            ✓ <T en="Verified" bn="যাচাইকৃত" hi="सत्यापित" />
+                            ✓ <T k="solo.labels.verified" />
                           </span>
                         )}
                       </div>
@@ -327,7 +319,7 @@ export const JoinOrgScreen: React.FC = () => {
                           <>
                             {' · '}
                             {page.memberCount}{' '}
-                            <T en="members" bn="সদস্য" hi="सदस्य" />
+                            <T k="solo.labels.members" />
                           </>
                         )}
                       </div>
@@ -354,7 +346,7 @@ export const JoinOrgScreen: React.FC = () => {
                       <p className="text-xs text-stone-600 leading-relaxed mt-2">{page.about}</p>
                     ) : (
                       <p className="text-xs text-stone-400 mt-2 italic">
-                        <T en="No description yet." bn="এখনও বিবরণ নেই।" hi="अभी विवरण नहीं।" />
+                        <T k="solo.labels.noDescriptionYet" />
                       </p>
                     )}
                     <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[11px] text-stone-500">
@@ -362,7 +354,7 @@ export const JoinOrgScreen: React.FC = () => {
                       {page.country && <span>{page.country}</span>}
                       {typeof page.followerCount === 'number' && page.followerCount > 0 && (
                         <span>
-                          {page.followerCount} <T en="followers" bn="অনুসারী" hi="अनुयायी" />
+                          {page.followerCount} <T k="solo.labels.followers" />
                         </span>
                       )}
                     </div>
@@ -379,18 +371,14 @@ export const JoinOrgScreen: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
           <div>
             <div className="font-extrabold text-stone-900 text-sm">
-              <T en="Starting a new institution?" bn="নতুন প্রতিষ্ঠান শুরু করছেন?" hi="नई संस्था आरंभ कर रहे हैं?" />
+              <T k="solo.labels.startingANewInstitution" />
             </div>
             <div className="text-xs text-stone-500 mt-0.5">
-              <T
-                en="Register your organisation and grow with Sanatani Bandhan."
-                bn="আপনার সংগঠন নিবন্ধন করুন এবং সনাতনী বন্ধনের সাথে এগিয়ে যান।"
-                hi="अपना संगठन पंजीकृत करें और सनातनी बंधन के साथ आगे बढ़ें।"
-              />
+              <T k="solo.labels.registerYourOrganisationAndGrow" />
             </div>
           </div>
           <Btn onClick={() => navigate('/register-org')}>
-            <T en="Register an organisation" bn="সংগঠন নিবন্ধন" hi="संगठन पंजीकृत करें" />
+            <T k="solo.labels.registerAnOrganisation" />
           </Btn>
         </div>
       </Card>

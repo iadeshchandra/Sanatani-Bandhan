@@ -102,14 +102,10 @@ export const OnboardingFlow: React.FC<{
                 🙏
               </div>
               <h2 className="text-lg font-black text-stone-900">
-                <T en="What brings you here?" bn="আপনাকে এখানে কী এনেছে?" hi="आप यहाँ क्यों आए हैं?" />
+                <T k="solo.labels.whatBringsYouHere" />
               </h2>
               <p className="text-xs text-stone-500 mt-1 mb-4">
-                <T
-                  en="This helps Suchana guide you to what matters most."
-                  bn="এটি সূচনাকে আপনার জন্য সবচেয়ে গুরুত্বপূর্ণ বিষয়ে পথ দেখাতে সাহায্য করে।"
-                  hi="इससे सूचना आपको सबसे महत्वपूर्ण बातों तक पहुँचाने में मदद मिलती है।"
-                />
+                <T k="solo.labels.thisHelpsSuchanaGuideYou" />
               </p>
               <div className="space-y-2">
                 {INTENTS.map((o) => (
@@ -142,14 +138,10 @@ export const OnboardingFlow: React.FC<{
                 🪔
               </div>
               <h2 className="text-lg font-black text-stone-900">
-                <T en="Shubharambha!" bn="শুভারম্ভ!" hi="शुभारंभ!" />
+                <T k="solo.labels.shubharambha" />
               </h2>
               <p className="text-sm text-stone-600 mt-2 leading-relaxed">
-                <T
-                  en="Your space is ready. Suchana will now guide you gently — festivals, observances and timely reminders, all in one calm stream."
-                  bn="আপনার স্থান প্রস্তুত। সূচনা এখন আপনাকে মৃদুভাবে পথ দেখাবে — উৎসব, ব্রত ও সময়োপযোগী স্মরণ, এক শান্ত ধারায়।"
-                  hi="आपका स्थान तैयार है। सूचना अब आपको सौम्य मार्गदर्शन देगी — उत्सव, व्रत व समयोचित स्मरण, एक शांत धारा में।"
-                />
+                <T k="solo.labels.yourSpaceIsReadySuchana" />
               </p>
               <button
                 type="button"
@@ -157,14 +149,10 @@ export const OnboardingFlow: React.FC<{
                 onClick={() => finish(intent === 'unknown' ? 'practice' : intent, false)}
                 className="mt-5 w-full px-4 py-3 min-h-[48px] rounded-2xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-temple-950 text-sm font-black transition-colors"
               >
-                <T en="Begin my journey" bn="আমার যাত্রা শুরু" hi="मेरी यात्रा आरंभ करें" />
+                <T k="solo.labels.beginMyJourney" />
               </button>
               <p className="text-[11px] text-stone-400 mt-3">
-                <T
-                  en="You can change this anytime from Profile."
-                  bn="প্রোফাইল থেকে যেকোনো সময় বদলাতে পারবেন।"
-                  hi="आप प्रोफ़ाइल से कभी भी बदल सकते हैं।"
-                />
+                <T k="solo.labels.youCanChangeThisAnytime" />
               </p>
             </div>
           )}
@@ -176,7 +164,7 @@ export const OnboardingFlow: React.FC<{
             onClick={() => finish('unknown', true)}
             className="mt-4 w-full text-center text-xs font-bold text-stone-400 hover:text-stone-600 py-2 min-h-[44px] transition-colors"
           >
-            <T en="Skip for now" bn="এখন এড়িয়ে যান" hi="अभी छोड़ें" />
+            <T k="solo.labels.skipForNow" />
           </button>
         </div>
       </div>

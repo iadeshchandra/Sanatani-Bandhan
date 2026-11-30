@@ -15,6 +15,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface TacticalIncident {
   id: string;
@@ -68,6 +69,23 @@ const INITIAL_INCIDENTS: TacticalIncident[] = [
 
 export const TacticalSOSDispatcher: React.FC = () => {
   const { showToast } = useToast();
+  const { t } = useLanguage();
+  // Stored code/unit values stay English in state; only the display is localized.
+  const codeLabel = (c: TacticalIncident['code']): string =>
+    c === 'CODE_RED'
+      ? t('surfaces.tacticalRadar.sosCodeRed')
+      : c === 'CODE_BLUE'
+      ? t('surfaces.tacticalRadar.sosCodeBlue')
+      : t('surfaces.tacticalRadar.sosCodeAmber');
+  const unitLabel = (u: string): string => {
+    switch (u) {
+      case 'QRT Alpha (Corridor Marshals)': return t('surfaces.tacticalRadar.sosUnitAlpha');
+      case 'Paramedic Golf Cart Unit 2': return t('surfaces.tacticalRadar.sosUnitParamedic');
+      case 'Sevadar Patrol Unit 4': return t('surfaces.tacticalRadar.sosUnitPatrol');
+      case 'QRT Charlie & Sevadar Helpdesk': return t('surfaces.tacticalRadar.sosUnitCharlie');
+      default: return u;
+    }
+  };
   const [incidents, setIncidents] = useState<TacticalIncident[]>(INITIAL_INCIDENTS);
   const [filter, setFilter] = useState<'ALL' | 'ACTIVE' | 'RESOLVED'>('ALL');
 
@@ -81,9 +99,9 @@ export const TacticalSOSDispatcher: React.FC = () => {
     );
     const incident = incidents.find((i) => i.id === incidentId);
     showToast(
-      `${qrtName} dispatched to ${incident?.location || 'scene'}! Radio broadcast & WhatsApp alert sent.`,
+      t('surfaces.tacticalRadar.sosToastDispatchMsg').replace('{unit}', unitLabel(qrtName)).replace('{location}', incident?.location || 'scene'),
       'success',
-      'Tactical Dispatch'
+      t('surfaces.tacticalRadar.sosToastDispatchTitle')
     );
   };
 
@@ -94,9 +112,9 @@ export const TacticalSOSDispatcher: React.FC = () => {
       )
     );
     showToast(
-      `Incident ${incidentId} marked as RESOLVED & Contained. Incident report logged to Audit Ledger.`,
+      t('surfaces.tacticalRadar.sosToastResolveMsg').replace('{id}', incidentId),
       'info',
-      'Incident Contained'
+      t('surfaces.tacticalRadar.sosToastResolveTitle')
     );
   };
 
@@ -118,19 +136,19 @@ export const TacticalSOSDispatcher: React.FC = () => {
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-rose-500/20 text-rose-500 border border-rose-500/30 flex items-center gap-1">
               <Radio className="w-3 h-3 text-rose-500 animate-pulse" />
-              <span>Priority Rapid-Triage & QRT Deployment</span>
+              <span>{t('surfaces.tacticalRadar.sosBadge')}</span>
             </span>
             <span className="text-xs text-slate-500 font-mono">
-              Emergency Response Target SLA: &lt; 90 Seconds
+              {t('surfaces.tacticalRadar.sosSla')}
             </span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
             <Siren className="w-8 h-8 text-rose-600" />
-            <span>Tactical SOS Emergency Dispatcher</span>
+            <span>{t('surfaces.tacticalRadar.sosTitle')}</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Real-time emergency incident feed with automated Quick Response Team (QRT) vectoring, medical triage, and live containment tracking.
+            {t('surfaces.tacticalRadar.sosSubtitle')}
           </p>
         </div>
 
@@ -143,7 +161,7 @@ export const TacticalSOSDispatcher: React.FC = () => {
               filter === 'ALL' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            All ({incidents.length})
+            {t('surfaces.tacticalRadar.sosFilterAll').replace('{n}', String(incidents.length))}
           </button>
           <button
             type="button"
@@ -152,7 +170,7 @@ export const TacticalSOSDispatcher: React.FC = () => {
               filter === 'ACTIVE' ? 'bg-white text-rose-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Active / Dispatched ({activeCount + dispatchedCount})
+            {t('surfaces.tacticalRadar.sosFilterActive').replace('{n}', String(activeCount + dispatchedCount))}
           </button>
           <button
             type="button"
@@ -161,7 +179,7 @@ export const TacticalSOSDispatcher: React.FC = () => {
               filter === 'RESOLVED' ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Resolved ({resolvedCount})
+            {t('surfaces.tacticalRadar.sosFilterResolved').replace('{n}', String(resolvedCount))}
           </button>
         </div>
       </div>
@@ -204,27 +222,27 @@ export const TacticalSOSDispatcher: React.FC = () => {
                       {isRed && <AlertTriangle className="w-3 h-3" />}
                       {isBlue && <Ambulance className="w-3 h-3" />}
                       {isAmber && <Users className="w-3 h-3" />}
-                      {inc.code.replace('_', ' ')}
+                      {codeLabel(inc.code)}
                     </span>
 
                     <span className="text-xs font-mono font-bold text-slate-500">
-                      ID: {inc.id} &bull; Time: {inc.timestamp}
+                      {t('surfaces.tacticalRadar.sosIdLabel')} {inc.id} &bull; {t('surfaces.tacticalRadar.sosTimeLabel')} {inc.timestamp}
                     </span>
 
                     {/* Status Pill */}
                     {isResolved ? (
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                        CONTAINED & RESOLVED
+                        {t('surfaces.tacticalRadar.sosPillResolved')}
                       </span>
                     ) : isDispatched ? (
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1">
                         <Radio className="w-3 h-3 text-amber-600 animate-pulse" />
-                        UNIT EN ROUTE ({inc.assignedUnit})
+                        {t('surfaces.tacticalRadar.sosPillEnRoute').replace('{unit}', unitLabel(inc.assignedUnit || ''))}
                       </span>
                     ) : (
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-black bg-rose-600 text-white animate-pulse">
-                        ⚠️ UNASSIGNED &bull; SLA RUNNING ({inc.elapsedMinutes}m elapsed)
+                        {t('surfaces.tacticalRadar.sosPillUnassigned').replace('{m}', String(inc.elapsedMinutes))}
                       </span>
                     )}
                   </div>
@@ -240,7 +258,7 @@ export const TacticalSOSDispatcher: React.FC = () => {
                     </span>
                     <span>&bull;</span>
                     <span className="font-mono text-slate-700">
-                      <strong>Telemetry:</strong> {inc.densityReport}
+                      <strong>{t('surfaces.tacticalRadar.sosTelemetryLabel')}</strong> {inc.densityReport}
                     </span>
                   </div>
 
@@ -260,7 +278,7 @@ export const TacticalSOSDispatcher: React.FC = () => {
                           className="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-98 text-white font-black text-xs shadow-md shadow-rose-600/20 transition-all cursor-pointer flex items-center justify-center gap-1.5"
                         >
                           <Radio className="w-3.5 h-3.5" />
-                          <span>DISPATCH QRT ALPHA</span>
+                          <span>{t('surfaces.tacticalRadar.sosBtnAlpha')}</span>
                         </button>
                       )}
 
@@ -271,7 +289,7 @@ export const TacticalSOSDispatcher: React.FC = () => {
                           className="w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-98 text-white font-black text-xs shadow-md shadow-sky-600/20 transition-all cursor-pointer flex items-center justify-center gap-1.5"
                         >
                           <Ambulance className="w-3.5 h-3.5" />
-                          <span>DISPATCH PARAMEDIC CART</span>
+                          <span>{t('surfaces.tacticalRadar.sosBtnParamedic')}</span>
                         </button>
                       )}
 
@@ -282,7 +300,7 @@ export const TacticalSOSDispatcher: React.FC = () => {
                           className="w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-98 text-white font-black text-xs shadow-md shadow-amber-600/20 transition-all cursor-pointer flex items-center justify-center gap-1.5"
                         >
                           <Users className="w-3.5 h-3.5" />
-                          <span>DISPATCH PATROL</span>
+                          <span>{t('surfaces.tacticalRadar.sosBtnPatrol')}</span>
                         </button>
                       )}
 
@@ -292,14 +310,14 @@ export const TacticalSOSDispatcher: React.FC = () => {
                         className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-bold text-xs shadow-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
                       >
                         <Check className="w-3.5 h-3.5" />
-                        <span>MARK AS RESOLVED</span>
+                        <span>{t('surfaces.tacticalRadar.sosBtnResolved')}</span>
                       </button>
                     </>
                   ) : (
                     <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
                       <span className="text-xs font-mono font-bold text-emerald-800 flex items-center justify-center gap-1">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                        Incident Closed
+                        {t('surfaces.tacticalRadar.sosIncidentClosed')}
                       </span>
                     </div>
                   )}

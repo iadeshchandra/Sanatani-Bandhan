@@ -167,7 +167,7 @@ export const BookGig: React.FC<{ gig: Gig; onDone: () => void; onBack: () => voi
         });
         createdOrderId = orderId;
         await spendFromWallet(orderId);
-        showToast(mkt(L, 'bkSevaRequestedEscrow'), 'success');
+        showToast(mkt(L, 'bkSevaRequestedDakshina'), 'success');
         onDone();
       } else if (payPath === 'after') {
         // No upfront payment. Provider completes → client pays directly →
@@ -225,10 +225,10 @@ export const BookGig: React.FC<{ gig: Gig; onDone: () => void; onBack: () => voi
               : `आपकी पिछली सेवा के बाद से दक्षिणा बदली है — थी ${formatMoney(priceNote.wasAmount, priceNote.wasCurrency)}, अब ${formatMoney(priceNote.nowAmount, priceNote.nowCurrency)}।`}
           </p>
         )}
-        {/* Escrow trust line — directly under the price, before the Confirm
+        {/* Dakshina trust line — directly under the price, before the Confirm
             CTA (spec §4: trust placed at the moment of money movement). */}
         <p className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-lg px-2 py-1.5 mt-2">
-          <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden />{mkt(L, 'escrowNote')}
+          <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden />{mkt(L, 'dakshinaNote')}
         </p>
         <p className="text-[10px] text-stone-400 mt-1">{L === 'en' ? 'Includes a small seva contribution that sustains Sanatani Bandhan — what you see is what you offer.' : L === 'bn' ? 'সনাতনী বন্ধনকে টিকিয়ে রাখে এমন একটি ছোট সেবা অবদান অন্তর্ভুক্ত — যা দেখছেন তাই অর্পণ করুন।' : 'सनातनी बंधन को बनाए रखने वाला एक छोटा सेवा योगदान शामिल — जो दिख रहा है वही अर्पित करें।'}</p>
       </div>

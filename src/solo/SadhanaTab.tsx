@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { formatMoney } from '../lib/money';
 import { useNavigate } from 'react-router-dom';
 import { useSoloStore, uid, todayISO } from './soloStore';
 import { Card, T, Btn, Field, inputCls, Empty, useLocaleText } from './ui';
@@ -85,12 +86,12 @@ export const SadhanaTab: React.FC = () => {
       {/* Japa counter */}
       <Card>
         <h2 className="text-lg font-extrabold text-stone-900 mb-1">
-          <T en="Japa counter" bn="জপ গণনা" hi="जप गणना" sa="जप-गणना" />
+          <T k="solo.labels.japaCounter" />
         </h2>
         <p className="text-xs text-stone-500 mb-4">
           <T en={`Today: ${japaToday.toLocaleString('en-IN')} · japa flowered on ${daysThisMonth} ${daysThisMonth === 1 ? 'day' : 'days'} this month`} bn={`আজ: ${japaToday} · এই মাসে ${daysThisMonth} দিনে জপ ফুটেছে`} hi={`आज: ${japaToday} · इस माह ${daysThisMonth} दिन जप खिला`} />
         </p>
-        <Field label={<T en="Mantra" bn="মন্ত্র" hi="मंत्र" />}>
+        <Field label={<T k="solo.labels.mantra" />}>
           <input className={inputCls} value={mantra} onChange={(e) => setMantra(e.target.value)} placeholder="ॐ नमः शिवाय" />
         </Field>
         <div className="flex flex-wrap gap-2 mt-3">
@@ -109,14 +110,14 @@ export const SadhanaTab: React.FC = () => {
               placeholder={t('solo.sadhana.custom')}
             />
             <Btn variant="ghost" onClick={() => { const n = parseInt(customCount, 10); if (n > 0) { logJapa(n); setCustomCount(''); } }}>
-              <T en="Add" bn="যোগ" hi="जोड़ें" />
+              <T k="solo.labels.add" />
             </Btn>
           </div>
         </div>
         {state.japa.length > 0 && (
           <div className="mt-4">
             <h3 className="text-xs font-black text-stone-500 uppercase tracking-widest mb-2">
-              <T en="Recent" bn="সাম্প্রতিক" hi="हाल का" />
+              <T k="solo.labels.recent" />
             </h3>
             <ul className="space-y-1 max-h-40 overflow-y-auto">
               {state.japa.slice(0, 8).map((j) => (
@@ -136,17 +137,17 @@ export const SadhanaTab: React.FC = () => {
       {/* Vrata */}
       <Card>
         <h2 className="text-lg font-extrabold text-stone-900 mb-3">
-          <T en="Vrata observances" bn="ব্রত পালন" hi="व्रत पालन" />
+          <T k="solo.labels.vrataObservances" />
         </h2>
         <form onSubmit={addVrata} className="grid sm:grid-cols-3 gap-3 mb-4">
-          <Field label={<T en="Vrata" bn="ব্রত" hi="व्रत" />}>
+          <Field label={<T k="solo.labels.vrata" />}>
             <input className={inputCls} value={vrataForm.name} onChange={(e) => setVrataForm({ ...vrataForm, name: e.target.value })} placeholder="Ekadashi" />
           </Field>
-          <Field label={<T en="Date" bn="তারিখ" hi="तिथि" />}>
+          <Field label={<T k="solo.labels.date" />}>
             <input type="date" className={inputCls} value={vrataForm.date} onChange={(e) => setVrataForm({ ...vrataForm, date: e.target.value })} />
           </Field>
           <div className="flex items-end">
-            <Btn type="submit"><T en="Record" bn="সংরক্ষণ" hi="दर्ज करें" /></Btn>
+            <Btn type="submit"><T k="solo.labels.record" /></Btn>
           </div>
         </form>
         {state.vrata.length === 0 ? (
@@ -162,7 +163,7 @@ export const SadhanaTab: React.FC = () => {
                 <span className="flex gap-1">
                   {!v.observed && (
                     <button onClick={() => update('vrata', v.id, { observed: true })} className="text-xs font-bold text-emerald-600 hover:underline px-2 py-1">
-                      <T en="Mark observed" bn="পালিত" hi="पालित" />
+                      <T k="solo.labels.markObserved" />
                     </button>
                   )}
                   <button onClick={() => remove('vrata', v.id)} className="text-xs text-red-500 hover:underline px-2 py-1">✕</button>
@@ -176,7 +177,7 @@ export const SadhanaTab: React.FC = () => {
       {/* Sankalpa */}
       <Card>
         <h2 className="text-lg font-extrabold text-stone-900 mb-3">
-          <T en="Sankalpa" bn="সংকল্প" hi="संकल्प" />
+          <T k="solo.labels.sankalpa" />
         </h2>
         <form onSubmit={addSankalpa} className="flex gap-2 mb-4">
           <input
@@ -185,7 +186,7 @@ export const SadhanaTab: React.FC = () => {
             onChange={(e) => setSankalpaText(e.target.value)}
             placeholder={tr('solo.sadhana.sankalpaPh', 'e.g. 11,000 Hanuman Chalisa paaths this month', 'যেমন: এই মাসে ১১,০০০ হনুমান চালিসা', 'जैसे: इस माह 11,000 हनुमान चालीसा')}
           />
-          <Btn type="submit"><T en="Set" bn="নিন" hi="लें" /></Btn>
+          <Btn type="submit"><T k="solo.labels.set" /></Btn>
         </form>
         {state.sankalpa.filter((s) => s.active).length === 0 ? (
           <Empty text={tr('solo.sadhana.noSankalpa', 'No active sankalpa.', 'কোনো সক্রিয় সংকল্প নেই।', 'कोई सक्रिय संकल्प नहीं।')} />
@@ -195,7 +196,7 @@ export const SadhanaTab: React.FC = () => {
               <li key={s.id} className="flex items-start justify-between gap-2 rounded-xl bg-amber-50 border border-amber-100 p-3">
                 <span className="text-sm text-stone-800">🪔 {s.text} <span className="text-stone-400 text-xs">· {s.startDate}</span></span>
                 <button onClick={() => update('sankalpa', s.id, { active: false })} className="text-xs font-bold text-stone-500 hover:underline px-2 py-1 shrink-0">
-                  <T en="Complete" bn="সম্পূর্ণ" hi="पूर्ण" />
+                  <T k="solo.labels.complete" />
                 </button>
               </li>
             ))}
@@ -215,17 +216,13 @@ export const SadhanaTab: React.FC = () => {
             <span className="text-2xl shrink-0" aria-hidden>🪔</span>
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-extrabold text-stone-900">
-                <T en="Lifetime dana" bn="সর্বমোট দান" hi="कुल दान" />
+                <T k="solo.labels.lifetimeDana" />
               </span>
               <span className="block text-[11px] text-stone-500 mt-0.5">
-                <T
-                  en="Your giving, gathered as devotion — in the Giving tab"
-                  bn="আপনার দান, ভক্তিরূপে সংগৃহীত — Giving ট্যাবে"
-                  hi="आपका दान, भक्ति के रूप में संजोया — Giving टैब में"
-                />
+                <T k="solo.labels.yourGivingGatheredAsDevotion" />
               </span>
             </span>
-            <span className="text-lg font-extrabold text-amber-800 shrink-0">₹{danaTotal.toLocaleString('en-IN')}</span>
+            <span className="text-lg font-extrabold text-amber-800 shrink-0">{formatMoney(danaTotal)}</span>
             <span className="text-amber-700 text-xl shrink-0" aria-hidden>→</span>
           </button>
         </Card>

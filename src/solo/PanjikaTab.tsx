@@ -342,7 +342,7 @@ export const PanjikaTab: React.FC = () => {
       {/* Tradition selector */}
       <div>
         <div className="text-xs font-bold text-stone-500 uppercase tracking-widest mb-2 px-1">
-          <T en="My tradition" bn="আমার ঐতিহ্য" hi="मेरी परंपरा" />
+          <T k="solo.labels.myTradition" />
         </div>
         <div className="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1">
           {REGIONAL_CALENDARS.map((c) => (
@@ -393,7 +393,7 @@ export const PanjikaTab: React.FC = () => {
           </div>
         )}
         <span className="text-[11px] text-stone-400 font-semibold">
-          <T en="Timings per selected city" bn="নির্বাচিত শহর অনুযায়ী সময়" hi="चयनित शहर अनुसार समय" />
+          <T k="solo.labels.timingsPerSelectedCity" />
         </span>
       </div>
 
@@ -427,7 +427,7 @@ export const PanjikaTab: React.FC = () => {
                 {cal.toNumerals(viewY)} {todayRd.eraNative}
               </div>
               <button onClick={goToday} className="text-xs text-amber-700 font-bold underline mt-0.5">
-                <T en="Today" bn="আজ" hi="आज" />
+                <T k="solo.labels.today" />
               </button>
             </div>
             <button onClick={() => shiftMonth(1)} className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 text-xl font-bold" aria-label="Next month">›</button>
@@ -497,7 +497,7 @@ export const PanjikaTab: React.FC = () => {
               </div>
               {selFestivals.length === 0 && (
                 <div className="text-sm text-stone-500">
-                  <T en="No festival this day." bn="এই দিনে কোনো উৎসব নেই।" hi="इस दिन कोई उत्सव नहीं।" />
+                  <T k="solo.labels.noFestivalThisDay" />
                 </div>
               )}
               {selFestivals.map((f, fi) => (
@@ -508,7 +508,7 @@ export const PanjikaTab: React.FC = () => {
                     onClick={() => addReminder(festName(f), selIso)}
                     className="mt-1.5 text-xs font-bold text-amber-700 underline min-h-[32px]"
                   >
-                    <T en="🔔 Remind me" bn="🔔 মনে করিয়ে দিন" hi="🔔 याद दिलाएं" />
+                    <T k="solo.labels.remindMe" />
                   </button>
                 </div>
               ))}
@@ -535,7 +535,7 @@ export const PanjikaTab: React.FC = () => {
         <div className="space-y-4">
           <Card>
             <h2 className="text-lg font-extrabold text-stone-900 mb-3">
-              ☀️ <T en="Ajker Panjika" bn="আজকের পঞ্জিকা" hi="आज का पञ्चाङ्ग" />
+              ☀️ <T k="solo.labels.ajkerPanjika" />
             </h2>
             <div className="text-center py-2 mb-3 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-100">
               <div className="text-2xl font-extrabold text-amber-900">
@@ -594,7 +594,7 @@ export const PanjikaTab: React.FC = () => {
       {section === 'utsav' && (
         <Card>
           <h2 className="text-lg font-extrabold text-stone-900 mb-1">
-            🎉 <T en="Upcoming Utsav" bn="আসন্ন উৎসব" hi="आगामी उत्सव" />
+            🎉 <T k="solo.labels.upcomingUtsav" />
           </h2>
           <p className="text-xs text-stone-500 mb-3">
             <T
@@ -632,7 +632,7 @@ export const PanjikaTab: React.FC = () => {
                       onClick={() => addReminder(festName(f), f.date)}
                       className="mt-1.5 text-xs font-bold text-amber-700 underline min-h-[32px]"
                     >
-                      <T en="🔔 Remind me" bn="🔔 মনে করিয়ে দিন" hi="🔔 याद दिलाएं" />
+                      <T k="solo.labels.remindMe" />
                     </button>
                   </div>
                 </div>
@@ -646,7 +646,7 @@ export const PanjikaTab: React.FC = () => {
       {section === 'muhurat' && (
         <Card>
           <h2 className="text-lg font-extrabold text-stone-900 mb-1">
-            🔆 <T en="Shubh Muhurat Finder" bn="শুভ মুহূর্ত নির্ণয়" hi="शुभ मुहूर्त" />
+            🔆 <T k="solo.labels.shubhMuhuratFinder" />
           </h2>
           <p className="text-xs text-stone-500 mb-3">
             <T
@@ -655,7 +655,7 @@ export const PanjikaTab: React.FC = () => {
               hi="अगले ९० दिनों का पारंपरिक मार्गदर्शन।"
             />
           </p>
-          <Field label={<T en="Samskara" bn="সংস্কার" hi="संस्कार" />}>
+          <Field label={<T k="solo.labels.samskara" />}>
             <select value={mkind} onChange={(e) => { setMkind(e.target.value as SamskaraKind); setMresults(null); }} className={inputCls}>
               {SAMSKARA_KINDS.map((k) => (
                 <option key={k.id} value={k.id}>{bn ? k.bn : k.en}</option>
@@ -708,7 +708,7 @@ export const PanjikaTab: React.FC = () => {
                     onClick={() => addReminder(`${bn ? 'শুভ মুহূর্ত' : 'Shubh muhurat'} — ${SAMSKARA_KINDS.find((k) => k.id === mkind)?.en}`, m.iso)}
                     className="mt-1.5 text-xs font-bold text-amber-700 underline min-h-[32px]"
                   >
-                    <T en="🔔 Remind me" bn="🔔 মনে করিয়ে দিন" hi="🔔 याद दिलाएं" />
+                    <T k="solo.labels.remindMe" />
                   </button>
                 </div>
               ))}
@@ -727,10 +727,10 @@ export const PanjikaTab: React.FC = () => {
       {section === 'vrata' && (
         <Card>
           <h2 className="text-lg font-extrabold text-stone-900 mb-1">
-            🌙 <T en="Ekadashi Schedule" bn="একাদশীর নির্ঘণ্ট" hi="एकादशी सूची" />
+            🌙 <T k="solo.labels.ekadashiSchedule" />
           </h2>
           <p className="text-xs text-stone-500 mb-3">
-            <T en="Smarta and Vaishnava (Goswami/Nimbark) observances." bn="স্মার্ত ও বৈষ্ণব (গোস্বামী/নিম্বার্ক) পালন।" hi="स्मार्त व वैष्णव पालन।" />
+            <T k="solo.labels.smartaAndVaishnavaGoswamiNimbark" />
           </p>
           {ekadashis.length === 0 && <Empty text="Schedule unavailable." />}
           <div className="space-y-2">
@@ -738,19 +738,19 @@ export const PanjikaTab: React.FC = () => {
               <div key={i} className="rounded-2xl border border-sky-100 bg-sky-50/50 p-3">
                 <div className="font-extrabold text-stone-900">{bn ? e.nameBn : e.name}</div>
                 <div className="text-xs text-stone-600 mt-1">
-                  <T en="Smarta" bn="স্মার্ত" hi="स्मार्त" />: <b>{new Date(e.smartaIso + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</b>
+                  <T k="solo.labels.smarta" />: <b>{new Date(e.smartaIso + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</b>
                   {e.differ && (
-                    <span> · <T en="Vaishnava" bn="বৈষ্ণব" hi="वैष्णव" />: <b>{new Date(e.vaishnavaIso + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</b></span>
+                    <span> · <T k="solo.labels.vaishnava" />: <b>{new Date(e.vaishnavaIso + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</b></span>
                   )}
                 </div>
                 <div className="text-[11px] text-stone-500 mt-0.5">
-                  <T en="Parana" bn="পারণা" hi="पारणा" />: {bn ? e.paranaBn : e.parana}
+                  <T k="solo.labels.parana" />: {bn ? e.paranaBn : e.parana}
                 </div>
                 <button
                   onClick={() => addReminder(`${bn ? e.nameBn : e.name}`, e.smartaIso)}
                   className="mt-1 text-xs font-bold text-sky-700 underline min-h-[32px]"
                 >
-                  <T en="🔔 Remind me" bn="🔔 মনে করিয়ে দিন" hi="🔔 याद दिलाएं" />
+                  <T k="solo.labels.remindMe" />
                 </button>
               </div>
             ))}
@@ -802,11 +802,11 @@ export const PanjikaTab: React.FC = () => {
           </p>
           <div className="grid grid-cols-2 gap-2 mt-4">
             <div className="rounded-xl bg-amber-50 border border-amber-100 p-3 text-center">
-              <div className="text-[11px] font-bold text-stone-400 uppercase"><T en="Focus" bn="বিষয়" hi="विषय" /></div>
+              <div className="text-[11px] font-bold text-stone-400 uppercase"><T k="solo.labels.focus" /></div>
               <div className="font-extrabold text-amber-900">{bn ? selRashiEntry.focus.bn : selRashiEntry.focus.en}</div>
             </div>
             <div className="rounded-xl bg-amber-50 border border-amber-100 p-3 text-center">
-              <div className="text-[11px] font-bold text-stone-400 uppercase"><T en="Shubh" bn="শুভ" hi="शुभ" /></div>
+              <div className="text-[11px] font-bold text-stone-400 uppercase"><T k="solo.labels.shubh" /></div>
               <div className="font-extrabold text-amber-900">
                 {bn ? selRashiEntry.shubhColor.bn : selRashiEntry.shubhColor.en} · {selRashiEntry.shubhNumber}
               </div>

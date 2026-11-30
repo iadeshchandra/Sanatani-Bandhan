@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { formatMoney } from '../lib/money';
 import { useSoloStore, uid, todayISO, type GivingRecord } from './soloStore';
 import { Card, Stat, T, Btn, Field, inputCls, useLocaleText } from './ui';
 import { useToast } from '../context/ToastContext';
@@ -95,21 +96,21 @@ export const GivingTab: React.FC = () => {
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3">
         <Stat
-          label={<T en="Total dana" bn="মোট দান" hi="कुल दान" />}
-          value={`₹${total.toLocaleString('en-IN')}`}
-          sub={<T en="all time" bn="সর্বকাল" hi="सदैव" />}
+          label={<T k="solo.labels.totalDana" />}
+          value={`${formatMoney(total)}`}
+          sub={<T k="solo.labels.allTime" />}
           tone="amber"
         />
         <Stat
-          label={<T en="This year" bn="এই বছর" hi="इस वर्ष" />}
-          value={`₹${yearTotal.toLocaleString('en-IN')}`}
+          label={<T k="solo.labels.thisYear" />}
+          value={`${formatMoney(yearTotal)}`}
           sub={<T en={thisYear} bn={thisYear} hi={thisYear} />}
           tone="emerald"
         />
       </div>
 
       <Btn onClick={() => openDanaSheet({})} className="w-full !py-3.5 !text-base shadow-sm">
-        🪔 <T en="Offer dana" bn="দান দিন" hi="दान दें" />
+        🪔 <T k="solo.labels.offerDana" />
       </Btn>
 
       {/* Dana confirmation — blessing + multi-channel receipt share. */}
@@ -118,10 +119,10 @@ export const GivingTab: React.FC = () => {
           <div className="flex items-start justify-between gap-2 mb-2">
             <div>
               <div className="text-lg font-extrabold text-stone-900">
-                <T en="Dhanyavaad 🙏 — dana recorded" bn="ধন্যবাদ 🙏 — দান সংরক্ষিত" hi="धन्यवाद 🙏 — दान दर्ज" />
+                <T k="solo.labels.dhanyavaadDanaRecorded" />
               </div>
               <div className="text-sm text-stone-600 mt-0.5">
-                ₹{justAdded.amount.toLocaleString('en-IN')} · {justAdded.orgName}
+                {formatMoney(justAdded.amount)} · {justAdded.orgName}
                 {justAdded.purpose && <span className="text-stone-500"> · {justAdded.purpose}</span>}
               </div>
               <p className="text-sm italic text-amber-800 mt-1.5">{RECEIPT_BLESSING[shareLang]}</p>
@@ -144,15 +145,15 @@ export const GivingTab: React.FC = () => {
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="text-[11px] font-black uppercase tracking-widest text-amber-700">
-                  <T en="Your last offering" bn="আপনার শেষ দান" hi="आपकी पिछली भेंट" />
+                  <T k="solo.labels.yourLastOffering" />
                 </div>
                 <div className="text-sm font-bold text-stone-800 truncate mt-1">
-                  ₹{lastDana.amount.toLocaleString('en-IN')} · {lastDana.orgName}
+                  {formatMoney(lastDana.amount)} · {lastDana.orgName}
                   <span className="text-stone-400 font-normal"> · {lastDana.date}</span>
                 </div>
               </div>
               <Btn onClick={() => setAgainConfirm(true)} className="shrink-0">
-                🙏 <T en="Give again" bn="আবার দিন" hi="फिर से दें" />
+                🙏 <T k="solo.labels.giveAgain" />
               </Btn>
             </div>
           ) : (
@@ -160,17 +161,17 @@ export const GivingTab: React.FC = () => {
               <p className="text-sm font-bold text-stone-800 mb-3">
                 {tr(
                   'solo.dana.giveAgainLine',
-                  `Offer ₹${lastDana.amount.toLocaleString('en-IN')} to ${lastDana.orgName} again?`,
-                  `আবার ${lastDana.orgName}-কে ₹${lastDana.amount.toLocaleString('en-IN')} দেবেন?`,
-                  `फिर से ${lastDana.orgName} को ₹${lastDana.amount.toLocaleString('en-IN')} देंगे?`
+                  `Offer ${formatMoney(lastDana.amount)} to ${lastDana.orgName} again?`,
+                  `আবার ${lastDana.orgName}-কে ${formatMoney(lastDana.amount)} দেবেন?`,
+                  `फिर से ${lastDana.orgName} को ${formatMoney(lastDana.amount)} देंगे?`
                 )}
               </p>
               <div className="flex gap-2">
                 <Btn onClick={repeatLast} className="flex-1">
-                  <T en="Yes, offer again 🙏" bn="হ্যাঁ, আবার দিন 🙏" hi="हाँ, फिर से दें 🙏" />
+                  <T k="solo.labels.yesOfferAgain" />
                 </Btn>
                 <Btn variant="ghost" onClick={() => setAgainConfirm(false)}>
-                  <T en="Not now" bn="এখন না" hi="अभी नहीं" />
+                  <T k="solo.labels.notNow" />
                 </Btn>
               </div>
             </div>
@@ -202,23 +203,23 @@ export const GivingTab: React.FC = () => {
         </p>
         {offlineOpen && (
         <form onSubmit={submit} className="grid sm:grid-cols-3 gap-3 mt-3">
-          <Field label={<T en="Organisation" bn="সংগঠন" hi="संगठन" />}>
+          <Field label={<T k="solo.labels.organisation" />}>
             <input className={inputCls} value={form.orgName} onChange={(e) => setForm({ ...form, orgName: e.target.value })} placeholder={`Kashi Vishwanath ${templeTitle}`} />
           </Field>
-          <Field label={<T en="Amount (₹)" bn="পরিমাণ (₹)" hi="राशि (₹)" />}>
+          <Field label={<T k="solo.labels.amountRupee" />}>
             <input type="number" min={1} className={inputCls} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} placeholder="501" />
           </Field>
-          <Field label={<T en="Date" bn="তারিখ" hi="तिथि" />}>
+          <Field label={<T k="solo.labels.date" />}>
             <input type="date" className={inputCls} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
           </Field>
-          <Field label={<T en="Purpose" bn="উদ্দেশ্য" hi="उद्देश्य" />}>
+          <Field label={<T k="solo.labels.purpose" />}>
             <input className={inputCls} value={form.purpose} onChange={(e) => setForm({ ...form, purpose: e.target.value })} placeholder="Annadanam" />
           </Field>
-          <Field label={<T en="Receipt no." bn="রসিদ নং" hi="रसीद सं." />}>
+          <Field label={<T k="solo.labels.receiptNo" />}>
             <input className={inputCls} value={form.receiptNo} onChange={(e) => setForm({ ...form, receiptNo: e.target.value })} placeholder="SB-80G-…" />
           </Field>
           <div className="flex items-end">
-            <Btn type="submit"><T en="Record" bn="সংরক্ষণ" hi="दर्ज करें" /></Btn>
+            <Btn type="submit"><T k="solo.labels.record" /></Btn>
           </div>
         </form>
         )}
@@ -228,7 +229,7 @@ export const GivingTab: React.FC = () => {
         <div data-guide-anchor="giving-ledger">
         <div className="flex items-start justify-between gap-2 mb-1">
           <h2 className="text-lg font-extrabold text-stone-900 mb-3">
-            <T en="History" bn="ইতিহাস" hi="इतिहास" />
+            <T k="solo.labels.history" />
           </h2>
           <TourLink guide={GUIDES.devotional} onRestart={devotionalGuide.restart} />
         </div>
@@ -246,7 +247,7 @@ export const GivingTab: React.FC = () => {
               onClick={() => openDanaSheet({})}
               className="mt-4 min-h-[48px] px-6 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white text-sm font-black shadow-sm"
             >
-              🪔 <T en="Offer dana" bn="দান দিন" hi="दान दें" />
+              🪔 <T k="solo.labels.offerDana" />
             </button>
           </div>
         ) : (
@@ -260,7 +261,7 @@ export const GivingTab: React.FC = () => {
                   {g.receiptNo && <span className="ml-1 text-xs font-mono text-emerald-700">{g.receiptNo}</span>}
                 </span>
                 <span className="flex items-center gap-1">
-                  <b className="text-amber-800">₹{g.amount.toLocaleString('en-IN')}</b>
+                  <b className="text-amber-800">{formatMoney(g.amount)}</b>
                   <button
                     onClick={() => setViewReceipt(g)}
                     data-guide-anchor="giving-ledger-share"

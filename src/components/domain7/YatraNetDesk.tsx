@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { appLocale } from '../../lib/format';
 import { MapContainer, Marker, Popup, Circle, useMap } from 'react-leaflet';
 import { ResilientTileLayer } from '../../maps/ResilientTileLayer';
@@ -137,6 +138,17 @@ export default function YatraNetDesk() {
   const { devotees } = useData();
   const { showToast } = useToast();
   const { t } = useLanguage();
+  // Stored darshanType values stay English in records; only the display is localized.
+  const darshanLabel = (v: string): string => {
+    switch (v) {
+      case 'General Darshan': return t('surfaces.yatraDesk.darshanGeneral');
+      case 'Special Puja': return t('surfaces.yatraDesk.darshanSpecialPuja');
+      case 'Aarti Seva': return t('surfaces.yatraDesk.darshanAarti');
+      case 'Parikrama': return t('surfaces.yatraDesk.darshanParikrama');
+      case 'Prasad Seva': return t('surfaces.yatraDesk.darshanPrasad');
+      default: return v;
+    }
+  };
 
   // Active Desk View
   const [activeTab, setActiveTab] = useState<'MAP' | 'MESH'>('MAP');
@@ -350,7 +362,7 @@ export default function YatraNetDesk() {
   const captureGPSCoordinates = (): Promise<{ lat: number; lng: number; accuracy: number }> => {
     return new Promise((resolve, reject) => {
       if (!('geolocation' in navigator)) {
-        reject(new Error('Geolocation is not supported by your browser'));
+        reject(new Error(t('surfaces.yatraDesk.geoUnsupported')));
         return;
       }
 
@@ -369,13 +381,13 @@ export default function YatraNetDesk() {
         },
         (error) => {
           setIsLocating(false);
-          let message = 'Unable to retrieve your location.';
+          let message = t('surfaces.yatraDesk.geoUnable');
           if (error.code === error.PERMISSION_DENIED) {
-            message = 'GPS permission was denied. Please allow location access in your browser settings to verify your temple visit.';
+            message = t('surfaces.yatraDesk.geoDenied');
           } else if (error.code === error.POSITION_UNAVAILABLE) {
-            message = 'GPS signal is currently unavailable. Using temple campus coordinates.';
+            message = t('surfaces.yatraDesk.geoUnavailable');
           } else if (error.code === error.TIMEOUT) {
-            message = 'Location request timed out. Please try again.';
+            message = t('surfaces.yatraDesk.geoTimeout');
           }
           reject(new Error(message));
         },
@@ -389,7 +401,7 @@ export default function YatraNetDesk() {
     setShowCheckInModal(true);
     try {
       await captureGPSCoordinates();
-      showToast('GPS coordinates acquired! Ready to check in.', 'success');
+      showToast(t('surfaces.yatraDesk.gpsAcquiredToast'), 'success');
     } catch (err: any) {
       console.error(err);
       showToast(friendlyError(err, t, 'save'), 'warning');
@@ -458,7 +470,7 @@ export default function YatraNetDesk() {
         OfflineSyncManager.addToQueue('LOG_VISIT' as any, newRecord);
       }
 
-      showToast('Sacred Temple Visit logged successfully! Punya recorded. 🙏', 'success');
+      showToast(t('surfaces.yatraDesk.visitLoggedToast'), 'success');
       setShowCheckInModal(false);
       setCheckInNotes('');
     } catch (err: any) {
@@ -558,15 +570,15 @@ export default function YatraNetDesk() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl sm:text-2xl font-black text-amber-100 tracking-wide">
-                  YatraNet Geo-Tracking & Map Desk
+                  {t('surfaces.yatraDesk.deskTitle')}
                 </h1>
                 <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30 flex items-center gap-1">
                   <Compass className="w-3 h-3 text-amber-400" />
-                  Live GIS
+                  {t('surfaces.yatraDesk.liveGis')}
                 </span>
               </div>
               <p className="text-xs text-stone-400 mt-0.5">
-                {activeWorkspace?.name} • {activeWorkspace?.city || 'Bharat'} — Real-time telemetry & pilgrimage ledger
+                {activeWorkspace?.name} • {activeWorkspace?.city || 'Bharat'} {t('surfaces.yatraDesk.telemetryLine')}
               </p>
             </div>
           </div>
@@ -577,12 +589,12 @@ export default function YatraNetDesk() {
           {isAdminOrSevadar ? (
             <div className="px-3.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-2 shadow-xs">
               <ShieldCheck className="w-4 h-4 text-amber-400" />
-              <span>Admin Telemetry (All Devotees Footfall)</span>
+              <span>{t('surfaces.yatraDesk.adminTelemetry')}</span>
             </div>
           ) : (
             <div className="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-2 shadow-xs">
               <Footprints className="w-4 h-4 text-emerald-400" />
-              <span>Personal Mode (Pilgrimage Passport)</span>
+              <span>{t('surfaces.yatraDesk.personalMode')}</span>
             </div>
           )}
 
@@ -592,17 +604,17 @@ export default function YatraNetDesk() {
             className="px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-xs rounded-xl shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition-all transform hover:scale-102 active:scale-98 cursor-pointer min-h-[44px]"
           >
             <MapPin className="w-4 h-4" />
-            <span>Log Temple Visit</span>
+            <span>{t('surfaces.yatraDesk.logTempleVisit')}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setShowQRScannerModal(true)}
             className="px-3.5 py-2 bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-700 hover:border-amber-500/40 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer min-h-[44px]"
-            title="Scan Temple Location QR Code"
+            title={t('surfaces.yatraDesk.scanQrTitle')}
           >
             <QrCode className="w-4 h-4 text-amber-400" />
-            <span className="hidden sm:inline">Scan QR</span>
+            <span className="hidden sm:inline">{t('surfaces.yatraDesk.scanQr')}</span>
           </button>
         </div>
       </div>
@@ -615,7 +627,7 @@ export default function YatraNetDesk() {
           </div>
           <div>
             <span className="text-[10px] uppercase font-bold text-stone-400 tracking-wider block">
-              {isAdminOrSevadar ? 'Total Visits' : 'My Sacred Visits'}
+              {isAdminOrSevadar ? t('surfaces.yatraDesk.totalVisits') : t('surfaces.yatraDesk.mySacredVisits')}
             </span>
             <span className="text-lg font-black text-amber-100">
               {isAdminOrSevadar ? footfallStats.total : footfallStats.myVisitsCount}
@@ -629,10 +641,10 @@ export default function YatraNetDesk() {
           </div>
           <div>
             <span className="text-[10px] uppercase font-bold text-stone-400 tracking-wider block">
-              Today's Footfall
+              {t('surfaces.yatraDesk.todaysFootfall')}
             </span>
             <span className="text-lg font-black text-emerald-300">
-              {footfallStats.today} <span className="text-xs font-normal text-stone-400">check-ins</span>
+              {footfallStats.today} <span className="text-xs font-normal text-stone-400">{t('surfaces.yatraDesk.checkIns')}</span>
             </span>
           </div>
         </div>
@@ -643,7 +655,7 @@ export default function YatraNetDesk() {
           </div>
           <div>
             <span className="text-[10px] uppercase font-bold text-stone-400 tracking-wider block">
-              Unique Pilgrims
+              {t('surfaces.yatraDesk.uniquePilgrims')}
             </span>
             <span className="text-lg font-black text-indigo-200">
               {footfallStats.uniqueDevotees}
@@ -657,7 +669,7 @@ export default function YatraNetDesk() {
           </div>
           <div>
             <span className="text-[10px] uppercase font-bold text-stone-400 tracking-wider block">
-              GPS Verified %
+              {t('surfaces.yatraDesk.gpsVerifiedPct')}
             </span>
             <span className="text-lg font-black text-amber-300">
               {footfallStats.verifiedPercent}%
@@ -676,10 +688,10 @@ export default function YatraNetDesk() {
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-amber-200 flex items-center gap-1.5">
                   <MapPin className="w-4 h-4 text-amber-400" />
-                  <span>Interactive Pilgrimage Map</span>
+                  <span>{t('surfaces.yatraDesk.interactiveMap')}</span>
                 </span>
                 <span className="text-[10px] px-2 py-0.5 rounded-md bg-stone-800 text-stone-300 border border-stone-700">
-                  {visibleVisits.length} pins plotted
+                  {t('surfaces.yatraDesk.pinsPlotted').replace('{n}', String(visibleVisits.length))}
                 </span>
               </div>
 
@@ -688,10 +700,10 @@ export default function YatraNetDesk() {
                   type="button"
                   onClick={() => setFlyTarget(templeCoords)}
                   className="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer min-h-[44px]"
-                  title="Recenter on Temple Campus"
+                  title={t('surfaces.yatraDesk.recenterTitle')}
                 >
                   <Building className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Campus</span>
+                  <span>{t('surfaces.yatraDesk.campus')}</span>
                 </button>
 
                 <button
@@ -700,17 +712,17 @@ export default function YatraNetDesk() {
                     try {
                       const pos = await captureGPSCoordinates();
                       setFlyTarget([pos.lat, pos.lng]);
-                      showToast('Map centered on your GPS position', 'info');
+                      showToast(t('surfaces.yatraDesk.mapCenteredToast'), 'info');
                     } catch (e: any) {
                       console.error(e);
                       showToast(friendlyError(e, t, 'generic'), 'warning');
                     }
                   }}
                   className="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer min-h-[44px]"
-                  title="Locate My Position"
+                  title={t('surfaces.yatraDesk.locateTitle')}
                 >
                   <LocateFixed className={`w-3.5 h-3.5 text-emerald-400 ${isLocating ? 'animate-spin' : ''}`} />
-                  <span>My GPS</span>
+                  <span>{t('surfaces.yatraDesk.myGps')}</span>
                 </button>
               </div>
             </div>
@@ -741,10 +753,10 @@ export default function YatraNetDesk() {
                         {activeWorkspace?.name || 'Sri Sanatan Dharma Mandir'}
                       </div>
                       <div className="text-[11px] text-stone-600">
-                        Central Sanctum • {activeWorkspace?.city}
+                        {t('surfaces.yatraDesk.centralSanctumLine').replace('{city}', activeWorkspace?.city || '')}
                       </div>
                       <div className="text-[10px] text-emerald-700 font-semibold pt-1 border-t border-stone-200">
-                        Sanctum Open • Nitya Seva Active
+                        {t('surfaces.yatraDesk.sanctumOpenLine')}
                       </div>
                     </div>
                   </Popup>
@@ -787,35 +799,35 @@ export default function YatraNetDesk() {
                         <div className="p-2 space-y-1.5 text-stone-900 max-w-[240px] font-sans">
                           <div className="flex items-center justify-between border-b border-stone-200 pb-1">
                             <span className="font-black text-xs text-stone-950">
-                              {visit.devoteeName} {isSelf && '(You)'}
+                              {visit.devoteeName} {isSelf && t('surfaces.yatraDesk.youSuffix')}
                             </span>
                             {visit.verified && (
                               <span className="text-[10px] text-emerald-600 font-bold flex items-center gap-0.5">
                                 <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                                Verified
+                                {t('surfaces.yatraDesk.verifiedWord')}
                               </span>
                             )}
                           </div>
 
                           <div className="text-[11px] text-stone-700">
-                            <strong>Location: </strong>
+                            <strong>{t('surfaces.yatraDesk.locationStrong')}</strong>
                             {visit.locationName}
                           </div>
 
                           {visit.gotra && (
                             <div className="text-[10px] text-stone-600">
-                              <strong>Gotra: </strong>
-                              <span className="text-amber-800 font-semibold">{visit.gotra} Gotra</span>
+                              <strong>{t('surfaces.yatraDesk.gotraStrong')}</strong>
+                              <span className="text-amber-800 font-semibold">{t('surfaces.yatraDesk.gotraSuffix').replace('{gotra}', visit.gotra)}</span>
                             </div>
                           )}
 
                           <div className="text-[11px] text-stone-700">
-                            <strong>Ritual: </strong>
-                            <span className="text-amber-800 font-semibold">{visit.darshanType}</span>
+                            <strong>{t('surfaces.yatraDesk.ritualStrong')}</strong>
+                            <span className="text-amber-800 font-semibold">{darshanLabel(visit.darshanType)}</span>
                           </div>
 
                           <div className="text-[10px] text-stone-500">
-                            <strong>Time: </strong>
+                            <strong>{t('surfaces.yatraDesk.timeStrong')}</strong>
                             {new Date(visit.timestamp).toLocaleTimeString(appLocale(), {
                               hour: '2-digit',
                               minute: '2-digit',
@@ -839,7 +851,7 @@ export default function YatraNetDesk() {
                               rel="noopener noreferrer"
                               className="text-[10px] text-amber-700 hover:text-amber-900 font-bold flex items-center gap-1"
                             >
-                              <span>Navigate</span>
+                              <span>{t('surfaces.yatraDesk.navigate')}</span>
                               <ExternalLink className="w-2.5 h-2.5" />
                             </a>
                           </div>
@@ -854,7 +866,7 @@ export default function YatraNetDesk() {
                               className="w-full mt-2 py-1.5 px-3 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-stone-950 font-black text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                             >
                               <Radio className="w-3.5 h-3.5" />
-                              <span>Live Intercom & Comms</span>
+                              <span>{t('surfaces.yatraDesk.liveIntercom')}</span>
                             </button>
                           )}
                         </div>
@@ -867,20 +879,20 @@ export default function YatraNetDesk() {
               {/* Legend overlay */}
               <div className="absolute bottom-3 left-3 bg-stone-950/90 border border-stone-800 p-2 rounded-xl text-[10px] text-stone-300 shadow-lg space-y-1 z-[400] backdrop-blur-md">
                 <div className="flex items-center gap-1.5 font-bold text-amber-400 uppercase tracking-wider mb-1">
-                  <span>Legend</span>
+                  <span>{t('surfaces.yatraDesk.legend')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-3.5 h-3.5 rounded-full bg-amber-600 border border-amber-300 flex items-center justify-center text-[8px] text-white">ॐ</span>
-                  <span>Temple Sanctum</span>
+                  <span>{t('surfaces.yatraDesk.templeSanctum')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-amber-500 border border-white"></span>
-                  <span>Your Personal Visit</span>
+                  <span>{t('surfaces.yatraDesk.yourPersonalVisit')}</span>
                 </div>
                 {isAdminOrSevadar && (
                   <div className="flex items-center gap-2">
                     <span className="w-3 h-3 rounded-full bg-stone-900 border border-emerald-400"></span>
-                    <span>Devotee Pilgrim</span>
+                    <span>{t('surfaces.yatraDesk.devoteePilgrim')}</span>
                   </div>
                 )}
               </div>
@@ -897,11 +909,11 @@ export default function YatraNetDesk() {
                 <h3 className="text-sm font-bold text-amber-200 flex items-center gap-1.5">
                   <Footprints className="w-4 h-4 text-amber-400" />
                   <span>
-                    {isAdminOrSevadar ? 'Live Devotee Footfall Feed' : 'My Pilgrimage Journey'}
+                    {isAdminOrSevadar ? t('surfaces.yatraDesk.footfallFeed') : t('surfaces.yatraDesk.myJourney')}
                   </span>
                 </h3>
                 <span className="text-[10px] text-stone-400 font-semibold">
-                  {visibleVisits.length} Records
+                  {t('surfaces.yatraDesk.recordsCount').replace('{n}', String(visibleVisits.length))}
                 </span>
               </div>
 
@@ -912,8 +924,8 @@ export default function YatraNetDesk() {
                   type="text"
                   placeholder={
                     isAdminOrSevadar
-                      ? 'Search devotee, shrine, or ritual...'
-                      : 'Search personal visits...'
+                      ? t('surfaces.yatraDesk.searchAdmin')
+                      : t('surfaces.yatraDesk.searchPersonal')
                   }
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -932,7 +944,7 @@ export default function YatraNetDesk() {
                       : 'bg-stone-950 text-stone-400 hover:text-stone-200 border border-stone-800'
                   }`}
                 >
-                  All Visits
+                  {t('surfaces.yatraDesk.allVisits')}
                 </button>
                 <button
                   type="button"
@@ -943,7 +955,7 @@ export default function YatraNetDesk() {
                       : 'bg-stone-950 text-stone-400 hover:text-stone-200 border border-stone-800'
                   }`}
                 >
-                  Today
+                  {t('surfaces.yatraDesk.todayWord')}
                 </button>
                 <button
                   type="button"
@@ -954,7 +966,7 @@ export default function YatraNetDesk() {
                       : 'bg-stone-950 text-stone-400 hover:text-stone-200 border border-stone-800'
                   }`}
                 >
-                  GPS Verified
+                  {t('surfaces.yatraDesk.gpsVerified')}
                 </button>
               </div>
             </div>
@@ -964,9 +976,9 @@ export default function YatraNetDesk() {
               {visibleVisits.length === 0 ? (
                 <div className="text-center py-16 text-stone-500 space-y-2">
                   <Compass className="w-8 h-8 mx-auto text-stone-600 opacity-60" />
-                  <p className="text-xs font-semibold">No temple visits match your search.</p>
+                  <p className="text-xs font-semibold">{t('surfaces.yatraDesk.noVisitsMatch')}</p>
                   <p className="text-[10px] text-stone-500">
-                    Click "Log Temple Visit" or scan a location QR to record your sacred presence.
+                    {t('surfaces.yatraDesk.noVisitsHint')}
                   </p>
                 </div>
               ) : (
@@ -1006,7 +1018,7 @@ export default function YatraNetDesk() {
                               <span>{visit.devoteeName}</span>
                               {isSelf && (
                                 <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">
-                                  You
+                                  {t('surfaces.yatraDesk.youBadge')}
                                 </span>
                               )}
                             </h4>
@@ -1026,14 +1038,14 @@ export default function YatraNetDesk() {
 
                       <div className="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-stone-800/80 text-[10px]">
                         <span className="px-2 py-0.5 rounded-full bg-stone-900 border border-stone-800 text-stone-300 font-medium">
-                          {visit.darshanType}
+                          {darshanLabel(visit.darshanType)}
                         </span>
 
                         <div className="flex items-center gap-2">
                           {visit.verified && (
                             <span className="text-emerald-400 flex items-center gap-1 font-semibold">
                               <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                              GPS Valid
+                              {t('surfaces.yatraDesk.gpsValid')}
                             </span>
                           )}
 
@@ -1045,10 +1057,10 @@ export default function YatraNetDesk() {
                                 handleOpenCommsDrawer(visit);
                               }}
                               className="px-2 py-0.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
-                              title="Open Live Intercom & Comms Drawer"
+                              title={t('surfaces.yatraDesk.intercomTitle')}
                             >
                               <Radio className="w-3 h-3 text-amber-400" />
-                              <span>Intercom</span>
+                              <span>{t('surfaces.yatraDesk.intercom')}</span>
                             </button>
                           )}
 
@@ -1061,7 +1073,7 @@ export default function YatraNetDesk() {
                             }}
                             className="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-0.5 cursor-pointer"
                           >
-                            <span>Map</span>
+                            <span>{t('surfaces.yatraDesk.mapWord')}</span>
                             <ChevronRight className="w-3 h-3" />
                           </button>
                         </div>
@@ -1076,7 +1088,7 @@ export default function YatraNetDesk() {
       </div>
 
       {/* 4. Devotee Geo Check-In Modal */}
-      {showCheckInModal && (
+      {showCheckInModal && createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
           <div className="bg-stone-900 border border-amber-500/40 rounded-card w-full max-w-lg shadow-card-sanctum overflow-hidden flex flex-col font-sans">
             {/* Modal Header */}
@@ -1087,10 +1099,10 @@ export default function YatraNetDesk() {
                 </div>
                 <div>
                   <h3 className="text-sm sm:text-base font-bold text-amber-100">
-                    Log Temple Visit (Geo Check-In)
+                    {t('surfaces.yatraDesk.checkInModalTitle')}
                   </h3>
                   <p className="text-[11px] text-amber-200/70">
-                    {activeWorkspace?.name} • Record sacred darshan presence
+                    {t('surfaces.yatraDesk.checkInModalSub').replace('{name}', activeWorkspace?.name || '')}
                   </p>
                 </div>
               </div>
@@ -1111,28 +1123,28 @@ export default function YatraNetDesk() {
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-stone-300 flex items-center gap-1.5">
                     <LocateFixed className="w-4 h-4 text-emerald-400" />
-                    GPS Telemetry Coordinates
+                    {t('surfaces.yatraDesk.gpsTelemetry')}
                   </span>
                   {currentGPS ? (
                     <span className="text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                      Acquired (±{currentGPS.accuracy || 15}m)
+                      {t('surfaces.yatraDesk.acquired').replace('{m}', String(currentGPS.accuracy || 15))}
                     </span>
                   ) : (
                     <span className="text-[10px] text-amber-400 font-semibold">
-                      {isLocating ? 'Acquiring GPS...' : 'Pending Location'}
+                      {isLocating ? t('surfaces.yatraDesk.acquiringGps') : t('surfaces.yatraDesk.pendingLocation')}
                     </span>
                   )}
                 </div>
 
                 {currentGPS ? (
                   <div className="text-[11px] font-mono text-stone-400 bg-stone-900/80 p-2 rounded-xl border border-stone-800">
-                    Lat: {currentGPS.lat.toFixed(6)} • Lng: {currentGPS.lng.toFixed(6)}
+                    {t('surfaces.yatraDesk.latLngLine').replace('{lat}', currentGPS.lat.toFixed(6)).replace('{lng}', currentGPS.lng.toFixed(6))}
                   </div>
                 ) : (
                   <div className="flex items-center justify-between gap-2 pt-1">
                     <p className="text-[11px] text-stone-400">
-                      HTML5 Geolocation is used to pinpoint your sacred yatra footprint.
+                      {t('surfaces.yatraDesk.geolocationBlurb')}
                     </p>
                     <button
                       type="button"
@@ -1140,7 +1152,7 @@ export default function YatraNetDesk() {
                       disabled={isLocating}
                       className="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 text-xs font-bold transition-colors shrink-0 cursor-pointer"
                     >
-                      {isLocating ? 'Locating...' : 'Retry GPS'}
+                      {isLocating ? t('surfaces.yatraDesk.locating') : t('surfaces.yatraDesk.retryGps')}
                     </button>
                   </div>
                 )}
@@ -1149,11 +1161,11 @@ export default function YatraNetDesk() {
               {/* Devotee Info Strip */}
               <div className="text-xs text-stone-300 bg-stone-950/60 p-3 rounded-xl border border-stone-800/80 flex items-center justify-between">
                 <div>
-                  <span className="text-stone-400 block text-[10px] uppercase font-bold">Devotee Pilgrim</span>
+                  <span className="text-stone-400 block text-[10px] uppercase font-bold">{t('surfaces.yatraDesk.devoteePilgrim')}</span>
                   <span className="font-bold text-amber-200">{currentUser?.name || 'Devotee'}</span>
                 </div>
                 <div className="text-right">
-                  <span className="text-stone-400 block text-[10px] uppercase font-bold">Role</span>
+                  <span className="text-stone-400 block text-[10px] uppercase font-bold">{t('surfaces.yatraDesk.roleLabel')}</span>
                   <span className="font-semibold text-emerald-400">{currentUser?.role || 'Devotee'}</span>
                 </div>
               </div>
@@ -1161,7 +1173,7 @@ export default function YatraNetDesk() {
               {/* Shrine / Campus Area */}
               <div className="space-y-1.5">
                 <label className="text-xs font-bold text-amber-300 uppercase tracking-wider block">
-                  Temple Shrine / Campus Location
+                  {t('surfaces.yatraDesk.shrineLabel')}
                 </label>
                 <select
                   value={checkInLocationName}
@@ -1169,25 +1181,25 @@ export default function YatraNetDesk() {
                   className="w-full bg-stone-950 border border-stone-700 rounded-xl p-3 text-xs sm:text-sm text-stone-100 focus:outline-none focus:border-amber-500 font-medium"
                 >
                   <option value={`${activeWorkspace?.name || 'Mandir'} - Main Sanctum (Garbhagriha)`}>
-                    Main Sanctum (Garbhagriha)
+                    {t('surfaces.yatraDesk.locMainSanctum')}
                   </option>
                   <option value={`${activeWorkspace?.name || 'Mandir'} - Dhyana Mandapam`}>
-                    Dhyana Mandapam (Meditation Hall)
+                    {t('surfaces.yatraDesk.locDhyana')}
                   </option>
                   <option value={`${activeWorkspace?.name || 'Mandir'} - Yajnashala & Havan Kund`}>
-                    Yajnashala & Havan Kund
+                    {t('surfaces.yatraDesk.locYajnashala')}
                   </option>
                   <option value={`${activeWorkspace?.name || 'Mandir'} - Annapurna Anna-Daan Hall`}>
-                    Annapurna Anna-Daan Hall
+                    {t('surfaces.yatraDesk.locAnnapurna')}
                   </option>
                   <option value={`${activeWorkspace?.name || 'Mandir'} - Sacred Parikrama Path`}>
-                    Sacred Parikrama Path
+                    {t('surfaces.yatraDesk.locParikrama')}
                   </option>
                   <option value={`${activeWorkspace?.name || 'Mandir'} - North Gopuram Entrance`}>
-                    North Gopuram Entrance
+                    {t('surfaces.yatraDesk.locGopuram')}
                   </option>
                   <option value={`${activeWorkspace?.name || 'Mandir'} - Gau Seva Sanctuary`}>
-                    Gau Seva Sanctuary
+                    {t('surfaces.yatraDesk.locGauSeva')}
                   </option>
                 </select>
               </div>
@@ -1195,7 +1207,7 @@ export default function YatraNetDesk() {
               {/* Darshan / Seva Type */}
               <div className="space-y-1.5">
                 <label className="text-xs font-bold text-amber-300 uppercase tracking-wider block">
-                  Purpose of Holy Visit
+                  {t('surfaces.yatraDesk.purposeLabel')}
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {(
@@ -1217,7 +1229,7 @@ export default function YatraNetDesk() {
                           : 'bg-stone-950 border-stone-800 text-stone-400 hover:text-stone-200'
                       }`}
                     >
-                      {type}
+                      {darshanLabel(type)}
                     </button>
                   ))}
                 </div>
@@ -1226,12 +1238,12 @@ export default function YatraNetDesk() {
               {/* Sacred Notes */}
               <div className="space-y-1.5">
                 <label className="text-xs font-bold text-amber-300 uppercase tracking-wider block">
-                  Sankalpa / Pilgrim Experience Notes (Optional)
+                  {t('surfaces.yatraDesk.notesLabel')}
                 </label>
                 <textarea
                   value={checkInNotes}
                   onChange={(e) => setCheckInNotes(e.target.value)}
-                  placeholder="e.g. Offered morning Pushpanjali, completed 3 circumambulations..."
+                  placeholder={t('surfaces.yatraDesk.notesPlaceholder')}
                   className="w-full bg-stone-950 border border-stone-700 rounded-xl p-3 text-xs sm:text-sm text-stone-100 focus:outline-none focus:border-amber-500 resize-none h-20 placeholder-stone-500"
                 />
               </div>
@@ -1244,7 +1256,7 @@ export default function YatraNetDesk() {
                 onClick={() => setShowCheckInModal(false)}
                 className="px-4 py-2 text-xs font-bold text-stone-400 hover:text-stone-200 cursor-pointer"
               >
-                Cancel
+                {t('surfaces.yatraDesk.cancel')}
               </button>
 
               <button
@@ -1256,29 +1268,28 @@ export default function YatraNetDesk() {
                 {isSubmittingCheckIn ? (
                   <>
                     <RefreshCw className="w-4 h-4 animate-spin" />
-                    <span>Recording Punya...</span>
+                    <span>{t('surfaces.yatraDesk.recordingPunya')}</span>
                   </>
                 ) : (
                   <>
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Confirm Temple Visit</span>
+                    <span>{t('surfaces.yatraDesk.confirmVisit')}</span>
                   </>
                 )}
               </button>
             </div>
           </div>
-        </div>
-      )}
+        </div>, document.body)}
 
       {/* 5. QR Code Check-In Scanner Modal */}
-      {showQRScannerModal && (
+      {showQRScannerModal && createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in">
           <div className="bg-stone-950 border border-amber-500/40 rounded-card w-full max-w-lg shadow-card-sanctum overflow-hidden flex flex-col font-sans">
             <div className="bg-gradient-to-r from-amber-950 to-stone-900 px-5 py-4 border-b border-amber-500/30 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <QrCode className="w-5 h-5 text-amber-400" />
                 <h3 className="text-sm sm:text-base font-bold text-amber-100">
-                  Scan Temple Entrance QR
+                  {t('surfaces.yatraDesk.scanEntranceQr')}
                 </h3>
               </div>
               <button
@@ -1292,23 +1303,22 @@ export default function YatraNetDesk() {
 
             <div className="p-4">
               <QRScanner
-                title="Scan Holy Temple Location QR"
-                subtitle="Position camera at the sanctum entrance or verification pass"
+                title={t('surfaces.yatraDesk.scannerTitle')}
+                subtitle={t('surfaces.yatraDesk.scannerSubtitle')}
                 onScanSuccess={handleQRScanSuccess}
                 onClose={() => setShowQRScannerModal(false)}
                 continuous={false}
               />
             </div>
           </div>
-        </div>
-      )}
+        </div>, document.body)}
 
       {/* 6. Mobile Floating Action Button (FAB) */}
       <button
         type="button"
         id="fab-geo-checkin-btn"
         onClick={handleOpenCheckInModal}
-        title="Quick Temple Geo Check-In"
+        title={t('surfaces.yatraDesk.fabTitle')}
         className="fixed bottom-6 right-6 z-40 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 text-stone-950 font-black text-xs px-5 py-3.5 rounded-full shadow-2xl shadow-amber-500/40 flex items-center gap-2 hover:scale-105 active:scale-95 transition-all cursor-pointer border border-amber-300/50"
       >
         <span className="relative flex h-3 w-3">
@@ -1316,7 +1326,7 @@ export default function YatraNetDesk() {
           <span className="relative inline-flex rounded-full h-3 w-3 bg-stone-950"></span>
         </span>
         <MapPin className="w-4 h-4 text-stone-950" />
-        <span>Check-In Now</span>
+        <span>{t('surfaces.yatraDesk.checkInNow')}</span>
       </button>
 
       {/* 7. Live Intercom & Emergency Comms Bridge Drawer */}

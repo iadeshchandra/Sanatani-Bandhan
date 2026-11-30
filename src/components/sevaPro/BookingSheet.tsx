@@ -496,7 +496,7 @@ export const BookingSheet: React.FC<BookingSheetProps> = ({
                     '🪔 बुकिंग अनुरोध भेजें'
                   )}
             </button>
-            <p className="text-[11px] text-stone-500 text-center pb-1" data-guide-anchor="booking-escrow">
+            <p className="text-[11px] text-stone-500 text-center pb-1" data-guide-anchor="booking-dakshina">
               {tx(
                 'No payment is taken here — dakshina is agreed directly with the professional.',
                 'এখানে কোনো অর্থ নেওয়া হয় না — দক্ষিণা সরাসরি পেশাদারের সঙ্গে ঠিক হয়।',

@@ -22,6 +22,8 @@ import {
 import { getGeoPaymentConfig, type RegionConfig } from '../../lib/geoDetect';
 import { clearPaymentMethodsCache } from '../../lib/paymentMethods';
 import { useToast } from '../../context/ToastContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { createPortal } from 'react-dom';
 
 const inputCls = 'w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-800 focus:ring-2 focus:ring-sanatani-orange outline-none';
 
@@ -34,6 +36,7 @@ interface RegionQrState {
 
 export const QrCodeManager: React.FC = () => {
   const { showToast } = useToast();
+  const { t } = useLanguage();
   const [regions, setRegions] = useState<RegionConfig[]>([]);
   const [state, setState] = useState<Record<string, RegionQrState>>({});
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
@@ -90,9 +93,9 @@ export const QrCodeManager: React.FC = () => {
         const { clearCachedRegion } = await import('../../lib/geoDetect');
         clearCachedRegion();
       } catch { /* non-fatal */ }
-      showToast(`QR code uploaded for ${regionId}.`, 'success');
+      showToast(t('surfaces.godmode.qrToastUploaded').replace('{region}', regionId), 'success');
     } else {
-      setRegionState(regionId, { uploading: false, error: 'Upload failed. Please try again.' });
+      setRegionState(regionId, { uploading: false, error: t('surfaces.godmode.qrUploadFailed') });
     }
     // Reset the file input so the same file can be re-selected
     const input = fileRefs.current[regionId];
@@ -105,9 +108,9 @@ export const QrCodeManager: React.FC = () => {
       setRegionState(regionId, { url: null });
       clearQrCodeCache();
       clearPaymentMethodsCache();
-      showToast(`QR code removed for ${regionId}.`, 'success');
+      showToast(t('surfaces.godmode.qrToastRemoved').replace('{region}', regionId), 'success');
     } else {
-      setRegionState(regionId, { error: 'Delete failed. Please try again.' });
+      setRegionState(regionId, { error: t('surfaces.godmode.qrDeleteFailed') });
     }
     setConfirmDelete(null);
   };
@@ -116,11 +119,10 @@ export const QrCodeManager: React.FC = () => {
     <div className="bg-white rounded-3xl border border-gray-100 p-5 shadow-sm">
       <div className="flex items-center gap-2 mb-1">
         <QrCode size={16} className="text-sanatani-orange" />
-        <h4 className="text-sm font-black text-gray-800">Payment QR Codes</h4>
+        <h4 className="text-sm font-black text-gray-800">{t('surfaces.godmode.qrTitle')}</h4>
       </div>
       <p className="text-xs text-gray-500 mb-4">
-        Upload the QR image for each region. It appears instantly on the billing pages —
-        no GitHub upload needed. Images are resized to 800px automatically.
+        {t('surfaces.godmode.qrSub')}
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -135,7 +137,7 @@ export const QrCodeManager: React.FC = () => {
                 </p>
                 {s.url && !s.loading && (
                   <span className="text-[10px] font-black uppercase bg-green-100 text-green-700 px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <Check size={10} /> Live
+                    <Check size={10} /> {t('surfaces.godmode.qrLive')}
                   </span>
                 )}
               </div>
@@ -149,7 +151,7 @@ export const QrCodeManager: React.FC = () => {
                 ) : (
                   <div className="text-center px-4">
                     <QrCode size={28} className="mx-auto text-gray-300 mb-1" />
-                    <p className="text-[11px] text-gray-400">No QR uploaded</p>
+                    <p className="text-[11px] text-gray-400">{t('surfaces.godmode.qrNone')}</p>
                   </div>
                 )}
               </div>
@@ -174,13 +176,13 @@ export const QrCodeManager: React.FC = () => {
                   className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-sanatani-orange text-white text-xs font-black disabled:opacity-50 min-h-[44px]"
                 >
                   {s.uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
-                  {s.uploading ? 'Uploading…' : s.url ? 'Replace QR' : 'Upload QR'}
+                  {s.uploading ? t('surfaces.godmode.qrUploading') : s.url ? t('surfaces.godmode.qrReplace') : t('surfaces.godmode.qrUpload')}
                 </button>
                 {s.url && (
                   <button
                     onClick={() => setConfirmDelete(r.id)}
                     disabled={s.uploading}
-                    title="Delete QR code"
+                    title={t('surfaces.godmode.qrDeleteTitle')}
                     className="px-3 py-2.5 rounded-xl border border-red-200 text-red-500 hover:bg-red-50 disabled:opacity-50 min-h-[44px] min-w-[44px] flex items-center justify-center"
                   >
                     <Trash2 size={15} />
@@ -189,7 +191,7 @@ export const QrCodeManager: React.FC = () => {
               </div>
               {r.id === 'IN' && (
                 <p className="text-[11px] text-gray-400 mt-2">
-                  While no QR is uploaded, Indian users see international methods instead.
+                  {t('surfaces.godmode.qrInNote')}
                 </p>
               )}
             </div>
@@ -198,20 +200,21 @@ export const QrCodeManager: React.FC = () => {
       </div>
 
       {/* Delete confirmation */}
-      {confirmDelete && (
+      {confirmDelete && createPortal(
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={() => setConfirmDelete(null)}>
           <div className="bg-white rounded-3xl max-w-sm w-full p-6" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-base font-black text-gray-800 mb-2">Delete QR code?</h3>
+            <h3 className="text-base font-black text-gray-800 mb-2">{t('surfaces.godmode.qrDeleteQ')}</h3>
             <p className="text-sm text-gray-500 mb-4">
-              The <span className="font-bold">{confirmDelete}</span> payment QR will be removed.
-              {confirmDelete === 'IN' && ' Indian users will fall back to international methods.'}
+              {t('surfaces.godmode.qrDeleteBodyA')} <span className="font-bold">{confirmDelete}</span> {t('surfaces.godmode.qrDeleteBodyB')}
+              {confirmDelete === 'IN' && <> {t('surfaces.godmode.qrDeleteBodyIn')}</>}
             </p>
             <div className="flex gap-2">
-              <button onClick={() => setConfirmDelete(null)} className="flex-1 py-3 rounded-xl border border-gray-200 text-sm font-bold text-gray-600 min-h-[44px]">Cancel</button>
-              <button onClick={() => handleDelete(confirmDelete)} className="flex-1 py-3 rounded-xl bg-red-600 text-white text-sm font-black min-h-[44px]">Delete</button>
+              <button onClick={() => setConfirmDelete(null)} className="flex-1 py-3 rounded-xl border border-gray-200 text-sm font-bold text-gray-600 min-h-[44px]">{t('surfaces.godmode.qrCancel')}</button>
+              <button onClick={() => handleDelete(confirmDelete)} className="flex-1 py-3 rounded-xl bg-red-600 text-white text-sm font-black min-h-[44px]">{t('surfaces.godmode.qrDelete')}</button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

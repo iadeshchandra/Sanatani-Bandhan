@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { formatMoney } from '../lib/money';
 import { Modal, T, useLocaleText } from './ui';
 import type { GivingRecord } from './soloStore';
 import { TempleReceiptCard, receiptDataFromGiving } from '../components/common/TempleReceiptCard';
@@ -54,7 +55,7 @@ export function blessingForRecord(g: GivingRecord, lang: ShareLang): string {
 }
 
 export function formatDanaAmount(amount: number): string {
-  return `₹${amount.toLocaleString('en-IN')}`;
+  return `${formatMoney(amount)}`;
 }
 
 /** Devotional share copy — the devotee shares their own punya, warmly. */
@@ -89,7 +90,7 @@ export function receiptShareText(g: GivingRecord, lang: ShareLang): { text: stri
 export const ReceiptModal: React.FC<{ record: GivingRecord; onClose: () => void }> = ({ record: g, onClose }) => {
   return (
     <Modal
-      title={<T en="Dana receipt 🪔" bn="দান রসিদ 🪔" hi="दान रसीद 🪔" />}
+      title={<T k="solo.labels.danaReceipt" />}
       onClose={onClose}
     >
       {/* VIBE B3 — the personal copy is the same temple-acknowledgment
@@ -128,21 +129,21 @@ export const ShareReceiptRow: React.FC<{ record: GivingRecord; hideView?: boolea
   return (
     <div>
       <div className="text-[11px] font-black text-stone-500 uppercase tracking-widest mb-2">
-        <T en="Share receipt 🪔" bn="রসিদ শেয়ার করুন 🪔" hi="रसीद साझा करें 🪔" />
+        <T k="solo.labels.shareReceipt" />
       </div>
       <div className="flex gap-2">
         <a href={links.whatsapp} target="_blank" rel="noreferrer" className={btn} aria-label="Share via WhatsApp">
-          💬 <T en="WhatsApp" bn="হোয়াটসঅ্যাপ" hi="व्हाट्सऐप" />
+          💬 <T k="solo.labels.whatsapp" />
         </a>
         <a href={links.sms} className={btn} aria-label="Share via SMS">
-          ✉️ <T en="SMS" bn="এসএমএস" hi="एसएमएस" />
+          ✉️ <T k="solo.labels.sms" />
         </a>
         <a href={links.email} className={btn} aria-label="Share via email">
-          📧 <T en="Email" bn="ইমেইল" hi="ईमेल" />
+          📧 <T k="solo.labels.email" />
         </a>
         {!hideView && (
           <button onClick={() => setModalOpen(true)} className={btn} aria-label="View receipt in app">
-            👁️ <T en="View" bn="দেখুন" hi="देखें" />
+            👁️ <T k="solo.labels.view" />
           </button>
         )}
       </div>

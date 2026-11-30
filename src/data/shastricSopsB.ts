@@ -18,10 +18,10 @@ export const MODULE_ROLE_SOPS_B: Record<string, Record<string, ModuleRoleSOP>> =
         sa: 'आचार्यः / वेदविद्',
       },
       roleSummary: {
-        en: 'Manages ritual assignments, performs Vedic sankalpas, and withdraws secured honorarium via DAKSHINA_ESCROW upon completing devotee pujas.',
-        hi: 'पूजा अनुष्ठानों का प्रबंधन, वैदिक संकल्प उच्चारण एवं अनुष्ठान समाप्ति पर DAKSHINA_ESCROW से दक्षिणा प्राप्ति।',
-        bn: 'পূজা ও যজ্ঞের শিডিউল পরিচালনা, বৈদিক সংকল্প পাঠ এবং পূজা সম্পন্ন হলে DAKSHINA_ESCROW থেকে সাম্মানিক গ্রহণ।',
-        sa: 'पूजा-अनुष्ठानानां संचालनं, सङ्कल्पपाठः तथा DAKSHINA_ESCROW द्वारा दक्षिणा-स्वीकारः।',
+        en: 'Manages ritual assignments, performs Vedic sankalpas, and withdraws secured honorarium via DAKSHINA_HELD upon completing devotee pujas.',
+        hi: 'पूजा अनुष्ठानों का प्रबंधन, वैदिक संकल्प उच्चारण एवं अनुष्ठान समाप्ति पर DAKSHINA_HELD से दक्षिणा प्राप्ति।',
+        bn: 'পূজা ও যজ্ঞের শিডিউল পরিচালনা, বৈদিক সংকল্প পাঠ এবং পূজা সম্পন্ন হলে DAKSHINA_HELD থেকে সাম্মানিক গ্রহণ।',
+        sa: 'पूजा-अनुष्ठानानां संचालनं, सङ्कल्पपाठः तथा DAKSHINA_HELD द्वारा दक्षिणा-स्वीकारः।',
       },
       steps: [
         {
@@ -50,15 +50,15 @@ export const MODULE_ROLE_SOPS_B: Record<string, Record<string, ModuleRoleSOP>> =
         {
           stepNumber: 2,
           title: {
-            en: '2. Perform Seva & Complete Dakshina Escrow Payout',
-            hi: '२. अनुष्ठान पूर्णता एवं दक्षिणा एस्क्रो (DAKSHINA_ESCROW) विमुक्ति',
-            bn: '২. পূজা সমাপ্তি ও দক্ষিণা এসক্রো (DAKSHINA_ESCROW) থেকে অর্থ উত্তোলন',
-            sa: '२. पूजा-समापनं दक्षिणा-न्यासस्य (DAKSHINA_ESCROW) विमुक्तिश्च',
+            en: '2. Perform Seva & Complete Dakshina Payout',
+            hi: '२. अनुष्ठान पूर्णता एवं दक्षिणा (DAKSHINA_HELD) विमुक्ति',
+            bn: '২. পূজা সমাপ্তি ও দক্ষিণা (DAKSHINA_HELD) থেকে অর্থ উত্তোলন',
+            sa: '२. पूजा-समापनं दक्षिणा-न्यासस्य (DAKSHINA_HELD) विमुक्तिश्च',
           },
           description: {
-            en: 'Once the pooja is solemnized and holy prasad is dispatched, mark the seva "Completed" to release guaranteed dakshina from escrow into your bank account.',
-            hi: 'पूजा संपन्न होने एवं प्रसाद प्रेषण के उपरांत "Completed" चिह्नित करें, जिससे एस्क्रो से दक्षिणा सीधे आपके बैंक खाते में अंतरित हो जाए।',
-            bn: 'পূজা সম্পন্ন ও প্রসাদ প্রেরণের পর "Completed" নির্বাচন করুন, যার ফলে এসক্রো তহবিল থেকে দক্ষিণা সরাসরি ব্যাংক অ্যাকাউন্টে জমা হবে।',
+            en: 'Once the pooja is solemnized and holy prasad is dispatched, mark the seva "Completed" to release your guaranteed dakshina into your bank account.',
+            hi: 'पूजा संपन्न होने एवं प्रसाद प्रेषण के उपरांत "Completed" चिह्नित करें, जिससे दक्षिणा सीधे आपके बैंक खाते में अंतरित हो जाए।',
+            bn: 'পূজা সম্পন্ন ও প্রসাদ প্রেরণের পর "Completed" নির্বাচন করুন, যার ফলে দক্ষিণা সরাসরি ব্যাংক অ্যাকাউন্টে জমা হবে।',
             sa: 'पूजा-समाप्तौ "Completed" इति कृत्वा दक्षिणां प्राप्नुवन्तु।',
           },
           actionRequired: {
@@ -67,7 +67,7 @@ export const MODULE_ROLE_SOPS_B: Record<string, Record<string, ModuleRoleSOP>> =
             bn: 'টাকা প্রাপ্তির জন্য বুকিং সমাপ্ত হিসেবে মার্ক করুন।',
             sa: 'धनप्राप्तये पूर्तिं दर्शयन्तु।',
           },
-          highlightedTerms: ['DAKSHINA_ESCROW'],
+          highlightedTerms: ['DAKSHINA_HELD'],
           complianceTag: 'Platform Fair Honorarium Guarantee',
         },
       ],

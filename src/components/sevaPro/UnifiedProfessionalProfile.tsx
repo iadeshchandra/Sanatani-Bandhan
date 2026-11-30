@@ -839,7 +839,7 @@ const SpecializationDetail: React.FC<{
             {feeMin !== undefined && feeMax !== undefined ? ' – ' : ''}
             {feeMax !== undefined ? `₹${feeMax}` : ''}
           </span>
-          {/* Escrow trust line — directly under the price (spec §4) */}
+          {/* Dakshina trust line — directly under the price (spec §4) */}
           <p className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 mt-1.5">
             <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden />
             {tx(

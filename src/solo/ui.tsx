@@ -4,37 +4,54 @@ import { useLanguage } from '../context/LanguageContext';
 /* Solo Sanatani — shared UI primitives (locale-aware, Sanatani palette).
  *
  * LOCALE CONTRACT (user-directed): this suite follows the app locale like
- * every other desk — English default, Bengali/Hindi/Sanskrit via
- * LanguageContext. Domain terms stay Sanatani (Sadhana / Vrata / Sankalpa)
- * with English subtitles; never hardcoded to one language.
+ * every other desk — all ten supported languages via LanguageContext.
+ * Domain terms stay Sanatani (Sadhana / Vrata / Sankalpa); never hardcoded
+ * to one language.
+ *
+ * Batch 3 (language pass): <T> renders from the full dictionary when given
+ * a `k` key (solo.labels.*), and the legacy inline props now accept all ten
+ * languages. The blanket "(English)" gloss that used to be appended to
+ * every non-English label was removed — no dictionary entry carries a
+ * gloss mechanism, so none is rendered.
  */
 
-/** Locale-aware label. English default; Bengali/Hindi/Sanskrit when the app locale switches. */
-export const T: React.FC<{ en: string; bn: string; hi?: string; sa?: string; className?: string }> = ({
-  en,
-  bn,
-  hi,
-  sa,
-  className = '',
-}) => {
-  const { safeTranslate, currentLang } = useLanguage();
-  const primary = safeTranslate('solo.label', en, bn, hi, sa);
-  const showGloss = currentLang !== 'en' && primary !== en;
+/** Locale-aware label. With `k`, the text comes from the dictionary
+ *  (solo.labels.*) in the current language; `fill` substitutes {name}
+ *  placeholders in the dictionary string. Without `k`, the inline
+ *  per-language props are used with the same fallback chain. */
+export const T: React.FC<{
+  k?: string;
+  fill?: Record<string, string>;
+  en?: string;
+  bn?: string;
+  hi?: string;
+  sa?: string;
+  ta?: string;
+  te?: string;
+  mr?: string;
+  gu?: string;
+  kn?: string;
+  ml?: string;
+  className?: string;
+}> = ({ k, fill, en = '', bn, hi, sa, ta, te, mr, gu, kn, ml, className = '' }) => {
+  const { safeTranslate, t } = useLanguage();
+  let primary = k ? t(k) : safeTranslate('solo.label', en, bn, hi, sa, ta, te, mr, gu, kn, ml);
+  if (fill) {
+    for (const [name, value] of Object.entries(fill)) {
+      primary = primary.split(`{${name}}`).join(value);
+    }
+  }
   return (
     <span className={className}>
       <span className="font-bold">{primary}</span>
-      {/* Gloss wraps naturally (never overlaps on narrow screens) and uses
-          inherited color at reduced opacity so it stays readable on both
-          light cards and dark gradient headers. */}
-      {showGloss && <span className="font-normal text-[0.85em] opacity-60"> ({en})</span>}
     </span>
   );
 };
 
 /** Locale text helpers for Solo tabs. */
 export const useLocaleText = () => {
-  const { currentLang, safeTranslate, rt } = useLanguage();
-  return { lang: currentLang, tr: safeTranslate, rt };
+  const { currentLang, safeTranslate, rt, t } = useLanguage();
+  return { lang: currentLang, tr: safeTranslate, rt, t };
 };
 
 export const Card: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (

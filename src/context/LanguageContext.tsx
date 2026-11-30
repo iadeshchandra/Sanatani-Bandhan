@@ -48,7 +48,7 @@ export interface LanguageContextType {
   organizationType: OrganizationType;
   changeOrganizationType: (org: OrganizationType) => void;
   t: (key: string) => string;
-  safeTranslate: (key: string, en: string, bn?: string, hi?: string, sa?: string) => string;
+  safeTranslate: (key: string, en: string, bn?: string, hi?: string, sa?: string, ta?: string, te?: string, mr?: string, gu?: string, kn?: string, ml?: string) => string;
   getTaxonomy: (termKey: string | WorkspaceType) => any;
   // ── Phase 1 additions ──
   /** Dharmic termbase lookup with transliteration policy. term('dakshina') → 'दक्षिणा' in hi. */
@@ -399,16 +399,27 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   );
 
   const safeTranslate = useCallback(
-    (key: string, en: string, bn?: string, hi?: string, sa?: string): string => {
+    (key: string, en: string, bn?: string, hi?: string, sa?: string, ta?: string, te?: string, mr?: string, gu?: string, kn?: string, ml?: string): string => {
       void key; // key retained for API compatibility
       switch (currentLang) {
         case 'bn':
           return bn || en;
         case 'hi':
-        case 'mr':
           return hi || en;
+        case 'mr':
+          return mr || hi || en;
         case 'sa':
           return sa || hi || en;
+        case 'ta':
+          return ta || en;
+        case 'te':
+          return te || en;
+        case 'gu':
+          return gu || en;
+        case 'kn':
+          return kn || en;
+        case 'ml':
+          return ml || en;
         case 'en':
         default:
           return en;

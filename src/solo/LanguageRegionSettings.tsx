@@ -88,24 +88,20 @@ export const LanguageRegionSettings: React.FC = () => {
       <Card>
         <h3 className="font-extrabold text-stone-900 mb-3">
           🗣️{' '}
-          <T en="Language & region" bn="ভাষা ও অঞ্চল" hi="भाषा और क्षेत्र" />
+          <T k="solo.labels.languageRegion" />
         </h3>
 
         {/* Language row */}
         <div className="flex items-center justify-between gap-3 rounded-xl bg-stone-50 border border-stone-100 px-3 py-2.5">
           <div className="min-w-0">
             <div className="text-sm font-bold text-stone-800">
-              <T en="Language" bn="ভাষা" hi="भाषा" />
+              <T k="solo.labels.language" />
               <span className="ml-2 font-normal text-stone-500">
                 {curLang?.nativeName || currentLang}
               </span>
             </div>
             <p className="text-[11px] text-stone-500 mt-0.5">
-              <T
-                en="The app speaks to you in this language."
-                bn="অ্যাপ আপনার সাথে এই ভাষায় কথা বলে।"
-                hi="ऐप आपसे इसी भाषा में बात करता है।"
-              />
+              <T k="solo.labels.theAppSpeaksToYou" />
             </p>
           </div>
           <Btn
@@ -113,7 +109,7 @@ export const LanguageRegionSettings: React.FC = () => {
             onClick={() => setLangOpen(true)}
             className="min-h-[44px]"
           >
-            <T en="Change" bn="বদলান" hi="बदलें" />
+            <T k="solo.labels.change" />
           </Btn>
         </div>
 
@@ -121,17 +117,13 @@ export const LanguageRegionSettings: React.FC = () => {
         <div className="mt-2 flex items-center justify-between gap-3 rounded-xl bg-stone-50 border border-stone-100 px-3 py-2.5">
           <div className="min-w-0">
             <div className="text-sm font-bold text-stone-800">
-              <T en="Your region" bn="আপনার অঞ্চল" hi="आपका क्षेत्र" />
+              <T k="solo.labels.yourRegion" />
               <span className="ml-2 font-normal text-stone-500">
                 {curRegionInfo.label}
               </span>
             </div>
             <p className="text-[11px] text-stone-500 mt-0.5">
-              <T
-                en="So we can use the words your community uses."
-                bn="যাতে আমরা আপনার সম্প্রদায়ের শব্দ ব্যবহার করতে পারি।"
-                hi="ताकि हम आपके समुदाय के शब्द उपयोग कर सकें।"
-              />
+              <T k="solo.labels.soWeCanUseThe" />
             </p>
           </div>
           <Btn
@@ -139,7 +131,7 @@ export const LanguageRegionSettings: React.FC = () => {
             onClick={() => setRegionOpen(true)}
             className="min-h-[44px]"
           >
-            <T en="Change" bn="বদলান" hi="बदलें" />
+            <T k="solo.labels.change" />
           </Btn>
         </div>
 

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { formatMoney } from '../lib/money';
 import { useNavigate } from 'react-router-dom';
 import { useSoloStore, type GivingRecord } from './soloStore';
 import { Card, Stat, T, Btn, useLocaleText } from './ui';
@@ -44,7 +45,7 @@ export const ReceiptsView: React.FC = () => {
         <Card className="text-center !py-10">
           <div className="text-5xl mb-3" aria-hidden>🧾</div>
           <h2 className="text-lg font-extrabold text-stone-900">
-            <T en="Your dana will gather here" bn="আপনার দান এখানে জমা হবে" hi="आपका दान यहाँ एकत्र होगा" />
+            <T k="solo.labels.yourDanaWillGatherHere" />
           </h2>
           <p className="text-sm text-stone-500 mt-2 max-w-md mx-auto">
             {tr(
@@ -56,13 +57,13 @@ export const ReceiptsView: React.FC = () => {
           </p>
           <div className="flex flex-wrap justify-center gap-2 mt-5">
             <Btn onClick={() => openDanaSheet({})}>
-              🪔 <T en="Offer dana" bn="দান দিন" hi="दान दें" />
+              🪔 <T k="solo.labels.offerDana" />
             </Btn>
             <Btn variant="ghost" onClick={() => navigate('/app/orgs')}>
-              🏛️ <T en="Explore organisations" bn="সংগঠন দেখুন" hi="संगठन देखें" />
+              🏛️ <T k="solo.labels.exploreOrganisations" />
             </Btn>
             <Btn variant="ghost" onClick={() => navigate('/app/home/marketplace')}>
-              🪔 <T en="Browse sevas" bn="সেবা দেখুন" hi="सेवाएँ देखें" />
+              🪔 <T k="solo.labels.browseSevas" />
             </Btn>
           </div>
         </Card>
@@ -118,7 +119,7 @@ export const ReceiptsView: React.FC = () => {
                 active?.key === p.key ? 'bg-stone-800 text-white' : 'bg-white border border-stone-200 text-stone-600 hover:border-stone-400'
               }`}
             >
-              {p.label} · ₹{p.total.toLocaleString('en-IN')}
+              {p.label} · {formatMoney(p.total)}
             </button>
           ))}
         </div>
@@ -128,13 +129,13 @@ export const ReceiptsView: React.FC = () => {
         <>
           <div className="grid grid-cols-2 gap-3">
             <Stat
-              label={<T en="Given" bn="দান" hi="दान" />}
-              value={`₹${active.total.toLocaleString('en-IN')}`}
+              label={<T k="solo.labels.given" />}
+              value={`${formatMoney(active.total)}`}
               sub={active.label}
               tone="amber"
             />
             <Stat
-              label={<T en="Offerings" bn="দানের সংখ্যা" hi="भेंटें" />}
+              label={<T k="solo.labels.offerings" />}
               value={active.count}
               sub={
                 active.withReceiptNo > 0 ? (
@@ -144,7 +145,7 @@ export const ReceiptsView: React.FC = () => {
                     hi={`${active.withReceiptNo} पर रसीद सं.`}
                   />
                 ) : (
-                  <T en="no receipt numbers yet" bn="এখনও রসিদ নম্বর নেই" hi="अभी रसीद संख्या नहीं" />
+                  <T k="solo.labels.noReceiptNumbersYet" />
                 )
               }
               tone="emerald"
@@ -153,7 +154,7 @@ export const ReceiptsView: React.FC = () => {
 
           <Card>
             <h2 className="text-lg font-extrabold text-stone-900 mb-3">
-              <T en="Receipts" bn="রসিদ" hi="रसीदें" /> · {active.label}
+              <T k="solo.labels.receipts" /> · {active.label}
             </h2>
             <ul className="space-y-1">
               {active.records.map((g) => {
@@ -176,7 +177,7 @@ export const ReceiptsView: React.FC = () => {
                           <p className="text-[11px] text-stone-400 mt-0.5">{g.date}</p>
                         </div>
                       </div>
-                      <b className="text-amber-800 shrink-0">₹{g.amount.toLocaleString('en-IN')}</b>
+                      <b className="text-amber-800 shrink-0">{formatMoney(g.amount)}</b>
                     </div>
                     {status === 'recorded' ? (
                       <div className="flex flex-wrap items-center gap-2 mt-2 pl-14">
@@ -188,7 +189,7 @@ export const ReceiptsView: React.FC = () => {
                           onClick={() => setViewReceipt(g)}
                           className="text-[11px] font-bold text-amber-700 hover:underline px-2 py-1 min-h-[44px]"
                         >
-                          🧾 <T en="View my receipt copy" bn="আমার রসিদের কপি দেখুন" hi="मेरी रसीद प्रति देखें" />
+                          🧾 <T k="solo.labels.viewMyReceiptCopy" />
                         </button>
                         <span className="text-[11px] text-stone-400">
                           {tr(
@@ -215,7 +216,7 @@ export const ReceiptsView: React.FC = () => {
             </ul>
             <div className="flex flex-wrap gap-2 mt-4">
               <Btn variant="ghost" onClick={() => navigate('/app/home/giving')}>
-                🪔 <T en="Open my giving ledger" bn="আমার দানের খাতা খুলুন" hi="मेरा दान-खाता खोलें" />
+                🪔 <T k="solo.labels.openMyGivingLedger" />
               </Btn>
             </div>
           </Card>

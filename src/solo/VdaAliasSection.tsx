@@ -146,14 +146,10 @@ export const VdaAliasSection: React.FC = () => {
         <div data-guide-anchor="vda-alias">
           <h3 className="font-extrabold text-stone-900 flex items-center gap-2">
             <span aria-hidden>🪔</span>
-            <T en="Your spoken ID" bn="আপনার বলার মতো আইডি" hi="आपकी बोली जाने वाली ID" />
+            <T k="solo.labels.yourSpokenId" />
           </h3>
           <p className="text-xs text-stone-500 mt-1 mb-4">
-            <T
-              en="An ID you can say aloud at the temple counter — instead of spelling out SAN-XXXXXX."
-              bn="মন্দির কাউন্টারে মুখে বলার মতো একটি আইডি — SAN-XXXXXX বানান করার বদলে।"
-              hi="मंदिर काउंटर पर ज़ुबानी बताने वाली ID — SAN-XXXXXX का हिज्जे करने के बजाय।"
-            />
+            <T k="solo.labels.anIdYouCanSay" />
           </p>
 
           {claimed ? (
@@ -177,11 +173,7 @@ export const VdaAliasSection: React.FC = () => {
                   <QRCodeSVG value={claimed} size={148} level="M" aria-label={tr('solo.vda.qrLabel', 'QR code of your spoken ID', 'আপনার বলার মতো আইডির QR কোড', 'आपकी बोली जाने वाली ID का QR कोड')} />
                 </div>
                 <p className="text-xs text-stone-500 leading-relaxed flex-1">
-                  <T
-                    en="Show this QR at any connected counter — they will know you instantly, no forms to fill."
-                    bn="যেকোনো সংযুক্ত কাউন্টারে এই QR দেখান — ফর্ম ছাড়াই তারা আপনাকে চিনে নেবে।"
-                    hi="किसी भी जुड़े काउंटर पर यह QR दिखाएँ — बिना फॉर्म भरे वे आपको पहचान लेंगे।"
-                  />
+                  <T k="solo.labels.showThisQrAtAny" />
                 </p>
               </div>
 
@@ -190,7 +182,7 @@ export const VdaAliasSection: React.FC = () => {
                   onClick={() => setConfirmingRelease(true)}
                   className="mt-4 text-xs font-bold text-stone-400 underline underline-offset-2 hover:text-red-600 min-h-[44px]"
                 >
-                  <T en="Release this ID" bn="এই আইডি ছেড়ে দিন" hi="यह ID छोड़ें" />
+                  <T k="solo.labels.releaseThisId" />
                 </button>
               ) : (
                 <div className="mt-4 rounded-xl bg-red-50 border border-red-200 p-3">
@@ -204,11 +196,11 @@ export const VdaAliasSection: React.FC = () => {
                   <div className="flex gap-2 mt-2">
                     <Btn variant="danger" onClick={doRelease} disabled={releasing}>
                       {releasing
-                        ? <T en="Releasing…" bn="ছাড়া হচ্ছে…" hi="छोड़ा जा रहा…" />
-                        : <T en="Yes, release it" bn="হ্যাঁ, ছেড়ে দিন" hi="हाँ, छोड़ें" />}
+                        ? <T k="solo.labels.releasing" />
+                        : <T k="solo.labels.yesReleaseIt" />}
                     </Btn>
                     <Btn variant="ghost" onClick={() => setConfirmingRelease(false)}>
-                      <T en="Keep it" bn="রেখে দিন" hi="रखें" />
+                      <T k="solo.labels.keepIt" />
                     </Btn>
                   </div>
                 </div>
@@ -216,7 +208,7 @@ export const VdaAliasSection: React.FC = () => {
             </div>
           ) : (
             <div>
-              <Field label={<T en="Choose your spoken ID" bn="আপনার বলার মতো আইডি বেছে নিন" hi="अपनी बोली जाने वाली ID चुनें" />}>
+              <Field label={<T k="solo.labels.chooseYourSpokenId" />}>
                 <input
                   className={`${inputCls} font-mono`}
                   value={input}
@@ -231,11 +223,7 @@ export const VdaAliasSection: React.FC = () => {
                 />
               </Field>
               <p id="vda-hint" className="text-[11px] text-stone-400 mt-1.5">
-                <T
-                  en="Lowercase letters, numbers, dots and underscores — 3–30 characters on each side of @."
-                  bn="ছোট হাতের অক্ষর, সংখ্যা, ডট ও আন্ডারস্কোর — @-এর দুই পাশে ৩–৩০ অক্ষর।"
-                  hi="छोटे अक्षर, अंक, बिंदु और अंडरस्कोर — @ के दोनों ओर 3–30 अक्षर।"
-                />
+                <T k="solo.labels.lowercaseLettersNumbersDotsAnd" />
               </p>
 
               <div className="flex flex-wrap gap-1.5 mt-3">
@@ -253,34 +241,30 @@ export const VdaAliasSection: React.FC = () => {
               <div className="mt-4 flex items-center gap-3">
                 <Btn onClick={doClaim} disabled={availability !== 'available' || claiming || !uid}>
                   {claiming
-                    ? <T en="Claiming…" bn="নেওয়া হচ্ছে…" hi="ली जा रही…" />
-                    : <T en="Claim this ID 🪔" bn="এই আইডি নিন 🪔" hi="यह ID लें 🪔" />}
+                    ? <T k="solo.labels.claiming" />
+                    : <T k="solo.labels.claimThisId" />}
                 </Btn>
                 <span className="text-xs font-bold" role="status">
-                  {availability === 'checking' && <span className="text-stone-400"><T en="Checking…" bn="দেখা হচ্ছে…" hi="जाँचा जा रहा…" /></span>}
+                  {availability === 'checking' && <span className="text-stone-400"><T k="solo.labels.checking" /></span>}
                   {availability === 'available' && (
                     <span className="text-emerald-700">
-                      <T en={`✨ ${normalized} is free!`} bn={`✨ ${normalized} খালি আছে!`} hi={`✨ ${normalized} खाली है!`} />
+                      <T k="solo.labels.aliasIsFree" fill={{ name: normalized }} />
                     </span>
                   )}
                   {availability === 'taken' && (
                     <span className="text-red-600">
-                      <T en="Taken — try another 🙏" bn="নেওয়া হয়েছে — অন্য চেষ্টা করুন 🙏" hi="लिया जा चुका — कोई और आज़माएँ 🙏" />
+                      <T k="solo.labels.takenTryAnother" />
                     </span>
                   )}
                   {availability === 'invalid' && normalized && (
                     <span className="text-red-600">
-                      <T en="Use the name@scope form above" bn="উপরের name@scope রূপটি ব্যবহার করুন" hi="ऊपर दिया name@scope रूप प्रयोग करें" />
+                      <T k="solo.labels.useTheNameScopeForm" />
                     </span>
                   )}
                 </span>
               </div>
               <p className="text-[11px] text-stone-400 mt-3">
-                <T
-                  en="One spoken ID per devotee. Your SAN-XXXXXX stays your permanent identity underneath — this is just its friendly voice."
-                  bn="প্রতি ভক্তের একটি বলার মতো আইডি। আপনার SAN-XXXXXX স্থায়ী পরিচয় হিসেবেই থাকবে — এটি শুধু তার বন্ধুসুলভ রূপ।"
-                  hi="प्रत्येक भक्त की एक बोली जाने वाली ID। आपकी SAN-XXXXXX स्थायी पहचान बनी रहेगी — यह केवल उसका मित्रवत रूप है।"
-                />
+                <T k="solo.labels.oneSpokenIdPerDevotee" />
               </p>
             </div>
           )}

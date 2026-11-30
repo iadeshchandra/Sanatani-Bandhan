@@ -241,170 +241,170 @@ interface ShowcaseTab {
 const SHOWCASE_TABS: ShowcaseTab[] = [
   {
     id: 'treasury',
-    label: 'Treasury & Donations',
-    audience: "Every institution's backbone — from hundi to school fees.",
+    label: 'show_treasury_label',
+    audience: 'show_treasury_audience',
     icon: Coins,
     features: [
-      { icon: HandCoins, title: 'Quick Chanda POS', desc: 'Counter collections with UPI + cash, printed receipts in seconds.' },
-      { icon: BookOpen, title: 'Double-entry ledger', desc: 'Every rupee auto-posted — no manual journal entries, ever.' },
-      { icon: Receipt, title: 'Auto 80G receipts', desc: 'Tax certificates generated instantly for every eligible donation.' },
-      { icon: FileCheck, title: 'Tally Prime sync', desc: 'One-click export your CA actually wants, in Tally format.' },
-      { icon: Scale, title: 'Blind hundi audit', desc: 'Dual-custodian sealed counting with variance alerts.' },
-      { icon: Gem, title: 'Ratna Bhandar vault', desc: 'Gold, silver & jewel ornaments — weighed, sealed & audited.' },
-      { icon: TrendingUp, title: 'Predictive runway', desc: 'Festival-season cash-flow forecasts from live ledger data.' },
+      { icon: HandCoins, title: 'show_treasury_f0_title', desc: 'show_treasury_f0_desc' },
+      { icon: BookOpen, title: 'show_treasury_f1_title', desc: 'show_treasury_f1_desc' },
+      { icon: Receipt, title: 'show_treasury_f2_title', desc: 'show_treasury_f2_desc' },
+      { icon: FileCheck, title: 'show_treasury_f3_title', desc: 'show_treasury_f3_desc' },
+      { icon: Scale, title: 'show_treasury_f4_title', desc: 'show_treasury_f4_desc' },
+      { icon: Gem, title: 'show_treasury_f5_title', desc: 'show_treasury_f5_desc' },
+      { icon: TrendingUp, title: 'show_treasury_f6_title', desc: 'show_treasury_f6_desc' },
     ],
   },
   {
     id: 'seva',
-    label: 'Recurring Seva',
-    audience: 'Mandirs, goshalas & sanghas run their monthly giving on this.',
+    label: 'show_seva_label',
+    audience: 'show_seva_audience',
     icon: Repeat,
     features: [
-      { icon: Repeat, title: 'Monthly mandates', desc: 'Annadanam, gau-seva & lamp subscriptions on autopilot.' },
-      { icon: PiggyBank, title: 'MRR tracking', desc: 'See your institution\u2019s monthly recurring seva income at a glance.' },
-      { icon: CalendarCheck, title: 'Pause / resume / cancel', desc: 'Devotees control their seva; staff handle exceptions gracefully.' },
-      { icon: Bell, title: 'Auto due reminders', desc: 'Gentle WhatsApp nudges before every due date — no awkward calls.' },
-      { icon: Award, title: 'Seva record', desc: 'Every volunteer’s hours and service, kept as a grateful record — seva is honoured, never scored.' },
-      { icon: Target, title: 'Fundraising campaigns', desc: 'Jirnoddhar drives with live donor milestones & goals.' },
+      { icon: Repeat, title: 'show_seva_f0_title', desc: 'show_seva_f0_desc' },
+      { icon: PiggyBank, title: 'show_seva_f1_title', desc: 'show_seva_f1_desc' },
+      { icon: CalendarCheck, title: 'show_seva_f2_title', desc: 'show_seva_f2_desc' },
+      { icon: Bell, title: 'show_seva_f3_title', desc: 'show_seva_f3_desc' },
+      { icon: Award, title: 'show_seva_f4_title', desc: 'show_seva_f4_desc' },
+      { icon: Target, title: 'show_seva_f5_title', desc: 'show_seva_f5_desc' },
     ],
   },
   {
     id: 'devotee',
-    label: 'Devotee Parivar',
-    audience: 'Mandirs, ashrams & gurukuls keep lifelong member records here.',
+    label: 'show_devotee_label',
+    audience: 'show_devotee_audience',
     icon: Users,
     features: [
-      { icon: Users, title: 'Family CRM', desc: 'Lifelong records with gotra, family trees & seva history.' },
-      { icon: IdCard, title: 'Universal Sanatani ID', desc: 'One identity that travels with the devotee across institutions.' },
-      { icon: QrCode, title: 'QR ID cards', desc: 'Print beautiful, verifiable devotee cards in one click.' },
-      { icon: HeartHandshake, title: 'Duplicate detection', desc: 'Smart matching keeps your parivar list clean & trusted.' },
-      { icon: Network, title: 'Vanshavali lineage', desc: 'Interactive gotra family trees across generations.' },
-      { icon: Flame, title: 'Pitru Paksha & Shradh', desc: 'Ancestor tithi registry with annual remembrance alerts.' },
-      { icon: Upload, title: 'Bulk devotee import', desc: 'CSV/Excel migration with auto-cleaning & gotra match.' },
-      { icon: Flower2, title: 'Personal sadhana', desc: 'Japa counters, meditation logs & dharmic progress.' },
+      { icon: Users, title: 'show_devotee_f0_title', desc: 'show_devotee_f0_desc' },
+      { icon: IdCard, title: 'show_devotee_f1_title', desc: 'show_devotee_f1_desc' },
+      { icon: QrCode, title: 'show_devotee_f2_title', desc: 'show_devotee_f2_desc' },
+      { icon: HeartHandshake, title: 'show_devotee_f3_title', desc: 'show_devotee_f3_desc' },
+      { icon: Network, title: 'show_devotee_f4_title', desc: 'show_devotee_f4_desc' },
+      { icon: Flame, title: 'show_devotee_f5_title', desc: 'show_devotee_f5_desc' },
+      { icon: Upload, title: 'show_devotee_f6_title', desc: 'show_devotee_f6_desc' },
+      { icon: Flower2, title: 'show_devotee_f7_title', desc: 'show_devotee_f7_desc' },
     ],
   },
   {
     id: 'darshan',
-    label: 'Darshan & Crowd',
-    audience: 'Built for mandirs — and any institution with visitor flow.',
+    label: 'show_darshan_label',
+    audience: 'show_darshan_audience',
     icon: Ticket,
     features: [
-      { icon: QrCode, title: 'QR gate passes', desc: 'Scan-in at the turnstile — no paper tokens, no queues.' },
-      { icon: Ticket, title: 'Online bookings', desc: 'Devotees reserve darshan slots from their phone.' },
-      { icon: Fingerprint, title: 'Biometric turnstiles', desc: 'High-trust entry for VIP & senior-citizen darshans.' },
-      { icon: ScanLine, title: 'Anti-passback', desc: 'One pass, one entry — reuse & sharing blocked automatically.' },
-      { icon: MonitorSmartphone, title: 'Tatkal kiosk', desc: 'Self-service express darshan booking at the gate.' },
-      { icon: ClipboardCheck, title: 'Live check-in console', desc: 'Real-time entry counts, slot capacity & rush alerts.' },
+      { icon: QrCode, title: 'show_darshan_f0_title', desc: 'show_darshan_f0_desc' },
+      { icon: Ticket, title: 'show_darshan_f1_title', desc: 'show_darshan_f1_desc' },
+      { icon: Fingerprint, title: 'show_darshan_f2_title', desc: 'show_darshan_f2_desc' },
+      { icon: ScanLine, title: 'show_darshan_f3_title', desc: 'show_darshan_f3_desc' },
+      { icon: MonitorSmartphone, title: 'show_darshan_f4_title', desc: 'show_darshan_f4_desc' },
+      { icon: ClipboardCheck, title: 'show_darshan_f5_title', desc: 'show_darshan_f5_desc' },
     ],
   },
   {
     id: 'puja',
-    label: 'Puja & Seva',
-    audience: 'Mandirs & ashrams schedule every ritual here.',
+    label: 'show_puja_label',
+    audience: 'show_puja_audience',
     icon: Flame,
     features: [
-      { icon: CalendarDays, title: 'Sankalp bookings', desc: 'Archana, abhishekam & homam with gotra-aware sankalpam.' },
-      { icon: Bell, title: 'Garbhagriha teleprompter', desc: 'Priests follow the vidhi step-by-step, never miss a mantra.' },
-      { icon: UtensilsCrossed, title: 'Prasadam management', desc: 'Plan, track & distribute prasadam without wastage.' },
-      { icon: Sparkles, title: 'Rahu-Kaal aware muhurat', desc: 'Bookings auto-checked against inauspicious windows.' },
-      { icon: Sun, title: 'Nitya-seva routines', desc: 'Daily aarti schedules, priest duty logs & naivedya.' },
-      { icon: ScrollText, title: 'Purohit desk & marketplace', desc: 'Ritual ledgers, dakshina records & verified purohits.' },
-      { icon: Library, title: 'Granth library', desc: 'Vedic scriptures, stotrams & authentic Sanskrit verses.' },
+      { icon: CalendarDays, title: 'show_puja_f0_title', desc: 'show_puja_f0_desc' },
+      { icon: Bell, title: 'show_puja_f1_title', desc: 'show_puja_f1_desc' },
+      { icon: UtensilsCrossed, title: 'show_puja_f2_title', desc: 'show_puja_f2_desc' },
+      { icon: Sparkles, title: 'show_puja_f3_title', desc: 'show_puja_f3_desc' },
+      { icon: Sun, title: 'show_puja_f4_title', desc: 'show_puja_f4_desc' },
+      { icon: ScrollText, title: 'show_puja_f5_title', desc: 'show_puja_f5_desc' },
+      { icon: Library, title: 'show_puja_f6_title', desc: 'show_puja_f6_desc' },
     ],
   },
   {
     id: 'goshala',
-    label: 'Goshala',
-    audience: "The goshala's complete daily operating system.",
+    label: 'show_goshala_label',
+    audience: 'show_goshala_audience',
     icon: Beef,
     features: [
-      { icon: Beef, title: 'Cattle records', desc: 'Every gau mata profiled — breed, age, lineage & health.' },
-      { icon: Milk, title: 'Milk yield', desc: 'Daily yield tracking per animal with lactation curves.' },
-      { icon: Syringe, title: 'Health & vaccination', desc: 'Vet schedules, deworming & treatment history, all logged.' },
-      { icon: Wheat, title: 'Fodder planning', desc: 'Panchang-season aware feed planning — never run short.' },
+      { icon: Beef, title: 'show_goshala_f0_title', desc: 'show_goshala_f0_desc' },
+      { icon: Milk, title: 'show_goshala_f1_title', desc: 'show_goshala_f1_desc' },
+      { icon: Syringe, title: 'show_goshala_f2_title', desc: 'show_goshala_f2_desc' },
+      { icon: Wheat, title: 'show_goshala_f3_title', desc: 'show_goshala_f3_desc' },
     ],
   },
   {
     id: 'bhandar',
-    label: 'Bhandar & Kitchen',
-    audience: 'Ashrams, gurukuls & mandirs feed thousands from here.',
+    label: 'show_bhandar_label',
+    audience: 'show_bhandar_audience',
     icon: ChefHat,
     features: [
-      { icon: Package, title: 'Inventory', desc: 'Grains, ghee, flowers — every item counted & valued.' },
-      { icon: UtensilsCrossed, title: 'Recipe BOM explosion', desc: 'One annadanam plan auto-deducts every ingredient.' },
-      { icon: CalendarDays, title: 'Panchang-driven procurement', desc: 'Festival demand forecasting from the tithi calendar.' },
-      { icon: Scale, title: 'Wastage control', desc: 'Track shrinkage & keep the annapurna audit clean.' },
-      { icon: Truck, title: 'Smart procurement', desc: 'Auto purchase orders when festival demand spikes.' },
+      { icon: Package, title: 'show_bhandar_f0_title', desc: 'show_bhandar_f0_desc' },
+      { icon: UtensilsCrossed, title: 'show_bhandar_f1_title', desc: 'show_bhandar_f1_desc' },
+      { icon: CalendarDays, title: 'show_bhandar_f2_title', desc: 'show_bhandar_f2_desc' },
+      { icon: Scale, title: 'show_bhandar_f3_title', desc: 'show_bhandar_f3_desc' },
+      { icon: Truck, title: 'show_bhandar_f4_title', desc: 'show_bhandar_f4_desc' },
     ],
   },
   {
     id: 'bhoomi',
-    label: 'Bhoomi & Vahan',
-    audience: 'Trusts & sanghas manage property and vehicles here.',
+    label: 'show_bhoomi_label',
+    audience: 'show_bhoomi_audience',
     icon: Building2,
     features: [
-      { icon: KeyRound, title: 'Property leases', desc: 'Shops, halls & land — rent schedules with auto-reminders.' },
-      { icon: Car, title: 'Vehicle fleet', desc: 'Raths, ambulances & buses with fuel & service logs.' },
-      { icon: Coins, title: 'Auto treasury posting', desc: 'Rent & fuel entries post to the ledger by themselves.' },
-      { icon: CalendarCheck, title: 'Maintenance schedules', desc: 'Never miss a service date or lease renewal again.' },
-      { icon: Landmark, title: 'Asset & ornament register', desc: 'Deity jewels, idols & trust land — valued & insured.' },
+      { icon: KeyRound, title: 'show_bhoomi_f0_title', desc: 'show_bhoomi_f0_desc' },
+      { icon: Car, title: 'show_bhoomi_f1_title', desc: 'show_bhoomi_f1_desc' },
+      { icon: Coins, title: 'show_bhoomi_f2_title', desc: 'show_bhoomi_f2_desc' },
+      { icon: CalendarCheck, title: 'show_bhoomi_f3_title', desc: 'show_bhoomi_f3_desc' },
+      { icon: Landmark, title: 'show_bhoomi_f4_title', desc: 'show_bhoomi_f4_desc' },
     ],
   },
   {
     id: 'utsav',
-    label: 'Utsav Broadcasts',
-    audience: "Every institution's voice — festivals to fee reminders.",
+    label: 'show_utsav_label',
+    audience: 'show_utsav_audience',
     icon: Megaphone,
     features: [
-      { icon: MessageCircle, title: 'WhatsApp alerts', desc: 'Festival & darshan announcements reach every phone.' },
-      { icon: CalendarDays, title: 'Festival templates', desc: 'Diwali, Navratri, Rath Yatra — ready-made campaigns.' },
-      { icon: Users, title: 'Gotra merge tags', desc: 'Personalised messages: name, gotra & seva history.' },
-      { icon: Languages, title: 'Multi-language', desc: 'Hindi, Bengali, Sanskrit & English — write once, reach all.' },
-      { icon: CalendarHeart, title: 'Festival calendar', desc: 'Tithi observances & panjika events, auto-reminded.' },
+      { icon: MessageCircle, title: 'show_utsav_f0_title', desc: 'show_utsav_f0_desc' },
+      { icon: CalendarDays, title: 'show_utsav_f1_title', desc: 'show_utsav_f1_desc' },
+      { icon: Users, title: 'show_utsav_f2_title', desc: 'show_utsav_f2_desc' },
+      { icon: Languages, title: 'show_utsav_f3_title', desc: 'show_utsav_f3_desc' },
+      { icon: CalendarHeart, title: 'show_utsav_f4_title', desc: 'show_utsav_f4_desc' },
     ],
   },
   {
     id: 'compliance',
-    label: 'Compliance & Audit',
-    audience: 'Trust boards and auditors sleep better with this.',
+    label: 'show_compliance_label',
+    audience: 'show_compliance_audience',
     icon: FileText,
     features: [
-      { icon: FileText, title: '80G / 12A / 10BD filings', desc: 'CA-ready reports generated from live ledger data.' },
-      { icon: Lock, title: 'SHA-256 tamper-proof log', desc: 'Block-chained audit trail — nobody can backdate entries.' },
-      { icon: ShieldCheck, title: 'Role-based access', desc: 'Trustee, accountant, priest — everyone sees only their desk.' },
-      { icon: BadgeCheck, title: 'Trustee dashboards', desc: 'One-glance financial health for every board meeting.' },
-      { icon: FileCheck2, title: 'Form 10BD studio', desc: 'Donation statements filed in the exact statutory format.' },
-      { icon: Building2, title: 'Multi-branch federation', desc: 'Switch between branches & trusts in one login.' },
-      { icon: Siren, title: 'Crisis command', desc: 'Crowd-density alerts, lost-child broadcasts & SOS dispatch.' },
-      { icon: LayoutGrid, title: 'Modular app store', desc: 'Activate add-on desks tailored to your institution.' },
+      { icon: FileText, title: 'show_compliance_f0_title', desc: 'show_compliance_f0_desc' },
+      { icon: Lock, title: 'show_compliance_f1_title', desc: 'show_compliance_f1_desc' },
+      { icon: ShieldCheck, title: 'show_compliance_f2_title', desc: 'show_compliance_f2_desc' },
+      { icon: BadgeCheck, title: 'show_compliance_f3_title', desc: 'show_compliance_f3_desc' },
+      { icon: FileCheck2, title: 'show_compliance_f4_title', desc: 'show_compliance_f4_desc' },
+      { icon: Building2, title: 'show_compliance_f5_title', desc: 'show_compliance_f5_desc' },
+      { icon: Siren, title: 'show_compliance_f6_title', desc: 'show_compliance_f6_desc' },
+      { icon: LayoutGrid, title: 'show_compliance_f7_title', desc: 'show_compliance_f7_desc' },
     ],
   },
   {
     id: 'ai',
-    label: 'AI & Offline',
-    audience: "Every institution's 24×7 sevak — online or offline.",
+    label: 'show_ai_label',
+    audience: 'show_ai_audience',
     icon: Bot,
     features: [
-      { icon: Bot, title: 'Vedic AI helpdesk', desc: 'Devotees ask in plain language — answers from your institution\u2019s data.' },
-      { icon: Sparkles, title: 'Dharmic assistant', desc: 'Shastra-grounded guidance for priests & administrators.' },
-      { icon: WifiOff, title: '100% offline PWA', desc: 'Counts, collections & check-ins work with zero internet.' },
-      { icon: Smartphone, title: 'Auto-sync', desc: 'Everything merges to the cloud the moment you reconnect.' },
+      { icon: Bot, title: 'show_ai_f0_title', desc: 'show_ai_f0_desc' },
+      { icon: Sparkles, title: 'show_ai_f1_title', desc: 'show_ai_f1_desc' },
+      { icon: WifiOff, title: 'show_ai_f2_title', desc: 'show_ai_f2_desc' },
+      { icon: Smartphone, title: 'show_ai_f3_title', desc: 'show_ai_f3_desc' },
     ],
   },
   {
     id: 'community',
-    label: 'Community & Seva',
-    audience: 'Where the parivar gathers — beyond any single institution.',
+    label: 'show_community_label',
+    audience: 'show_community_audience',
     icon: HeartHandshake,
     features: [
-      { icon: Heart, title: 'Sanatani Vivah', desc: 'Community matrimony with kundali gun-milan matching.' },
-      { icon: Droplets, title: 'Raktha Seva network', desc: 'Emergency blood donors mobilised in minutes.' },
-      { icon: Vote, title: 'Panchayat polling', desc: 'Transparent community votes & trust resolutions.' },
-      { icon: Route, title: 'Yatra Net pilgrimage', desc: 'Group tracking, shelter routes & emergency geotagging.' },
-      { icon: BedDouble, title: 'Dharamshala & guests', desc: 'Room check-in, kutir bookings & pilgrim stays.' },
-      { icon: ClipboardList, title: 'Sevadar roster', desc: 'Volunteer shifts, duty sign-ups & attendance.' },
-      { icon: GraduationCap, title: 'Vedic shiksha', desc: 'Gurukul classes, curriculum & student progress.' },
+      { icon: Heart, title: 'show_community_f0_title', desc: 'show_community_f0_desc' },
+      { icon: Droplets, title: 'show_community_f1_title', desc: 'show_community_f1_desc' },
+      { icon: Vote, title: 'show_community_f2_title', desc: 'show_community_f2_desc' },
+      { icon: Route, title: 'show_community_f3_title', desc: 'show_community_f3_desc' },
+      { icon: BedDouble, title: 'show_community_f4_title', desc: 'show_community_f4_desc' },
+      { icon: ClipboardList, title: 'show_community_f5_title', desc: 'show_community_f5_desc' },
+      { icon: GraduationCap, title: 'show_community_f6_title', desc: 'show_community_f6_desc' },
     ],
   },
 ];
@@ -431,70 +431,70 @@ const ORG_PROFILES: OrgProfile[] = [
     type: 'Mandir',
     label: 'Mandir',
     icon: Landmark,
-    tagline: 'Temples & trusts',
-    contextLine: 'Darshan queues, hundi audits & 80G receipts — handled.',
-    chips: ['QR gate passes', 'Blind hundi audit', 'Auto 80G receipts'],
+    tagline: 'org_mandir_tagline',
+    contextLine: 'org_mandir_context',
+    chips: ['org_mandir_chip0', 'org_mandir_chip1', 'org_mandir_chip2'],
     bullets: [
-      'Darshan bookings & QR gate passes',
-      'Dual-custody hundi counting',
-      'Auto 80G receipts & Tally sync',
-      'Utsav WhatsApp broadcasts',
+      'org_mandir_bullet0',
+      'org_mandir_bullet1',
+      'org_mandir_bullet2',
+      'org_mandir_bullet3',
     ],
   },
   {
     type: 'Goshala',
     label: 'Goshala',
     icon: Beef,
-    tagline: 'Cow shelters & gau-seva',
-    contextLine: 'Cattle records, milk yield & fodder planning — handled.',
-    chips: ['Cattle health records', 'Milk yield tracking', 'Fodder planning'],
+    tagline: 'org_goshala_tagline',
+    contextLine: 'org_goshala_context',
+    chips: ['org_goshala_chip0', 'org_goshala_chip1', 'org_goshala_chip2'],
     bullets: [
-      'Individual gau-mata health profiles',
-      'Daily milk yield & lactation curves',
-      'Vaccination & vet visit schedules',
-      'Panchang-season fodder planning',
+      'org_goshala_bullet0',
+      'org_goshala_bullet1',
+      'org_goshala_bullet2',
+      'org_goshala_bullet3',
     ],
   },
   {
     type: 'Ashram',
     label: 'Ashram',
     icon: Home,
-    tagline: 'Retreats & satsang',
-    contextLine: 'Rooms, guests & satsang schedules — handled.',
-    chips: ['Guest & room booking', 'Satsang calendar', 'Bhandara planning'],
+    tagline: 'org_ashram_tagline',
+    contextLine: 'org_ashram_context',
+    chips: ['org_ashram_chip0', 'org_ashram_chip1', 'org_ashram_chip2'],
     bullets: [
-      'Guest check-in & room allocation',
-      'Satsang & shivir event calendar',
-      'Bhandara / annadanam planning',
-      'Sevadar rosters & attendance',
+      'org_ashram_bullet0',
+      'org_ashram_bullet1',
+      'org_ashram_bullet2',
+      'org_ashram_bullet3',
     ],
   },
   {
     type: 'Gurukul',
     label: 'Gurukul',
     icon: GraduationCap,
-    tagline: 'Vedic schools',
-    contextLine: 'Students, shastric curriculum & fees — handled.',
-    chips: ['Student records', 'Shastra curriculum', 'Fee tracking'],
+    tagline: 'org_gurukul_tagline',
+    contextLine: 'org_gurukul_context',
+    chips: ['org_gurukul_chip0', 'org_gurukul_chip1', 'org_gurukul_chip2'],
     bullets: [
-      'Student & acharya records',
-      'Shastric curriculum planning',
-      'Fee collection & receipts',
-      'Hostel & mess management',
+      'org_gurukul_bullet0',
+      'org_gurukul_bullet1',
+      'org_gurukul_bullet2',
+      'org_gurukul_bullet3',
     ],
   },
   {
     type: 'Sangha',
     label: 'Sangha',
     icon: Users,
-    tagline: 'Community groups',
-    contextLine: 'Members, sevas & community funds — handled.',
-    chips: ['Member directory', 'Seva rosters', 'Community funds'],
+    tagline: 'org_sangha_tagline',
+    contextLine: 'org_sangha_context',
+    chips: ['org_sangha_chip0', 'org_sangha_chip1', 'org_sangha_chip2'],
     bullets: [
-      'Member & family directory',
-      'Seva sign-ups & rosters',
-      'Community fund transparency',
-      'Meeting & event coordination',
+      'org_sangha_bullet0',
+      'org_sangha_bullet1',
+      'org_sangha_bullet2',
+      'org_sangha_bullet3',
     ],
   },
 ];
@@ -505,36 +505,36 @@ const ORG_PROFILES: OrgProfile[] = [
 
 const FAQS = [
   {
-    q: 'Is it really free? What is the catch?',
-    a: 'Yes — the Lite plan is ₹0 forever: pooja booking, Panchang & muhurat, Quick Chanda and WhatsApp broadcasts for up to 100 devotees, with the offline PWA and community support. No credit card, no trial clock. When you grow, Standard (₹499/month) raises the limits — up to 1,000 devotees, 10 staff seats and 3 branches — still a fraction of the ₹35,000/year typical institution software, because dharma technology should belong to every institution, not just the wealthy ones.',
+    q: 'faq0_q',
+    a: 'faq0_a',
   },
   {
-    q: 'Does it work without internet?',
-    a: 'Completely. Sanatani Bandhan is an offline-first Progressive Web App. Hundi counts, chanda collections, darshan check-ins — everything works in airplane mode and syncs automatically when you are back online. Institutions in remote kshetras run it daily with zero connectivity.',
+    q: 'faq1_q',
+    a: 'faq1_a',
   },
   {
-    q: 'Is our institution\u2019s data safe?',
-    a: 'Your data is protected by deny-by-default cloud security rules, encrypted in transit and at rest, and written to an append-only SHA-256 audit ledger — nobody can backdate or silently alter entries. Role-based access means the priest never sees the treasury and the accountant never sees devotee PINs. And your data is yours: export it any time.',
+    q: 'faq2_q',
+    a: 'faq2_a',
   },
   {
-    q: 'Do we need computers or special hardware?',
-    a: 'No. If your sevaks can use WhatsApp, they can run Sanatani Bandhan. It runs in any phone browser, installs to the home screen like a native app, and works with the UPI QR and printer you already have. Optional biometric turnstiles and receipt printers can be added later.',
+    q: 'faq3_q',
+    a: 'faq3_a',
   },
   {
-    q: 'Which languages does it support?',
-    a: 'The interface is available in English, Hindi (हिंदी), Bengali (বাংলা), and Sanskrit (संस्कृतम्). Utsav broadcasts can be composed once and delivered in multiple languages, and gotra-aware merge tags personalise every message.',
+    q: 'faq4_q',
+    a: 'faq4_a',
   },
   {
-    q: 'Can we migrate from paper registers or Tally?',
-    a: 'Yes. Most institutions complete migration in a weekend: import member lists from spreadsheets, carry forward opening balances from your paper bahi-khata, and sync historical vouchers to Tally Prime. Our guided setup walks your karyalaya through it step by step — free.',
+    q: 'faq5_q',
+    a: 'faq5_a',
   },
   {
-    q: 'How do we file Form 10BD and give donors their Form 10BE?',
-    a: 'From your live register, not a year-end scramble. The Tax & 80G desk keeps every donor\u2019s PAN validated in CBDT format and flags the missing ones while there is still time to collect them, prepares the annual Form 10BD donor statement, and generates Form 10BE certificates for donors with a valid PAN — ready before the 31 May statutory deadline. And the one-click audit pack bundles the ledger, the 80G register, the 10BD donor summary and your asset inventory into a dated ZIP your CA can open directly.',
+    q: 'faq6_q',
+    a: 'faq6_a',
   },
   {
-    q: 'What does Seva Bazar charge a purohit, and how does the money reach them?',
-    a: 'The commission is published, not negotiated in the dark: community providers pay 15%, and Pro providers pay 8% on Rail-1 and 12% on Rail-2 — the same rates printed in the pricing section above. There is no commission on your own institution\u2019s donations. When a provider requests a payout of their earnings, every settlement attempt is recorded on the payout itself — paid or failed, with the bank\u2019s own reason — and they can watch its status until it is released. Payouts are processed within 3 working days of the request.',
+    q: 'faq7_q',
+    a: 'faq7_a',
   },
 ];
 
@@ -602,7 +602,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   // number from terms so a GodMode terms edit flows here with no deploy.
   const priceCards = landingPriceCards(terms);
   const card = (id: TermsPlanId) => landingCard(priceCards, id);
-  const fmtLim = (n: number) => (n === -1 ? 'Unlimited' : n.toLocaleString('en-IN'));
+  const fmtLim = (n: number) => (n === -1 ? t('surfaces.landing.unlimitedWord') : n.toLocaleString('en-IN'));
   // Secondary price line: the same tier in ৳ (Bangladesh) and $ (international).
   const altPrices = (c: LandingPriceCard, tone: string) =>
     c.isFree ? (
@@ -610,8 +610,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     ) : (
       <p className={`mt-1 text-xs font-bold ${tone}`}>
         {billingAnnual
-          ? `Bangladesh ৳${c.bdtAnnual.toLocaleString('en-IN')}/yr · International $${formatUsd(c.usdAnnual)}/yr`
-          : `Bangladesh ৳${c.bdtMonthly.toLocaleString('en-IN')}/mo · International $${formatUsd(c.usdMonthly)}/mo`}
+          ? t('surfaces.landing.altAnnual').replace('{bdt}', c.bdtAnnual.toLocaleString('en-IN')).replace('{usd}', formatUsd(c.usdAnnual))
+          : t('surfaces.landing.altMonthly').replace('{bdt}', c.bdtMonthly.toLocaleString('en-IN')).replace('{usd}', formatUsd(c.usdMonthly))}
       </p>
     );
   const [activeOrg, setActiveOrg] = useState<WorkspaceType>('Mandir');
@@ -628,7 +628,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     }
   }, []);
 
-  const tithiLine = panchang ? `Today • ${getPanchangTodayLine(panchang)}` : null;
+  const tithiLine = panchang ? `${t('surfaces.landing.todayWord')} • ${getPanchangTodayLine(panchang)}` : null;
 
   const handleStartDemo = (type: WorkspaceType = 'Mandir', view: DemoView = 'trustee') => {
     if (onDemoStart) {
@@ -808,7 +808,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               type="button"
               onClick={() => setIsMobileMenuOpen((v) => !v)}
               className="lg:hidden w-11 h-11 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-stone-700 cursor-pointer"
-              aria-label="Menu"
+              aria-label={t('surfaces.landing.ariaMenu')}
             >
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -1004,7 +1004,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 })}
               </div>
               <p key={orgProfile.type} className="showcase-panel mt-4 text-sm sm:text-base font-bold text-stone-700">
-                {orgProfile.contextLine}
+                {t(orgProfile.contextLine)}
               </p>
               <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                 {orgProfile.chips.map((c) => (
@@ -1013,7 +1013,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-orange-100/70 border border-orange-200 text-orange-800 text-xs font-bold"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    {c}
+                    {t(c)}
                   </span>
                 ))}
               </div>
@@ -1045,7 +1045,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <span className="w-6 h-6 rounded-full bg-stone-900 text-white flex items-center justify-center">
                       <Play className="w-3 h-3 fill-white ml-0.5" />
                     </span>
-                    WATCH SYSTEM DEMO
+                    {t('surfaces.landing.watchSystemDemo')}
                   </>
                 )}
               </button>
@@ -1053,7 +1053,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             <p className="mt-6 text-xs text-stone-600 font-medium flex items-center justify-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Free forever · 60-second guided setup · No card, no salesman
+              {t('surfaces.landing.heroTrustInst')}
             </p>
               </>
             )}
@@ -1064,10 +1064,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <section className="border-y border-orange-100 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
             {[
-              [String(MODULE_CATALOG.length), `Desks across ${DESK_DOMAIN_COUNT} domains`],
-              ['100%', 'Offline-first, zero internet needed'],
-              ['1-click', 'CA-ready audit pack · 80G · Tally'],
-              ['₹0', 'Free forever — no card, no trial'],
+              [String(MODULE_CATALOG.length), t('surfaces.landing.trustDesks').replace('{n}', String(DESK_DOMAIN_COUNT))],
+              ['100%', t('surfaces.landing.trustOffline')],
+              ['1-click', t('surfaces.landing.trustAudit')],
+              ['₹0', t('surfaces.landing.trustFree')],
             ].map(([big, small]) => (
               <div key={small} className="py-2">
                 <div className="text-2xl sm:text-3xl font-black text-orange-600">{big}</div>
@@ -1102,15 +1102,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <section id="institutions" className="scroll-mt-24 px-4 sm:px-6 py-16 sm:py-24 max-w-6xl mx-auto">
           <Reveal className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-xs font-extrabold tracking-[0.22em] uppercase text-orange-600 mb-3">
-              ॥ पञ्चधा सेवा ॥ — Five institutions, one platform
+              ॥ पञ्चधा सेवा ॥ {t('surfaces.landing.whoEyebrowSuffix')}
             </p>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-stone-900">
               {safeTranslate('landing_h2_built_for', 'Built for your institution.', 'আপনার প্রতিষ্ঠানের জন্যই তৈরি।', 'आपके संस्थान के लिए ही बना।')}
             </h2>
             <p className="mt-4 text-stone-500 leading-relaxed">
-              Every organisation type gets its own configured workspace — the right
-              desks, the right language, the right workflows. Launch a live demo
-              pre-set for yours.
+              {t('surfaces.landing.whoSub')}
             </p>
           </Reveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -1122,13 +1120,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </div>
                   <h3 className="text-xl font-black text-stone-900 text-center">{o.label}</h3>
                   <p className="text-xs font-bold uppercase tracking-widest text-orange-600 mt-1 mb-4">
-                    {o.tagline}
+                    {t(o.tagline)}
                   </p>
                   <ul className="space-y-2.5 flex-1">
                     {o.bullets.map((b) => (
                       <li key={b} className="flex items-start gap-2.5 text-sm text-stone-600">
                         <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-500" />
-                        {b}
+                        {t(b)}
                       </li>
                     ))}
                   </ul>
@@ -1138,7 +1136,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     className="mt-6 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-cta hover:bg-cta-hover text-white text-sm font-extrabold transition-all cursor-pointer"
                   >
                     <Play className="w-4 h-4 fill-white" />
-                    Launch {o.label} demo
+                    {t('surfaces.landing.launchDemo').replace('{label}', o.label)}
                   </button>
                 </div>
               </Reveal>
@@ -1149,8 +1147,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <p className="text-2xl mb-3">ॐ</p>
                 <h3 className="text-xl font-black">{t('surfaces.landing.notListed')}</h3>
                 <p className="mt-2 text-sm text-stone-300 leading-relaxed">
-                  Trusts, samitis, yatras, pathshalas — if it serves dharma,
-                  it fits. Tell us about your institution.
+                  {t('surfaces.landing.sixthTileBody')}
                 </p>
                 <button
                   type="button"
@@ -1159,7 +1156,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 >
                   {isAuthenticated
                     ? safeTranslate('landing_explore_your_app', 'Explore your app', 'আপনার অ্যাপ ঘুরে দেখুন', 'अपना ऐप देखें')
-                    : 'Explore all 12 demo types'}
+                    : t('surfaces.landing.exploreAllTypes')}
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
@@ -1176,7 +1173,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   }}
                   className="mt-3 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-white/10 border-2 border-white/25 hover:bg-white/20 text-white text-sm font-extrabold transition-all cursor-pointer"
                 >
-                  Talk to us
+                  {t('surfaces.landing.talkToUs')}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -1190,16 +1187,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <section id="one-login" className="scroll-mt-24 px-4 sm:px-6 py-16 sm:py-24 max-w-6xl mx-auto">
           <Reveal className="text-center max-w-2xl mx-auto mb-10">
             <p className="text-xs font-extrabold tracking-[0.22em] uppercase text-orange-600 mb-3">
-              One login · Every institution
+              {t('surfaces.landing.oneLoginEyebrow')}
             </p>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-stone-900">
               {safeTranslate('landing_h2_one_login', 'Many temples, one login.', 'অনেক মন্দির, একটাই লগইন।', 'कई मंदिर, एक ही लॉगिन।')}
             </h2>
             <p className="mt-4 text-stone-500 leading-relaxed">
-              Open a second temple? Add it as a branch — flip between branches with one
-              tap and see the consolidated dashboard. Run a Gurukul, Ashram or Goshala
-              too? Each gets its own workspace under the same account: separate data,
-              separate desks, one login. Single temples never even see the word "branch".
+              {t('surfaces.landing.oneLoginSub')}
             </p>
           </Reveal>
 
@@ -1217,7 +1211,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2 mb-5" aria-label={t('surfaces.landing.illustrativeBranchSwitcher')}>
-                  {['All branches', 'Temple M', 'Temple N'].map((b, i) => (
+                  {[t('surfaces.landing.allBranches'), 'Temple M', 'Temple N'].map((b, i) => (
                     <span
                       key={b}
                       className={`inline-flex items-center min-h-[44px] px-5 rounded-full text-sm font-extrabold border-2 ${
@@ -1232,13 +1226,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
                 <ul className="space-y-2.5">
                   {[
-                    'Donations, devotees & bookings tagged per branch',
-                    'Consolidated "All branches" dashboard for the trust',
-                    'Branch managers see their temple — trustees see everything',
-                  ].map((t) => (
-                    <li key={t} className="flex items-start gap-2.5 text-sm text-stone-600">
+                    'surfaces.landing.branchBullet0',
+                    'surfaces.landing.branchBullet1',
+                    'surfaces.landing.branchBullet2',
+                  ].map((k) => (
+                    <li key={k} className="flex items-start gap-2.5 text-sm text-stone-600">
                       <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-500" />
-                      {t}
+                      {t(k)}
                     </li>
                   ))}
                 </ul>
@@ -1274,13 +1268,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
                 <ul className="space-y-2.5">
                   {[
-                    'School desks for the Gurukul, cattle records for the Goshala',
-                    'Each workspace on its own plan — Goshala can stay ₹0',
-                    'Switch workspaces instantly, no second login',
-                  ].map((t) => (
-                    <li key={t} className="flex items-start gap-2.5 text-sm text-stone-600">
+                    'surfaces.landing.wsBullet0',
+                    'surfaces.landing.wsBullet1',
+                    'surfaces.landing.wsBullet2',
+                  ].map((k) => (
+                    <li key={k} className="flex items-start gap-2.5 text-sm text-stone-600">
                       <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-500" />
-                      {t}
+                      {t(k)}
                     </li>
                   ))}
                 </ul>
@@ -1295,14 +1289,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <section id="showcase" className="scroll-mt-24 px-4 sm:px-6 py-16 sm:py-24 max-w-6xl mx-auto">
           <Reveal className="text-center max-w-2xl mx-auto mb-10">
             <p className="text-xs font-extrabold tracking-[0.22em] uppercase text-orange-600 mb-3">
-              ॥ सर्वं एकत्र ॥ — Everything in one place
+              ॥ सर्वं एकत्र ॥ {t('surfaces.landing.showcaseEyebrowSuffix')}
             </p>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-stone-900">
               {safeTranslate('landing_h2_one_platform', 'One platform for every dharmic institution.', 'প্রতিটি ধার্মিক প্রতিষ্ঠানের জন্য একটি প্ল্যাটফর্ম।', 'हर धार्मिक संस्थान के लिए एक मंच।')}
             </h2>
             <p className="mt-4 text-stone-500 leading-relaxed">
-              Seventy-three desks, twelve worlds — treasury, goshala, darshan, kitchen, community and more.
-              Pick your institution above, or explore every capability below.
+              {t('surfaces.landing.showcaseSub')}
             </p>
           </Reveal>
 
@@ -1313,23 +1306,23 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               role="tablist"
               aria-label={t('surfaces.landing.featureCategories')}
             >
-              {SHOWCASE_TABS.map((t) => {
-                const isActive = t.id === activeTab;
+              {SHOWCASE_TABS.map((tab) => {
+                const isActive = tab.id === activeTab;
                 return (
                   <button
-                    key={t.id}
+                    key={tab.id}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    onClick={() => setActiveTab(t.id)}
+                    onClick={() => setActiveTab(tab.id)}
                     className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full text-sm font-extrabold border-2 transition-all cursor-pointer ${
                       isActive
                         ? 'bg-stone-900 text-white border-stone-900 shadow-lg shadow-stone-900/20'
                         : 'bg-white text-stone-600 border-orange-100 hover:border-orange-300 hover:text-orange-700'
                     }`}
                   >
-                    <t.icon className="w-4 h-4" />
-                    {t.label}
+                    <tab.icon className="w-4 h-4" />
+                    {t(tab.label)}
                   </button>
                 );
               })}
@@ -1339,7 +1332,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           {/* Panel */}
           <div key={activeTab} className="showcase-panel mt-8" role="tabpanel">
             <p className="text-center text-sm font-bold text-orange-700 bg-orange-50 border border-orange-100 rounded-full px-5 py-2.5 max-w-xl mx-auto mb-8">
-              {activeShowcase.audience}
+              {t(activeShowcase.audience)}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {activeShowcase.features.map((f, i) => (
@@ -1352,8 +1345,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <div className="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mb-5 mx-auto">
                     <f.icon className="w-7 h-7" />
                   </div>
-                  <h3 className="text-lg font-extrabold text-stone-900 mb-2 text-center">{f.title}</h3>
-                  <p className="text-sm text-stone-500 leading-relaxed text-center">{f.desc}</p>
+                  <h3 className="text-lg font-extrabold text-stone-900 mb-2 text-center">{t(f.title)}</h3>
+                  <p className="text-sm text-stone-500 leading-relaxed text-center">{t(f.desc)}</p>
                 </div>
               ))}
             </div>
@@ -1371,12 +1364,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       'Open {label} in your app',
                       'আপনার অ্যাপে {label} খুলুন',
                       'आपके ऐप में {label} खोलें'
-                    ).replace('{label}', activeShowcase.label)}
+                    ).replace('{label}', t(activeShowcase.label))}
                   </>
                 ) : (
                   <>
                     <Play className="w-4 h-4 fill-white" />
-                    Try {activeShowcase.label} in the {orgProfile.label} demo
+                    {t('surfaces.landing.tryInDemo').replace('{label}', t(activeShowcase.label)).replace('{org}', orgProfile.label)}
                   </>
                 )}
               </button>
@@ -1390,57 +1383,56 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <section id="compliance" className="scroll-mt-24 px-4 sm:px-6 py-16 sm:py-24 max-w-6xl mx-auto">
           <Reveal className="text-center max-w-2xl mx-auto mb-10">
             <p className="text-xs font-extrabold tracking-[0.22em] uppercase text-orange-600 mb-3">
-              Compliance, handled
+              {t('surfaces.landing.complianceEyebrow')}
             </p>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-stone-900">
               {safeTranslate('landing_h2_compliance', 'The compliance stack your CA will thank you for.', 'এমন কমপ্লায়েন্স ব্যবস্থা, যার জন্য আপনার CA ধন্যবাদ দেবেন।', 'ऐसी अनुपालन व्यवस्था, जिसके लिए आपके CA धन्यवाद देंगे।')}
             </h2>
             <p className="mt-4 text-stone-500 leading-relaxed">
-              March doesn't have to hurt. Every figure your auditor asks for is one
-              click away — generated from your live ledger, never typed up at midnight.
+              {t('surfaces.landing.complianceSub')}
             </p>
           </Reveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
                 icon: FileCheck2,
-                title: 'One-click audit pack',
-                desc: 'Treasury ledger, 80G register, 10BD donor summary and asset inventory bundled into a dated ZIP with a cover sheet.',
+                title: 'comp0_title',
+                desc: 'comp0_desc',
               },
               {
                 icon: ShieldCheck,
-                title: '80G gating, honestly',
-                desc: 'Receipts issue only against a real 80G registration. Unregistered? Everything is clearly marked SAMPLE — never a fake statutory document.',
+                title: 'comp1_title',
+                desc: 'comp1_desc',
               },
               {
                 icon: Receipt,
-                title: 'Sequential receipt numbers',
-                desc: 'Gap and duplicate detection on every 80G number, so your books survive scrutiny.',
+                title: 'comp2_title',
+                desc: 'comp2_desc',
               },
               {
                 icon: Upload,
-                title: 'Tally XML export',
-                desc: 'Your live treasury ledger exported as import-ready Tally XML vouchers. Hand your CA a file, not a headache.',
+                title: 'comp3_title',
+                desc: 'comp3_desc',
               },
               {
                 icon: Coins,
-                title: 'Denomination-wise hundi counting',
-                desc: 'Every note counted by denomination — ₹2,000 down to coins — by two people independently. A mismatch must be resolved before the count can close, and the mix prints on the bank deposit slip.',
+                title: 'comp4_title',
+                desc: 'comp4_desc',
               },
               {
                 icon: FileCheck,
-                title: 'Form 10BD & 10BE, ready by 31 May',
-                desc: 'The year\u2019s Form 10BD donor statement prepared from your live register, and Form 10BE certificates generated for every donor with a valid PAN — ready before the 31 May statutory deadline.',
+                title: 'comp5_title',
+                desc: 'comp5_desc',
               },
               {
                 icon: IdCard,
-                title: 'Donor-wise PAN register',
-                desc: 'Every donor\u2019s PAN validated in CBDT format and flagged where missing, so no certificate is ever blocked at filing time. Export the register donor by donor.',
+                title: 'comp6_title',
+                desc: 'comp6_desc',
               },
               {
                 icon: Users,
-                title: 'Two-person money, always',
-                desc: 'By default, an expense of ₹10,000 or more needs two people — one records it, another approves it. Your institution can set its own limit; the check itself cannot be switched off.',
+                title: 'comp7_title',
+                desc: 'comp7_desc',
               },
             ].map((c, i) => (
               <Reveal key={c.title} delay={(i % 4) * 70}>
@@ -1448,8 +1440,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <div className="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mb-5 mx-auto">
                     <c.icon className="w-7 h-7" />
                   </div>
-                  <h3 className="text-lg font-extrabold text-stone-900 mb-2 text-center">{c.title}</h3>
-                  <p className="text-sm text-stone-500 leading-relaxed text-center">{c.desc}</p>
+                  <h3 className="text-lg font-extrabold text-stone-900 mb-2 text-center">{t(c.title)}</h3>
+                  <p className="text-sm text-stone-500 leading-relaxed text-center">{t(c.desc)}</p>
                 </div>
               </Reveal>
             ))}
@@ -1473,18 +1465,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {[
                 {
                   icon: Scale,
-                  title: 'Radical transparency',
-                  desc: 'Every rupee traceable from hundi to ledger. No black boxes, no backdated entries — trust your donors can verify.',
+                  title: 'dharma0_title',
+                  desc: 'dharma0_desc',
                 },
                 {
                   icon: HeartHandshake,
-                  title: 'Seva-first',
-                  desc: 'A free-forever tier for every institution, however small. Dharma technology should belong to all, not just the wealthy.',
+                  title: 'dharma1_title',
+                  desc: 'dharma1_desc',
                 },
                 {
                   icon: CalendarDays,
-                  title: 'Shastra-aligned',
-                  desc: 'Panchang-driven operations — procurement, muhurat and festivals computed from the tithi calendar itself.',
+                  title: 'dharma2_title',
+                  desc: 'dharma2_desc',
                 },
               ].map((v, i) => (
                 <Reveal key={v.title} delay={i * 90}>
@@ -1492,8 +1484,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <div className="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4 mx-auto">
                       <v.icon className="w-6 h-6" />
                     </div>
-                    <h3 className="text-lg font-extrabold text-white mb-2 text-center">{v.title}</h3>
-                    <p className="text-sm text-orange-200/80 leading-relaxed text-center">{v.desc}</p>
+                    <h3 className="text-lg font-extrabold text-white mb-2 text-center">{t(v.title)}</h3>
+                    <p className="text-sm text-orange-200/80 leading-relaxed text-center">{t(v.desc)}</p>
                   </div>
                 </Reveal>
               ))}
@@ -1510,8 +1502,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {safeTranslate('landing_h2_pricing', 'Priced for every institution.', 'প্রতিটি প্রতিষ্ঠানের সাধ্যের মূল্য।', 'हर संस्थान की पहुँच वाली कीमत।')}
             </h2>
             <p className="mt-4 text-stone-500 leading-relaxed">
-              Start free, grow when you are ready. Every plan includes the offline-first
-              PWA, every institution type, and community support.
+              {t('surfaces.landing.pricingSub')}
             </p>
           </Reveal>
 
@@ -1524,7 +1515,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 aria-pressed={!billingAnnual}
                 className={`min-h-[44px] px-6 rounded-full text-sm font-extrabold transition-all cursor-pointer ${!billingAnnual ? 'bg-stone-900 text-white shadow' : 'text-stone-500 hover:text-stone-800'}`}
               >
-                Monthly
+                {t('surfaces.landing.monthly')}
               </button>
               <button
                 type="button"
@@ -1532,7 +1523,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 aria-pressed={billingAnnual}
                 className={`min-h-[44px] px-6 rounded-full text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 ${billingAnnual ? 'bg-stone-900 text-white shadow' : 'text-stone-500 hover:text-stone-800'}`}
               >
-                Annual
+                {t('surfaces.landing.annualBtn')}
                 <span className="text-[10px] font-black uppercase tracking-wide bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">{t('surfaces.landing.2MonthsFree')}</span>
               </button>
             </div>
@@ -1549,22 +1540,22 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <p className="mt-1 text-sm text-stone-500">{card('seva').tagline}</p>
                 <p className="mt-4 flex items-baseline gap-2">
                   <span className="text-5xl font-black text-stone-900">{PLAN_PRICING.SEVA.price.currencySymbol}{cardPerMonthInr(card('seva'), billingAnnual).toLocaleString('en-IN')}</span>
-                  <span className="text-stone-500 font-bold">{card('seva').isFree ? 'forever' : `/ month${billingAnnual ? ', billed annually' : ''}`}</span>
+                  <span className="text-stone-500 font-bold">{card('seva').isFree ? t('surfaces.landing.foreverWord') : t('surfaces.landing.perMonth') + (billingAnnual ? t('surfaces.landing.billedAnnually') : '')}</span>
                 </p>
                 {billingAnnual && !card('seva').isFree && (
                   <p className="mt-1 text-xs font-bold text-stone-500">
-                    {PLAN_PRICING.SEVA.price.currencySymbol}{card('seva').inrAnnual.toLocaleString('en-IN')}/year — 2 months free
+                    {PLAN_PRICING.SEVA.price.currencySymbol}{t('surfaces.landing.yearLine').replace('{amount}', card('seva').inrAnnual.toLocaleString('en-IN'))}
                   </p>
                 )}
                 {altPrices(card('seva'), 'text-stone-500')}
                 <p className="mt-3 text-xs font-bold text-stone-500 uppercase tracking-wide">
-                  Up to {fmtLim(card('seva').maxDevotees)} devotees · {fmtLim(card('seva').maxTransactionsPerMonth)} transactions · {fmtLim(card('seva').maxSeats)} admin seats
+                  {t('surfaces.landing.liteLimits').replace('{d}', fmtLim(card('seva').maxDevotees)).replace('{x}', fmtLim(card('seva').maxTransactionsPerMonth)).replace('{s}', fmtLim(card('seva').maxSeats))}
                 </p>
                 <ul className="mt-6 space-y-3 text-sm font-medium text-stone-700 flex-1">
-                  {['Pooja Booking', 'Panchang & Muhurat', 'Quick Chanda', 'WhatsApp Broadcaster'].map((f) => (
+                  {['surfaces.landing.liteFeat0', 'surfaces.landing.liteFeat1', 'surfaces.landing.liteFeat2', 'surfaces.landing.liteFeat3'].map((f) => (
                     <li key={f} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-orange-600" />
-                      {f}
+                      {t(f)}
                     </li>
                   ))}
                 </ul>
@@ -1573,7 +1564,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={handleSignup}
                   className="mt-8 w-full min-h-[52px] rounded-2xl border-2 border-orange-600 text-orange-700 font-black text-sm tracking-wide hover:bg-orange-50 transition-all active:scale-[0.98] cursor-pointer"
                 >
-                  START FREE
+                  {t('surfaces.landing.startFree')}
                 </button>
               </div>
             </Reveal>
@@ -1591,19 +1582,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     {PLAN_PRICING.STANDARD.price.currencySymbol}
                     {cardPerMonthInr(card('standard'), billingAnnual).toLocaleString('en-IN')}
                   </span>
-                  <span className="text-orange-100 font-bold">/ month{billingAnnual ? ', billed annually' : ''}</span>
+                  <span className="text-orange-100 font-bold">{t('surfaces.landing.perMonth') + (billingAnnual ? t('surfaces.landing.billedAnnually') : '')}</span>
                 </p>
                 {billingAnnual && (
                   <p className="mt-1 text-xs font-bold text-orange-100">
-                    {PLAN_PRICING.STANDARD.price.currencySymbol}{card('standard').inrAnnual.toLocaleString('en-IN')}/year — 2 months free
+                    {PLAN_PRICING.STANDARD.price.currencySymbol}{t('surfaces.landing.yearLine').replace('{amount}', card('standard').inrAnnual.toLocaleString('en-IN'))}
                   </p>
                 )}
                 {altPrices(card('standard'), 'text-orange-100')}
                 <p className="mt-3 text-xs font-bold text-orange-100 uppercase tracking-wide">
-                  {fmtLim(card('standard').maxDevotees)} devotees · {fmtLim(card('standard').maxBranches)} branches · priority support
+                  {t('surfaces.landing.stdLimits').replace('{d}', fmtLim(card('standard').maxDevotees)).replace('{b}', fmtLim(card('standard').maxBranches))}
                 </p>
                 <ul className="mt-6 space-y-3 text-sm font-medium flex-1">
-                  {[`Everything in ${card('seva').name}`, 'Annadanam Kitchen', 'Dharamshala guest rooms', 'Gau Seva & dairy', '80G tax receipts', 'Fundraising campaigns', 'Inventory & store'].map((f) => (
+                  {[t('surfaces.landing.everythingIn').replace('{name}', card('seva').name), t('surfaces.landing.stdFeat1'), t('surfaces.landing.stdFeat2'), t('surfaces.landing.stdFeat3'), t('surfaces.landing.stdFeat4'), t('surfaces.landing.stdFeat5'), t('surfaces.landing.stdFeat6')].map((f) => (
                     <li key={f} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
                       {f}
@@ -1615,7 +1606,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={handleSignup}
                   className="mt-8 w-full min-h-[52px] rounded-2xl bg-white text-orange-700 font-black text-sm tracking-wide shadow-lg hover:bg-orange-50 transition-all active:scale-[0.98] cursor-pointer"
                 >
-                  START 30-DAY FREE TRIAL
+                  {t('surfaces.landing.startTrial')}
                 </button>
               </div>
             </Reveal>
@@ -1633,19 +1624,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     {PLAN_PRICING.PREMIUM.price.currencySymbol}
                     {cardPerMonthInr(card('premium'), billingAnnual).toLocaleString('en-IN')}
                   </span>
-                  <span className="text-stone-600 font-bold">/ month{billingAnnual ? ', billed annually' : ''}</span>
+                  <span className="text-stone-600 font-bold">{t('surfaces.landing.perMonth') + (billingAnnual ? t('surfaces.landing.billedAnnually') : '')}</span>
                 </p>
                 {billingAnnual && (
                   <p className="mt-1 text-xs font-bold text-stone-600">
-                    {PLAN_PRICING.PREMIUM.price.currencySymbol}{card('premium').inrAnnual.toLocaleString('en-IN')}/year — 2 months free
+                    {PLAN_PRICING.PREMIUM.price.currencySymbol}{t('surfaces.landing.yearLine').replace('{amount}', card('premium').inrAnnual.toLocaleString('en-IN'))}
                   </p>
                 )}
                 {altPrices(card('premium'), 'text-stone-600')}
                 <p className="mt-3 text-xs font-bold text-stone-600 uppercase tracking-wide">
-                  Unlimited everything · dedicated SLA
+                  {t('surfaces.landing.entLimits')}
                 </p>
                 <ul className="mt-6 space-y-3 text-sm font-medium flex-1">
-                  {['Everything in Standard', 'Double-entry treasury ledger', 'SHA-256 audit logs', 'Multi-branch federation', 'Crisis command center', 'Granular RBAC roles'].map((f) => (
+                  {[t('surfaces.landing.entFeat0'), t('surfaces.landing.entFeat1'), t('surfaces.landing.entFeat2'), t('surfaces.landing.entFeat3'), t('surfaces.landing.entFeat4'), t('surfaces.landing.entFeat5')].map((f) => (
                     <li key={f} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-amber-400" />
                       {f}
@@ -1657,7 +1648,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={handleContact}
                   className="mt-8 w-full min-h-[52px] rounded-2xl border-2 border-amber-400/60 text-amber-300 font-black text-sm tracking-wide hover:bg-stone-800 transition-all active:scale-[0.98] cursor-pointer"
                 >
-                  TALK TO US
+                  {t('surfaces.landing.talkToUsBtn')}
                 </button>
               </div>
             </Reveal>
@@ -1675,22 +1666,22 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     {PLAN_PRICING.PUROHIT_PRO.price.currencySymbol}
                     {cardPerMonthInr(card('purohit_pro'), billingAnnual).toLocaleString('en-IN')}
                   </span>
-                  <span className="text-stone-500 font-bold">/ month{billingAnnual ? ', billed annually' : ''}</span>
+                  <span className="text-stone-500 font-bold">{t('surfaces.landing.perMonth') + (billingAnnual ? t('surfaces.landing.billedAnnually') : '')}</span>
                 </p>
                 {billingAnnual && (
                   <p className="mt-1 text-xs font-bold text-stone-500">
-                    {PLAN_PRICING.PUROHIT_PRO.price.currencySymbol}{card('purohit_pro').inrAnnual.toLocaleString('en-IN')}/year — 2 months free
+                    {PLAN_PRICING.PUROHIT_PRO.price.currencySymbol}{t('surfaces.landing.yearLine').replace('{amount}', card('purohit_pro').inrAnnual.toLocaleString('en-IN'))}
                   </p>
                 )}
                 {altPrices(card('purohit_pro'), 'text-stone-500')}
                 <p className="mt-3 text-xs font-bold text-stone-500 uppercase tracking-wide">
-                  For {card('purohit_pro').targetAudience} · {fmtLim(card('purohit_pro').maxSeats)} seat · {fmtLim(card('purohit_pro').maxTransactionsPerMonth)} bookings
+                  {t('surfaces.landing.proLimits').replace('{audience}', card('purohit_pro').targetAudience).replace('{s}', fmtLim(card('purohit_pro').maxSeats)).replace('{x}', fmtLim(card('purohit_pro').maxTransactionsPerMonth))}
                 </p>
                 <ul className="mt-6 space-y-3 text-sm font-medium text-stone-700 flex-1">
                   {[
                     ...PLAN_PRICING.PUROHIT_PRO.highlightedPerks.slice(0, 3),
                     ...(card('purohit_pro').commissionPercent !== undefined
-                      ? [`${card('purohit_pro').commissionPercent}% commission per completed booking`]
+                      ? [t('surfaces.landing.proCommission').replace('{pct}', String(card('purohit_pro').commissionPercent))]
                       : []),
                   ].map((f) => (
                     <li key={f} className="flex items-start gap-2.5">
@@ -1704,7 +1695,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={handleSignup}
                   className="mt-8 w-full min-h-[52px] rounded-2xl border-2 border-indigo-600 text-indigo-700 font-black text-sm tracking-wide hover:bg-indigo-50 transition-all active:scale-[0.98] cursor-pointer"
                 >
-                  GO PRO
+                  {t('surfaces.landing.goPro')}
                 </button>
               </div>
             </Reveal>
@@ -1714,7 +1705,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <Reveal delay={120}>
             <div className="mt-8 rounded-2xl bg-stone-100 border border-stone-200 px-6 py-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center">
               <span className="text-sm font-bold text-stone-500">
-                Typical institution software costs <span className="text-stone-700 font-black">{t('surfaces.landing.35000Year')}</span> — per-desk pricing, hardware lock-in, paid consultants.
+                {t('surfaces.landing.competitorPrefix')} <span className="text-stone-700 font-black">{t('surfaces.landing.35000Year')}</span>{t('surfaces.landing.competitorSuffix')}
               </span>
               <span className="text-sm font-extrabold text-orange-700">{t('surfaces.landing.weChoseADifferentPath')}</span>
             </div>
@@ -1728,16 +1719,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               no timing promise exists anywhere in the product. */}
           <Reveal delay={160}>
             <div className="mt-8 rounded-3xl bg-white border border-orange-100 px-6 py-7 sm:px-10 text-center shadow-sm">
-              <h3 className="text-xl font-black text-stone-900">Seva Bazar commission — published, never hidden</h3>
+              <h3 className="text-xl font-black text-stone-900">{t('surfaces.landing.commissionTitle')}</h3>
               <p className="mt-2 text-sm text-stone-500 leading-relaxed max-w-2xl mx-auto">
-                Most platforms will not tell a purohit their cut until the money moves.
-                Ours is printed here, from the live terms the app itself runs on:
+                {t('surfaces.landing.commissionIntro')}
               </p>
               <div className="mt-5 flex flex-wrap items-stretch justify-center gap-3">
                 {[
-                  ['Community providers', `${terms.commission.freeRate}%`],
-                  ['Pro · Rail-1', `${terms.commission.proRail1Rate}%`],
-                  ['Pro · Rail-2', `${terms.commission.proRail2Rate}%`],
+                  [t('surfaces.landing.commissionLabel0'), `${terms.commission.freeRate}%`],
+                  [t('surfaces.landing.commissionLabel1'), `${terms.commission.proRail1Rate}%`],
+                  [t('surfaces.landing.commissionLabel2'), `${terms.commission.proRail2Rate}%`],
                 ].map(([label, rate]) => (
                   <div key={label} className="rounded-2xl bg-orange-50 border border-orange-100 px-6 py-4 min-w-[160px]">
                     <div className="text-3xl font-black text-orange-600">{rate}</div>
@@ -1746,11 +1736,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 ))}
               </div>
               <p className="mt-5 text-sm text-stone-500 leading-relaxed max-w-2xl mx-auto">
-                Commission applies to marketplace bookings only — never to your own
-                institution’s donations, and religious services are never discounted.
-                When a provider requests a payout, every settlement attempt is recorded
-                on the payout itself — paid or failed, with the bank’s own reason —
-                until the money is released. Payouts are processed within 3 working days of your request. No black box.
+                {t('surfaces.landing.commissionBody')}
               </p>
             </div>
           </Reveal>
@@ -1779,12 +1765,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       aria-expanded={open}
                       className="w-full min-h-[56px] flex items-center justify-between gap-4 px-5 sm:px-6 py-4 text-left cursor-pointer"
                     >
-                      <span className="font-extrabold text-stone-900 text-sm sm:text-base">{f.q}</span>
+                      <span className="font-extrabold text-stone-900 text-sm sm:text-base">{t(f.q)}</span>
                       <ChevronDown className={`w-5 h-5 shrink-0 text-orange-600 transition-transform ${open ? 'rotate-180' : ''}`} />
                     </button>
                     {open && (
                       <div className="px-5 sm:px-6 pb-5 text-sm text-stone-500 leading-relaxed">
-                        {f.a}
+                        {t(f.a)}
                       </div>
                     )}
                   </div>
@@ -1811,8 +1797,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   {safeTranslate('landing_h2_cta', 'Bring your institution online tonight.', 'আজ রাতেই আপনার প্রতিষ্ঠানকে অনলাইনে আনুন।', 'आज रात ही अपने संस्थान को ऑनलाइन लाएँ।')}
                 </h2>
                 <p className="mt-3 text-orange-100 max-w-xl mx-auto">
-                  Set up in 60 seconds with the guided wizard. Join institutions across
-                  Bharat running on Sanatani Bandhan — free forever, no card, no salesman, no catch.
+                  {t('surfaces.landing.finalCtaSub')}
                 </p>
                 <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
                   <button
@@ -1820,7 +1805,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     onClick={handleSignup}
                     className="w-full sm:w-auto min-h-[56px] px-10 rounded-2xl bg-white text-orange-700 font-black text-sm sm:text-base tracking-wide shadow-xl hover:bg-orange-50 transition-all active:scale-[0.98] cursor-pointer"
                   >
-                    CREATE FREE ACCOUNT
+                    {t('surfaces.landing.createFreeBtn')}
                   </button>
                   <button
                     type="button"
@@ -1835,7 +1820,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     ) : (
                       <>
                         <Play className="w-4 h-4 fill-white" />
-                        WATCH SYSTEM DEMO
+                        {t('surfaces.landing.watchSystemDemo')}
                       </>
                     )}
                   </button>
@@ -1853,10 +1838,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <span>{t('surfaces.landing.yourRecordsAreEncryptedAuditedAnd')}</span>
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-stone-600 font-medium">
-            {['Deny-by-default data security', 'Dual-custody hundi counts', 'Append-only audit ledger', 'Role-based access'].map((t) => (
-              <span key={t} className="inline-flex items-center gap-1.5">
+            {['surfaces.landing.securityChip0', 'surfaces.landing.securityChip1', 'surfaces.landing.securityChip2', 'surfaces.landing.securityChip3'].map((k) => (
+              <span key={k} className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                {t}
+                {t(k)}
               </span>
             ))}
           </div>
@@ -1917,7 +1902,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </div>
             </div>
             <nav aria-label="Features">
-              <h4 className="text-xs font-black tracking-widest uppercase text-stone-500 mb-4">Features</h4>
+              <h4 className="text-xs font-black tracking-widest uppercase text-stone-500 mb-4">{t('surfaces.landing.footerFeatures')}</h4>
               <ul className="space-y-2.5 text-sm font-medium">
                 <li><button type="button" onClick={() => scrollTo('showcase')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.allDesks')}</button></li>
                 <li><button type="button" onClick={() => scrollTo('showcase')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.treasuryAmp80g')}</button></li>
@@ -1929,30 +1914,30 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </ul>
             </nav>
             <nav aria-label="Compare">
-              <h4 className="text-xs font-black tracking-widest uppercase text-stone-500 mb-4">Compare</h4>
+              <h4 className="text-xs font-black tracking-widest uppercase text-stone-500 mb-4">{t('surfaces.landing.footerCompare')}</h4>
               <ul className="space-y-2.5 text-sm font-medium">
-                <li><button type="button" onClick={() => scrollTo('pricing')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">Pricing</button></li>
-                <li><button type="button" onClick={() => scrollTo('faq')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">FAQ</button></li>
-                <li><button type="button" onClick={isAuthenticated ? openApp : () => setDemoModalOpen(true)} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{isAuthenticated ? safeTranslate('landing_footer_open_app', 'Open app', 'অ্যাপ খুলুন', 'ऐप खोलें') : 'Live demo'}</button></li>
-                <li><button type="button" onClick={handleGoToLogin} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">Login</button></li>
+                <li><button type="button" onClick={() => scrollTo('pricing')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.footerPricing')}</button></li>
+                <li><button type="button" onClick={() => scrollTo('faq')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.footerFaq')}</button></li>
+                <li><button type="button" onClick={isAuthenticated ? openApp : () => setDemoModalOpen(true)} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{isAuthenticated ? safeTranslate('landing_footer_open_app', 'Open app', 'অ্যাপ খুলুন', 'ऐप खोलें') : t('surfaces.landing.footerLiveDemo')}</button></li>
+                <li><button type="button" onClick={handleGoToLogin} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.footerLogin')}</button></li>
                 <li><button type="button" onClick={handleContact} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.contactUs')}</button></li>
               </ul>
             </nav>
             <nav aria-label="Legal">
-              <h4 className="text-xs font-black tracking-widest uppercase text-stone-500 mb-4">Legal</h4>
+              <h4 className="text-xs font-black tracking-widest uppercase text-stone-500 mb-4">{t('surfaces.landing.footerLegal')}</h4>
               <ul className="space-y-2.5 text-sm font-medium">
                 <li><button type="button" onClick={() => setPrivacyOpen(true)} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.privacyPolicy')}</button></li>
                 <li><button type="button" onClick={() => setTosOpen(true)} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.termsOfService')}</button></li>
-                <li><button type="button" onClick={() => setSecurityOpen(true)} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">Security</button></li>
+                <li><button type="button" onClick={() => setSecurityOpen(true)} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.footerSecurity')}</button></li>
                 <li><button type="button" onClick={handleContact} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.contactSupport')}</button></li>
               </ul>
             </nav>
           </div>
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
-            <span>© {new Date().getFullYear()} Sanatani Bandhan. Built with devotion for Sanatana Dharma.</span>
+            <span>© {new Date().getFullYear()} Sanatani Bandhan. {t('surfaces.landing.builtWithDevotion')}</span>
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-stone-800 font-bold tracking-widest uppercase text-[10px]">
               <Landmark className="w-3.5 h-3.5 text-orange-500" />
-              Empowering the global Sanatani family
+              {t('surfaces.landing.empoweringLine')}
             </span>
           </div>
         </div>

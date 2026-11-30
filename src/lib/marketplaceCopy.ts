@@ -56,7 +56,7 @@ const COPY: Record<string, { en: string; bn: string; hi: string }> = {
   noSevasYet: { en: 'No sevas yet.', bn: 'এখনও কোনো সেবা নেই।', hi: 'अभी कोई सेवा नहीं।' },
 
   // Booking trust (spec §4/§8 — at the decision point, never in a help article)
-  escrowNote: { en: 'Held securely until your seva is complete', bn: 'সেবা সম্পূর্ণ না হওয়া পর্যন্ত নিরাপদে সংরক্ষিত', hi: 'सेवा पूर्ण होने तक सुरक्षित रखा जाता है' },
+  dakshinaNote: { en: 'Held securely until your seva is complete', bn: 'সেবা সম্পূর্ণ না হওয়া পর্যন্ত নিরাপদে সংরক্ষিত', hi: 'सेवा पूर्ण होने तक सुरक्षित रखा जाता है' },
 
   // AUDIT FIX #4 — rail-1 direct payment confirmation
   confirmPaymentTitle: { en: '💰 Dakshina received?', bn: '💰 দক্ষিণা পেয়েছেন?', hi: '💰 दक्षिणा मिली?' },
@@ -74,7 +74,7 @@ const COPY: Record<string, { en: string; bn: string; hi: string }> = {
 
   // Seva Bazar — booking flow (added 2026-10-20, i18n audit)
   bkBack: { en: 'Back', bn: 'পেছনে', hi: 'वापस' },
-  bkSevaRequestedEscrow: { en: 'Seva requested! Dakshina held securely until completion.', bn: 'সেবার অনুরোধ গৃহীত! সম্পূর্ণ না হওয়া পর্যন্ত দক্ষিণা নিরাপদে থাকবে।', hi: 'सेवा का अनुरोध हो गया! पूर्ण होने तक दक्षिणा सुरक्षित रहेगी।' },
+  bkSevaRequestedDakshina: { en: 'Seva requested! Dakshina held securely until completion.', bn: 'সেবার অনুরোধ গৃহীত! সম্পূর্ণ না হওয়া পর্যন্ত দক্ষিণা নিরাপদে থাকবে।', hi: 'सेवा का अनुरोध हो गया! पूर्ण होने तक दक्षिणा सुरक्षित रहेगी।' },
   bkSevaRequestedDirect: { en: 'Seva requested! Offer dakshina directly after completion, then the seva contribution.', bn: 'সেবার অনুরোধ গৃহীত! সম্পূর্ণ হওয়ার পর সরাসরি দক্ষিণা দিন, তারপর সেবা অবদান।', hi: 'सेवा का अनुरोध हो गया! पूर्ण होने के बाद सीधे दक्षिणा अर्पित करें, फिर सेवा योगदान।' },
   bkEnterPayRef: { en: 'Enter your payment transaction/reference ID.', bn: 'আপনার পেমেন্ট লেনদেন/রেফারেন্স আইডি লিখুন।', hi: 'अपनी भुगतान लेन-देन/संदर्भ आईडी दर्ज करें।' },
   bkBookingSubmitted: { en: 'Booking submitted! The provider will accept shortly.', bn: 'বুকিং জমা হয়েছে! প্রদানকারী শীঘ্রই গ্রহণ করবেন।', hi: 'बुकिंग जमा हो गई! प्रदाता शीघ्र स्वीकार करेगा।' },
@@ -95,7 +95,7 @@ const COPY: Record<string, { en: string; bn: string; hi: string }> = {
   bkPayHintINTL: { en: 'Pay via Wise / Payoneer (see the Billing section), then paste the transfer reference below.', bn: 'Wise / Payoneer দিয়ে পেমেন্ট করুন (বিলিং বিভাগ দেখুন), তারপর নিচে ট্রান্সফার রেফারেন্স দিন।', hi: 'Wise / Payoneer से भुगतान करें (बिलिंग अनुभाग देखें), फिर नीचे ट्रांसफर संदर्भ लिखें।' },
   // My bookings
   bkLoading: { en: 'Loading…', bn: 'লোড হচ্ছে…', hi: 'लोड हो रहा है…' },
-  bkPaidFromWallet: { en: '👛 Paid from wallet — held in escrow', bn: '👛 ওয়ালেট থেকে পরিশোধিত — এসক্রোতে সংরক্ষিত', hi: '👛 वॉलेट से भुगतान — एस्क्रो में सुरक्षित' },
+  bkPaidFromWallet: { en: '👛 Paid from wallet — dakshina held safely', bn: '👛 ওয়ালেট থেকে পরিশোধিত — দক্ষিণা নিরাপদে সংরক্ষিত', hi: '👛 वॉलेट से भुगतान — दक्षिणा सुरक्षित' },
   bkConfirmCompletion: { en: 'Confirm completion', bn: 'সম্পূর্ণতা নিশ্চিত করুন', hi: 'पूर्णता की पुष्टि करें' },
   bkDispute: { en: 'Dispute', bn: 'বিরোধ', hi: 'विवाद' },
   bkRaiseDispute: { en: 'Raise a dispute', bn: 'বিরোধ তুলুন', hi: 'विवाद दर्ज करें' },

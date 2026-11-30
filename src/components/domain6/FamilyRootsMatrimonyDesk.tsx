@@ -843,7 +843,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
     setIsPurohitBookingModalOpen(false);
 
     showToast(
-      `Pinda Daan & Shradh ritual successfully booked for ${selectedPitruForBooking.ancestorName}! Acharya Vidyadhar Shastri allocated. Dakshina: ${inr(purohitBookingForm.dakshinaAmount)} locked in Escrow. 🪔`,
+      `Pinda Daan & Shradh ritual successfully booked for ${selectedPitruForBooking.ancestorName}! Acharya Vidyadhar Shastri allocated. Dakshina: ${inr(purohitBookingForm.dakshinaAmount)} held safely as dakshina. 🪔`,
       'success',
       'Purohit Market Dispatched'
     );
@@ -1272,7 +1272,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                           <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                           <span>{t('surfaces.familyRoots.purohitAllocated')}</span>
                         </span>
-                        <span className="text-[10px] text-stone-400 font-mono">{t('surfaces.familyRoots.escrowLocked')}</span>
+                        <span className="text-[10px] text-stone-400 font-mono">{t('surfaces.familyRoots.dakshinaLocked')}</span>
                       </div>
                     ) : (
                       <button
@@ -2075,7 +2075,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Escrow Dakshina ({wsCurrency.symbol})</label>
+                  <label className="text-stone-300 font-bold block mb-1">Dakshina, held safely ({wsCurrency.symbol})</label>
                   <input
                     type="number"
                     value={purohitBookingForm.dakshinaAmount}
@@ -2105,7 +2105,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
               </div>
 
               <div className="p-3 bg-stone-950 rounded-2xl border border-stone-800 text-[11px] text-stone-400">
-                Dakshina is held safely in Platform Escrow Vault. Released to the Acharya only after live ritual darshan confirmation or receipt validation.
+                Dakshina is held safely in the Platform Vault. Released to the Acharya only after live ritual darshan confirmation or receipt validation.
               </div>
 
               <div className="pt-2 flex justify-end gap-2">
@@ -2120,7 +2120,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                   type="submit"
                   className="px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-black shadow-lg cursor-pointer"
                 >
-                  Confirm & Lock Escrow
+                  Confirm & Hold Dakshina
                 </button>
               </div>
             </form>

@@ -31,7 +31,7 @@ export type PurohitProTab =
   | 'OVERVIEW'
   | 'MARKETPLACE_GIGS'
   | 'LONG_TERM_CONTRACTS'
-  | 'ESCROW_LEDGER'
+  | 'DAKSHINA_LEDGER'
   | 'GOD_MODE_QUEUE';
 
 // Verification Status Lifecycle
@@ -101,7 +101,7 @@ export interface LongTermContract {
   usedLeaveDays: number;
 }
 
-export interface EscrowTransaction {
+export interface DakshinaTransaction {
   id: string;
   gigId: string;
   title: string;
@@ -120,7 +120,7 @@ export interface EscrowTransaction {
 // the demo is opened (lib/demoSeedDates + lib/localDate). The
 // original hard-coded 2026 dates went stale under the calendar —
 // "open" gigs in the past, an "ACTIVE" contract already ended.
-// History-facing rows (applications, settled escrow) sit a fixed
+// History-facing rows (applications, settled dakshina) sit a fixed
 // number of days in the past; live-facing rows (open gigs, contract
 // windows) sit relative to today, and stored copies are refreshed
 // on load by the same helpers.
@@ -309,7 +309,7 @@ const SEED_CONTRACTS: LongTermContract[] = [
   },
 ];
 
-const SEED_ESCROW_TXS: EscrowTransaction[] = [
+const SEED_DAKSHINA_TXS: DakshinaTransaction[] = [
   {
     id: 'tx-escrow-01',
     gigId: 'gig-prev-1',
@@ -337,7 +337,7 @@ const SEED_ESCROW_TXS: EscrowTransaction[] = [
   {
     id: 'tx-escrow-03',
     gigId: 'gig-01',
-    title: 'Maha Rudrabhisheka Advance Escrow Deposit',
+    title: 'Maha Rudrabhisheka Advance Dakshina Deposit',
     payerName: 'Sri Kashi Shiva Bhakta Mandal',
     grossDakshina: 21000,
     platformTakeRate: 1050,
@@ -372,7 +372,7 @@ export const PurohitPortalUnified: React.FC<{
   const appsStorageKey = `sb_unified_purohit_apps_${wsId}`;
   const gigsStorageKey = `sb_unified_purohit_gigs_${wsId}`;
   const contractsStorageKey = `sb_unified_purohit_contracts_${wsId}`;
-  const escrowStorageKey = `sb_unified_purohit_escrow_${wsId}`;
+  const dakshinaStorageKey = `sb_unified_purohit_escrow_${wsId}`;
   const userVerifKey = `sb_purohit_verif_state_${currentUser?.id || 'demo_user'}`;
 
   // Applications Store
@@ -408,13 +408,13 @@ export const PurohitPortalUnified: React.FC<{
     return SEED_CONTRACTS;
   });
 
-  // Escrow Ledger Store
-  const [escrowTxs, setEscrowTxs] = useState<EscrowTransaction[]>(() => {
+  // Dakshina Ledger Store
+  const [dakshinaTxs, setDakshinaTxs] = useState<DakshinaTransaction[]>(() => {
     try {
-      const saved = localStorage.getItem(escrowStorageKey);
+      const saved = localStorage.getItem(dakshinaStorageKey);
       if (saved) return JSON.parse(saved);
     } catch (e) {}
-    return SEED_ESCROW_TXS;
+    return SEED_DAKSHINA_TXS;
   });
 
   // Current User Verification State
@@ -606,8 +606,8 @@ export const PurohitPortalUnified: React.FC<{
       localStorage.setItem(gigsStorageKey, JSON.stringify(updatedGigs));
     } catch (e) {}
 
-    // Add to Escrow Ledger
-    const newTx: EscrowTransaction = {
+    // Add to Dakshina Ledger
+    const newTx: DakshinaTransaction = {
       id: `tx-escrow-${Date.now()}`,
       gigId: gig.id,
       title: gig.title,
@@ -619,16 +619,16 @@ export const PurohitPortalUnified: React.FC<{
       date: new Date().toISOString().split('T')[0],
     };
 
-    const updatedTxs = [newTx, ...escrowTxs];
-    setEscrowTxs(updatedTxs);
+    const updatedTxs = [newTx, ...dakshinaTxs];
+    setDakshinaTxs(updatedTxs);
     try {
-      localStorage.setItem(escrowStorageKey, JSON.stringify(updatedTxs));
+      localStorage.setItem(dakshinaStorageKey, JSON.stringify(updatedTxs));
     } catch (e) {}
 
     showToast(
-      t('surfaces.purohitPortal.acceptedGig') + `${gig.title}". ${inr(gig.escrowDakshina)} locked in Platform Escrow Vault! 🔒`,
+      t('surfaces.purohitPortal.acceptedGig') + `${gig.title}". ${inr(gig.escrowDakshina)} held safely as dakshina in the Platform Vault! 🔒`,
       'success',
-      'Escrow Gig Assigned'
+      'Dakshina Gig Assigned'
     );
   };
 
@@ -666,13 +666,13 @@ export const PurohitPortalUnified: React.FC<{
   };
 
   // =========================================================================
-  // PAYOUT REQUEST (ESCROW LEDGER)
+  // PAYOUT REQUEST (DAKSHINA LEDGER)
   // =========================================================================
   const [isPayoutModalOpen, setIsPayoutModalOpen] = useState(false);
   const [payoutUpiId, setPayoutUpiId] = useState('acharya.shastri@okhdfcbank');
 
-  const handleRequestEscrowDisbursal = () => {
-    const updated = escrowTxs.map((tx) =>
+  const handleRequestDakshinaDisbursal = () => {
+    const updated = dakshinaTxs.map((tx) =>
       tx.status === 'ESCROW_LOCKED'
         ? {
             ...tx,
@@ -681,26 +681,26 @@ export const PurohitPortalUnified: React.FC<{
           }
         : tx
     );
-    setEscrowTxs(updated);
+    setDakshinaTxs(updated);
     try {
-      localStorage.setItem(escrowStorageKey, JSON.stringify(updated));
+      localStorage.setItem(dakshinaStorageKey, JSON.stringify(updated));
     } catch (e) {}
 
     setIsPayoutModalOpen(false);
     showToast(
-      `Escrow payout processed to ${payoutUpiId}! Immediate IMPS settlement initiated. 💰`,
+      `Dakshina payout processed to ${payoutUpiId}! Immediate IMPS settlement initiated. 💰`,
       'success',
       'Dakshina Disbursed'
     );
   };
 
-  // Escrow Calculations
-  const escrowMetrics = useMemo(() => {
+  // Dakshina Calculations
+  const dakshinaMetrics = useMemo(() => {
     let locked = 0;
     let released = 0;
     let platformFees = 0;
 
-    escrowTxs.forEach((tx) => {
+    dakshinaTxs.forEach((tx) => {
       platformFees += tx.platformTakeRate;
       if (tx.status === 'ESCROW_LOCKED' || tx.status === 'PROCESSING') {
         locked += tx.netHonorarium;
@@ -715,7 +715,7 @@ export const PurohitPortalUnified: React.FC<{
       platformFees,
       totalVolume: locked + released + platformFees,
     };
-  }, [escrowTxs]);
+  }, [dakshinaTxs]);
 
   // =========================================================================
   // RENDER DUAL-IDENTITY HEADER & SWITCHER
@@ -875,7 +875,7 @@ export const PurohitPortalUnified: React.FC<{
               { id: 'OVERVIEW', label: 'Acharya Profile & Verification', icon: Award },
               { id: 'MARKETPLACE_GIGS', label: 'Sanatani Ritual Gigs', icon: Flame, badge: `${gigs.length} Open` },
               { id: 'LONG_TERM_CONTRACTS', label: 'Long-Term Contracts & Kutir', icon: Building2, badge: `${contracts.length} Active` },
-              { id: 'ESCROW_LEDGER', label: 'Escrow Vault & Dakshina Ledger', icon: Coins, badge: `${inr(escrowMetrics.locked)}` },
+              { id: 'DAKSHINA_LEDGER', label: 'Dakshina Vault & Ledger', icon: Coins, badge: `${inr(dakshinaMetrics.locked)}` },
               { id: 'GOD_MODE_QUEUE', label: 'God Mode Master Queue', icon: ShieldCheck, badge: `${applications.filter(a => a.stage !== 'VERIFIED_MASTER').length} Pending` },
             ].map((tab) => {
               const Icon = tab.icon;
@@ -945,7 +945,7 @@ export const PurohitPortalUnified: React.FC<{
                         Two-Tier Acharya Accreditation & Status Tracker
                       </h2>
                       <p className="text-xs text-stone-400 mt-0.5">
-                        High-security verification pipeline ensuring only authenticated Vedic scholars conduct sacred sanctum rituals and receive Escrow Dakshina.
+                        High-security verification pipeline ensuring only authenticated Vedic scholars conduct sacred sanctum rituals and receive Dakshina held safely by the platform.
                       </p>
                     </div>
 
@@ -1052,7 +1052,7 @@ export const PurohitPortalUnified: React.FC<{
                       </div>
                       <h4 className="text-sm font-black text-white">{t('surfaces.purohitPortal.godModeMasterBadge')}</h4>
                       <p className="text-[11px] text-stone-400 mt-1">
-                        National Parishad accreditation unlocking Escrow ritual marketplace & long-term Kutir contracts.
+                        National Parishad accreditation unlocking the dakshina-protected ritual marketplace & long-term Kutir contracts.
                       </p>
                       <span className="inline-block mt-2 text-[10px] font-bold">
                         {currentVerificationStage === 'VERIFIED_MASTER' ? (
@@ -1134,12 +1134,12 @@ export const PurohitPortalUnified: React.FC<{
                   {/* Middle & Right Column: Quick Status & Quick Actions */}
                   <div className="lg:col-span-2 space-y-4">
                     
-                    {/* Escrow & Contract Highlights */}
+                    {/* Dakshina & Contract Highlights */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div className="bg-temple-900/90 p-4 rounded-card border border-temple-800 shadow-card-sanctum">
-                        <span className="text-[10px] text-stone-400 uppercase font-bold block">{t('surfaces.purohitPortal.escrowProtectedDakshina')}</span>
+                        <span className="text-[10px] text-stone-400 uppercase font-bold block">{t('surfaces.purohitPortal.dakshinaProtected')}</span>
                         <div className="text-xl font-black text-amber-300 mt-1">
-                          {inr(escrowMetrics.locked)}
+                          {inr(dakshinaMetrics.locked)}
                         </div>
                         <p className="text-[10px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.heldSafelyInPlatformVault')}</p>
                       </div>
@@ -1155,7 +1155,7 @@ export const PurohitPortalUnified: React.FC<{
                       <div className="bg-temple-900/90 p-4 rounded-card border border-temple-800 shadow-card-sanctum">
                         <span className="text-[10px] text-stone-400 uppercase font-bold block">{t('surfaces.purohitPortal.totalDisbursedEarnings')}</span>
                         <div className="text-xl font-black text-white mt-1">
-                          {inr(escrowMetrics.released)}
+                          {inr(dakshinaMetrics.released)}
                         </div>
                         <p className="text-[10px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.netDirectToBankSettlements')}</p>
                       </div>
@@ -1165,10 +1165,10 @@ export const PurohitPortalUnified: React.FC<{
                     <div className="p-5 rounded-3xl bg-gradient-to-r from-amber-950/30 via-stone-950 to-stone-950 border border-amber-500/20 space-y-3">
                       <div className="flex items-center gap-2 text-amber-300 font-bold text-sm">
                         <Sparkles className="w-4 h-4 text-amber-400" />
-                        <span>{t('surfaces.purohitPortal.vedicScholarMarketplaceEscrowProtocol')}</span>
+                        <span>{t('surfaces.purohitPortal.vedicScholarMarketplaceDakshinaProtocol')}</span>
                       </div>
                       <p className="text-xs text-stone-300 leading-relaxed">
-                        Sanatani Bandhan protects both Yajamanas and Acharyas. All Dakshina is funded into Platform Escrow before the ritual commences and automatically disbursed upon completion with zero payment risk.
+                        Sanatani Bandhan protects both Yajamanas and Acharyas. All Dakshina is held safely in the Platform Vault before the ritual commences and automatically disbursed upon completion with zero payment risk.
                       </p>
                       
                       <div className="flex flex-wrap gap-2 pt-1">
@@ -1209,17 +1209,17 @@ export const PurohitPortalUnified: React.FC<{
                   <div>
                     <h3 className="text-lg font-black text-amber-100 flex items-center gap-2">
                       <Flame className="w-5 h-5 text-amber-400" />
-                      <span>{t('surfaces.purohitPortal.sanataniRitualGigsEscrowMarketplace')}</span>
+                      <span>{t('surfaces.purohitPortal.sanataniRitualGigsDakshinaMarketplace')}</span>
                     </h3>
                     <p className="text-xs text-stone-400 mt-0.5">
-                      Devotees and Mandir Trusts post sacred ceremonies with 100% upfront Dakshina secured in Platform Escrow.
+                      Devotees and Mandir Trusts post sacred ceremonies with 100% upfront Dakshina secured in the Platform Vault.
                     </p>
                   </div>
 
                   <div className="flex items-center gap-2">
                     <span className="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold flex items-center gap-1.5">
                       <Lock className="w-3.5 h-3.5 text-amber-400" />
-                      <span>{t('surfaces.purohitPortal.100EscrowProtected')}</span>
+                      <span>{t('surfaces.purohitPortal.100DakshinaProtected')}</span>
                     </span>
                   </div>
                 </div>
@@ -1294,11 +1294,11 @@ export const PurohitPortalUnified: React.FC<{
                           </div>
                         </div>
 
-                        {/* Footer Escrow Dakshina & Actions */}
+                        {/* Footer Dakshina & Actions */}
                         <div className="pt-4 mt-4 border-t border-stone-800 flex items-center justify-between gap-3">
                           <div>
                             <span className="text-[10px] text-stone-500 uppercase font-bold block">
-                              Escrow Locked Dakshina
+                              Dakshina Locked Safely
                             </span>
                             <span className="text-base font-black text-amber-300">
                               {inr(gig.escrowDakshina)}
@@ -1451,19 +1451,19 @@ export const PurohitPortalUnified: React.FC<{
             )}
 
             {/* =================================================================
-                PRO TAB 4: ESCROW VAULT & DAKSHINA LEDGER
+                PRO TAB 4: DAKSHINA VAULT & LEDGER
             ================================================================= */}
-            {proTab === 'ESCROW_LEDGER' && (
+            {proTab === 'DAKSHINA_LEDGER' && (
               <div className="space-y-6">
                 
                 {/* Metric Summary Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="bg-temple-900/90 p-5 rounded-card border border-temple-800 shadow-card-sanctum">
                     <span className="text-xs font-bold text-stone-400 uppercase tracking-wider block">
-                      Escrow Vault Held
+                      Dakshina Vault Held
                     </span>
                     <div className="text-2xl font-black text-amber-400 mt-1">
-                      {inr(escrowMetrics.locked)}
+                      {inr(dakshinaMetrics.locked)}
                     </div>
                     <p className="text-[11px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.secureFundsPendingCeremonyCompletion')}</p>
                   </div>
@@ -1473,7 +1473,7 @@ export const PurohitPortalUnified: React.FC<{
                       Total Disbursed Net
                     </span>
                     <div className="text-2xl font-black text-emerald-400 mt-1">
-                      {inr(escrowMetrics.released)}
+                      {inr(dakshinaMetrics.released)}
                     </div>
                     <p className="text-[11px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.settledDirectlyToBankUpi')}</p>
                   </div>
@@ -1483,7 +1483,7 @@ export const PurohitPortalUnified: React.FC<{
                       Platform Fee (Take Rate)
                     </span>
                     <div className="text-2xl font-black text-stone-300 mt-1">
-                      {inr(escrowMetrics.platformFees)}
+                      {inr(dakshinaMetrics.platformFees)}
                     </div>
                     <p className="text-[11px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.5TempleSoftwareInsuranceLevy')}</p>
                   </div>
@@ -1493,14 +1493,14 @@ export const PurohitPortalUnified: React.FC<{
                       <span className="text-xs font-bold text-stone-400 uppercase tracking-wider block">
                         Instant Payout
                       </span>
-                      <p className="text-[11px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.disburseLockedEscrowToYourUpi')}</p>
+                      <p className="text-[11px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.disburseLockedDakshinaToYourUpi')}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setIsPayoutModalOpen(true)}
                       className="mt-2 w-full py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-xs shadow-md transition-all cursor-pointer"
                     >
-                      Withdraw Escrow Dakshina
+                      Withdraw Dakshina
                     </button>
                   </div>
                 </div>
@@ -1508,7 +1508,7 @@ export const PurohitPortalUnified: React.FC<{
                 {/* Ledger Transactions Table */}
                 <div className="bg-stone-950/80 rounded-3xl border border-stone-800 p-5 shadow-xl space-y-4">
                   <h3 className="text-base font-black text-amber-100">
-                    Escrow Transactions & Payout Ledger
+                    Dakshina Transactions & Payout Ledger
                   </h3>
 
                   <div className="overflow-x-auto custom-scrollbar">
@@ -1525,7 +1525,7 @@ export const PurohitPortalUnified: React.FC<{
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-stone-800/60">
-                        {escrowTxs.map((tx) => (
+                        {dakshinaTxs.map((tx) => (
                           <tr key={tx.id} className="hover:bg-stone-900/50 transition-colors">
                             <td className="py-3 px-3 font-bold text-white">{tx.title}</td>
                             <td className="py-3 px-3 text-stone-300">{tx.payerName}</td>
@@ -1540,7 +1540,7 @@ export const PurohitPortalUnified: React.FC<{
                                     : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                                 }`}
                               >
-                                {tx.status === 'RELEASED_TO_UPI' ? 'Released to UPI' : 'Escrow Vault Locked'}
+                                {tx.status === 'RELEASED_TO_UPI' ? 'Released to UPI' : 'Held in Dakshina Vault'}
                               </span>
                             </td>
                             <td className="py-3 px-3 text-right font-mono text-stone-400">
@@ -1828,7 +1828,7 @@ export const PurohitPortalUnified: React.FC<{
             <div className="space-y-3 text-xs overflow-y-auto min-h-0 grow px-6 py-4">
               <div className="p-3 bg-temple-900/90 rounded-card border border-temple-800 space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-stone-400">{t('surfaces.purohitPortal.hostEscrowBudget')}</span>
+                  <span className="text-stone-400">{t('surfaces.purohitPortal.hostDakshinaBudget')}</span>
                   <span className="font-bold text-white">{inr(selectedGigForBid.escrowDakshina)}</span>
                 </div>
                 <div className="flex justify-between">
@@ -1954,15 +1954,15 @@ export const PurohitPortalUnified: React.FC<{
       )}
 
       {/* =====================================================================
-          MODAL 4: ESCROW PAYOUT REQUEST
+          MODAL 4: DAKSHINA PAYOUT REQUEST
       ===================================================================== */}
       {isPayoutModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn">
           <div className="bg-stone-950 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl max-w-md w-full flex flex-col overflow-hidden shadow-card-sanctum max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
             <div className="flex items-start justify-between border-b border-stone-800 pb-3 px-6 pt-5 shrink-0">
               <div>
-                <h3 className="text-base font-black text-white">{t('surfaces.purohitPortal.disburseEscrowDakshina')}</h3>
-                <p className="text-xs text-stone-400">{t('surfaces.purohitPortal.withdrawAvailableEscrowHonorariumToUpi')}</p>
+                <h3 className="text-base font-black text-white">{t('surfaces.purohitPortal.disburseDakshina')}</h3>
+                <p className="text-xs text-stone-400">{t('surfaces.purohitPortal.withdrawAvailableDakshinaHonorariumToUpi')}</p>
               </div>
               <button
                 type="button"
@@ -1976,8 +1976,8 @@ export const PurohitPortalUnified: React.FC<{
             <div className="space-y-3 text-xs overflow-y-auto min-h-0 grow px-6 py-4">
               <div className="p-3 bg-temple-900/90 rounded-card border border-temple-800 space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-stone-400">{t('surfaces.purohitPortal.availableEscrow')}</span>
-                  <span className="font-bold text-amber-300">{inr(escrowMetrics.locked)}</span>
+                  <span className="text-stone-400">{t('surfaces.purohitPortal.availableDakshina')}</span>
+                  <span className="font-bold text-amber-300">{inr(dakshinaMetrics.locked)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-stone-400">{t('surfaces.purohitPortal.instantImpsFee')}</span>
@@ -2006,7 +2006,7 @@ export const PurohitPortalUnified: React.FC<{
                 </button>
                 <button
                   type="button"
-                  onClick={handleRequestEscrowDisbursal}
+                  onClick={handleRequestDakshinaDisbursal}
                   className="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-black shadow-md cursor-pointer"
                 >
                   Confirm Instant Payout

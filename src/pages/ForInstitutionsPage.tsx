@@ -53,82 +53,83 @@ const CAPABILITIES: Array<{
 }> = [
   {
     icon: <Receipt className="w-6 h-6" />,
-    title: 'Donations & receipts',
-    body: 'Every donation recorded once, with a proper receipt — numbered, traceable, and ready to show any donor who asks.',
+    title: 'cap0_title',
+    body: 'cap0_body',
   },
   {
     icon: <Wallet className="w-6 h-6" />,
-    title: 'Accounts with an audit trail',
-    body: 'Income, expenses and bank deposits in one ledger. Cash collections reconcile against what actually reached the bank.',
+    title: 'cap1_title',
+    body: 'cap1_body',
   },
   {
     icon: <ShieldCheck className="w-6 h-6" />,
-    title: 'Tamper-evident records',
-    body: 'Audit entries are hash-chained: change one old record and the chain breaks visibly. Quiet edits are not possible.',
+    title: 'cap2_title',
+    body: 'cap2_body',
   },
   {
     icon: <Users className="w-6 h-6" />,
-    title: 'Members & families',
-    body: 'Member records, households and registrations in one register your whole committee can read — not one person\u2019s notebook.',
+    title: 'cap3_title',
+    body: 'cap3_body',
   },
   {
     icon: <GraduationCap className="w-6 h-6" />,
-    title: 'Fees for schools',
-    body: 'For schools and educational institutions: student fees, attendance and accounts together, instead of three separate books.',
+    title: 'cap4_title',
+    body: 'cap4_body',
   },
   {
     icon: <WifiOff className="w-6 h-6" />,
-    title: 'Offline-first',
-    body: 'Built for courtyards with no signal. Work is saved on the device and syncs when a connection returns — nothing is lost.',
+    title: 'cap5_title',
+    body: 'cap5_body',
   },
   {
     icon: <Languages className="w-6 h-6" />,
-    title: '10 languages',
-    body: 'English, Hindi, Bangla, Sanskrit, Tamil, Telugu, Marathi, Gujarati, Kannada and Malayalam — your team works in its own language.',
+    title: 'cap6_title',
+    body: 'cap6_body',
   },
   {
     icon: <Smartphone className="w-6 h-6" />,
-    title: 'Runs on the phones you have',
-    body: 'Fully functional on 2GB RAM, Android 8+ and a 360px screen — and beautiful on a flagship. One system, every device.',
+    title: 'cap7_title',
+    body: 'cap7_body',
   },
 ];
 
 const FAQS: Array<{ q: string; a: string }> = [
   {
-    q: 'What does it cost?',
-    a: 'The Seva plan is free (₹0). Standard is ₹499 / ৳700 / $6 per month, or ₹4,999 / ৳7,000 / $60 per year. Premium is ₹1,999 / ৳2,800 / $24 per month, or ₹19,999 / ৳28,000 / $240 per year. Annual plans include two months free. No per-donation commission on your own institution\u2019s accounts.',
+    q: 'ifaq0_q',
+    a: 'ifaq0_a',
   },
   {
-    q: 'We have almost no internet. Will it still work?',
-    a: 'Yes. Sanatani Bandhan is offline-first: donations, receipts and registers are recorded on the device and sync automatically when a connection is available. A courtyard with no signal is the normal case we designed for, not an exception.',
+    q: 'ifaq1_q',
+    a: 'ifaq1_a',
   },
   {
-    q: 'Our records are in paper registers and spreadsheets. How do we move?',
-    a: 'You do not have to move everything at once. Most institutions start with new donations and the current month\u2019s accounts, then bring member records over gradually. Tell us what you currently keep on paper in the inquiry form and we will suggest a starting point that fits your team.',
+    q: 'ifaq2_q',
+    a: 'ifaq2_a',
   },
   {
-    q: 'How do donors and auditors trust the numbers?',
-    a: 'Every financial entry joins a hash-chained audit trail, so a past record cannot be edited silently. Institutions can publish their accounts on a transparency board, and every donation carries a receipt a donor can verify. Trustees see who recorded what, and when.',
+    q: 'ifaq3_q',
+    a: 'ifaq3_a',
   },
   {
-    q: 'Our staff are volunteers, not computer experts. Is it too much for us?',
-    a: 'The system is role-based: a trustee, an accountant and a volunteer each see only their own work, in their own language, on their own phone. If your team can use a messaging app, they can use this — and onboarding help is part of the conversation when you write to us.',
+    q: 'ifaq4_q',
+    a: 'ifaq4_a',
   },
   {
-    q: 'Our CA asks for Form 10BD, Form 10BE and a Tally file. Can you produce them?',
-    a: 'Yes — all from the same live register your team already keeps. Donor PANs are validated in CBDT format as donations are recorded and missing ones are flagged early, the annual Form 10BD donor statement and Form 10BE certificates are prepared from that register, and the treasury ledger exports as import-ready Tally XML vouchers. A one-click audit pack bundles the ledger, the 80G register, the 10BD donor summary and your asset inventory into a single dated ZIP.',
+    q: 'ifaq5_q',
+    a: 'ifaq5_a',
   },
   {
-    q: 'How do we start?',
-    a: 'Send the inquiry on our contact page and tell us about your institution — its type, its size, and what you still keep on paper. We reply within one working day, usually much sooner, with an honest recommendation. There is no obligation and no sales pressure.',
+    q: 'ifaq6_q',
+    a: 'ifaq6_a',
   },
 ];
 
 const ContactCta: React.FC<{ label?: string; dark?: boolean }> = ({
-  label = 'Talk to us about your institution',
+  label = 'ctaDefault',
   dark = false,
 }) => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   return (
     <button
       type="button"
@@ -139,7 +140,7 @@ const ContactCta: React.FC<{ label?: string; dark?: boolean }> = ({
           : 'bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-xl shadow-orange-500/30 hover:from-orange-500 hover:to-amber-400 active:scale-[0.98]'
       }`}
     >
-      {label}
+      {t(`surfaces.institutions.${label}`)}
       <ArrowRight className="w-4 h-4" />
     </button>
   );
@@ -193,7 +194,7 @@ export const ForInstitutionsPage: React.FC = () => {
               onClick={() => navigate('/login')}
               className="min-h-[44px] px-6 rounded-xl bg-cta hover:bg-cta-hover text-white text-sm font-extrabold tracking-wide transition-all cursor-pointer"
             >
-              LOGIN
+              {t('surfaces.institutions.loginBtn')}
             </button>
           </div>
         </div>
@@ -210,34 +211,31 @@ export const ForInstitutionsPage: React.FC = () => {
                 className="inline-flex items-center gap-2 min-h-[44px] px-1 text-xs font-extrabold uppercase tracking-widest text-stone-400 hover:text-orange-600 transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
-                Back to home
+                {t('surfaces.institutions.backHome')}
               </button>
             </p>
             <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-orange-200 bg-orange-50 text-orange-700 text-[11px] sm:text-xs font-extrabold tracking-[0.18em] uppercase mb-5">
               <Sparkles className="w-3.5 h-3.5" />
-              सेवा · पारदर्शिता · विश्वास — Service, transparency, trust
+              {t('surfaces.institutions.heroBadge')}
             </div>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight leading-tight">
-              Institution management software for{' '}
+              {t('surfaces.institutions.heroTitleA')}{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-500">
-                trusts, schools, charities &amp; non-profits
+                {t('surfaces.institutions.heroTitleB')}
               </span>
             </h1>
             <p className="mt-5 text-stone-500 leading-relaxed max-w-2xl mx-auto">
-              Donations and receipts, accounts with a tamper-evident audit trail, members,
-              fees and reports — one calm system for the whole institution, replacing the
-              paper registers and spreadsheets your month-end depends on. Works offline,
-              in 10 languages, on the phones your team already has.
+              {t('surfaces.institutions.heroSub')}
             </p>
             <p className="mt-5 text-base sm:text-lg font-extrabold text-stone-800">
-              Free plan available · Standard from ₹499 / ৳700 / $6 per month
+              {t('surfaces.institutions.heroPrice')}
             </p>
             <div className="mt-7">
               <ContactCta />
             </div>
             <p className="mt-4 flex items-center justify-center gap-2 text-xs text-stone-400">
               <Clock className="w-4 h-4 text-orange-500" />
-              We reply within one working day — usually much sooner.
+              {t('surfaces.institutions.replyLine')}
             </p>
           </div>
         </section>
@@ -257,20 +255,19 @@ export const ForInstitutionsPage: React.FC = () => {
             <ul className="space-y-3.5 text-stone-600 leading-relaxed">
               <li className="flex gap-3">
                 <span className="mt-1 w-5 h-5 shrink-0 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xs font-black">!</span>
-                Receipts issued at the desk, cash counted in a room, and deposits at the bank — three numbers that never quite match, and a whole evening spent finding out why.
+                {t('surfaces.institutions.pain0')}
               </li>
               <li className="flex gap-3">
                 <span className="mt-1 w-5 h-5 shrink-0 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xs font-black">!</span>
-                Member lists in one register, fees in a second book, accounts in a spreadsheet on one person&apos;s laptop — when that person travels, the institution waits.
+                {t('surfaces.institutions.pain1')}
               </li>
               <li className="flex gap-3">
                 <span className="mt-1 w-5 h-5 shrink-0 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xs font-black">!</span>
-                A donor asks, with love, how their contribution was used — and the honest answer takes a week of searching through paper to give.
+                {t('surfaces.institutions.pain2')}
               </li>
             </ul>
             <p className="mt-6 text-stone-700 leading-relaxed">
-              Sanatani Bandhan records each of these once, in one place, at the moment it
-              happens — so month-end becomes a report you print, not a mystery you solve.
+              {t('surfaces.institutions.painClosing')}
             </p>
           </div>
         </section>
@@ -280,17 +277,17 @@ export const ForInstitutionsPage: React.FC = () => {
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl font-black tracking-tight">{t('surfaces.institutions.whatItReplaces')}</h2>
             <p className="mt-3 text-stone-500 leading-relaxed max-w-2xl mx-auto">
-              Not your people, and never your traditions — just the fragile tools between them.
+              {t('surfaces.institutions.replacesSub')}
             </p>
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
               {[
-                { from: 'Paper registers', to: 'One register for donations, members, fees and accounts — readable by the whole committee, backed up, and impossible to lose in a flood or a cupboard clear-out.' },
-                { from: 'Spreadsheets', to: 'Accounts that reconcile themselves: every receipt and expense joins the ledger and the audit trail as it is recorded, not when someone finds an evening to type it up.' },
-                { from: 'Chat groups & memory', to: 'Decisions, duties and records live in the institution\u2019s own system with roles and history — not in one volunteer\u2019s phone, gone when they change their number.' },
+                { from: 'rep0_from', to: 'rep0_to' },
+                { from: 'rep1_from', to: 'rep1_to' },
+                { from: 'rep2_from', to: 'rep2_to' },
               ].map((row) => (
                 <div key={row.from} className="bg-white rounded-3xl border border-orange-100 p-6 shadow-sm">
-                  <p className="text-xs font-extrabold uppercase tracking-widest text-stone-400 line-through decoration-orange-300 decoration-2">{row.from}</p>
-                  <p className="mt-3 text-sm text-stone-600 leading-relaxed">{row.to}</p>
+                  <p className="text-xs font-extrabold uppercase tracking-widest text-stone-400 line-through decoration-orange-300 decoration-2">{t(row.from)}</p>
+                  <p className="mt-3 text-sm text-stone-600 leading-relaxed">{t(row.to)}</p>
                 </div>
               ))}
             </div>
@@ -307,8 +304,8 @@ export const ForInstitutionsPage: React.FC = () => {
                   <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mb-4">
                     {cap.icon}
                   </div>
-                  <h3 className="font-black">{cap.title}</h3>
-                  <p className="text-sm text-stone-500 mt-1.5 leading-relaxed">{cap.body}</p>
+                  <h3 className="font-black">{t(cap.title)}</h3>
+                  <p className="text-sm text-stone-500 mt-1.5 leading-relaxed">{t(cap.body)}</p>
                 </div>
               ))}
             </div>
@@ -329,15 +326,15 @@ export const ForInstitutionsPage: React.FC = () => {
             </div>
             <ul className="space-y-3 text-stone-200 leading-relaxed">
               {[
-                'Hash-chained audit trail: every financial entry is linked to the one before it, so editing history breaks the chain where everyone can see.',
-                'Published accounts: choose to place your accounts on a public transparency board, and let your accounts answer donor questions for you.',
-                'Roles, not shared passwords: trustees, accountants and volunteers each see and sign only their own work.',
-                'Two-person money: by default, an expense of ₹10,000 or more needs a second approver — one records it, another approves it — and that check cannot be switched off.',
-                'Your data stays yours: records belong to your institution, exportable, never sold and never used for advertising.',
+                'trust0',
+                'trust1',
+                'trust2',
+                'trust3',
+                'trust4',
               ].map((line) => (
                 <li key={line.slice(0, 24)} className="flex gap-3">
                   <Check className="w-5 h-5 shrink-0 mt-0.5 text-emerald-400" />
-                  <span className="text-sm sm:text-base">{line}</span>
+                  <span className="text-sm sm:text-base">{t(line)}</span>
                 </li>
               ))}
             </ul>
@@ -352,24 +349,24 @@ export const ForInstitutionsPage: React.FC = () => {
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
               <div className="bg-white rounded-3xl border border-orange-100 p-6 shadow-sm">
                 <p className="text-xs font-extrabold uppercase tracking-widest text-stone-400">{t('surfaces.institutions.sevaFree')}</p>
-                <p className="mt-2 text-3xl font-black">₹0 <span className="text-base font-bold text-stone-400">/ forever</span></p>
+                <p className="mt-2 text-3xl font-black">₹0 <span className="text-base font-bold text-stone-400">{t('surfaces.institutions.foreverSuffix')}</span></p>
                 <p className="mt-3 text-sm text-stone-500 leading-relaxed">{t('surfaces.institutions.startFreeDonationsReceiptsAndMember')}</p>
               </div>
               <div className="bg-white rounded-3xl border-2 border-orange-400 p-6 shadow-xl shadow-orange-100/60 relative">
                 <p className="text-xs font-extrabold uppercase tracking-widest text-orange-600">{t('surfaces.institutions.standardForMostInstitutions')}</p>
-                <p className="mt-2 text-3xl font-black">₹499 <span className="text-base font-bold text-stone-400">/ month</span></p>
+                <p className="mt-2 text-3xl font-black">₹499 <span className="text-base font-bold text-stone-400">{t('surfaces.institutions.monthSuffix')}</span></p>
                 <p className="mt-2 text-sm font-bold text-stone-600">{t('surfaces.institutions.7006PerMonth4999')}</p>
                 <p className="mt-3 text-sm text-stone-500 leading-relaxed">{t('surfaces.institutions.fullAccountsAndAuditTrailFees')}</p>
               </div>
               <div className="bg-white rounded-3xl border border-orange-100 p-6 shadow-sm">
                 <p className="text-xs font-extrabold uppercase tracking-widest text-stone-400">{t('surfaces.institutions.premiumMultiBranch')}</p>
-                <p className="mt-2 text-3xl font-black">₹1,999 <span className="text-base font-bold text-stone-400">/ month</span></p>
+                <p className="mt-2 text-3xl font-black">₹1,999 <span className="text-base font-bold text-stone-400">{t('surfaces.institutions.monthSuffix')}</span></p>
                 <p className="mt-2 text-sm font-bold text-stone-600">{t('surfaces.institutions.280024PerMonth19')}</p>
                 <p className="mt-3 text-sm text-stone-500 leading-relaxed">{t('surfaces.institutions.unlimitedScaleAcrossBranchesWithThe')}</p>
               </div>
             </div>
             <div className="mt-8 text-center">
-              <ContactCta label="Ask which plan fits your institution" />
+              <ContactCta label="ctaPlanFit" />
             </div>
           </div>
         </section>
@@ -381,8 +378,8 @@ export const ForInstitutionsPage: React.FC = () => {
             <div className="mt-8 space-y-4">
               {FAQS.map((faq) => (
                 <div key={faq.q} className="bg-white rounded-3xl border border-orange-100 p-6 shadow-sm text-left">
-                  <h3 className="font-black">{faq.q}</h3>
-                  <p className="text-sm text-stone-500 mt-2 leading-relaxed">{faq.a}</p>
+                  <h3 className="font-black">{t(faq.q)}</h3>
+                  <p className="text-sm text-stone-500 mt-2 leading-relaxed">{t(faq.a)}</p>
                 </div>
               ))}
             </div>
@@ -397,11 +394,10 @@ export const ForInstitutionsPage: React.FC = () => {
             </div>
             <h2 className="text-2xl sm:text-3xl font-black">{t('surfaces.institutions.tellUsAboutYourInstitution')}</h2>
             <p className="mt-3 text-orange-50 leading-relaxed max-w-xl mx-auto">
-              Its type, its size, and what you still keep on paper. We will reply within one
-              working day with an honest recommendation — including if paper is still right for you.
+              {t('surfaces.institutions.finalCtaBody')}
             </p>
             <div className="mt-7">
-              <ContactCta label="Send an institution inquiry" dark />
+              <ContactCta label="ctaInquiry" dark />
             </div>
           </div>
         </section>
@@ -424,14 +420,14 @@ export const ForInstitutionsPage: React.FC = () => {
               </span>
             </div>
             <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium" aria-label="Footer">
-              <button type="button" onClick={() => navigate('/')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Home</button>
-              <button type="button" onClick={() => navigate('/contact')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Contact</button>
-              <button type="button" onClick={() => navigate('/login')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">Login</button>
+              <button type="button" onClick={() => navigate('/')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.institutions.footerHome')}</button>
+              <button type="button" onClick={() => navigate('/contact')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.institutions.footerContact')}</button>
+              <button type="button" onClick={() => navigate('/login')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.institutions.footerLogin')}</button>
               <button type="button" onClick={() => navigate('/signup')} className="hover:text-orange-400 transition-colors cursor-pointer min-h-[44px] inline-flex items-center px-1">{t('surfaces.institutions.createFreeAccount')}</button>
             </nav>
           </div>
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
-            <span>© {new Date().getFullYear()} Sanatani Bandhan. Built with devotion for Sanatana Dharma.</span>
+            <span>{t('surfaces.institutions.copyrightLine').replace('{year}', String(new Date().getFullYear()))}</span>
             <span className="font-bold tracking-widest uppercase text-[10px]">धर्मो रक्षति रक्षितः</span>
           </div>
         </div>
