@@ -263,16 +263,16 @@ export const UtilitiesSection: React.FC<ContentProp> = (props) => {
       {items.map((u) => (
         <div
           key={u.key}
-          className="w-[240px] shrink-0 snap-start rounded-3xl bg-[#2b1408] p-6 text-orange-50 shadow-lg sm:w-[260px]"
+          className="w-[240px] shrink-0 snap-start rounded-3xl bg-white border border-amber-100 p-6 text-stone-900 shadow-card sm:w-[260px]"
         >
-          <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-400/15 text-amber-300">
+          <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
             <u.icon className="h-5 w-5" />
           </span>
           <h3 className="mb-2 text-[15px] font-extrabold leading-snug">
             <TriText t={u.title} />
           </h3>
           {u.body && (
-            <p className="text-sm leading-relaxed text-orange-100/80">
+            <p className="text-sm leading-relaxed text-stone-600">
               <TriText t={u.body} gloss={false} />
             </p>
           )}
@@ -349,14 +349,13 @@ export const HowItWorksSection: React.FC<ContentProp> = (props) => {
   return (
   <SectionShell
     id="how"
-    dark
     eyebrow={<Tr en="How it works" bn="কীভাবে কাজ করে" hi="यह कैसे काम करता है" />}
     title={<TriText t={title} />}
   >
     <ol className="grid grid-cols-1 gap-6 sm:grid-cols-3">
       {steps.map((step, i) => (
         <li key={step.key} className="relative text-center">
-          <span className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-amber-400/40 bg-amber-400/10 text-amber-300">
+          <span className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-amber-300 bg-amber-100 text-amber-700">
             <step.icon className="h-7 w-7" />
           </span>
           <span className="absolute left-1/2 top-0 -translate-x-[52px] -translate-y-2 flex h-7 w-7 items-center justify-center rounded-full bg-amber-400 text-xs font-black text-stone-900">
@@ -366,7 +365,7 @@ export const HowItWorksSection: React.FC<ContentProp> = (props) => {
             <TriText t={step.title} />
           </h3>
           {step.body && (
-            <p className="mx-auto max-w-[240px] text-sm text-orange-100/75">
+            <p className="mx-auto max-w-[240px] text-sm text-stone-600">
               <TriText t={step.body} gloss={false} />
             </p>
           )}
@@ -574,7 +573,6 @@ export const RolesSection: React.FC<ContentProp> = (props) => {
     return (
       <SectionShell
         id="roles"
-        dark
         eyebrow={<Tr en="Made for everyone" bn="সবার জন্য তৈরি" hi="सबके लिए बना है" />}
         title={<TriText t={title} />}
       >
@@ -603,7 +601,7 @@ export const RolesSection: React.FC<ContentProp> = (props) => {
         <div role="tabpanel" className="mx-auto grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2">
           {active.points.map((p, i) => (
             <div key={i} className="flex items-start gap-3 rounded-2xl border border-orange-100/15 bg-white/5 p-4">
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-amber-300">
+              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700">
                 ✓
               </span>
               <p className="text-sm font-bold leading-snug text-orange-50">
@@ -623,7 +621,6 @@ export const RolesSection: React.FC<ContentProp> = (props) => {
   return (
     <SectionShell
       id="roles"
-      dark
       eyebrow={<Tr en="Made for everyone" bn="সবার জন্য তৈরি" hi="सबके लिए बना है" />}
       title={<TriText t={title} />}
     >
@@ -660,7 +657,7 @@ export const RolesSection: React.FC<ContentProp> = (props) => {
             key={b.en}
             className="flex items-start gap-3 rounded-2xl border border-orange-100/15 bg-white/5 p-4"
           >
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-amber-300">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700">
               ✓
             </span>
             <p className="text-sm font-bold leading-snug text-orange-50">
@@ -789,7 +786,7 @@ export const FaqSection: React.FC<ContentProp> = (props) => {
 /* ------------------------------------------------------------------ */
 
 export const FinalCtaSection: React.FC<{ cta: React.ReactNode }> = ({ cta }) => (
-  <section className="relative overflow-hidden bg-[#2b1408] px-5 py-16 text-center text-orange-50 sm:py-24">
+  <section className="relative overflow-hidden bg-gradient-to-br from-sanctum-ivory via-white to-sanctum-sandal border-y border-amber-200 px-5 py-16 text-center text-stone-900 sm:py-24">
     <div
       className="ag-diya-glow pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full"
       style={{
@@ -805,7 +802,7 @@ export const FinalCtaSection: React.FC<{ cta: React.ReactNode }> = ({ cta }) => 
       <h2 className="mb-3 text-3xl font-black leading-tight sm:text-5xl">
         <Tr en="Begin your journey 🙏" bn="আপনার যাত্রা শুরু করুন 🙏" hi="अपनी यात्रा शुरू करें 🙏" gloss={false} />
       </h2>
-      <p className="mx-auto mb-8 max-w-xl text-sm text-orange-100/80 sm:text-base">
+      <p className="mx-auto mb-8 max-w-xl text-sm text-stone-600 sm:text-base">
         <Tr
           en="Join devotees and temples already growing together."
           bn="ইতিমধ্যে একসাথে বেড়ে ওঠা ভক্ত ও মন্দিরদের সাথে যোগ দিন।"
@@ -823,10 +820,10 @@ export const Footer: React.FC = () => {
   const [termsOpen, setTermsOpen] = useState(false);
 
   const linkCls =
-    'inline-flex min-h-[44px] items-center px-2 text-sm font-bold text-orange-100/70 transition-colors hover:text-amber-300';
+    'inline-flex min-h-[44px] items-center px-2 text-sm font-bold text-stone-500 transition-colors hover:text-amber-700';
 
   return (
-    <footer className="border-t border-orange-100/10 bg-[#1c0e05] px-5 py-10 text-orange-50">
+    <footer className="border-t border-amber-200 bg-temple-100 px-5 py-10 text-stone-600">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-6">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-xl shadow-lg">
@@ -834,7 +831,7 @@ export const Footer: React.FC = () => {
           </span>
           <div className="text-left">
             <p className="text-sm font-black tracking-wide">SANATANI BANDHAN</p>
-            <p className="text-xs text-orange-100/60">
+            <p className="text-xs text-stone-500">
               <Tr
                 en="Your entire Sanatani life, in one app."
                 bn="আপনার সম্পূর্ণ সনাতনী জীবন, এক অ্যাপে।"
@@ -862,7 +859,7 @@ export const Footer: React.FC = () => {
           </button>
         </nav>
 
-        <p className="text-xs text-orange-100/40">
+        <p className="text-xs text-stone-400">
           © 2026 Sanatani Bandhan · <Tr en="Made with devotion" bn="ভক্তিতে নির্মিত" hi="भक्ति से निर्मित" gloss={false} /> 🪔
         </p>
       </div>

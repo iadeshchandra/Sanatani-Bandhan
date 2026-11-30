@@ -33,7 +33,7 @@ import {
 } from '../../../lib/platformAdminRoles';
 
 const inputCls =
-  'w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 min-h-[44px] text-sm text-slate-100 focus:ring-2 focus:ring-saffron-500 outline-none';
+  'w-full bg-temple-100 border border-temple-200 rounded-xl px-4 py-3 min-h-[44px] text-sm text-temple-900 focus:ring-2 focus:ring-saffron-500 outline-none';
 
 const isRulesPending = (msg?: string) =>
   !!msg && /permission|insufficient|denied/i.test(msg);
@@ -111,30 +111,30 @@ export const AdminsTab: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Explainer */}
-      <div className="rounded-2xl bg-slate-950/70 border border-slate-800 p-5">
-        <h3 className="text-sm font-bold text-slate-200 mb-2 flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-saffron-400" /> Delegated admins — a second pair of trusted hands
+      <div className="rounded-2xl bg-temple-50 border border-temple-200 p-5">
+        <h3 className="text-sm font-bold text-temple-700 mb-2 flex items-center gap-2">
+          <ShieldCheck className="w-4 h-4 text-saffron-700" /> Delegated admins — a second pair of trusted hands
         </h3>
-        <p className="text-xs text-slate-400 leading-relaxed">
+        <p className="text-xs text-temple-500 leading-relaxed">
           Until now this console answered to one account alone. Grant a trusted person their own
           sign-in here: they get only the sections their role allows, under their own name, and every
           grant and revoke is written to the audit log. API keys, billing, commission, finance, the
           database explorer, platform settings, system tools and this page itself stay
-          <span className="text-saffron-300 font-semibold"> owner-only, always</span> — and Firestore
+          <span className="text-saffron-700 font-semibold"> owner-only, always</span> — and Firestore
           rules remain the real boundary behind every screen.
         </p>
-        <ul className="text-xs text-slate-400 mt-3 space-y-1.5">
-          <li><span className="text-slate-200 font-semibold">Moderator</span> — {ROLE_DESCRIPTIONS.moderator}</li>
-          <li><span className="text-slate-200 font-semibold">Admin</span> — {ROLE_DESCRIPTIONS.admin}</li>
+        <ul className="text-xs text-temple-500 mt-3 space-y-1.5">
+          <li><span className="text-temple-700 font-semibold">Moderator</span> — {ROLE_DESCRIPTIONS.moderator}</li>
+          <li><span className="text-temple-700 font-semibold">Admin</span> — {ROLE_DESCRIPTIONS.admin}</li>
         </ul>
       </div>
 
       {rulesPending && (
         <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-sm flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+          <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
           <div>
-            <p className="font-bold text-amber-200">Delegation rules not deployed yet</p>
-            <p className="text-amber-200/70 text-xs mt-1 leading-relaxed">
+            <p className="font-bold text-amber-800">Delegation rules not deployed yet</p>
+            <p className="text-amber-800/70 text-xs mt-1 leading-relaxed">
               The <span className="font-mono">platformAdmins</span> block for firestore.rules is written
               and waiting in ARCHITECTURE.md (QUEUED #21). Until it is deployed, the deny-by-default
               rules refuse reads and writes here — nothing below can load or save. The owner console
@@ -145,50 +145,50 @@ export const AdminsTab: React.FC = () => {
       )}
 
       {/* Current admins */}
-      <div className="rounded-2xl bg-slate-950/70 border border-slate-800 p-5">
+      <div className="rounded-2xl bg-temple-50 border border-temple-200 p-5">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-bold text-slate-200">Current delegated admins</h3>
+          <h3 className="text-sm font-bold text-temple-700">Current delegated admins</h3>
           <button
             type="button"
             onClick={() => void load()}
-            className="px-3 py-2 min-h-[44px] rounded-xl bg-slate-800 text-xs font-bold text-slate-200 hover:bg-slate-700 inline-flex items-center gap-1.5"
+            className="px-3 py-2 min-h-[44px] rounded-xl bg-temple-100 text-xs font-bold text-temple-700 hover:bg-slate-700 inline-flex items-center gap-1.5"
           >
             <RefreshCw className="w-3.5 h-3.5" /> Refresh
           </button>
         </div>
         {loading ? (
-          <p className="text-xs text-slate-500">Loading…</p>
+          <p className="text-xs text-temple-500">Loading…</p>
         ) : error && !rulesPending ? (
-          <p className="text-xs text-red-400">{error}</p>
+          <p className="text-xs text-red-600">{error}</p>
         ) : rulesPending ? (
-          <p className="text-xs text-slate-500">Unavailable until the rules block is deployed.</p>
+          <p className="text-xs text-temple-500">Unavailable until the rules block is deployed.</p>
         ) : rows.length === 0 ? (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-temple-500">
             No delegated admins yet — the platform still has a bus factor of one. Grant the first one below.
           </p>
         ) : (
           <div className="space-y-2">
             {rows.map((row) => (
-              <div key={row.uid} className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3">
+              <div key={row.uid} className="flex flex-wrap items-center gap-3 rounded-xl border border-temple-200 bg-white px-4 py-3">
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-slate-100 truncate">
+                  <p className="text-sm font-semibold text-temple-900 truncate">
                     {row.displayName || row.email || row.uid}
-                    {!row.active && <span className="ml-2 text-[10px] font-black uppercase text-red-300 bg-red-500/15 border border-red-500/40 rounded-md px-1.5 py-0.5">revoked</span>}
+                    {!row.active && <span className="ml-2 text-[10px] font-black uppercase text-red-600 bg-red-500/15 border border-red-500/40 rounded-md px-1.5 py-0.5">revoked</span>}
                   </p>
-                  <p className="text-[11px] text-slate-500 font-mono truncate">{row.email ? `${row.email} · ` : ''}{row.uid}</p>
+                  <p className="text-[11px] text-temple-500 font-mono truncate">{row.email ? `${row.email} · ` : ''}{row.uid}</p>
                   {row.grantedAt && <p className="text-[11px] text-slate-600">Granted {new Date(row.grantedAt).toLocaleString(appLocale())}</p>}
                 </div>
                 <span className={`px-2.5 py-1 rounded-full text-[11px] font-black border ${
                   row.role === 'admin'
-                    ? 'bg-sky-500/15 text-sky-300 border-sky-500/40'
-                    : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+                    ? 'bg-sky-500/15 text-sky-700 border-sky-500/40'
+                    : 'bg-emerald-500/15 text-emerald-700 border-emerald-500/40'
                 }`}>
                   {row.role}
                 </span>
                 <button
                   type="button"
                   onClick={() => setRevokeTarget(row)}
-                  className="px-3 py-2 min-h-[44px] rounded-xl bg-red-600/15 border border-red-500/40 text-red-300 text-xs font-bold hover:bg-red-600/25 inline-flex items-center gap-1.5"
+                  className="px-3 py-2 min-h-[44px] rounded-xl bg-red-600/15 border border-red-500/40 text-red-600 text-xs font-bold hover:bg-red-600/25 inline-flex items-center gap-1.5"
                 >
                   <Trash2 className="w-3.5 h-3.5" /> Revoke
                 </button>
@@ -199,11 +199,11 @@ export const AdminsTab: React.FC = () => {
       </div>
 
       {/* Grant form */}
-      <form onSubmit={handleGrant} className="rounded-2xl bg-slate-950/70 border border-slate-800 p-5 space-y-3">
-        <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2">
-          <UserPlus className="w-4 h-4 text-saffron-400" /> Grant delegated access
+      <form onSubmit={handleGrant} className="rounded-2xl bg-temple-50 border border-temple-200 p-5 space-y-3">
+        <h3 className="text-sm font-bold text-temple-700 flex items-center gap-2">
+          <UserPlus className="w-4 h-4 text-saffron-700" /> Grant delegated access
         </h3>
-        <p className="text-[11px] text-slate-500 leading-relaxed">
+        <p className="text-[11px] text-temple-500 leading-relaxed">
           The person needs a normal Sanatani Bandhan account first. Paste their Firebase UID
           (Users tab → their row), pick the smallest role that fits, and grant. Re-granting the
           same UID updates their role.
@@ -221,12 +221,12 @@ export const AdminsTab: React.FC = () => {
               onClick={() => setRole(r)}
               className={`px-4 py-3 min-h-[44px] rounded-xl text-sm font-bold border text-left ${
                 role === r
-                  ? 'bg-saffron-500/15 text-saffron-200 border-saffron-500/50'
-                  : 'bg-slate-900 text-slate-400 border-slate-700 hover:bg-slate-800'
+                  ? 'bg-saffron-500/15 text-saffron-800 border-saffron-500/50'
+                  : 'bg-white text-temple-500 border-temple-200 hover:bg-temple-100'
               }`}
             >
               {r === 'admin' ? '🛠️ Admin' : '🛡️ Moderator'}
-              <span className="block text-[11px] font-normal text-slate-500 mt-0.5">
+              <span className="block text-[11px] font-normal text-temple-500 mt-0.5">
                 {r === 'admin' ? 'Operations, no money or secrets' : 'Moderation + support only'}
               </span>
             </button>

@@ -49,22 +49,22 @@ export const ExecutiveLiveTicker: React.FC = () => {
   }, []);
 
   return (
-    <div className="bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:px-4 shadow-lg text-slate-200 overflow-hidden relative">
+    <div className="bg-temple-100 border border-temple-200 rounded-2xl p-2.5 sm:px-4 shadow-lg text-temple-700 overflow-hidden relative">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         {/* Left Status Tag */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-950/80 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold tracking-tight">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-500/30 text-amber-700 text-xs font-mono font-bold tracking-tight">
             <span className="w-2 h-2 rounded-full bg-amber-400"></span>
             <span>SAMPLE FEED · ILLUSTRATIVE DATA</span>
           </div>
 
-          <div className="hidden md:flex items-center gap-2 text-xs font-mono text-slate-400">
-            <span className="flex items-center gap-1 text-slate-300">
-              <Server className="w-3.5 h-3.5 text-amber-400" />
+          <div className="hidden md:flex items-center gap-2 text-xs font-mono text-temple-500">
+            <span className="flex items-center gap-1 text-temple-600">
+              <Server className="w-3.5 h-3.5 text-amber-700" />
               <span>P99 API: <strong>sample</strong></span>
             </span>
             <span>&bull;</span>
-            <span className="flex items-center gap-1 text-slate-300">
+            <span className="flex items-center gap-1 text-temple-600">
               <Wifi className="w-3.5 h-3.5" />
               <span>DB Sync: <strong>sample</strong></span>
             </span>
@@ -74,20 +74,20 @@ export const ExecutiveLiveTicker: React.FC = () => {
         {/* Central Marquee / Active Highlight */}
         <div className="flex-1 overflow-hidden px-2 text-xs font-mono">
           <div className="flex items-center gap-2 transition-all duration-300">
-            <Radio className="w-3.5 h-3.5 text-amber-400 shrink-0 animate-pulse" />
-            <span className="text-slate-400 hidden lg:inline">SAMPLE:</span>
+            <Radio className="w-3.5 h-3.5 text-amber-700 shrink-0 animate-pulse" />
+            <span className="text-temple-500 hidden lg:inline">SAMPLE:</span>
             <span
               key={activeItemIndex}
               className={`truncate font-semibold ${
                 STREAM_ITEMS[activeItemIndex].highlight
-                  ? 'text-amber-300 font-bold'
-                  : 'text-slate-100'
+                  ? 'text-amber-700 font-bold'
+                  : 'text-temple-900'
               }`}
             >
               {STREAM_ITEMS[activeItemIndex].text}
             </span>
             {STREAM_ITEMS[activeItemIndex].badge && (
-              <span className="px-1.5 py-0.2 rounded-md bg-slate-800 text-[10px] text-slate-300 border border-slate-700 font-sans font-bold">
+              <span className="px-1.5 py-0.2 rounded-md bg-temple-100 text-[10px] text-temple-600 border border-temple-200 font-sans font-bold">
                 {STREAM_ITEMS[activeItemIndex].badge}
               </span>
             )}
@@ -95,11 +95,11 @@ export const ExecutiveLiveTicker: React.FC = () => {
         </div>
 
         {/* Right Status */}
-        <div className="hidden xl:flex items-center gap-2 shrink-0 text-[11px] font-mono text-slate-400">
-          <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
+        <div className="hidden xl:flex items-center gap-2 shrink-0 text-[11px] font-mono text-temple-500">
+          <span className="px-2 py-0.5 rounded bg-white border border-temple-200 text-temple-600">
             Feed: sample data
           </span>
-          <span className="text-amber-400 font-bold">● Demo workspace</span>
+          <span className="text-amber-700 font-bold">● Demo workspace</span>
         </div>
       </div>
     </div>

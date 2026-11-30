@@ -354,39 +354,39 @@ export const PersonalAccountDesk: React.FC<{
   return (
     <div className="h-full bg-temple-100 flex flex-col overflow-hidden relative">
       {/* Top Banner & User Profile Hero */}
-      <div className="bg-gradient-to-r from-temple-900 via-temple-800 to-saffron-950 text-white p-3 sm:p-6 shrink-0 shadow-md border-b border-saffron-900/40">
+      <div className="bg-gradient-to-r from-sanctum-ivory via-white to-sanctum-sandal text-temple-900 p-3 sm:p-6 shrink-0 shadow-md border-b border-amber-200">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3 sm:gap-4 w-full sm:w-auto overflow-hidden">
             <div className="relative shrink-0">
               <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-saffron-500 to-saffron-400 p-0.5 shadow-xl">
-                <div className="w-full h-full bg-temple-900 rounded-[14px] flex items-center justify-center text-xl sm:text-2xl font-black text-saffron-400">
+                <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center text-xl sm:text-2xl font-black text-saffron-700">
                   {profileData.name.charAt(0).toUpperCase()}
                 </div>
               </div>
-              <span className="absolute -bottom-1 -right-1 p-0.5 sm:p-1 bg-emerald-500 text-white rounded-full border-2 border-temple-900" title={t('surfaces.personalAccount.verifiedDevotee')}>
+              <span className="absolute -bottom-1 -right-1 p-0.5 sm:p-1 bg-emerald-500 text-white rounded-full border-2 border-white" title={t('surfaces.personalAccount.verifiedDevotee')}>
                 <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               </span>
             </div>
 
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-lg sm:text-2xl font-black tracking-tight text-white truncate">
+                <h1 className="text-lg sm:text-2xl font-black tracking-tight text-temple-900 truncate">
                   {profileData.name}
                 </h1>
-                <span className="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-saffron-500/20 text-saffron-300 border border-saffron-500/40 whitespace-nowrap">
+                <span className="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-saffron-500/20 text-saffron-700 border border-saffron-500/40 whitespace-nowrap">
                   {profileData.badge}
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-3 text-[10px] sm:text-xs text-temple-300 mt-1 flex-wrap font-medium">
-                <span className="text-saffron-400 font-bold whitespace-nowrap">{profileData.sanataniId}</span>
+              <div className="flex items-center gap-1.5 sm:gap-3 text-[10px] sm:text-xs text-temple-600 mt-1 flex-wrap font-medium">
+                <span className="text-saffron-700 font-bold whitespace-nowrap">{profileData.sanataniId}</span>
                 <span className="hidden sm:inline">•</span>
                 <span className="whitespace-nowrap">{profileData.gotra} Gotra</span>
                 <span className="hidden sm:inline">•</span>
                 <span className="truncate max-w-[120px] sm:max-w-none">{activeWorkspace?.name || 'Sanatani Mandir'}</span>
               </div>
-              <div className="text-[10px] sm:text-[11px] text-temple-400 mt-0.5 flex items-center gap-1 truncate">
-                <Award className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-saffron-400 shrink-0" />
-                <span className="truncate">Tier: <strong className="text-temple-200">{profileData.membershipTier}</strong></span>
+              <div className="text-[10px] sm:text-[11px] text-temple-500 mt-0.5 flex items-center gap-1 truncate">
+                <Award className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-saffron-700 shrink-0" />
+                <span className="truncate">Tier: <strong className="text-temple-500">{profileData.membershipTier}</strong></span>
               </div>
             </div>
           </div>
@@ -419,15 +419,15 @@ export const PersonalAccountDesk: React.FC<{
         <div className="max-w-4xl mx-auto mt-4 pt-3 sm:pt-4 border-t border-white/10">
           <div className="flex sm:grid sm:grid-cols-4 gap-2 sm:gap-3 overflow-x-auto no-scrollbar snap-x pb-1">
             <div className="bg-white/5 rounded-xl p-2 sm:p-2.5 border border-white/5 shrink-0 w-[110px] sm:w-auto text-center snap-center">
-              <p className="text-[10px] sm:text-[11px] text-temple-400 font-bold">{t('surfaces.personalAccount.pujaSankalps')}</p>
-              <p className="text-sm sm:text-lg font-black text-saffron-400 mt-0.5">{t('surfaces.personalAccount.12Completed')}</p>
+              <p className="text-[10px] sm:text-[11px] text-temple-500 font-bold">{t('surfaces.personalAccount.pujaSankalps')}</p>
+              <p className="text-sm sm:text-lg font-black text-saffron-700 mt-0.5">{t('surfaces.personalAccount.12Completed')}</p>
             </div>
             <div className="bg-white/5 rounded-xl p-2 sm:p-2.5 border border-white/5 shrink-0 w-[110px] sm:w-auto text-center snap-center">
-              <p className="text-[10px] sm:text-[11px] text-temple-400 font-bold">{t('surfaces.personalAccount.sadhanaRhythm')}</p>
-              <p className="text-sm sm:text-lg font-black text-saffron-400 mt-0.5">{t('surfaces.personalAccount.mostDays')}</p>
+              <p className="text-[10px] sm:text-[11px] text-temple-500 font-bold">{t('surfaces.personalAccount.sadhanaRhythm')}</p>
+              <p className="text-sm sm:text-lg font-black text-saffron-700 mt-0.5">{t('surfaces.personalAccount.mostDays')}</p>
             </div>
             <div className="bg-white/5 rounded-xl p-2 sm:p-2.5 border border-white/5 shrink-0 w-[110px] sm:w-auto text-center snap-center">
-              <p className="text-[10px] sm:text-[11px] text-temple-400 font-bold">Offerings</p>
+              <p className="text-[10px] sm:text-[11px] text-temple-500 font-bold">Offerings</p>
               <p className="text-sm sm:text-lg font-black text-rose-400 mt-0.5">{t('surfaces.personalAccount.108Pushpam')}</p>
             </div>
             <div className="bg-white/5 rounded-xl p-2 sm:p-2.5 border border-white/5 shrink-0 w-[110px] sm:w-auto text-center snap-center">

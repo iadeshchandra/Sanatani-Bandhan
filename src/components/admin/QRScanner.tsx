@@ -65,21 +65,21 @@ export const QRScanner: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-temple-950 via-temple-900 to-amber-950/70 border border-amber-500/30 p-6 rounded-3xl shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-sanctum-ivory via-white to-sanctum-sandal border border-amber-500/30 p-6 rounded-3xl shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 border border-emerald-500/40 text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               Screenshot-Resistant Passes
             </span>
-            <span className="text-[10px] font-mono text-temple-400 bg-temple-950 px-2 py-0.5 rounded-md border border-temple-800">
+            <span className="text-[10px] font-mono text-temple-500 bg-temple-100 px-2 py-0.5 rounded-md border border-temple-200">
               5-Min Dynamic Token Expiry
             </span>
           </div>
-          <h2 className="text-2xl font-black text-amber-300">
+          <h2 className="text-2xl font-black text-amber-700">
             {mode === 'event' ? t('surfaces.events.gateModeEventTitle') : 'Darshan Gate & Security Scanner'}
           </h2>
-          <p className="text-xs text-temple-400 mt-1 max-w-xl">
+          <p className="text-xs text-temple-500 mt-1 max-w-xl">
             {mode === 'event'
               ? t('surfaces.events.gateModeEventSub')
               : 'Live camera checks each dynamic pass on this device — its signature stamp and its 5-minute expiry. Expired passes are rejected instantly with sound and screen cues, and a screenshot of a pass stops working once the pass expires.'}
@@ -87,10 +87,10 @@ export const QRScanner: React.FC = () => {
         </div>
 
         {mode === 'darshan' && (
-          <div className="flex items-center gap-4 bg-temple-950/80 px-4 py-3 rounded-2xl border border-temple-800">
+          <div className="flex items-center gap-4 bg-temple-50 px-4 py-3 rounded-2xl border border-temple-200">
             <div>
-              <p className="text-[10px] uppercase font-bold text-temple-400">Scans This Session</p>
-              <p className="text-xl font-black text-emerald-400">{recentScans.length}</p>
+              <p className="text-[10px] uppercase font-bold text-temple-500">Scans This Session</p>
+              <p className="text-xl font-black text-emerald-600">{recentScans.length}</p>
             </div>
           </div>
         )}
@@ -106,7 +106,7 @@ export const QRScanner: React.FC = () => {
           className={`flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold min-h-[44px] border transition flex items-center justify-center gap-1.5 ${
             mode === 'darshan'
               ? 'bg-amber-500 text-temple-950 border-amber-400'
-              : 'bg-temple-900/80 text-temple-200 border-temple-700 hover:border-amber-500/50'
+              : 'bg-white/80 text-temple-700 border-temple-200 hover:border-amber-500/50'
           }`}
         >
           <ShieldCheck className="w-4 h-4" />
@@ -120,7 +120,7 @@ export const QRScanner: React.FC = () => {
           className={`flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold min-h-[44px] border transition flex items-center justify-center gap-1.5 ${
             mode === 'event'
               ? 'bg-amber-500 text-temple-950 border-amber-400'
-              : 'bg-temple-900/80 text-temple-200 border-temple-700 hover:border-amber-500/50'
+              : 'bg-white/80 text-temple-700 border-temple-200 hover:border-amber-500/50'
           }`}
         >
           <Ticket className="w-4 h-4" />
@@ -148,13 +148,13 @@ export const QRScanner: React.FC = () => {
         </div>
 
         {/* Live Gate Verification Feed */}
-        <div className="lg:col-span-5 bg-temple-900/90 border border-temple-800 rounded-3xl p-5 shadow-xl space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-temple-800">
+        <div className="lg:col-span-5 bg-white border border-amber-100 rounded-3xl p-5 shadow-xl space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-temple-200">
             <div className="flex items-center gap-2">
-              <History className="w-4 h-4 text-amber-400" />
-              <h3 className="text-sm font-bold text-temple-100">Live Security Gate Log</h3>
+              <History className="w-4 h-4 text-amber-700" />
+              <h3 className="text-sm font-bold text-temple-900">Live Security Gate Log</h3>
             </div>
-            <span className="text-[10px] text-temple-400 font-mono">Real-time</span>
+            <span className="text-[10px] text-temple-500 font-mono">Real-time</span>
           </div>
 
           {recentScans.length === 0 ? (
@@ -168,19 +168,19 @@ export const QRScanner: React.FC = () => {
               {recentScans.map((scan) => (
                 <div
                   key={scan.id}
-                  className="p-3 rounded-2xl bg-temple-950/80 border border-temple-800 flex items-center justify-between text-xs animate-in fade-in"
+                  className="p-3 rounded-2xl bg-temple-50 border border-temple-200 flex items-center justify-between text-xs animate-in fade-in"
                 >
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     </div>
                     <div>
-                      <p className="font-bold text-temple-100">{scan.name}</p>
-                      <p className="text-[10px] text-temple-400">{scan.purpose}</p>
+                      <p className="font-bold text-temple-900">{scan.name}</p>
+                      <p className="text-[10px] text-temple-500">{scan.purpose}</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700 font-bold border border-emerald-500/30">
                       CLEARED
                     </span>
                     <p className="text-[10px] font-mono text-temple-500 mt-1">

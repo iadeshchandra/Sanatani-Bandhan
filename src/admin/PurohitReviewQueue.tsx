@@ -80,7 +80,7 @@ export const PurohitReviewQueue: React.FC = () => {
     <div className="p-6 max-w-6xl mx-auto">
       <div className="mb-6">
         <h1 className="text-2xl font-black text-slate-900">Purohit Credential Review</h1>
-        <p className="text-sm text-slate-500 mt-1">
+        <p className="text-sm text-temple-500 mt-1">
           Applications from independent purohits. Approval advances them to CREDENTIAL_VERIFIED.
         </p>
       </div>
@@ -92,7 +92,7 @@ export const PurohitReviewQueue: React.FC = () => {
             type="button"
             onClick={() => setFilter(f)}
             className={`px-4 py-2 rounded-xl text-xs font-bold ${
-              filter === f ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600'
+              filter === f ? 'bg-white text-white' : 'bg-white border border-slate-200 text-slate-600'
             }`}
           >
             {f}
@@ -112,10 +112,10 @@ export const PurohitReviewQueue: React.FC = () => {
               <div className="flex items-start justify-between gap-3 flex-wrap">
                 <div>
                   <p className="font-black text-slate-900">{app.displayName}</p>
-                  <p className="text-xs text-slate-500 font-mono">
+                  <p className="text-xs text-temple-500 font-mono">
                     {app.purohitId} · {app.city} · {app.phone}
                   </p>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-temple-500 mt-1">
                     {app.experienceYears} yrs · {app.idProofType} · {app.gurukulAffiliation || 'No gurukul listed'}
                   </p>
                 </div>
@@ -136,7 +136,7 @@ export const PurohitReviewQueue: React.FC = () => {
                 <div className="bg-slate-50 rounded-xl p-3">
                   <p className="font-black text-slate-700 mb-1.5">Certificates</p>
                   {app.certificates.length === 0 ? (
-                    <p className="text-slate-400">None listed</p>
+                    <p className="text-temple-500">None listed</p>
                   ) : (
                     <ul className="list-disc list-inside space-y-1 text-slate-600">
                       {app.certificates.map((c, i) => (
@@ -148,7 +148,7 @@ export const PurohitReviewQueue: React.FC = () => {
                 <div className="bg-slate-50 rounded-xl p-3">
                   <p className="font-black text-slate-700 mb-1.5">Specializations & languages</p>
                   <p className="text-slate-600">{app.specializations.join(', ') || '—'}</p>
-                  <p className="text-slate-500 mt-1">{app.languages.join(', ')}</p>
+                  <p className="text-temple-500 mt-1">{app.languages.join(', ')}</p>
                 </div>
               </div>
 
@@ -211,7 +211,7 @@ export const PurohitReviewQueue: React.FC = () => {
                   )}
                 </div>
               )}
-              <p className="text-[11px] text-slate-400 mt-3">
+              <p className="text-[11px] text-temple-500 mt-3">
                 Applied {new Date(app.createdAt).toLocaleString('en-IN')}
               </p>
             </div>

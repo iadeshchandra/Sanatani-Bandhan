@@ -273,10 +273,10 @@ export const ApiHealthDesk: React.FC<{ entries: HealthKeyEntry[]; ready: boolean
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
-          <h2 className="text-base font-black text-white flex items-center gap-2">
-            <Activity className="w-5 h-5 text-emerald-400" /> API Health &amp; Quota
+          <h2 className="text-base font-black text-temple-900 flex items-center gap-2">
+            <Activity className="w-5 h-5 text-emerald-600" /> API Health &amp; Quota
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5 max-w-xl">
+          <p className="text-xs text-temple-500 mt-0.5 max-w-xl">
             Every external API the app uses — is it working, and how much quota is left.
             Usage bars count the app’s own calls (providers do not report usage back to a key),
             and each card says so. Auto-checks run at most every 15 minutes; the YouTube check
@@ -286,7 +286,7 @@ export const ApiHealthDesk: React.FC<{ entries: HealthKeyEntry[]; ready: boolean
         <button
           onClick={() => void testAll()}
           disabled={testingAll}
-          className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-slate-600 px-3.5 py-2.5 text-sm font-bold text-slate-100 hover:bg-slate-800 disabled:opacity-50 min-h-[44px]"
+          className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-slate-600 px-3.5 py-2.5 text-sm font-bold text-temple-900 hover:bg-temple-100 disabled:opacity-50 min-h-[44px]"
         >
           <RefreshCw className={`w-4 h-4 ${testingAll ? 'animate-spin' : ''}`} />
           {testingAll ? 'Testing…' : 'Test all'}
@@ -294,7 +294,7 @@ export const ApiHealthDesk: React.FC<{ entries: HealthKeyEntry[]; ready: boolean
       </div>
 
       {note && (
-        <div className="rounded-xl border border-slate-700 bg-slate-800/60 px-3.5 py-2.5 text-sm text-slate-200">
+        <div className="rounded-xl border border-temple-200 bg-temple-100 px-3.5 py-2.5 text-sm text-temple-700">
           {note}
         </div>
       )}
@@ -312,25 +312,25 @@ export const ApiHealthDesk: React.FC<{ entries: HealthKeyEntry[]; ready: boolean
           const goodInfo = goodCheckInfo(good[desc.id] ?? null, res, rk.tail);
           const band = ratio !== null ? quotaBand(ratio) : 'normal';
           return (
-            <div key={desc.id} className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4 space-y-2">
+            <div key={desc.id} className="rounded-2xl border border-temple-200 bg-white/40 p-4 space-y-2">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-base" aria-hidden>{HEALTH_LIGHT[state]}</span>
-                <span className="font-bold text-slate-100 text-sm">{desc.label}</span>
-                <span className="text-[11px] font-bold text-slate-400">{HEALTH_LABEL[state]}</span>
+                <span className="font-bold text-temple-900 text-sm">{desc.label}</span>
+                <span className="text-[11px] font-bold text-temple-500">{HEALTH_LABEL[state]}</span>
                 <span className="ml-auto">
                   <button
                     onClick={() => void probeApis([desc.id])}
                     disabled={!!testing[desc.id] || !rk.configured}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 hover:bg-slate-800 disabled:opacity-40 min-h-[32px]"
+                    className="inline-flex items-center gap-1 rounded-lg border border-temple-200 px-2.5 py-1.5 text-[11px] font-bold text-temple-700 hover:bg-temple-100 disabled:opacity-40 min-h-[32px]"
                   >
                     <FlaskConical className="w-3.5 h-3.5" />
                     {testing[desc.id] ? 'Testing…' : 'Test now'}
                   </button>
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500">{desc.feature}</p>
+              <p className="text-[11px] text-temple-500">{desc.feature}</p>
 
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-temple-500">
                 {rk.keyState === 'keyless' && 'Keyless service — no key to manage.'}
                 {rk.keyState === 'set' && <>Key: <span className="font-mono">Set {rk.tail}</span> (published from the table below)</>}
                 {rk.keyState === 'device' && <>Key: <span className="font-mono">found on this device {rk.tail}</span> — from the build or Account settings, not the table below.</>}
@@ -341,7 +341,7 @@ export const ApiHealthDesk: React.FC<{ entries: HealthKeyEntry[]; ready: boolean
               </p>
 
               {res && (
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-temple-500">
                   Last check {fmtAgo(res.checkedAt, nowMs)}
                   {res.latencyMs !== null && <> · {res.latencyMs} ms</>}
                   {res.probeCostUnits > 0 && <> · probe cost {res.probeCostUnits} unit</>}
@@ -349,11 +349,11 @@ export const ApiHealthDesk: React.FC<{ entries: HealthKeyEntry[]; ready: boolean
                 </p>
               )}
               {!res && rk.configured && (
-                <p className="text-[11px] text-slate-500">Not tested yet — press Test now.</p>
+                <p className="text-[11px] text-temple-500">Not tested yet — press Test now.</p>
               )}
 
               {goodInfo && (
-                <p className="text-[11px] text-emerald-300/80">
+                <p className="text-[11px] text-emerald-700/80">
                   Last good check {fmtAgo(goodInfo.checkedAt, nowMs)}
                   {goodInfo.rotated ? <> with the <b>previous key</b></> : ''}
                   {goodInfo.keyTail ? <> (<span className="font-mono">{goodInfo.keyTail}</span>)</> : ''}.
@@ -361,7 +361,7 @@ export const ApiHealthDesk: React.FC<{ entries: HealthKeyEntry[]; ready: boolean
               )}
 
               {impact && (
-                <p className="flex items-start gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-[11px] font-bold text-amber-200">
+                <p className="flex items-start gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-[11px] font-bold text-amber-800">
                   <AlertTriangle className="w-3.5 h-3.5 mt-px shrink-0" /> {impact}
                 </p>
               )}
@@ -369,13 +369,13 @@ export const ApiHealthDesk: React.FC<{ entries: HealthKeyEntry[]; ready: boolean
               {/* Quota */}
               {desc.quota.kind === 'daily-units' || desc.quota.kind === 'daily-requests' ? (
                 <div className="space-y-1">
-                  <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div className="h-2 rounded-full bg-temple-100 overflow-hidden">
                     <div
                       className={`h-full ${band === 'full' ? 'bg-red-500' : band === 'near' ? 'bg-amber-400' : 'bg-emerald-500'}`}
                       style={{ width: `${Math.min(100, (ratio ?? 0) * 100)}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-temple-500">
                     {usage && limit
                       ? `${usage.used.toLocaleString(appLocale())} of ${limit.toLocaleString(appLocale())} ${desc.quota.kind === 'daily-units' ? 'units' : 'requests'} used today — counted by the app itself (${usage.source === 'global' ? 'all devices' : 'this device only'}).`
                       : 'No tracked usage yet today.'}
@@ -387,12 +387,12 @@ export const ApiHealthDesk: React.FC<{ entries: HealthKeyEntry[]; ready: boolean
                   </p>
                 </div>
               ) : desc.quota.kind === 'monthly-units' ? (
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-temple-500">
                   Published limit: {desc.quota.limit.toLocaleString(appLocale())} {desc.quota.unitName}.
                   The provider does not report usage back to the key, so no honest usage bar exists — health only.
                 </p>
               ) : (
-                <p className="text-[11px] text-slate-500">{desc.quota.note}</p>
+                <p className="text-[11px] text-temple-500">{desc.quota.note}</p>
               )}
 
               <p className="text-[11px] text-slate-600">{desc.probeNote}</p>
@@ -402,32 +402,32 @@ export const ApiHealthDesk: React.FC<{ entries: HealthKeyEntry[]; ready: boolean
       </div>
 
       {/* Quota assumptions */}
-      <div className="rounded-2xl border border-slate-800 p-4 space-y-2">
-        <h3 className="text-sm font-black text-slate-200">Quota limits (editable assumptions)</h3>
-        <p className="text-[11px] text-slate-500 max-w-2xl">
+      <div className="rounded-2xl border border-temple-200 p-4 space-y-2">
+        <h3 className="text-sm font-black text-temple-700">Quota limits (editable assumptions)</h3>
+        <p className="text-[11px] text-temple-500 max-w-2xl">
           Providers change free-tier limits without notice. If Google’s published numbers change,
           correct them here — the bars and warnings follow immediately. Leave blank for the built-in defaults
           (YouTube 10,000 units/day · Gemini 250 requests/day).
         </p>
         <div className="flex flex-wrap gap-3 items-end">
           <label className="block">
-            <span className="text-[11px] font-bold text-slate-400">YouTube units / day</span>
+            <span className="text-[11px] font-bold text-temple-500">YouTube units / day</span>
             <input
               value={ytLimitInput}
               onChange={(e) => setYtLimitInput(e.target.value)}
               inputMode="numeric"
               placeholder="10000"
-              className="mt-1 w-36 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2.5 text-sm text-slate-100 min-h-[44px]"
+              className="mt-1 w-36 rounded-xl border border-temple-200 bg-temple-100 px-3 py-2.5 text-sm text-temple-900 min-h-[44px]"
             />
           </label>
           <label className="block">
-            <span className="text-[11px] font-bold text-slate-400">Gemini requests / day</span>
+            <span className="text-[11px] font-bold text-temple-500">Gemini requests / day</span>
             <input
               value={gemLimitInput}
               onChange={(e) => setGemLimitInput(e.target.value)}
               inputMode="numeric"
               placeholder="250"
-              className="mt-1 w-36 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2.5 text-sm text-slate-100 min-h-[44px]"
+              className="mt-1 w-36 rounded-xl border border-temple-200 bg-temple-100 px-3 py-2.5 text-sm text-temple-900 min-h-[44px]"
             />
           </label>
           <button

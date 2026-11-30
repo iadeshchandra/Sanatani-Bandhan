@@ -156,15 +156,15 @@ const UI_LABELS: Record<GuideLanguage, {
 };
 
 // Module metadata mappings for quick visual icons
-const MODULE_ICONS: Record<string, { icon: React.ElementType; color: string; label: string }> = {  SMART_BHANDAR: { icon: Boxes, color: 'text-amber-400', label: 'Smart Bhandar & BOM' },
-  FORM_10BD: { icon: Receipt, color: 'text-emerald-400', label: 'Form 10BD & 80G Filing' },
-  FEDERATION_SWEEP: { icon: Building, color: 'text-blue-400', label: 'Federation Cash Sweeps' },
-  FAMILY_MATRIMONY: { icon: Heart, color: 'text-rose-400', label: 'Vanshavali & Matrimony' },
+const MODULE_ICONS: Record<string, { icon: React.ElementType; color: string; label: string }> = {  SMART_BHANDAR: { icon: Boxes, color: 'text-amber-700', label: 'Smart Bhandar & BOM' },
+  FORM_10BD: { icon: Receipt, color: 'text-emerald-600', label: 'Form 10BD & 80G Filing' },
+  FEDERATION_SWEEP: { icon: Building, color: 'text-blue-700', label: 'Federation Cash Sweeps' },
+  FAMILY_MATRIMONY: { icon: Heart, color: 'text-rose-600', label: 'Vanshavali & Matrimony' },
   PUROHIT_PORTAL: { icon: Flame, color: 'text-amber-500', label: 'Purohit Diary & Dakshina' },
-  GOSHALA_DESK: { icon: Heart, color: 'text-emerald-400', label: 'Goshala Sanctuary' },
-  HUNDI_VAULT: { icon: Lock, color: 'text-amber-400', label: 'Hundi & Golak Vault Audit' },
-  RATNA_BHANDAR: { icon: Sparkles, color: 'text-yellow-400', label: 'Ratna Bhandar & Bullion' },
-  SEVADAR_ROSTER: { icon: UserCheck, color: 'text-amber-400', label: 'Sevadar HR Desk & Volunteer Roster' },
+  GOSHALA_DESK: { icon: Heart, color: 'text-emerald-600', label: 'Goshala Sanctuary' },
+  HUNDI_VAULT: { icon: Lock, color: 'text-amber-700', label: 'Hundi & Golak Vault Audit' },
+  RATNA_BHANDAR: { icon: Sparkles, color: 'text-yellow-700', label: 'Ratna Bhandar & Bullion' },
+  SEVADAR_ROSTER: { icon: UserCheck, color: 'text-amber-700', label: 'Sevadar HR Desk & Volunteer Roster' },
 };
 
 /**
@@ -301,10 +301,10 @@ export const RBACQuickGuideDrawer: React.FC = () => {
           <span
             key={index}
             onClick={() => setHoveredTerm(match)}
-            className="inline-flex items-center gap-0.5 mx-1 px-1.5 py-0.5 rounded-md bg-amber-500/10 border-b-2 border-dotted border-amber-400 text-amber-300 font-bold text-xs hover:bg-amber-500/25 hover:border-amber-300 transition-all cursor-pointer group"
+            className="inline-flex items-center gap-0.5 mx-1 px-1.5 py-0.5 rounded-md bg-amber-500/10 border-b-2 border-dotted border-amber-400 text-amber-700 font-bold text-xs hover:bg-amber-500/25 hover:border-amber-300 transition-all cursor-pointer group"
             title={`Click to inspect Shastric meaning: ${match.label[activeLanguage]}`}
           >
-            <Sparkles className="w-2.5 h-2.5 text-amber-400 group-hover:scale-125 transition-transform" />
+            <Sparkles className="w-2.5 h-2.5 text-amber-700 group-hover:scale-125 transition-transform" />
             <span>{match.label[activeLanguage].split('(')[0].trim() || part}</span>
           </span>
         );
@@ -317,7 +317,7 @@ export const RBACQuickGuideDrawer: React.FC = () => {
 
   const moduleIconInfo = MODULE_ICONS[activeModuleId.toUpperCase().replace(/-/g, '_')] || {
     icon: HelpCircle,
-    color: 'text-amber-400',
+    color: 'text-amber-700',
     label: currentSOP.moduleName[activeLanguage],
   };
   const ModuleIconComponent = moduleIconInfo.icon;
@@ -334,7 +334,7 @@ export const RBACQuickGuideDrawer: React.FC = () => {
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
         <aside
           ref={drawerRef}
-          className="w-screen max-w-2xl bg-stone-950 border-l border-amber-500/30 text-stone-100 shadow-2xl flex flex-col justify-between animate-slideLeft relative overflow-hidden"
+          className="w-screen max-w-2xl bg-temple-100 border-l border-amber-500/30 text-temple-900 shadow-2xl flex flex-col justify-between animate-slideLeft relative overflow-hidden"
         >
           {/* Top Decorative Ambient Glow */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
@@ -343,24 +343,24 @@ export const RBACQuickGuideDrawer: React.FC = () => {
           {/* =================================================================
               DRAWER HEADER
           ================================================================= */}
-          <header className="p-5 sm:p-6 bg-gradient-to-b from-stone-900 via-stone-900 to-stone-950 border-b border-amber-500/20 relative z-10 shrink-0 space-y-4">
+          <header className="p-5 sm:p-6 bg-gradient-to-b from-sanctum-ivory via-white to-sanctum-sandal border-b border-amber-500/20 relative z-10 shrink-0 space-y-4">
             {/* Top Bar: Icon, Title & Close */}
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shadow-inner shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-700 shadow-inner shrink-0">
                   <ModuleIconComponent className="w-6 h-6" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3 text-amber-400" />
+                    <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1">
+                      <ShieldCheck className="w-3 h-3 text-amber-700" />
                       RBAC SOP & LEXICON
                     </span>
-                    <span className="text-[10px] font-mono text-stone-400">
-                      Role: <strong className="text-amber-200 uppercase">{currentRole || 'SEVADAR'}</strong>
+                    <span className="text-[10px] font-mono text-temple-500">
+                      Role: <strong className="text-amber-800 uppercase">{currentRole || 'SEVADAR'}</strong>
                     </span>
                   </div>
-                  <h2 className="text-base sm:text-lg font-black text-amber-100 tracking-tight mt-0.5 leading-snug">
+                  <h2 className="text-base sm:text-lg font-black text-temple-900 tracking-tight mt-0.5 leading-snug">
                     {labels.guideTitle}
                   </h2>
                 </div>
@@ -369,7 +369,7 @@ export const RBACQuickGuideDrawer: React.FC = () => {
               <button
                 type="button"
                 onClick={closeGuide}
-                className="p-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-white border border-stone-800 transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-white hover:bg-temple-100 text-temple-500 hover:text-temple-900 border border-temple-200 transition-colors cursor-pointer"
                 title={labels.close}
               >
                 <X className="w-5 h-5" />
@@ -378,12 +378,12 @@ export const RBACQuickGuideDrawer: React.FC = () => {
 
             {/* Language Selector Pill Buttons (4 Languages: HI, BN, EN, SA) */}
             <div className="flex items-center justify-between gap-2 flex-wrap pt-1">
-              <span className="text-[11px] font-bold text-stone-400 flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-amber-400" />
+              <span className="text-[11px] font-bold text-temple-500 flex items-center gap-1.5">
+                <Compass className="w-3.5 h-3.5 text-amber-700" />
                 Language / भाषा / ভাষা:
               </span>
 
-              <div className="flex items-center gap-1.5 bg-stone-900 p-1 rounded-2xl border border-stone-800">
+              <div className="flex items-center gap-1.5 bg-white p-1 rounded-2xl border border-temple-200">
                 {/* Hindi */}
                 <button
                   type="button"
@@ -391,7 +391,7 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                   className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     activeLanguage === 'hi'
                       ? 'bg-amber-500 text-stone-950 font-black shadow'
-                      : 'text-stone-400 hover:text-white hover:bg-stone-800'
+                      : 'text-temple-500 hover:text-temple-900 hover:bg-temple-100'
                   }`}
                 >
                   🇮🇳 हिन्दी
@@ -404,7 +404,7 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                   className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     activeLanguage === 'bn'
                       ? 'bg-amber-500 text-stone-950 font-black shadow'
-                      : 'text-stone-400 hover:text-white hover:bg-stone-800'
+                      : 'text-temple-500 hover:text-temple-900 hover:bg-temple-100'
                   }`}
                 >
                   বাংলা
@@ -417,7 +417,7 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                   className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     activeLanguage === 'en'
                       ? 'bg-amber-500 text-stone-950 font-black shadow'
-                      : 'text-stone-400 hover:text-white hover:bg-stone-800'
+                      : 'text-temple-500 hover:text-temple-900 hover:bg-temple-100'
                   }`}
                 >
                   English
@@ -430,7 +430,7 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                   className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     activeLanguage === 'sa'
                       ? 'bg-amber-500 text-stone-950 font-black shadow'
-                      : 'text-stone-400 hover:text-white hover:bg-stone-800'
+                      : 'text-temple-500 hover:text-temple-900 hover:bg-temple-100'
                   }`}
                 >
                   संस्कृतम्
@@ -439,14 +439,14 @@ export const RBACQuickGuideDrawer: React.FC = () => {
             </div>
 
             {/* Tab Selection: 1. Role SOP vs 2. Shastric Lexicon */}
-            <div className="flex rounded-2xl bg-stone-950 p-1 border border-stone-800">
+            <div className="flex rounded-2xl bg-temple-100 p-1 border border-temple-200">
               <button
                 type="button"
                 onClick={() => setActiveTab('SOP')}
                 className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center flex items-center justify-center gap-1.5 ${
                   activeTab === 'SOP'
                     ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-black shadow'
-                    : 'text-stone-400 hover:text-white'
+                    : 'text-temple-500 hover:text-temple-900'
                 }`}
               >
                 <ClipboardList className="w-3.5 h-3.5" />
@@ -459,12 +459,12 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                 className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center flex items-center justify-center gap-1.5 ${
                   activeTab === 'LEXICON'
                     ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-black shadow'
-                    : 'text-stone-400 hover:text-white'
+                    : 'text-temple-500 hover:text-temple-900'
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>{labels.lexiconTab}</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-stone-900 text-amber-300 ml-1">
+                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white text-amber-700 ml-1">
                   {SHASTRIC_TERMINOLOGY.length}
                 </span>
               </button>
@@ -475,12 +475,12 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                 className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center flex items-center justify-center gap-1.5 ${
                   activeTab === 'GUIDES'
                     ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-black shadow'
-                    : 'text-stone-400 hover:text-white'
+                    : 'text-temple-500 hover:text-temple-900'
                 }`}
               >
                 <Compass className="w-3.5 h-3.5" />
                 <span>📖 Guides</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-stone-900 text-amber-300 ml-1">
+                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white text-amber-700 ml-1">
                   {MODULE_GUIDES.length}
                 </span>
               </button>
@@ -496,18 +496,18 @@ export const RBACQuickGuideDrawer: React.FC = () => {
             {activeTab === 'SOP' && (
               <div className="space-y-6 animate-fadeIn">
                 {/* Role Authorization & Module Banner */}
-                <div className="p-4 rounded-3xl bg-stone-900/90 border border-amber-500/20 shadow-lg space-y-2">
+                <div className="p-4 rounded-3xl bg-white border border-amber-500/20 shadow-lg space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-black uppercase text-amber-400 flex items-center gap-1">
-                      <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+                    <span className="text-[11px] font-black uppercase text-amber-700 flex items-center gap-1">
+                      <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
                       {currentSOP.roleLabel[activeLanguage]}
                     </span>
-                    <span className="text-[10px] font-mono text-stone-400">
-                      Module: <strong className="text-white">{currentSOP.moduleName[activeLanguage]}</strong>
+                    <span className="text-[10px] font-mono text-temple-500">
+                      Module: <strong className="text-temple-900">{currentSOP.moduleName[activeLanguage]}</strong>
                     </span>
                   </div>
 
-                  <p className="text-xs text-stone-300 leading-relaxed">
+                  <p className="text-xs text-temple-600 leading-relaxed">
                     {renderTextWithTerminologyChips(currentSOP.roleSummary[activeLanguage])}
                   </p>
                 </div>
@@ -515,11 +515,11 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                 {/* Sequential Operational Steps */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-black uppercase tracking-wider text-stone-400 flex items-center gap-2">
-                      <Layers className="w-3.5 h-3.5 text-amber-400" />
+                    <h3 className="text-xs font-black uppercase tracking-wider text-temple-500 flex items-center gap-2">
+                      <Layers className="w-3.5 h-3.5 text-amber-700" />
                       <span>Prescribed Standard Operating Steps</span>
                     </h3>
-                    <span className="text-[10px] text-amber-300 font-mono">
+                    <span className="text-[10px] text-amber-700 font-mono">
                       {currentSOP.steps.length} Steps
                     </span>
                   </div>
@@ -528,26 +528,26 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                     {currentSOP.steps.map((step) => (
                       <div
                         key={step.stepNumber}
-                        className="p-4 rounded-2xl bg-stone-900/80 border border-stone-800 hover:border-amber-500/40 transition-colors space-y-2.5"
+                        className="p-4 rounded-2xl bg-white border border-temple-200 hover:border-amber-500/40 transition-colors space-y-2.5"
                       >
                         <div className="flex items-start justify-between gap-3">
-                          <h4 className="text-sm font-black text-white leading-snug">
+                          <h4 className="text-sm font-black text-temple-900 leading-snug">
                             {step.title[activeLanguage]}
                           </h4>
                           {step.complianceTag && (
-                            <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 shrink-0">
+                            <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 shrink-0">
                               {step.complianceTag}
                             </span>
                           )}
                         </div>
 
-                        <p className="text-xs text-stone-300 leading-relaxed">
+                        <p className="text-xs text-temple-600 leading-relaxed">
                           {renderTextWithTerminologyChips(step.description[activeLanguage])}
                         </p>
 
                         {step.actionRequired && (
-                          <div className="pt-2 border-t border-stone-800/80 flex items-center gap-2 text-[11px] text-amber-300 font-medium">
-                            <ArrowRight className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                          <div className="pt-2 border-t border-temple-200 flex items-center gap-2 text-[11px] text-amber-700 font-medium">
+                            <ArrowRight className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                             <span>
                               <strong>Action:</strong> {step.actionRequired[activeLanguage]}
                             </span>
@@ -560,13 +560,13 @@ export const RBACQuickGuideDrawer: React.FC = () => {
 
                 {/* Interactive Role Compliance Checklist */}
                 {currentSOP.checklistItems.length > 0 && (
-                  <div className="p-4 rounded-3xl bg-stone-900/90 border border-stone-800 space-y-3">
+                  <div className="p-4 rounded-3xl bg-white border border-temple-200 space-y-3">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-black uppercase tracking-wider text-stone-300 flex items-center gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <h4 className="text-xs font-black uppercase tracking-wider text-temple-600 flex items-center gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                         <span>{labels.checklistHeader}</span>
                       </h4>
-                      <span className="text-[10px] text-emerald-400 font-mono font-bold">
+                      <span className="text-[10px] text-emerald-600 font-mono font-bold">
                         {
                           currentSOP.checklistItems.filter(
                             (_, idx) => checkedItems[`${activeModuleId}_${currentRole}_${idx}`]
@@ -586,8 +586,8 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                             key={idx}
                             className={`flex items-start gap-3 p-2.5 rounded-xl border text-xs cursor-pointer transition-colors ${
                               isChecked
-                                ? 'bg-emerald-950/20 border-emerald-500/40 text-stone-200'
-                                : 'bg-stone-950 border-stone-800/80 text-stone-300 hover:border-stone-700'
+                                ? 'bg-emerald-950/20 border-emerald-500/40 text-temple-700'
+                                : 'bg-temple-100 border-temple-200 text-temple-600 hover:border-temple-200'
                             }`}
                           >
                             <input
@@ -599,9 +599,9 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                                   [checkKey]: e.target.checked,
                                 }));
                               }}
-                              className="mt-0.5 rounded border-stone-700 text-amber-500 focus:ring-amber-500 bg-stone-900 cursor-pointer"
+                              className="mt-0.5 rounded border-temple-200 text-amber-500 focus:ring-amber-500 bg-white cursor-pointer"
                             />
-                            <span className={isChecked ? 'line-through text-stone-400' : ''}>
+                            <span className={isChecked ? 'line-through text-temple-500' : ''}>
                               {item[activeLanguage]}
                             </span>
                           </label>
@@ -628,8 +628,8 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                           onClick={() => openGuide(modKey)}
                           className={`p-2 rounded-xl text-left border text-[11px] font-bold transition-all cursor-pointer flex items-center gap-2 ${
                             isCurrent
-                              ? 'bg-amber-500/20 border-amber-500 text-amber-200'
-                              : 'bg-stone-900 border-stone-800 text-stone-400 hover:text-white hover:bg-stone-800'
+                              ? 'bg-amber-500/20 border-amber-500 text-amber-800'
+                              : 'bg-white border-temple-200 text-temple-500 hover:text-temple-900 hover:bg-temple-100'
                           }`}
                         >
                           <IconComp className={`w-3.5 h-3.5 ${modMeta.color}`} />
@@ -647,19 +647,19 @@ export const RBACQuickGuideDrawer: React.FC = () => {
               <div className="space-y-5 animate-fadeIn">
                 {/* Search Bar */}
                 <div className="relative">
-                  <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                  <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-temple-500" />
                   <input
                     type="text"
                     value={lexiconQuery}
                     onChange={(e) => setLexiconQuery(e.target.value)}
                     placeholder={labels.searchPlaceholder}
-                    className="w-full bg-stone-900 border border-stone-800 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors shadow-inner"
+                    className="w-full bg-white border border-temple-200 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-temple-800 placeholder-stone-400 focus:outline-none focus:border-amber-500 transition-colors shadow-inner"
                   />
                   {lexiconQuery && (
                     <button
                       type="button"
                       onClick={() => setLexiconQuery('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white text-xs"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-temple-500 hover:text-temple-900 text-xs"
                     >
                       Clear
                     </button>
@@ -674,7 +674,7 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
                       selectedCategory === 'ALL'
                         ? 'bg-amber-500 text-stone-950 font-black'
-                        : 'bg-stone-900 border border-stone-800 text-stone-400 hover:text-white'
+                        : 'bg-white border border-temple-200 text-temple-500 hover:text-temple-900'
                     }`}
                   >
                     {labels.allCategories}
@@ -686,7 +686,7 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
                       selectedCategory === 'SHASTRIC'
                         ? 'bg-amber-500 text-stone-950 font-black'
-                        : 'bg-stone-900 border border-stone-800 text-stone-400 hover:text-white'
+                        : 'bg-white border border-temple-200 text-temple-500 hover:text-temple-900'
                     }`}
                   >
                     🚩 {labels.shastricCategory}
@@ -698,7 +698,7 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
                       selectedCategory === 'FINANCE'
                         ? 'bg-amber-500 text-stone-950 font-black'
-                        : 'bg-stone-900 border border-stone-800 text-stone-400 hover:text-white'
+                        : 'bg-white border border-temple-200 text-temple-500 hover:text-temple-900'
                     }`}
                   >
                     ⚖️ {labels.financeCategory}
@@ -710,7 +710,7 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
                       selectedCategory === 'OPERATIONS'
                         ? 'bg-amber-500 text-stone-950 font-black'
-                        : 'bg-stone-900 border border-stone-800 text-stone-400 hover:text-white'
+                        : 'bg-white border border-temple-200 text-temple-500 hover:text-temple-900'
                     }`}
                   >
                     📦 {labels.operationsCategory}
@@ -720,9 +720,9 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                 {/* Terminology Cards List */}
                 <div className="space-y-4">
                   {filteredTerms.length === 0 ? (
-                    <div className="p-8 text-center bg-stone-900/50 rounded-3xl border border-stone-800 space-y-2">
+                    <div className="p-8 text-center bg-white/50 rounded-3xl border border-temple-200 space-y-2">
                       <HelpCircle className="w-8 h-8 text-stone-600 mx-auto" />
-                      <p className="text-xs text-stone-400">{labels.noResults}</p>
+                      <p className="text-xs text-temple-500">{labels.noResults}</p>
                     </div>
                   ) : (
                     filteredTerms.map((term) => {
@@ -734,30 +734,30 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                           id={`term-${term.termKey}`}
                           className={`p-4 sm:p-5 rounded-2xl border transition-all ${
                             isSelected
-                              ? 'bg-amber-950/30 border-amber-500 shadow-xl shadow-amber-500/10'
-                              : 'bg-stone-900/90 border-stone-800 hover:border-amber-500/40'
+                              ? 'bg-amber-50 border-amber-500 shadow-xl shadow-amber-500/10'
+                              : 'bg-white border-temple-200 hover:border-amber-500/40'
                           }`}
                         >
                           <div className="flex items-start justify-between gap-3 mb-2">
                             <div>
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="font-mono text-xs font-black text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-lg border border-amber-500/20">
+                                <span className="font-mono text-xs font-black text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded-lg border border-amber-500/20">
                                   {term.termKey}
                                 </span>
                                 <span
                                   className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border ${
                                     term.category === 'SHASTRIC'
-                                      ? 'bg-rose-500/10 text-rose-300 border-rose-500/30'
+                                      ? 'bg-rose-500/10 text-rose-600 border-rose-500/30'
                                       : term.category === 'FINANCE'
-                                      ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
-                                      : 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30'
+                                      ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30'
+                                      : 'bg-indigo-500/10 text-indigo-700 border-indigo-500/30'
                                   }`}
                                 >
                                   {term.category}
                                 </span>
                               </div>
 
-                              <h4 className="text-sm sm:text-base font-black text-white mt-1 leading-snug">
+                              <h4 className="text-sm sm:text-base font-black text-temple-900 mt-1 leading-snug">
                                 {term.label[activeLanguage]}
                               </h4>
                             </div>
@@ -765,11 +765,11 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleCopyDefinition(term)}
-                              className="p-1.5 rounded-lg bg-stone-950 hover:bg-stone-800 text-stone-400 hover:text-white border border-stone-800 transition-colors cursor-pointer shrink-0"
+                              className="p-1.5 rounded-lg bg-temple-100 hover:bg-temple-100 text-temple-500 hover:text-temple-900 border border-temple-200 transition-colors cursor-pointer shrink-0"
                               title={labels.copyDefinition}
                             >
                               {copiedKey === term.termKey ? (
-                                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                <Check className="w-3.5 h-3.5 text-emerald-600" />
                               ) : (
                                 <Copy className="w-3.5 h-3.5" />
                               )}
@@ -777,33 +777,33 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                           </div>
 
                           {/* Definition in active language */}
-                          <p className="text-xs text-stone-200 leading-relaxed font-sans mt-2">
+                          <p className="text-xs text-temple-700 leading-relaxed font-sans mt-2">
                             {term.definition[activeLanguage]}
                           </p>
 
                           {/* Secondary Language Translations accordion preview */}
-                          <div className="mt-3 pt-2.5 border-t border-stone-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-stone-400">
+                          <div className="mt-3 pt-2.5 border-t border-temple-200 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-temple-500">
                             {activeLanguage !== 'sa' && (
                               <div>
-                                <span className="text-[10px] text-amber-400 font-mono block">संस्कृतम्:</span>
-                                <span className="text-stone-300 font-serif">{term.definition.sa}</span>
+                                <span className="text-[10px] text-amber-700 font-mono block">संस्कृतम्:</span>
+                                <span className="text-temple-600 font-serif">{term.definition.sa}</span>
                               </div>
                             )}
                             {activeLanguage !== 'hi' && (
                               <div>
-                                <span className="text-[10px] text-amber-400 font-mono block">हिन्दी:</span>
+                                <span className="text-[10px] text-amber-700 font-mono block">हिन्दी:</span>
                                 <span>{term.definition.hi}</span>
                               </div>
                             )}
                             {activeLanguage !== 'bn' && (
                               <div>
-                                <span className="text-[10px] text-amber-400 font-mono block">বাংলা:</span>
+                                <span className="text-[10px] text-amber-700 font-mono block">বাংলা:</span>
                                 <span>{term.definition.bn}</span>
                               </div>
                             )}
                             {activeLanguage !== 'en' && (
                               <div>
-                                <span className="text-[10px] text-amber-400 font-mono block">English:</span>
+                                <span className="text-[10px] text-amber-700 font-mono block">English:</span>
                                 <span>{term.definition.en}</span>
                               </div>
                             )}
@@ -811,12 +811,12 @@ export const RBACQuickGuideDrawer: React.FC = () => {
 
                           {/* Canonical Shastric / Statutory Reference */}
                           {term.canonicalReference && (
-                            <div className="mt-2.5 pt-2 border-t border-stone-800/60 flex items-center justify-between text-[10px] text-stone-400 font-mono">
+                            <div className="mt-2.5 pt-2 border-t border-temple-200/60 flex items-center justify-between text-[10px] text-temple-500 font-mono">
                               <span className="flex items-center gap-1 text-stone-500">
                                 <Scroll className="w-3 h-3 text-amber-500" />
                                 {labels.sourceReference}:
                               </span>
-                              <span className="text-amber-300 font-bold">
+                              <span className="text-amber-700 font-bold">
                                 {term.canonicalReference}
                               </span>
                             </div>
@@ -832,25 +832,25 @@ export const RBACQuickGuideDrawer: React.FC = () => {
             {/* TAB 3: ROLE-AWARE MODULE GUIDES */}
             {activeTab === 'GUIDES' && (
               <div className="space-y-4 animate-fadeIn">
-                <p className="text-xs text-stone-400 leading-relaxed">
-                  <span className="text-amber-300 font-bold">📖</span> Guides most relevant to your role{' '}
-                  <strong className="text-amber-200 uppercase">{currentRole || 'SEVADAR'}</strong>{' '}
+                <p className="text-xs text-temple-500 leading-relaxed">
+                  <span className="text-amber-700 font-bold">📖</span> Guides most relevant to your role{' '}
+                  <strong className="text-amber-800 uppercase">{currentRole || 'SEVADAR'}</strong>{' '}
                   appear first — every module explained in 30 seconds.
                 </p>
                 {/* Search */}
                 <div className="relative">
-                  <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                  <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-temple-500" />
                   <input
                     type="text"
                     value={guideQuery}
                     onChange={(e) => setGuideQuery(e.target.value)}
                     placeholder="Search module guides…"
-                    className="w-full bg-stone-900 border border-stone-800 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
+                    className="w-full bg-white border border-temple-200 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-temple-800 placeholder-stone-400 focus:outline-none focus:border-amber-500 transition-colors"
                   />
                 </div>
                 <div className="space-y-3">
                   {roleSortedGuides.length === 0 && (
-                    <p className="text-xs text-stone-400 text-center py-6">
+                    <p className="text-xs text-temple-500 text-center py-6">
                       No guides match your search.
                     </p>
                   )}
@@ -859,7 +859,7 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                     return (
                       <div
                         key={g.id}
-                        className="rounded-2xl bg-stone-900/90 border border-stone-800 hover:border-amber-500/40 transition-colors overflow-hidden"
+                        className="rounded-2xl bg-white border border-temple-200 hover:border-amber-500/40 transition-colors overflow-hidden"
                       >
                         <button
                           type="button"
@@ -867,31 +867,31 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                           className="w-full text-left p-4 flex items-center justify-between gap-3 min-h-[44px]"
                         >
                           <div className="min-w-0">
-                            <div className="text-sm font-black text-white">
+                            <div className="text-sm font-black text-temple-900">
                               {pickGuideText(g, 'name', activeLanguage)}
                             </div>
-                            <div className="text-[11px] text-stone-400 truncate mt-0.5">
+                            <div className="text-[11px] text-temple-500 truncate mt-0.5">
                               {pickGuideText(g, 'tagline', activeLanguage)}
                             </div>
                           </div>
                           <ChevronRight
-                            className={`w-4 h-4 text-amber-400 shrink-0 transition-transform ${
+                            className={`w-4 h-4 text-amber-700 shrink-0 transition-transform ${
                               expanded ? 'rotate-90' : ''
                             }`}
                           />
                         </button>
                         {expanded && (
-                          <div className="px-4 pb-4 space-y-3 border-t border-stone-800/60 pt-3">
-                            <p className="text-xs text-stone-300 leading-relaxed">
+                          <div className="px-4 pb-4 space-y-3 border-t border-temple-200/60 pt-3">
+                            <p className="text-xs text-temple-600 leading-relaxed">
                               {pickGuideText(g, 'whatItIs', activeLanguage)}
                             </p>
-                            <p className="text-xs text-stone-400 leading-relaxed italic">
+                            <p className="text-xs text-temple-500 leading-relaxed italic">
                               {pickGuideText(g, 'whyItMatters', activeLanguage)}
                             </p>
                             <div className="space-y-1.5">
                               {g.firstSteps.map((_, idx) => (
-                                <div key={idx} className="flex gap-2 items-start text-xs text-stone-300">
-                                  <span className="w-5 h-5 rounded-full bg-amber-500/15 text-amber-300 flex items-center justify-center shrink-0 text-[10px] font-black">
+                                <div key={idx} className="flex gap-2 items-start text-xs text-temple-600">
+                                  <span className="w-5 h-5 rounded-full bg-amber-500/15 text-amber-700 flex items-center justify-center shrink-0 text-[10px] font-black">
                                     {idx + 1}
                                   </span>
                                   <span className="pt-0.5">{pickGuideStep(g, idx, activeLanguage)}</span>
@@ -912,18 +912,18 @@ export const RBACQuickGuideDrawer: React.FC = () => {
               INLINE TERM INTERACTIVE POPOVER MODAL
           ================================================================= */}
           {hoveredTerm && (
-            <div className="absolute inset-x-4 bottom-4 z-50 bg-stone-900 border-2 border-amber-500 rounded-3xl p-5 shadow-2xl space-y-3 animate-scaleUp">
+            <div className="absolute inset-x-4 bottom-4 z-50 bg-white border-2 border-amber-500 rounded-3xl p-5 shadow-2xl space-y-3 animate-scaleUp">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black uppercase text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/30">
+                    <span className="text-[10px] font-black uppercase text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/30">
                       {hoveredTerm.category}
                     </span>
-                    <span className="text-[10px] font-mono text-stone-400">
+                    <span className="text-[10px] font-mono text-temple-500">
                       Ref: {hoveredTerm.canonicalReference || 'Sanatan Dharmashastra'}
                     </span>
                   </div>
-                  <h4 className="text-base font-black text-amber-200 mt-1">
+                  <h4 className="text-base font-black text-amber-800 mt-1">
                     {hoveredTerm.label[activeLanguage]}
                   </h4>
                 </div>
@@ -931,13 +931,13 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setHoveredTerm(null)}
-                  className="p-1 text-stone-400 hover:text-white"
+                  className="p-1 text-temple-500 hover:text-temple-900"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <p className="text-xs text-white leading-relaxed bg-stone-950 p-3 rounded-2xl border border-stone-800">
+              <p className="text-xs text-temple-900 leading-relaxed bg-temple-100 p-3 rounded-2xl border border-temple-200">
                 {hoveredTerm.definition[activeLanguage]}
               </p>
 
@@ -954,7 +954,7 @@ export const RBACQuickGuideDrawer: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleCopyDefinition(hoveredTerm)}
-                  className="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-white hover:bg-temple-50 text-temple-600 font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{labels.copyDefinition}</span>
@@ -966,8 +966,8 @@ export const RBACQuickGuideDrawer: React.FC = () => {
           {/* =================================================================
               DRAWER FOOTER
           ================================================================= */}
-          <footer className="p-4 bg-stone-900 border-t border-stone-800/80 text-center relative z-10 shrink-0">
-            <p className="text-[10px] text-stone-400 font-mono">
+          <footer className="p-4 bg-white border-t border-temple-200 text-center relative z-10 shrink-0">
+            <p className="text-[10px] text-temple-500 font-mono">
               🚩 <strong>Sanatani Bandhan Shastric Governance</strong> • All role actions cryptographically logged to Mandir Trust Ledger.
             </p>
           </footer>

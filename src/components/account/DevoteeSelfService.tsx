@@ -285,12 +285,12 @@ export const DevoteeSelfService: React.FC = () => {
       <div id="recaptcha-container"></div>
       
       {/* Header section with gradient */}
-      <div className="bg-gradient-to-r from-temple-900 to-temple-800 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 justify-between items-start sm:items-center text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+      <div className="bg-gradient-to-r from-sanctum-ivory via-white to-sanctum-sandal border-b border-amber-200 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 justify-between items-start sm:items-center text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(rgba(146,64,14,0.18) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
         
         <div className="relative z-10 flex gap-6 items-center">
           <div className="relative group shrink-0">
-            <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl bg-temple-100 border-4 border-temple-700 shadow-xl overflow-hidden flex items-center justify-center">
+            <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl bg-temple-100 border-4 border-white shadow-xl overflow-hidden flex items-center justify-center">
               {previewUrl || formData.avatarUrl ? (
                 <img src={previewUrl || formData.avatarUrl || undefined} alt="Profile" className="w-full h-full object-cover" />
               ) : (
@@ -326,12 +326,12 @@ export const DevoteeSelfService: React.FC = () => {
 
         <div className="relative z-10">
           {!isEditing ? (
-            <button onClick={() => setIsEditing(true)} className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-3 rounded-xl text-sm font-bold text-white transition-all backdrop-blur-sm border border-white/10">
+            <button onClick={() => setIsEditing(true)} className="flex items-center gap-2 bg-white hover:bg-temple-50 border border-temple-200 px-5 py-3 rounded-xl text-sm font-bold text-temple-800 shadow-sm transition-all backdrop-blur-sm border border-white/10">
               <User className="w-4 h-4" /> Edit Profile
             </button>
           ) : (
             <div className="flex flex-col sm:flex-row gap-2">
-              <button onClick={handleCancel} className="flex items-center justify-center gap-2 bg-temple-700 hover:bg-temple-600 px-5 py-3 rounded-xl text-sm font-bold text-white transition-all">
+              <button onClick={handleCancel} className="flex items-center justify-center gap-2 bg-white border border-red-200 text-red-600 hover:bg-red-50 px-5 py-3 rounded-xl text-sm font-bold text-white transition-all">
                 <X className="w-4 h-4" /> Cancel
               </button>
               <button onClick={handleSave} className="flex items-center justify-center gap-2 bg-saffron-500 hover:bg-saffron-400 px-5 py-3 rounded-xl text-sm font-bold text-temple-900 shadow-lg shadow-saffron-500/20 transition-all">
@@ -413,7 +413,7 @@ export const DevoteeSelfService: React.FC = () => {
                     placeholder="10 digit mobile"
                   />
                   {isEditing && !phoneVerified && !otpSent && (
-                    <button onClick={sendOtp} className="px-5 py-3 bg-temple-900 hover:bg-temple-800 text-white text-xs font-bold rounded-xl shrink-0 transition-colors shadow-sm">
+                    <button onClick={sendOtp} className="px-5 py-3 bg-cta hover:bg-cta-hover text-white text-xs font-bold rounded-xl shrink-0 transition-colors shadow-sm">
                       Verify
                     </button>
                   )}
@@ -453,7 +453,7 @@ export const DevoteeSelfService: React.FC = () => {
                     placeholder="email@example.com"
                   />
                   {isEditing && !emailVerified && !verificationLinkSent && formData.email && (
-                    <button onClick={sendEmailLink} className="px-5 py-3 bg-temple-900 hover:bg-temple-800 text-white text-xs font-bold rounded-xl shrink-0 transition-colors shadow-sm">
+                    <button onClick={sendEmailLink} className="px-5 py-3 bg-cta hover:bg-cta-hover text-white text-xs font-bold rounded-xl shrink-0 transition-colors shadow-sm">
                       Verify
                     </button>
                   )}

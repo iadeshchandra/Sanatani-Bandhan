@@ -335,10 +335,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSelectModule }
         role="dialog"
         aria-modal="true"
         aria-label="Command palette — jump to any desk"
-        className="relative w-full max-w-xl bg-temple-900 border border-temple-700 rounded-2xl shadow-2xl overflow-hidden"
+        className="relative w-full max-w-xl bg-white border border-temple-200 rounded-2xl shadow-2xl overflow-hidden"
       >
-        <div className="flex items-center gap-2 px-4 border-b border-temple-800">
-          <Search className="w-4 h-4 text-temple-400 shrink-0" aria-hidden="true" />
+        <div className="flex items-center gap-2 px-4 border-b border-temple-200">
+          <Search className="w-4 h-4 text-temple-500 shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             role="combobox"
@@ -350,14 +350,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSelectModule }
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onInputKeyDown}
             placeholder="Jump to a desk… (treasury, goshala, bhoomi)"
-            className="w-full bg-transparent py-4 text-sm text-temple-100 placeholder-temple-500 focus:outline-none"
+            className="w-full bg-transparent py-4 text-sm text-temple-900 placeholder-stone-400 focus:outline-none"
           />
           <kbd className="kbd shrink-0">esc</kbd>
         </div>
 
         <div ref={listRef} id="cmdk-list" role="listbox" aria-label="Results" className="max-h-[46vh] overflow-y-auto custom-scrollbar py-2">
           {items.length === 0 && (
-            <p className="px-4 py-8 text-center text-sm text-temple-400">
+            <p className="px-4 py-8 text-center text-sm text-temple-500">
               No desks match “{query}”. Try “treasury”, “pooja”, or “vahan”.
             </p>
           )}
@@ -389,21 +389,21 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSelectModule }
                     isActive ? 'bg-saffron-500/15 border border-saffron-500/40' : 'border border-transparent',
                   ].join(' ')}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-saffron-400' : 'text-temple-400'}`} aria-hidden="true" />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-saffron-700' : 'text-temple-500'}`} aria-hidden="true" />
                   <div className="min-w-0 flex-1 py-2">
-                    <p className={`text-sm font-semibold truncate ${isActive ? 'text-temple-100' : 'text-temple-300'}`}>
+                    <p className={`text-sm font-semibold truncate ${isActive ? 'text-temple-900' : 'text-temple-600'}`}>
                       {item.label}
                     </p>
                     <p className="text-[11px] text-temple-500 truncate">{item.sub}</p>
                   </div>
-                  {isActive && <CornerDownLeft className="w-3.5 h-3.5 text-saffron-400 shrink-0" aria-hidden="true" />}
+                  {isActive && <CornerDownLeft className="w-3.5 h-3.5 text-saffron-700 shrink-0" aria-hidden="true" />}
                 </div>
               </React.Fragment>
             );
           })}
         </div>
 
-        <div className="flex items-center gap-4 px-4 py-2.5 border-t border-temple-800 text-[11px] text-temple-500">
+        <div className="flex items-center gap-4 px-4 py-2.5 border-t border-temple-200 text-[11px] text-temple-500">
           <span className="flex items-center gap-1.5"><kbd className="kbd">↑↓</kbd> navigate</span>
           <span className="flex items-center gap-1.5"><kbd className="kbd">↵</kbd> open</span>
           <span className="flex items-center gap-1.5"><kbd className="kbd">esc</kbd> close</span>

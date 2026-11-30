@@ -8,29 +8,29 @@ import React from 'react';
 
 export const KpiCardSkeleton: React.FC = () => (
   <div
-    className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 space-y-3"
+    className="bg-white border border-amber-100 rounded-2xl p-5 space-y-3"
     aria-hidden="true"
   >
-    <div className="h-3 w-28 bg-temple-800 anim-skeleton rounded" />
-    <div className="h-8 w-40 bg-temple-800 anim-skeleton rounded-xl" />
-    <div className="h-3 w-48 bg-temple-800/70 anim-skeleton rounded" />
+    <div className="h-3 w-28 bg-temple-100 anim-skeleton rounded" />
+    <div className="h-8 w-40 bg-temple-100 anim-skeleton rounded-xl" />
+    <div className="h-3 w-48 bg-temple-100 anim-skeleton rounded" />
   </div>
 );
 
 export const TableSkeleton: React.FC<{ rows?: number }> = ({ rows = 8 }) => (
   <div
-    className="bg-temple-900/90 border border-temple-800 rounded-3xl shadow-xl overflow-hidden"
+    className="bg-white border border-amber-100 rounded-3xl shadow-xl overflow-hidden"
     aria-hidden="true"
   >
-    <div className="h-12 bg-temple-950/90 border-b border-temple-800 anim-skeleton" />
-    <div className="divide-y divide-temple-800/60">
+    <div className="h-12 bg-temple-100 border-b border-temple-200 anim-skeleton" />
+    <div className="divide-y divide-temple-200">
       {Array.from({ length: rows }).map((_, i) => (
         <div key={i} className="flex items-center gap-4 px-4 py-3.5">
-          <div className="h-4 w-20 bg-temple-800 anim-skeleton rounded" />
-          <div className="h-4 w-28 bg-temple-800 anim-skeleton rounded" />
-          <div className="h-5 w-16 bg-temple-800 anim-skeleton rounded-full shrink-0" />
-          <div className="h-4 w-44 bg-temple-800 anim-skeleton rounded hidden md:block" />
-          <div className="h-4 w-24 bg-temple-800 anim-skeleton rounded ml-auto" />
+          <div className="h-4 w-20 bg-temple-100 anim-skeleton rounded" />
+          <div className="h-4 w-28 bg-temple-100 anim-skeleton rounded" />
+          <div className="h-5 w-16 bg-temple-100 anim-skeleton rounded-full shrink-0" />
+          <div className="h-4 w-44 bg-temple-100 anim-skeleton rounded hidden md:block" />
+          <div className="h-4 w-24 bg-temple-100 anim-skeleton rounded ml-auto" />
         </div>
       ))}
     </div>
@@ -42,12 +42,12 @@ export const GridSkeleton: React.FC<{ cards?: number }> = ({ cards = 6 }) => (
     {Array.from({ length: cards }).map((_, i) => (
       <div
         key={i}
-        className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 space-y-3"
+        className="bg-white border border-amber-100 rounded-2xl p-5 space-y-3"
       >
-        <div className="h-5 w-32 bg-temple-800 anim-skeleton rounded" />
-        <div className="h-4 w-full bg-temple-800/70 anim-skeleton rounded" />
-        <div className="h-4 w-2/3 bg-temple-800/70 anim-skeleton rounded" />
-        <div className="h-10 w-full bg-temple-800 anim-skeleton rounded-xl" />
+        <div className="h-5 w-32 bg-temple-100 anim-skeleton rounded" />
+        <div className="h-4 w-full bg-temple-100 anim-skeleton rounded" />
+        <div className="h-4 w-2/3 bg-temple-100 anim-skeleton rounded" />
+        <div className="h-10 w-full bg-temple-100 anim-skeleton rounded-xl" />
       </div>
     ))}
   </div>
@@ -55,10 +55,10 @@ export const GridSkeleton: React.FC<{ cards?: number }> = ({ cards = 6 }) => (
 
 export const ChartSkeleton: React.FC = () => (
   <div
-    className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 space-y-4"
+    className="bg-white border border-amber-100 rounded-2xl p-5 space-y-4"
     aria-hidden="true"
   >
-    <div className="h-5 w-52 bg-temple-800 anim-skeleton rounded" />
-    <div className="h-56 bg-temple-800/60 anim-skeleton rounded-xl" />
+    <div className="h-5 w-52 bg-temple-100 anim-skeleton rounded" />
+    <div className="h-56 bg-temple-100 anim-skeleton rounded-xl" />
   </div>
 );

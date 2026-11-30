@@ -48,7 +48,7 @@ const InviteReveal: React.FC<{
         <button
           type="button"
           onClick={copy}
-          className="mt-3 rounded-xl bg-amber-700 hover:bg-amber-800 text-amber-50 font-bold px-5 py-2.5 min-h-[44px] text-sm"
+          className="mt-3 rounded-xl bg-amber-700 hover:bg-amber-800 text-temple-900 font-bold px-5 py-2.5 min-h-[44px] text-sm"
         >
           {copied ? gt(lang, 'invite.copied') : gt(lang, 'invite.copy')}
         </button>
@@ -56,7 +56,7 @@ const InviteReveal: React.FC<{
       <button
         type="button"
         onClick={() => onDone(groupId)}
-        className="mt-4 w-full rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-50 font-bold py-3 min-h-[48px]"
+        className="mt-4 w-full rounded-xl bg-white hover:bg-temple-100 text-temple-900 font-bold py-3 min-h-[48px]"
       >
         <T en="Open the group →" bn="গ্রুপ খুলুন →" hi="समूह खोलें →" />
       </button>
@@ -273,7 +273,7 @@ export const CreateGroupSheet: React.FC<{
             type="button"
             onClick={submit}
             disabled={busy}
-            className="w-full rounded-xl bg-amber-700 hover:bg-amber-800 disabled:opacity-50 text-amber-50 font-bold py-3 min-h-[52px]"
+            className="w-full rounded-xl bg-amber-700 hover:bg-amber-800 disabled:opacity-50 text-temple-900 font-bold py-3 min-h-[52px]"
           >
             {busy ? <T en="Creating…" bn="তৈরি হচ্ছে…" hi="बन रहा…" /> : gt(lang, 'create.submit')}
           </button>

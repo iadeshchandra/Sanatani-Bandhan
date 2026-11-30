@@ -231,7 +231,7 @@ export const SahayataForum: React.FC<{ onClose: () => void }> = ({ onClose }) =>
 
   const renderDashboard = () => (
     <div className="flex flex-col h-full bg-temple-50">
-      <div className="p-6 md:p-8 bg-temple-900 text-white shrink-0">
+      <div className="p-6 md:p-8 bg-white text-temple-900 shrink-0">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-2xl font-black">{safeTranslate('sahayata_title', 'Sahayata Forum', 'সহায়তা ফোরাম', 'सहायता फोरम')}</h2>
@@ -250,12 +250,12 @@ export const SahayataForum: React.FC<{ onClose: () => void }> = ({ onClose }) =>
               placeholder={safeTranslate('search_forum', 'Search discussions...', 'আলোচনা খুঁজুন...', 'चर्चा खोजें...')}
               value={searchQuery}
               onChange={handleSearch}
-              className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-temple-600 focus:outline-none focus:border-saffron-500 transition-colors"
+              className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-temple-900 placeholder-temple-600 focus:outline-none focus:border-saffron-500 transition-colors"
             />
           </div>
           <button 
             onClick={() => setIsComposeOpen(true)}
-            className="w-full md:w-auto px-6 py-3 bg-saffron-500 hover:bg-saffron-600 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg shadow-saffron-500/20 shrink-0"
+            className="w-full md:w-auto px-6 py-3 bg-saffron-500 hover:bg-saffron-600 text-temple-900 font-bold rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg shadow-saffron-500/20 shrink-0"
           >
             <Plus className="w-5 h-5" />
             {safeTranslate('ask_community', 'Ask the Community', 'কমিউনিটিকে জিজ্ঞাসা করুন', 'समुदाय से पूछें')}
@@ -270,7 +270,7 @@ export const SahayataForum: React.FC<{ onClose: () => void }> = ({ onClose }) =>
               className={`px-4 py-1.5 rounded-full text-sm font-bold whitespace-nowrap transition-colors ${
                 activeFilter === cat 
                   ? 'bg-white text-temple-900' 
-                  : 'bg-white/10 text-temple-300 hover:bg-white/20'
+                  : 'bg-white/10 text-temple-600 hover:bg-white/20'
               }`}
             >
               {cat}
@@ -283,7 +283,7 @@ export const SahayataForum: React.FC<{ onClose: () => void }> = ({ onClose }) =>
         <div className="max-w-5xl mx-auto space-y-3">
           {filteredThreads.length === 0 ? (
             <div className="text-center py-20">
-              <MessageSquare className="w-16 h-16 text-temple-300 mx-auto mb-4" />
+              <MessageSquare className="w-16 h-16 text-temple-600 mx-auto mb-4" />
               <p className="text-temple-600 font-bold text-lg">No discussions found.</p>
               <p className="text-temple-600 text-sm">Try adjusting your search or filters.</p>
             </div>
@@ -473,7 +473,7 @@ export const SahayataForum: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                   <button 
                     onClick={handleCreateReply}
                     disabled={!replyBody.trim()}
-                    className="px-6 py-2.5 bg-temple-900 hover:bg-temple-800 disabled:bg-temple-300 text-white font-bold rounded-xl transition-colors"
+                    className="px-6 py-2.5 bg-white hover:bg-temple-100 disabled:bg-temple-300 text-temple-900 font-bold rounded-xl transition-colors"
                   >
                     Post Reply
                   </button>
@@ -546,7 +546,7 @@ export const SahayataForum: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                   <img src={attachmentUrl || undefined} alt="Preview" className="max-h-48 object-contain" />
                   <button 
                     onClick={() => setAttachmentUrl('')} 
-                    className="absolute top-2 right-2 p-1.5 bg-temple-900/50 hover:bg-temple-900 text-white rounded-full transition-colors backdrop-blur-md"
+                    className="absolute top-2 right-2 p-1.5 bg-white/50 hover:bg-white text-temple-900 rounded-full transition-colors backdrop-blur-md"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -573,7 +573,7 @@ export const SahayataForum: React.FC<{ onClose: () => void }> = ({ onClose }) =>
             <button 
               onClick={handleCreatePost}
               disabled={!newTitle.trim() || !newBody.trim()}
-              className="px-8 py-2.5 bg-saffron-500 hover:bg-saffron-600 disabled:bg-temple-300 disabled:text-temple-600 text-white font-bold rounded-xl shadow-md transition-colors flex items-center gap-2"
+              className="px-8 py-2.5 bg-saffron-500 hover:bg-saffron-600 disabled:bg-temple-300 disabled:text-temple-600 text-temple-900 font-bold rounded-xl shadow-md transition-colors flex items-center gap-2"
             >
               Post Thread
             </button>
@@ -592,7 +592,7 @@ export const SahayataForum: React.FC<{ onClose: () => void }> = ({ onClose }) =>
       >
         <button 
           onClick={() => setLightboxImage(null)}
-          className="absolute top-6 right-6 p-2 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors"
+          className="absolute top-6 right-6 p-2 bg-white/10 hover:bg-white/20 text-temple-900 rounded-full transition-colors"
         >
           <X className="w-6 h-6" />
         </button>

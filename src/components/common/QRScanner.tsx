@@ -311,17 +311,17 @@ export const QRScanner: React.FC<QRScannerProps> = ({
 
   return (
     <div
-      className={`relative w-full max-w-lg mx-auto bg-temple-950 border border-amber-500/30 rounded-3xl overflow-hidden shadow-2xl flex flex-col ${className}`}
+      className={`relative w-full max-w-lg mx-auto bg-temple-100 border border-amber-500/30 rounded-3xl overflow-hidden shadow-2xl flex flex-col ${className}`}
     >
       {/* Header Bar */}
-      <div className="flex items-center justify-between p-4 bg-gradient-to-r from-temple-950 via-temple-900 to-amber-950/80 border-b border-temple-800 z-20">
+      <div className="flex items-center justify-between p-4 bg-gradient-to-r from-sanctum-ivory via-white to-sanctum-sandal border-b border-temple-200 z-20">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center">
-            <ShieldCheck className="w-4 h-4 text-amber-400" />
+            <ShieldCheck className="w-4 h-4 text-amber-700" />
           </div>
           <div>
-            <h3 className="text-sm font-black text-amber-300 tracking-tight leading-tight">{title}</h3>
-            <p className="text-[11px] text-temple-400 leading-tight">{subtitle}</p>
+            <h3 className="text-sm font-black text-amber-700 tracking-tight leading-tight">{title}</h3>
+            <p className="text-[11px] text-temple-500 leading-tight">{subtitle}</p>
           </div>
         </div>
 
@@ -334,7 +334,7 @@ export const QRScanner: React.FC<QRScannerProps> = ({
               className={`p-2 rounded-xl border transition-colors ${
                 isTorchOn
                   ? 'bg-amber-500 text-temple-950 border-amber-400'
-                  : 'bg-temple-900/80 text-temple-300 border-temple-800 hover:text-white'
+                  : 'bg-white/80 text-temple-600 border-temple-200 hover:text-temple-900'
               }`}
               title="Toggle Flashlight"
             >
@@ -345,7 +345,7 @@ export const QRScanner: React.FC<QRScannerProps> = ({
           <button
             type="button"
             onClick={toggleCameraFacing}
-            className="p-2 rounded-xl bg-temple-900/80 border border-temple-800 text-temple-300 hover:text-white transition-colors"
+            className="p-2 rounded-xl bg-white/80 border border-temple-200 text-temple-600 hover:text-temple-900 transition-colors"
             title="Switch Camera (Front/Back)"
           >
             <SwitchCamera className="w-4 h-4" />
@@ -355,7 +355,7 @@ export const QRScanner: React.FC<QRScannerProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-xl bg-temple-900/80 border border-temple-800 text-temple-400 hover:text-white transition-colors ml-1"
+              className="p-2 rounded-xl bg-white/80 border border-temple-200 text-temple-500 hover:text-temple-900 transition-colors ml-1"
               title="Close Scanner"
             >
               <X className="w-4 h-4" />
@@ -384,8 +384,8 @@ export const QRScanner: React.FC<QRScannerProps> = ({
             </div>
 
             {/* Instruction tooltip */}
-            <div className="absolute bottom-4 px-3.5 py-1.5 rounded-full bg-temple-950/85 backdrop-blur-md border border-amber-500/30 text-amber-300 text-xs font-semibold flex items-center gap-1.5 shadow-lg">
-              <Camera className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
+            <div className="absolute bottom-4 px-3.5 py-1.5 rounded-full bg-temple-50 backdrop-blur-md border border-amber-500/30 text-amber-700 text-xs font-semibold flex items-center gap-1.5 shadow-lg">
+              <Camera className="w-3.5 h-3.5 text-amber-700 animate-pulse" />
               <span>Align Devotee Dynamic Pass inside frame</span>
             </div>
           </div>
@@ -397,25 +397,25 @@ export const QRScanner: React.FC<QRScannerProps> = ({
         {scanStatus === 'VALID' && (
           <div className="absolute inset-0 z-30 bg-emerald-950/95 backdrop-blur-md p-6 flex flex-col items-center justify-center text-center animate-in fade-in zoom-in-95 duration-200">
             <div className="w-20 h-20 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mb-3 shadow-[0_0_30px_rgba(16,185,129,0.35)] animate-bounce">
-              <CheckCircle2 className="w-12 h-12 text-emerald-400" />
+              <CheckCircle2 className="w-12 h-12 text-emerald-600" />
             </div>
 
             <span className="px-3 py-1 rounded-full bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-xs font-black uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
+              <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
               Security Cleared
             </span>
 
-            <h3 className="text-2xl font-black text-white tracking-tight">Darshan Pass Valid</h3>
-            <p className="text-xs text-emerald-300/90 mt-0.5 max-w-xs">
+            <h3 className="text-2xl font-black text-temple-900 tracking-tight">Darshan Pass Valid</h3>
+            <p className="text-xs text-emerald-700/90 mt-0.5 max-w-xs">
               Pass signature and expiry verified on this device.
             </p>
 
             {/* Details Box */}
-            <div className="mt-4 w-full bg-temple-950/80 border border-emerald-500/30 rounded-2xl p-4 text-left space-y-2 shadow-inner">
+            <div className="mt-4 w-full bg-temple-50 border border-emerald-500/30 rounded-2xl p-4 text-left space-y-2 shadow-inner">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <User className="w-4 h-4 text-emerald-400" />
-                  <span className="text-xs text-temple-400">Devotee / Name:</span>
+                  <User className="w-4 h-4 text-emerald-600" />
+                  <span className="text-xs text-temple-500">Devotee / Name:</span>
                 </div>
                 <span className="font-black text-xs text-emerald-200 truncate max-w-[180px]">
                   {activePayload?.name ||
@@ -429,10 +429,10 @@ export const QRScanner: React.FC<QRScannerProps> = ({
               {(activePayload?.sevaTier || activePayload?.tier) && (
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-400" />
-                    <span className="text-xs text-temple-400">Seva Tier:</span>
+                    <Sparkles className="w-4 h-4 text-amber-700" />
+                    <span className="text-xs text-temple-500">Seva Tier:</span>
                   </div>
-                  <span className="font-extrabold text-[11px] uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                  <span className="font-extrabold text-[11px] uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-700 border border-amber-500/40">
                     {activePayload?.sevaTier || activePayload?.tier}
                   </span>
                 </div>
@@ -440,21 +440,21 @@ export const QRScanner: React.FC<QRScannerProps> = ({
 
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Ticket className="w-4 h-4 text-emerald-400" />
-                  <span className="text-xs text-temple-400">Pass Purpose:</span>
+                  <Ticket className="w-4 h-4 text-emerald-600" />
+                  <span className="text-xs text-temple-500">Pass Purpose:</span>
                 </div>
-                <span className="font-bold text-xs text-temple-200">
+                <span className="font-bold text-xs text-temple-700">
                   {activePayload?.purpose || activePayload?.type || 'Sanctum Darshan & Prasad'}
                 </span>
               </div>
 
               {activePayload?.expiresAt && (
                 <div className="flex items-center justify-between pt-1 border-t border-emerald-900/60 text-[11px]">
-                  <div className="flex items-center gap-1.5 text-temple-400">
-                    <Clock className="w-3.5 h-3.5 text-emerald-400" />
+                  <div className="flex items-center gap-1.5 text-temple-500">
+                    <Clock className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Valid Until:</span>
                   </div>
-                  <span className="font-mono font-bold text-emerald-300">
+                  <span className="font-mono font-bold text-emerald-700">
                     {new Date(activePayload.expiresAt).toLocaleTimeString(appLocale(), {
                       hour: '2-digit',
                       minute: '2-digit',
@@ -486,29 +486,29 @@ export const QRScanner: React.FC<QRScannerProps> = ({
           <div className="absolute inset-0 z-30 bg-rose-950/95 backdrop-blur-md p-6 flex flex-col items-center justify-center text-center animate-in fade-in zoom-in-95 duration-200">
             <div className="w-20 h-20 rounded-full bg-rose-500/20 border-2 border-rose-400 flex items-center justify-center mb-3 shadow-[0_0_30px_rgba(244,63,94,0.35)] animate-pulse">
               {scanStatus === 'EXPIRED' ? (
-                <Clock className="w-12 h-12 text-rose-400" />
+                <Clock className="w-12 h-12 text-rose-600" />
               ) : (
-                <XCircle className="w-12 h-12 text-rose-400" />
+                <XCircle className="w-12 h-12 text-rose-600" />
               )}
             </div>
 
             <span className="px-3 py-1 rounded-full bg-rose-500/30 border border-rose-400/50 text-rose-200 text-xs font-black uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
-              <ShieldAlert className="w-3.5 h-3.5 text-rose-300" />
+              <ShieldAlert className="w-3.5 h-3.5 text-rose-600" />
               Entry Rejected
             </span>
 
-            <h3 className="text-2xl font-black text-white tracking-tight">
+            <h3 className="text-2xl font-black text-temple-900 tracking-tight">
               {scanStatus === 'EXPIRED' ? 'Pass Expired / Timed Out' : 'Invalid QR Pass'}
             </h3>
-            <p className="text-xs text-rose-300/90 mt-1 max-w-xs">{errorMessage}</p>
+            <p className="text-xs text-rose-600/90 mt-1 max-w-xs">{errorMessage}</p>
 
             {scanStatus === 'EXPIRED' && (
               <div className="mt-3 p-3 rounded-xl bg-rose-900/40 border border-rose-800 text-left text-xs text-rose-200 w-full space-y-1">
                 <p className="font-bold flex items-center gap-1.5">
-                  <Flame className="w-3.5 h-3.5 text-rose-400" />
+                  <Flame className="w-3.5 h-3.5 text-rose-600" />
                   Pass Validity Window Ended
                 </p>
-                <p className="text-[11px] text-rose-300">
+                <p className="text-[11px] text-rose-600">
                   Every pass carries a 5-minute validity window, so a screenshot or saved image of a pass quickly stops working. Ask the devotee to re-open their "My Space" pass for a fresh code.
                 </p>
               </div>
@@ -532,10 +532,10 @@ export const QRScanner: React.FC<QRScannerProps> = ({
         {/* PERMISSION DENIED OVERLAY */}
         {/* ========================================================================= */}
         {scanStatus === 'PERMISSION_DENIED' && (
-          <div className="absolute inset-0 z-30 bg-temple-950 p-6 flex flex-col items-center justify-center text-center">
-            <AlertTriangle className="w-12 h-12 text-amber-400 mb-3" />
-            <h4 className="text-base font-bold text-white mb-1">Camera Inaccessible</h4>
-            <p className="text-xs text-temple-400 max-w-xs mb-4">{errorMessage}</p>
+          <div className="absolute inset-0 z-30 bg-temple-100 p-6 flex flex-col items-center justify-center text-center">
+            <AlertTriangle className="w-12 h-12 text-amber-700 mb-3" />
+            <h4 className="text-base font-bold text-temple-900 mb-1">Camera Inaccessible</h4>
+            <p className="text-xs text-temple-500 max-w-xs mb-4">{errorMessage}</p>
             <button
               type="button"
               onClick={startCamera}
@@ -549,7 +549,7 @@ export const QRScanner: React.FC<QRScannerProps> = ({
       </div>
 
       {/* Footer Info */}
-      <div className="p-3 bg-temple-900 border-t border-temple-800 text-[11px] text-temple-400 flex items-center justify-between">
+      <div className="p-3 bg-white border-t border-temple-200 text-[11px] text-temple-500 flex items-center justify-between">
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
           <span>Real-time Audio & Dynamic Token Engine</span>

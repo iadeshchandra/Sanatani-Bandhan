@@ -409,7 +409,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
   return (
     <div
       id="dharmic-copilot-container"
-      className={`flex flex-col bg-slate-950 border border-amber-500/30 rounded-2xl shadow-2xl overflow-hidden font-sans text-stone-100 ${
+      className={`flex flex-col bg-temple-100 border border-amber-500/30 rounded-2xl shadow-2xl overflow-hidden font-sans text-temple-900 ${
         isDrawer
           ? 'fixed top-16 right-4 bottom-4 w-full sm:w-[520px] max-w-[calc(100vw-32px)] z-50 transition-all duration-300 backdrop-blur-xl'
           : 'w-full h-full min-h-[640px]'
@@ -423,15 +423,15 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-sm sm:text-base font-bold text-amber-100 tracking-wide flex items-center gap-1.5 truncate">
+              <h3 className="text-sm sm:text-base font-bold text-temple-900 tracking-wide flex items-center gap-1.5 truncate">
                 Dharmic AI Copilot
               </h3>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-semibold flex items-center gap-1 shrink-0">
-                <Sparkles className="w-2.5 h-2.5 text-amber-400" />
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-700 font-semibold flex items-center gap-1 shrink-0">
+                <Sparkles className="w-2.5 h-2.5 text-amber-700" />
                 Gemini API
               </span>
             </div>
-            <p className="text-[11px] text-amber-200/75 truncate max-w-[280px] sm:max-w-[340px]">
+            <p className="text-[11px] text-amber-800/75 truncate max-w-[280px] sm:max-w-[340px]">
               {activeWorkspace.name} • {locationName}
             </p>
           </div>
@@ -442,7 +442,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
             type="button"
             onClick={handleResetChat}
             title="Reset Chat History"
-            className="p-1.5 rounded-lg text-stone-400 hover:text-amber-300 hover:bg-stone-800/80 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-temple-500 hover:text-amber-700 hover:bg-temple-100/80 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -453,7 +453,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
               id="close-dharmic-copilot-btn"
               onClick={onClose}
               title="Close Copilot"
-              className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800/80 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-temple-500 hover:text-temple-900 hover:bg-temple-100/80 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -462,29 +462,29 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
       </div>
 
       {/* 2. Live Panchang & Temple Grounding Strip */}
-      <div className="bg-stone-900/90 border-b border-stone-800 px-3.5 py-2 flex items-center justify-between gap-2 overflow-x-auto text-[11px] shrink-0 no-scrollbar">
+      <div className="bg-white border-b border-temple-200 px-3.5 py-2 flex items-center justify-between gap-2 overflow-x-auto text-[11px] shrink-0 no-scrollbar">
         <div className="flex items-center gap-3 shrink-0">
-          <div className="flex items-center gap-1.5 text-amber-300 font-medium">
-            <Sun className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+          <div className="flex items-center gap-1.5 text-amber-700 font-medium">
+            <Sun className="w-3.5 h-3.5 text-amber-700 shrink-0" />
             <span>{panchang.tithi} ({panchang.paksha})</span>
           </div>
 
           <span className="text-stone-600">•</span>
 
-          <div className="flex items-center gap-1.5 text-stone-300">
-            <Moon className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+          <div className="flex items-center gap-1.5 text-temple-600">
+            <Moon className="w-3.5 h-3.5 text-indigo-700 shrink-0" />
             <span>{panchang.nakshatra}</span>
           </div>
 
           <span className="text-stone-600">•</span>
 
-          <div className="flex items-center gap-1.5 text-stone-300">
-            <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+          <div className="flex items-center gap-1.5 text-temple-600">
+            <Clock className="w-3.5 h-3.5 text-amber-700 shrink-0" />
             <span className="truncate max-w-[170px]" title={nextAartiName}>{nextAartiName}</span>
           </div>
         </div>
 
-        <div className="hidden sm:flex items-center gap-1 text-[10px] text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30 shrink-0">
+        <div className="hidden sm:flex items-center gap-1 text-[10px] text-emerald-600 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30 shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
           Live Injected
         </div>
@@ -511,19 +511,19 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
                 </span>
               </div>
             ) : (
-              <div className="w-full max-w-full bg-stone-900/90 border border-stone-800 rounded-2xl p-4 shadow-xl space-y-3 relative group">
+              <div className="w-full max-w-full bg-white border border-temple-200 rounded-2xl p-4 shadow-xl space-y-3 relative group">
                 {/* Assistant Card Header */}
-                <div className="flex items-start justify-between gap-3 border-b border-stone-800 pb-2.5">
+                <div className="flex items-start justify-between gap-3 border-b border-temple-200 pb-2.5">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-serif text-sm font-bold shrink-0">
+                    <div className="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 font-serif text-sm font-bold shrink-0">
                       ॐ
                     </div>
                     <div className="min-w-0">
-                      <h4 className="text-xs sm:text-sm font-bold text-amber-200 leading-tight truncate">
+                      <h4 className="text-xs sm:text-sm font-bold text-amber-800 leading-tight truncate">
                         {msg.result?.title || 'Dharmic Intelligence Guidance'}
                       </h4>
                       {msg.result?.scriptureSource && (
-                        <p className="text-[10px] text-amber-400/80 font-medium truncate">
+                        <p className="text-[10px] text-amber-700/80 font-medium truncate">
                           Pramana: {msg.result.scriptureSource}
                         </p>
                       )}
@@ -541,8 +541,8 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
                           )
                         }
                         title={isSpeaking ? 'Stop Audio' : 'Listen to Pronunciation'}
-                        className={`p-1.5 rounded-lg text-stone-400 hover:text-amber-300 hover:bg-stone-800 transition-colors cursor-pointer ${
-                          isSpeaking ? 'text-amber-400 bg-amber-500/10 animate-pulse' : ''
+                        className={`p-1.5 rounded-lg text-temple-500 hover:text-amber-700 hover:bg-temple-100 transition-colors cursor-pointer ${
+                          isSpeaking ? 'text-amber-700 bg-amber-500/10 animate-pulse' : ''
                         }`}
                       >
                         {isSpeaking ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
@@ -558,10 +558,10 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
                         )
                       }
                       title="Copy Guidance"
-                      className="p-1.5 rounded-lg text-stone-400 hover:text-emerald-400 hover:bg-stone-800 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg text-temple-500 hover:text-emerald-600 hover:bg-temple-100 transition-colors cursor-pointer"
                     >
                       {copiedId === msg.id ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <Check className="w-3.5 h-3.5 text-emerald-600" />
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
                       )}
@@ -571,7 +571,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
                       type="button"
                       onClick={() => handleBookmark(msg.result?.title || 'Note', msg.result?.shloka)}
                       title="Bookmark to Dharmic Notes"
-                      className="p-1.5 rounded-lg text-stone-400 hover:text-amber-300 hover:bg-stone-800 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg text-temple-500 hover:text-amber-700 hover:bg-temple-100 transition-colors cursor-pointer"
                     >
                       <Bookmark className="w-3.5 h-3.5" />
                     </button>
@@ -581,29 +581,29 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
                 {/* Sacred Sanskrit Verse Box */}
                 {msg.result?.shloka && (
                   <div className="bg-gradient-to-br from-amber-950/40 via-stone-900 to-amber-950/30 border border-amber-500/30 rounded-xl p-3 space-y-2">
-                    <div className="flex items-center justify-between text-[10px] text-amber-400 font-bold uppercase tracking-wider">
+                    <div className="flex items-center justify-between text-[10px] text-amber-700 font-bold uppercase tracking-wider">
                       <span className="flex items-center gap-1">
-                        <Sparkle className="w-3 h-3 text-amber-400" />
+                        <Sparkle className="w-3 h-3 text-amber-700" />
                         Sacred Shastra Citation
                       </span>
-                      <span className="text-amber-300/80 font-mono text-[9px]">
+                      <span className="text-amber-700/80 font-mono text-[9px]">
                         {msg.result.scriptureSource}
                       </span>
                     </div>
 
-                    <div className="font-serif text-sm sm:text-base text-amber-100 leading-relaxed font-semibold text-center py-1 tracking-wide">
+                    <div className="font-serif text-sm sm:text-base text-temple-900 leading-relaxed font-semibold text-center py-1 tracking-wide">
                       ॥ {msg.result.shloka} ॥
                     </div>
 
                     {msg.result.shlokaTransliteration && (
-                      <div className="text-[11px] text-amber-200/80 italic text-center font-mono">
+                      <div className="text-[11px] text-amber-800/80 italic text-center font-mono">
                         "{msg.result.shlokaTransliteration}"
                       </div>
                     )}
 
                     {msg.result.shlokaMeaning && (
-                      <div className="text-xs text-stone-300 border-t border-amber-500/20 pt-1.5 leading-relaxed">
-                        <strong className="text-amber-300 font-semibold">Meaning: </strong>
+                      <div className="text-xs text-temple-600 border-t border-amber-500/20 pt-1.5 leading-relaxed">
+                        <strong className="text-amber-700 font-semibold">Meaning: </strong>
                         {msg.result.shlokaMeaning}
                       </div>
                     )}
@@ -611,17 +611,17 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
                 )}
 
                 {/* Explanation Summary */}
-                <div className="text-xs sm:text-sm text-stone-200 leading-relaxed">
+                <div className="text-xs sm:text-sm text-temple-700 leading-relaxed">
                   <p>{msg.result?.summary}</p>
                 </div>
 
                 {/* Guidance Points Checklist */}
                 {msg.result?.guidancePoints && msg.result.guidancePoints.length > 0 && (
                   <div className="space-y-1.5 pt-1">
-                    <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block">
+                    <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">
                       Key Recommendations & Ritual Guidelines:
                     </span>
-                    <ul className="space-y-1 text-xs text-stone-300">
+                    <ul className="space-y-1 text-xs text-temple-600">
                       {msg.result.guidancePoints.map((point, i) => (
                         <li key={i} className="flex items-start gap-2">
                           <span className="text-amber-500 font-bold shrink-0 mt-0.5">•</span>
@@ -634,7 +634,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
 
                 {/* Action Navigation Buttons */}
                 {msg.result?.moduleActions && msg.result.moduleActions.length > 0 && (
-                  <div className="pt-2 border-t border-stone-800">
+                  <div className="pt-2 border-t border-temple-200">
                     <div className="flex flex-wrap gap-1.5">
                       {msg.result.moduleActions.map((action, actionIdx) => (
                         <button
@@ -646,10 +646,10 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
                               showToast(`Navigating to ${action.label}`, 'info');
                             }
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer min-h-[44px]"
+                          className="px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-700 text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer min-h-[44px]"
                         >
                           <span>{action.label}</span>
-                          <ArrowRight className="w-3 h-3 text-amber-400" />
+                          <ArrowRight className="w-3 h-3 text-amber-700" />
                         </button>
                       ))}
                     </div>
@@ -658,8 +658,8 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
 
                 {/* Suggested Follow-up Questions */}
                 {msg.result?.suggestedQueries && msg.result.suggestedQueries.length > 0 && (
-                  <div className="pt-2 border-t border-stone-800/80">
-                    <span className="text-[10px] text-stone-400 uppercase tracking-wider block mb-1 font-semibold">
+                  <div className="pt-2 border-t border-temple-200">
+                    <span className="text-[10px] text-temple-500 uppercase tracking-wider block mb-1 font-semibold">
                       Suggested Follow-up Inquiries:
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -669,7 +669,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
                           type="button"
                           onClick={() => handleSendQuery(queryText)}
                           disabled={isLoading}
-                          className="text-[11px] px-2.5 py-1 rounded-full bg-stone-800 hover:bg-amber-950/50 text-stone-300 hover:text-amber-200 border border-stone-700/60 hover:border-amber-500/40 transition-colors text-left cursor-pointer min-h-[44px]"
+                          className="text-[11px] px-2.5 py-1 rounded-full bg-temple-100 hover:bg-amber-50 text-temple-600 hover:text-amber-800 border border-temple-200/60 hover:border-amber-500/40 transition-colors text-left cursor-pointer min-h-[44px]"
                         >
                           {queryText}
                         </button>
@@ -684,13 +684,13 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
 
         {/* Animated Typing Indicator */}
         {isLoading && (
-          <div className="w-full max-w-full bg-stone-900 border border-amber-500/25 rounded-2xl p-4 shadow-xl flex items-center gap-3 animate-pulse">
-            <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-serif text-sm font-bold shrink-0">
+          <div className="w-full max-w-full bg-white border border-amber-500/25 rounded-2xl p-4 shadow-xl flex items-center gap-3 animate-pulse">
+            <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-700 font-serif text-sm font-bold shrink-0">
               ॐ
             </div>
             <div className="space-y-1.5 flex-1">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-amber-300">
+                <span className="text-xs font-semibold text-amber-700">
                   Dharmic Copilot is consulting scriptures & live panjika
                 </span>
                 <div className="flex items-center gap-1">
@@ -699,7 +699,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce" style={{ animationDelay: '300ms' }} />
                 </div>
               </div>
-              <p className="text-[11px] text-stone-400">
+              <p className="text-[11px] text-temple-500">
                 Grounding with {activeWorkspace.name} ({panchang.tithi}, {panchang.nakshatra})...
               </p>
             </div>
@@ -710,11 +710,11 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
       </div>
 
       {/* 4. Preset Chip List Bar */}
-      <div className="bg-stone-900 border-t border-stone-800 px-3.5 py-2.5 shrink-0 space-y-1.5">
+      <div className="bg-white border-t border-temple-200 px-3.5 py-2.5 shrink-0 space-y-1.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <span className="text-[10px] uppercase font-bold text-amber-400/90 tracking-wider flex items-center gap-1">
-              <Sparkles className="w-2.5 h-2.5 text-amber-400" />
+            <span className="text-[10px] uppercase font-bold text-amber-700/90 tracking-wider flex items-center gap-1">
+              <Sparkles className="w-2.5 h-2.5 text-amber-700" />
               Common Inquiries:
             </span>
           </div>
@@ -725,7 +725,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
               type="button"
               onClick={() => setActiveChipFilter('all')}
               className={`px-2 py-0.5 rounded cursor-pointer min-h-[44px] inline-flex items-center justify-center ${
-                activeChipFilter === 'all' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-stone-400 hover:text-stone-200'
+                activeChipFilter === 'all' ? 'bg-amber-500/20 text-amber-700 font-bold' : 'text-temple-500 hover:text-temple-700'
               }`}
             >
               All
@@ -734,7 +734,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
               type="button"
               onClick={() => setActiveChipFilter('fasts')}
               className={`px-2 py-0.5 rounded cursor-pointer min-h-[44px] inline-flex items-center justify-center ${
-                activeChipFilter === 'fasts' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-stone-400 hover:text-stone-200'
+                activeChipFilter === 'fasts' ? 'bg-amber-500/20 text-amber-700 font-bold' : 'text-temple-500 hover:text-temple-700'
               }`}
             >
               Fasts
@@ -743,7 +743,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
               type="button"
               onClick={() => setActiveChipFilter('timings')}
               className={`px-2 py-0.5 rounded cursor-pointer min-h-[44px] inline-flex items-center justify-center ${
-                activeChipFilter === 'timings' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-stone-400 hover:text-stone-200'
+                activeChipFilter === 'timings' ? 'bg-amber-500/20 text-amber-700 font-bold' : 'text-temple-500 hover:text-temple-700'
               }`}
             >
               Timings
@@ -752,7 +752,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
               type="button"
               onClick={() => setActiveChipFilter('samagri')}
               className={`px-2 py-0.5 rounded cursor-pointer min-h-[44px] inline-flex items-center justify-center ${
-                activeChipFilter === 'samagri' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-stone-400 hover:text-stone-200'
+                activeChipFilter === 'samagri' ? 'bg-amber-500/20 text-amber-700 font-bold' : 'text-temple-500 hover:text-temple-700'
               }`}
             >
               Samagri
@@ -768,7 +768,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
               type="button"
               onClick={() => handleSendQuery(preset.query)}
               disabled={isLoading}
-              className="px-3 py-1.5 rounded-lg bg-stone-950 hover:bg-amber-950/40 border border-stone-800 hover:border-amber-500/40 text-[11px] text-stone-300 hover:text-amber-200 whitespace-nowrap transition-colors shrink-0 cursor-pointer shadow-xs min-h-[44px]"
+              className="px-3 py-1.5 rounded-lg bg-temple-100 hover:bg-amber-50 border border-temple-200 hover:border-amber-500/40 text-[11px] text-temple-600 hover:text-amber-800 whitespace-nowrap transition-colors shrink-0 cursor-pointer shadow-xs min-h-[44px]"
             >
               {preset.label}
             </button>
@@ -777,7 +777,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
       </div>
 
       {/* 5. Input Area */}
-      <div className="bg-stone-950 p-3.5 border-t border-stone-800 shrink-0">
+      <div className="bg-temple-100 p-3.5 border-t border-temple-200 shrink-0">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -789,7 +789,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
             value={selectedLang}
             onChange={(e) => setSelectedLang(e.target.value as AssistantLang)}
             title="Select AI Response Language"
-            className="bg-stone-900 border border-stone-700/80 text-stone-300 text-xs rounded-xl px-2.5 py-2.5 focus:outline-none focus:border-amber-500 shrink-0 cursor-pointer font-medium min-h-[44px]"
+            className="bg-white border border-temple-200/80 text-temple-600 text-xs rounded-xl px-2.5 py-2.5 focus:outline-none focus:border-amber-500 shrink-0 cursor-pointer font-medium min-h-[44px]"
           >
             <option value="en">English</option>
             <option value="hi">हिन्दी</option>
@@ -803,7 +803,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
               value={promptInput}
               onChange={(e) => setPromptInput(e.target.value)}
               placeholder="Ask about scriptures, rituals, fasts, or temple operations..."
-              className="w-full bg-stone-900 border border-stone-700/80 rounded-xl pl-3.5 pr-4 py-2.5 text-xs sm:text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors min-h-[44px]"
+              className="w-full bg-white border border-temple-200/80 rounded-xl pl-3.5 pr-4 py-2.5 text-xs sm:text-sm text-temple-900 placeholder-stone-400 focus:outline-none focus:border-amber-500 transition-colors min-h-[44px]"
               disabled={isLoading}
             />
           </div>
@@ -815,7 +815,7 @@ Preferred Response Language: ${selectedLang === 'hi' ? 'Hindi' : selectedLang ==
             className={`p-2.5 rounded-xl font-semibold flex items-center justify-center transition-all shrink-0 min-h-[44px] min-w-[44px] ${
               promptInput.trim() && !isLoading
                 ? 'bg-amber-500 text-stone-950 hover:bg-amber-400 shadow-md shadow-amber-500/20 cursor-pointer'
-                : 'bg-stone-800 text-stone-600 cursor-not-allowed'
+                : 'bg-temple-100 text-stone-600 cursor-not-allowed'
             }`}
           >
             <Send className="w-4 h-4" />

@@ -305,7 +305,7 @@ export const ZoneQrScanSheet: React.FC<{
             <button
               type="button"
               onClick={rescan}
-              className="mt-4 w-full min-h-[52px] rounded-2xl bg-stone-900 text-white font-extrabold text-base flex items-center justify-center gap-2"
+              className="mt-4 w-full min-h-[52px] rounded-2xl bg-cta text-white font-extrabold shadow-md shadow-saffron-700/20 text-base flex items-center justify-center gap-2"
             >
               <RefreshCw className="w-5 h-5" />
               {tr({ en: 'Try again', bn: 'আবার চেষ্টা করুন', hi: 'पुनः प्रयास करें' })}

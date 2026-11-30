@@ -859,7 +859,7 @@ const StepReview: React.FC<{
               {item.done ? (
                 <CheckCircle2 size={20} className="text-emerald-600 shrink-0" aria-hidden />
               ) : (
-                <Circle size={20} className={item.required ? 'text-red-400 shrink-0' : 'text-stone-300 shrink-0'} aria-hidden />
+                <Circle size={20} className={item.required ? 'text-red-400 shrink-0' : 'text-stone-400 shrink-0'} aria-hidden />
               )}
               <span className={`flex-1 text-sm font-bold ${item.done ? 'text-stone-700' : 'text-stone-400'}`}>
                 {item.label[lang]}

@@ -46,7 +46,7 @@ export const OrgTypeRestrictedDesk: React.FC<OrgTypeRestrictedDeskProps> = ({
         />
         <div className="relative">
           <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center shadow-lg shadow-amber-500/30">
-            <Landmark className="w-8 h-8 text-amber-50" />
+            <Landmark className="w-8 h-8 text-temple-900" />
           </div>
           <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-700 mb-2">
             ॥ धर्मो रक्षति रक्षितः ॥
@@ -69,7 +69,7 @@ export const OrgTypeRestrictedDesk: React.FC<OrgTypeRestrictedDeskProps> = ({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-sm font-bold transition-colors cursor-pointer min-h-[44px]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-temple-100 text-temple-900 text-sm font-bold transition-colors cursor-pointer min-h-[44px]"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Command Center

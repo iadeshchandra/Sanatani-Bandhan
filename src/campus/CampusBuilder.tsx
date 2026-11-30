@@ -162,7 +162,7 @@ const ZoneHoursEditor: React.FC<{
                 onClick={() => toggleDay(d)}
                 className={`min-h-[40px] px-3 rounded-full text-[12px] font-bold border transition-colors ${
                   active
-                    ? 'bg-stone-800 text-white border-stone-800'
+                    ? 'bg-cta text-white border-transparent'
                     : 'bg-white text-stone-600 border-stone-300 hover:border-amber-400'
                 }`}
               >

@@ -162,17 +162,17 @@ export const PublishedAccountsPanel: React.FC = () => {
   };
 
   return (
-    <div className="bg-temple-900/90 border border-temple-800 rounded-3xl p-6 shadow-xl">
+    <div className="bg-white border border-amber-100 rounded-3xl p-6 shadow-xl">
       <div className="flex items-center justify-between gap-3 mb-1">
         <div className="flex items-center gap-3">
           <div className="p-2 bg-emerald-500/10 rounded-xl border border-emerald-500/20">
-            <BookOpenCheck className="w-5 h-5 text-emerald-400" />
+            <BookOpenCheck className="w-5 h-5 text-emerald-600" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-temple-100">
+            <h3 className="text-lg font-bold text-temple-900">
               {t('org.audit.publish.title')}
             </h3>
-            <p className="text-xs text-temple-400">
+            <p className="text-xs text-temple-500">
               {t('org.audit.publish.subtitle')}
             </p>
           </div>
@@ -180,7 +180,7 @@ export const PublishedAccountsPanel: React.FC = () => {
         <button
           type="button"
           onClick={() => void load()}
-          className="min-h-[44px] px-3 rounded-xl bg-temple-800 hover:bg-temple-750 border border-temple-700 text-temple-300 text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+          className="min-h-[44px] px-3 rounded-xl bg-temple-100 hover:bg-temple-750 border border-temple-200 text-temple-600 text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           {t('org.audit.publish.refresh')}
@@ -188,7 +188,7 @@ export const PublishedAccountsPanel: React.FC = () => {
       </div>
 
       {loading ? (
-        <div className="flex items-center gap-2 py-6 text-xs text-temple-400">
+        <div className="flex items-center gap-2 py-6 text-xs text-temple-500">
           <Loader2 className="w-4 h-4 animate-spin" />
           {t('org.audit.history.loading')}
         </div>
@@ -199,7 +199,7 @@ export const PublishedAccountsPanel: React.FC = () => {
             <select
               value={month}
               onChange={(e) => setMonth(e.target.value)}
-              className="min-h-[44px] bg-temple-800 border border-temple-700 rounded-xl px-3 text-xs text-temple-200 focus:outline-none focus:border-saffron-500"
+              className="min-h-[44px] bg-temple-100 border border-temple-200 rounded-xl px-3 text-xs text-temple-700 focus:outline-none focus:border-saffron-500"
               aria-label={t('org.audit.publish.monthLabel')}
             >
               {months.length === 0 && <option value="">—</option>}
@@ -214,7 +214,7 @@ export const PublishedAccountsPanel: React.FC = () => {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder={t('org.audit.publish.notePlaceholder')}
-              className="flex-1 min-h-[44px] bg-temple-800 border border-temple-700 rounded-xl px-3 text-xs text-temple-200 placeholder-temple-500 focus:outline-none focus:border-saffron-500"
+              className="flex-1 min-h-[44px] bg-temple-100 border border-temple-200 rounded-xl px-3 text-xs text-temple-700 placeholder-stone-400 focus:outline-none focus:border-saffron-500"
             />
             <button
               type="button"
@@ -233,18 +233,18 @@ export const PublishedAccountsPanel: React.FC = () => {
           {/* Published list */}
           <div className="mt-4 space-y-2">
             {published.length === 0 && (
-              <p className="text-xs text-temple-400 py-2">
+              <p className="text-xs text-temple-500 py-2">
                 {t('org.audit.publish.noneYet')}
               </p>
             )}
             {published.map((doc) => (
               <div
                 key={doc.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-temple-800 bg-temple-950/50 px-3.5 py-2.5"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-temple-200 bg-temple-50 px-3.5 py-2.5"
               >
                 <div className="text-xs">
-                  <span className="font-bold text-temple-100">{doc.month}</span>
-                  <span className="text-temple-400">
+                  <span className="font-bold text-temple-900">{doc.month}</span>
+                  <span className="text-temple-500">
                     {' '}
                     · +{inr(doc.totalIncome)} · −{inr(doc.totalExpense)} ·{' '}
                     {doc.publishedByName}
@@ -254,7 +254,7 @@ export const PublishedAccountsPanel: React.FC = () => {
                   type="button"
                   onClick={() => void handleUnpublish(doc)}
                   disabled={busy}
-                  className="min-h-[44px] px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-600 text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   {t('org.audit.publish.unpublishButton')}

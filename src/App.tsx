@@ -51,17 +51,17 @@ const WhatsNewAliasRedirect: React.FC = () => {
 // Deprecated: PurohitReviewQueue used unsafe direct client writes.
 // Verification now lives in the unified GodMode console (/mysecretlogin).
 const PurohitReviewsRedirect: React.FC = () => (
-  <div className="min-h-screen flex items-center justify-center bg-slate-950 p-6 text-center">
+  <div className="min-h-screen flex items-center justify-center bg-temple-100 p-6 text-center">
     <div className="max-w-md">
       <p className="text-4xl mb-4">🪔</p>
-      <h1 className="text-lg font-bold text-white mb-2">Verification moved</h1>
-      <p className="text-sm text-slate-400 mb-6">
+      <h1 className="text-lg font-bold text-temple-900 mb-2">Verification moved</h1>
+      <p className="text-sm text-temple-500 mb-6">
         Purohit &amp; Jyotishi verification now runs through the unified sovereign console,
         with server-side approval (self-approval denied).
       </p>
       <a
         href="/mysecretlogin"
-        className="inline-block px-6 py-3 min-h-[44px] rounded-xl bg-saffron-500 text-slate-950 text-sm font-black"
+        className="inline-block px-6 py-3 min-h-[44px] rounded-xl bg-cta text-white text-sm font-black shadow-md shadow-saffron-700/20"
       >
         Open Sovereign Console
       </a>
@@ -287,7 +287,7 @@ const RestrictedAccess: React.FC = () => (
       <svg className="w-10 h-10 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
     </div>
     <h2 className="text-2xl font-bold text-slate-800 mb-2 font-serif">Access Restricted</h2>
-    <p className="text-slate-500 max-w-md mx-auto mb-8">
+    <p className="text-temple-500 max-w-md mx-auto mb-8">
       Your current role does not have the clearance to view this secure financial or operational module. Please contact the Mandir Trustee or Head Admin for access.
     </p>
   </div>
@@ -551,7 +551,7 @@ const AppContent: React.FC = () => {
       return (
         <div className="flex flex-col items-center justify-center h-full text-center">
           <Loader2 className="w-8 h-8 text-amber-600 animate-spin mb-4" />
-          <p className="text-slate-500 font-medium">Opening {activeWorkspace?.name || 'your organisation'}…</p>
+          <p className="text-temple-500 font-medium">Opening {activeWorkspace?.name || 'your organisation'}…</p>
         </div>
       );
     }
@@ -1052,7 +1052,7 @@ const AppContent: React.FC = () => {
 
         {/* Main Content Area — full-bleed in the devotee preview (F-RBAC-1:
             no desktop gutter waste around the phone-width pane). */}
-        <main className={`grow flex flex-col gap-6 overflow-hidden min-w-0 ${hideErpChrome ? 'p-0 bg-stone-950' : 'p-6'}`}>
+        <main className={`grow flex flex-col gap-6 overflow-hidden min-w-0 ${hideErpChrome ? 'p-0 bg-temple-100' : 'p-6'}`}>
           {/* sb-sos-clear: systemic SOS FAB clearance (see index.css) — the
               desk scroller is an inner scroller, so the body rule can't
               reach it; this keeps the last row above the FAB hit area.
@@ -1075,7 +1075,7 @@ const AppContent: React.FC = () => {
             <Suspense fallback={
               <div data-desk-loading="true" className="flex flex-col items-center justify-center h-full text-center">
                 <Loader2 className="w-8 h-8 text-amber-600 animate-spin mb-4" />
-                <p className="text-slate-500 font-medium">Loading desk module...</p>
+                <p className="text-temple-500 font-medium">Loading desk module...</p>
               </div>
             }>
               {/* Per-desk error isolation: a desk crash is contained here while

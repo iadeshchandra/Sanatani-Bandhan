@@ -233,8 +233,8 @@ export const MySpaceModal: React.FC<MySpaceModalProps> = ({ isOpen, onClose, onN
           className="bg-white w-full sm:w-[95%] max-w-4xl h-full sm:h-auto max-h-[100dvh] sm:max-h-[95dvh] mx-auto sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden ring-1 ring-white/20"
         >
           {/* Header Banner */}
-          <div className="h-32 sm:h-40 bg-gradient-to-r from-temple-900 to-black relative shrink-0 pt-safe">
-             <button onClick={onClose} className="absolute top-4 right-4 text-temple-400 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-full backdrop-blur-sm z-10"><X size={20}/></button>
+          <div className="h-32 sm:h-40 bg-gradient-to-r from-sanctum-ivory via-white to-sanctum-sandal relative shrink-0 pt-safe">
+             <button onClick={onClose} className="absolute top-4 right-4 text-temple-500 hover:text-temple-900 transition-colors bg-white/60 hover:bg-white border border-temple-200 p-2 rounded-full backdrop-blur-sm z-10"><X size={20}/></button>
           </div>
 
           <div className="px-5 sm:px-10 pb-0 shrink-0 bg-white border-b border-temple-100 z-10 relative">
@@ -616,7 +616,7 @@ export const MySpaceModal: React.FC<MySpaceModalProps> = ({ isOpen, onClose, onN
                       onClick={() => {
                         if (onNavigate) onNavigate('purohitMarket');
                       }}
-                      className="bg-temple-900 hover:bg-black text-white px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 inline-flex items-center gap-2"
+                      className="bg-cta hover:bg-cta-hover text-white px-6 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 inline-flex items-center gap-2"
                     >
                       <Send size={14}/> Apply for Verified Badge
                     </button>

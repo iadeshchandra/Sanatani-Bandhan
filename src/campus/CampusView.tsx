@@ -170,7 +170,7 @@ export const CampusView: React.FC<Props> = ({ orgId, orgName, festivalMode = fal
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-16 text-stone-400">
+      <div className="flex items-center justify-center py-16 text-temple-500">
         <MapPin className="w-8 h-8 animate-pulse" aria-hidden />
       </div>
     );
@@ -179,7 +179,7 @@ export const CampusView: React.FC<Props> = ({ orgId, orgName, festivalMode = fal
   if (!map || map.zones.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-14 px-6 text-center bg-stone-50 rounded-3xl border border-stone-200">
-        <Church className="w-10 h-10 text-stone-300 mb-3" aria-hidden />
+        <Church className="w-10 h-10 text-temple-600 mb-3" aria-hidden />
         <p className="text-[15px] font-semibold text-stone-600">
           🪔 {orgName} hasn't drawn its campus map yet.
         </p>
@@ -224,7 +224,7 @@ export const CampusView: React.FC<Props> = ({ orgId, orgName, festivalMode = fal
               type="button"
               onClick={() => setScanOpen(true)}
               aria-label={scanLang === 'bn' ? 'মন্দিরের QR স্ক্যান করুন' : scanLang === 'hi' ? 'मंदिर का QR स्कैन करें' : 'Scan temple QR'}
-              className="rounded-xl px-4 py-2 text-sm font-bold min-h-[44px] bg-stone-900 hover:bg-stone-800 text-white flex items-center gap-1.5"
+              className="rounded-xl px-4 py-2 text-sm font-bold min-h-[44px] bg-white hover:bg-temple-100 text-temple-900 flex items-center gap-1.5"
             >
               <QrCode className="w-4 h-4" aria-hidden />
               {scanLang === 'bn' ? '📷 স্ক্যান' : scanLang === 'hi' ? '📷 स्कैन' : '📷 Scan'}
@@ -393,7 +393,7 @@ export const CampusView: React.FC<Props> = ({ orgId, orgName, festivalMode = fal
                   />
                   {openStatusLabel(selectedStatus, nowDate)}
                 </span>
-                <p className="text-[11px] text-stone-400 mt-1.5">
+                <p className="text-[11px] text-temple-500 mt-1.5">
                   Temple times, read on this device's clock.
                 </p>
               </div>
@@ -408,7 +408,7 @@ export const CampusView: React.FC<Props> = ({ orgId, orgName, festivalMode = fal
                 href={dirUrl(selected)!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 w-full min-h-[56px] rounded-2xl bg-gradient-to-br from-amber-600 to-amber-800 text-amber-50 font-extrabold text-base flex items-center justify-center gap-2 shadow-lg hover:brightness-110"
+                className="mt-5 w-full min-h-[56px] rounded-2xl bg-gradient-to-br from-amber-600 to-amber-800 text-temple-900 font-extrabold text-base flex items-center justify-center gap-2 shadow-lg hover:brightness-110"
               >
                 <Navigation className="w-5 h-5" aria-hidden />
                 Guide me here 🙏

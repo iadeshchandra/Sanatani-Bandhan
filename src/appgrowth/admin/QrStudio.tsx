@@ -124,14 +124,14 @@ export const QrStudio: React.FC = () => {
     <div className="space-y-4">
       <Card>
         <SectionTitle hint="The main code — print it anywhere. Points at /get-app (no campaign attribution).">
-          <span className="flex items-center gap-2"><QrCode className="w-4 h-4 text-saffron-400" /> Master QR</span>
+          <span className="flex items-center gap-2"><QrCode className="w-4 h-4 text-saffron-700" /> Master QR</span>
         </SectionTitle>
         <div className="flex flex-col sm:flex-row items-center gap-5">
           <div className="rounded-2xl bg-white p-3">
             <BrandedQr url={buildAppLink()} size={170} variant="generic" />
           </div>
           <div className="space-y-2 w-full">
-            <p className="text-[11px] text-slate-500 break-all font-mono">{buildAppLink()}</p>
+            <p className="text-[11px] text-temple-500 break-all font-mono">{buildAppLink()}</p>
             <DownloadRow />
           </div>
         </div>
@@ -139,7 +139,7 @@ export const QrStudio: React.FC = () => {
 
       <Card>
         <SectionTitle hint="One QR per temple / event — scans attribute back to the campaign in Analytics.">
-          <span className="flex items-center gap-2"><Megaphone className="w-4 h-4 text-saffron-400" /> Campaign QRs</span>
+          <span className="flex items-center gap-2"><Megaphone className="w-4 h-4 text-saffron-700" /> Campaign QRs</span>
         </SectionTitle>
         <div className="grid sm:grid-cols-2 gap-2 mb-3">
           <Field label="Campaign label">
@@ -163,10 +163,10 @@ export const QrStudio: React.FC = () => {
                   key={c.id}
                   type="button"
                   onClick={() => setActiveId(activeId === c.id ? null : c.id)}
-                  className={`w-full text-left rounded-xl border px-3 py-2.5 min-h-[44px] transition-colors ${activeId === c.id ? 'border-saffron-500/70 bg-saffron-500/5' : 'border-slate-800 bg-slate-900/60 hover:border-slate-600'}`}
+                  className={`w-full text-left rounded-xl border px-3 py-2.5 min-h-[44px] transition-colors ${activeId === c.id ? 'border-saffron-500/70 bg-saffron-500/5' : 'border-temple-200 bg-white hover:border-slate-600'}`}
                 >
-                  <p className="text-sm font-bold text-white">{c.label}</p>
-                  <p className="text-[11px] text-slate-500">{c.templeName || 'No venue set'} · <span className="font-mono">{c.id}</span></p>
+                  <p className="text-sm font-bold text-temple-900">{c.label}</p>
+                  <p className="text-[11px] text-temple-500">{c.templeName || 'No venue set'} · <span className="font-mono">{c.id}</span></p>
                 </button>
               ))}
             </div>
@@ -180,8 +180,8 @@ export const QrStudio: React.FC = () => {
                 <BrandedQr url={buildAppLink(active.id)} size={170} variant="campaign" campaignLabel={active.label} />
               </div>
               <div className="space-y-2 w-full">
-                <p className="text-sm font-bold text-white">{active.label}</p>
-                <p className="text-[11px] text-slate-500 break-all font-mono">{buildAppLink(active.id)}</p>
+                <p className="text-sm font-bold text-temple-900">{active.label}</p>
+                <p className="text-[11px] text-temple-500 break-all font-mono">{buildAppLink(active.id)}</p>
                 <DownloadRow campaignId={active.id} campaignLabel={active.label} />
               </div>
             </div>

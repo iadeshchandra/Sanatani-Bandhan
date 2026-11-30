@@ -30,7 +30,7 @@ import { auth } from '../../../firebase';
 import { friendlyErrorText } from '../../../lib/friendlyError';
 
 const inputCls =
-  'w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 min-h-[44px] text-sm text-saffron-300 focus:ring-2 focus:ring-saffron-500 outline-none';
+  'w-full bg-temple-100 border border-temple-200 rounded-xl px-4 py-3 min-h-[44px] text-sm text-saffron-700 focus:ring-2 focus:ring-saffron-500 outline-none';
 
 function passwordErrorText(err: any): string {
   const code = typeof err?.code === 'string' ? err.code : '';
@@ -124,11 +124,11 @@ export const AccountPasswordCard: React.FC = () => {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-5">
-      <h3 className="text-sm font-bold text-slate-200 mb-1 flex items-center gap-2">
-        <KeyRound className="w-4 h-4 text-saffron-400" /> Account password
+    <div className="rounded-2xl border border-temple-200 bg-temple-50 p-5">
+      <h3 className="text-sm font-bold text-temple-700 mb-1 flex items-center gap-2">
+        <KeyRound className="w-4 h-4 text-saffron-700" /> Account password
       </h3>
-      <p className="text-xs text-slate-400 mb-4">
+      <p className="text-xs text-temple-500 mb-4">
         Set or change the password for the account signed in to this console
         ({auth.currentUser?.email ?? 'current account'}). If Firebase asks for
         your current password first, the card will ask for it here — you never

@@ -154,55 +154,55 @@ export const CopilotPanel: React.FC<Props> = ({ uid, lang, onNavigateToTab }) =>
   };
 
   return (
-    <div className="flex flex-col h-full bg-slate-950 text-slate-200">
+    <div className="flex flex-col h-full bg-temple-100 text-temple-700">
       {/* Header */}
-      <div className="flex items-center gap-3 px-4 py-4 border-b border-slate-800">
+      <div className="flex items-center gap-3 px-4 py-4 border-b border-temple-200">
         <div className="w-10 h-10 rounded-full bg-saffron-500/15 border border-saffron-500/30 flex items-center justify-center">
-          <Sparkles className="w-5 h-5 text-saffron-300" />
+          <Sparkles className="w-5 h-5 text-saffron-700" />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="font-bold text-white text-sm">🪔 Your Copilot</div>
-          <div className="text-xs text-slate-500">I advise — you decide. I never act alone.</div>
+          <div className="font-bold text-temple-900 text-sm">🪔 Your Copilot</div>
+          <div className="text-xs text-temple-500">I advise — you decide. I never act alone.</div>
         </div>
         <button
           type="button"
           onClick={() => setShowBrief((b) => !b)}
-          className="flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 shrink-0"
+          className="flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full bg-temple-100 hover:bg-slate-700 border border-temple-200 text-xs font-semibold text-temple-600 shrink-0"
           aria-expanded={showBrief}
         >
-          <BookOpen className="w-4 h-4 text-saffron-300" />
+          <BookOpen className="w-4 h-4 text-saffron-700" />
           My brief
         </button>
       </div>
 
       {/* My brief — the owner's goals/laws/heuristics, read-only. */}
       {showBrief && (
-        <div className="px-4 py-3 border-b border-slate-800/60 bg-slate-900/60 max-h-64 overflow-y-auto">
-          <div className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-2">
+        <div className="px-4 py-3 border-b border-temple-200 bg-white max-h-64 overflow-y-auto">
+          <div className="text-[11px] font-bold uppercase tracking-wide text-temple-500 mb-2">
             The brief I think with — yours, always
           </div>
-          <div className="space-y-1.5 text-xs text-slate-300 leading-relaxed">
+          <div className="space-y-1.5 text-xs text-temple-600 leading-relaxed">
             {[...briefSummaryLines(), ...marketingSummaryLines()].map((line, i) => (
               <p key={i}>{line}</p>
             ))}
           </div>
-          <p className="mt-2 text-[11px] text-slate-500 italic">
+          <p className="mt-2 text-[11px] text-temple-500 italic">
             Standing laws and pricing baseline live in my Owner Brief — I cite them when I advise, and I flag it when an ask conflicts with them.
           </p>
         </div>
       )}
 
       {/* Quick actions */}
-      <div className="flex gap-2 px-4 py-3 overflow-x-auto border-b border-slate-800/60">
+      <div className="flex gap-2 px-4 py-3 overflow-x-auto border-b border-temple-200">
         {QUICK_ACTIONS.map((a) => (
           <button
             key={a.id}
             type="button"
             onClick={() => send(a.query)}
             disabled={sending}
-            className="flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-full bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 whitespace-nowrap shrink-0 disabled:opacity-50"
+            className="flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-full bg-temple-100 hover:bg-slate-700 border border-temple-200 text-xs font-semibold text-temple-600 whitespace-nowrap shrink-0 disabled:opacity-50"
           >
-            <a.icon className="w-4 h-4 text-saffron-300" />
+            <a.icon className="w-4 h-4 text-saffron-700" />
             {a.label}
           </button>
         ))}
@@ -210,9 +210,9 @@ export const CopilotPanel: React.FC<Props> = ({ uid, lang, onNavigateToTab }) =>
           type="button"
           onClick={() => send('Write an announcement about the coming festival')}
           disabled={sending}
-          className="flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-full bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 whitespace-nowrap shrink-0 disabled:opacity-50"
+          className="flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-full bg-temple-100 hover:bg-slate-700 border border-temple-200 text-xs font-semibold text-temple-600 whitespace-nowrap shrink-0 disabled:opacity-50"
         >
-          <PenLine className="w-4 h-4 text-saffron-300" />
+          <PenLine className="w-4 h-4 text-saffron-700" />
           Draft announcement
         </button>
       </div>
@@ -220,7 +220,7 @@ export const CopilotPanel: React.FC<Props> = ({ uid, lang, onNavigateToTab }) =>
       {/* Messages */}
       <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
         {messages.length === 0 && (
-          <div className="text-center text-slate-500 text-sm py-8">
+          <div className="text-center text-temple-500 text-sm py-8">
             <div className="text-3xl mb-2">🪔</div>
             <p>Ask me anything about your platform.</p>
             <p className="mt-1 text-xs">Briefings, numbers, flagged posts, anomalies — and now your terms, their history, change simulations and counsel.</p>
@@ -232,12 +232,12 @@ export const CopilotPanel: React.FC<Props> = ({ uid, lang, onNavigateToTab }) =>
               className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm whitespace-pre-wrap leading-relaxed ${
                 m.role === 'user'
                   ? 'bg-saffron-500/20 border border-saffron-500/30 text-saffron-100 rounded-br-md'
-                  : 'bg-slate-800/80 border border-slate-700/60 text-slate-200 rounded-bl-md'
+                  : 'bg-temple-100 border border-temple-200/60 text-temple-700 rounded-bl-md'
               }`}
             >
               {m.text}
               {m.role === 'copilot' && m.sources && m.sources.length > 0 && (
-                <div className="mt-2 text-[11px] text-slate-500">
+                <div className="mt-2 text-[11px] text-temple-500">
                   {formatSourcesFooter(m.sources, Date.now())}
                   {m.verification?.status === 'verified' && (
                     <span className="text-emerald-500/80"> · figures verified ✓</span>
@@ -252,59 +252,59 @@ export const CopilotPanel: React.FC<Props> = ({ uid, lang, onNavigateToTab }) =>
                   {m.moderationItems.map((item) => (
                     <div
                       key={item.id}
-                      className="rounded-xl bg-slate-900/80 border border-slate-700 p-3"
+                      className="rounded-xl bg-white border border-temple-200 p-3"
                     >
-                      <div className="text-xs text-slate-400 mb-1">
+                      <div className="text-xs text-temple-500 mb-1">
                         {item.authorName} · {item.reportCount} report{item.reportCount === 1 ? '' : 's'}
                       </div>
-                      <div className="text-xs text-slate-300 italic mb-2 line-clamp-2">
+                      <div className="text-xs text-temple-600 italic mb-2 line-clamp-2">
                         “{item.preview || '(no preview)'}”
                       </div>
                       <div className="text-xs mb-2">
                         <span
                           className={`font-bold ${
                             item.recommendation === 'remove'
-                              ? 'text-red-400'
+                              ? 'text-red-600'
                               : item.recommendation === 'escalate'
-                                ? 'text-amber-400'
-                                : 'text-emerald-400'
+                                ? 'text-amber-700'
+                                : 'text-emerald-600'
                           }`}
                         >
                           → {item.recommendation.toUpperCase()}
                         </span>
-                        <span className="text-slate-400"> — {item.reasoning}</span>
+                        <span className="text-temple-500"> — {item.reasoning}</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => onNavigateToTab?.('moderation')}
-                        className="w-full min-h-[44px] rounded-lg bg-saffron-500/15 hover:bg-saffron-500/25 border border-saffron-500/30 text-saffron-200 text-xs font-bold"
+                        className="w-full min-h-[44px] rounded-lg bg-saffron-500/15 hover:bg-saffron-500/25 border border-saffron-500/30 text-saffron-800 text-xs font-bold"
                       >
                         {item.actionLabel} — in Moderation tab
                       </button>
                     </div>
                   ))}
-                  <p className="text-[11px] text-slate-500 italic">
+                  <p className="text-[11px] text-temple-500 italic">
                     I recommend — you decide. Actions happen in the Moderation tab, never here.
                   </p>
                 </div>
               )}
               {m.proposal && (
-                <div className="mt-3 rounded-xl bg-slate-900/80 border border-saffron-500/30 p-3">
-                  <div className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1">
+                <div className="mt-3 rounded-xl bg-white border border-saffron-500/30 p-3">
+                  <div className="text-[11px] font-bold uppercase tracking-wide text-temple-500 mb-1">
                     📝 Drafted change — not saved
                   </div>
-                  <div className="text-sm text-slate-200 font-semibold">{m.proposal.fieldLabel}</div>
-                  <div className="text-sm text-slate-300 mb-3">
-                    {m.proposal.oldValue} <span className="text-saffron-300">→</span> {m.proposal.newValue}
+                  <div className="text-sm text-temple-700 font-semibold">{m.proposal.fieldLabel}</div>
+                  <div className="text-sm text-temple-600 mb-3">
+                    {m.proposal.oldValue} <span className="text-saffron-700">→</span> {m.proposal.newValue}
                   </div>
                   <button
                     type="button"
                     onClick={() => m.proposal && reviewDraft(m.proposal)}
-                    className="w-full min-h-[44px] rounded-lg bg-saffron-500/15 hover:bg-saffron-500/25 border border-saffron-500/30 text-saffron-200 text-xs font-bold"
+                    className="w-full min-h-[44px] rounded-lg bg-saffron-500/15 hover:bg-saffron-500/25 border border-saffron-500/30 text-saffron-800 text-xs font-bold"
                   >
                     Review in Plans &amp; Terms →
                   </button>
-                  <p className="mt-2 text-[11px] text-slate-500 italic">
+                  <p className="mt-2 text-[11px] text-temple-500 italic">
                     The editor opens prefilled — check the diff and the warnings, then save there. Nothing changes until your tap.
                   </p>
                 </div>
@@ -314,8 +314,8 @@ export const CopilotPanel: React.FC<Props> = ({ uid, lang, onNavigateToTab }) =>
         ))}
         {sending && (
           <div className="flex justify-start">
-            <div className="rounded-2xl rounded-bl-md bg-slate-800/80 border border-slate-700/60 px-4 py-3">
-              <Loader2 className="w-4 h-4 text-saffron-300 animate-spin" />
+            <div className="rounded-2xl rounded-bl-md bg-temple-100 border border-temple-200/60 px-4 py-3">
+              <Loader2 className="w-4 h-4 text-saffron-700 animate-spin" />
             </div>
           </div>
         )}
@@ -327,13 +327,13 @@ export const CopilotPanel: React.FC<Props> = ({ uid, lang, onNavigateToTab }) =>
           e.preventDefault();
           send(input);
         }}
-        className="flex gap-2 px-4 py-3 border-t border-slate-800"
+        className="flex gap-2 px-4 py-3 border-t border-temple-200"
       >
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about your platform…"
-          className="flex-1 min-h-[44px] rounded-xl bg-slate-800/80 border border-slate-700 px-4 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-saffron-500/50"
+          className="flex-1 min-h-[44px] rounded-xl bg-temple-100 border border-temple-200 px-4 text-sm text-temple-700 placeholder:text-temple-500 focus:outline-none focus:border-saffron-500/50"
           aria-label="Ask your copilot"
         />
         <button
@@ -418,7 +418,7 @@ export const CopilotLauncher: React.FC<{
         {open ? 'Close' : '🪔 Ask Copilot'}
       </button>
       {open && (
-        <div className="fixed inset-y-0 right-0 z-[9989] w-full sm:w-[420px] bg-slate-950 border-l border-slate-800 shadow-2xl flex flex-col">
+        <div className="fixed inset-y-0 right-0 z-[9989] w-full sm:w-[420px] bg-temple-100 border-l border-temple-200 shadow-2xl flex flex-col">
           <CopilotPanel uid={uid} lang={lang} onNavigateToTab={onNavigateToTab} />
         </div>
       )}

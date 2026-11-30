@@ -83,14 +83,14 @@ export const UsersTab: React.FC = () => {
     <div className="space-y-4">
       <div className="flex gap-2">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-temple-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && search()}
             placeholder="Search user by email…"
-            className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-3 min-h-[44px] text-sm text-slate-200 outline-none focus:ring-2 focus:ring-saffron-500"
+            className="w-full bg-temple-100 border border-temple-200 rounded-xl pl-10 pr-4 py-3 min-h-[44px] text-sm text-temple-700 outline-none focus:ring-2 focus:ring-saffron-500"
           />
         </div>
         <button
@@ -108,7 +108,7 @@ export const UsersTab: React.FC = () => {
       {/* F2 browse list: first 50 users, tap to manage. Search above
           remains the way to find anyone beyond the first 50. */}
       <div className="space-y-2">
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-temple-500">
           {browseLoading
             ? 'Loading users…'
             : browseDown
@@ -123,14 +123,14 @@ export const UsersTab: React.FC = () => {
             className={`w-full text-left rounded-xl border p-3.5 flex items-center gap-3 min-h-[44px] transition-colors ${
               user?.uid === u.uid
                 ? 'bg-saffron-500/10 border-saffron-500/40'
-                : 'bg-slate-950/70 border-slate-800 hover:bg-slate-800/60'
+                : 'bg-temple-50 border-temple-200 hover:bg-temple-100/60'
             }`}
           >
             <span className="flex-1 min-w-0">
-              <span className="block font-bold text-slate-200 text-sm truncate">{u.displayName || 'No name'}</span>
-              <span className="block text-[11px] text-slate-500 font-mono truncate">{u.email || u.uid}</span>
+              <span className="block font-bold text-temple-700 text-sm truncate">{u.displayName || 'No name'}</span>
+              <span className="block text-[11px] text-temple-500 font-mono truncate">{u.email || u.uid}</span>
             </span>
-            <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${u.disabled ? 'bg-red-500/20 text-red-300' : 'bg-emerald-500/20 text-emerald-300'}`}>
+            <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${u.disabled ? 'bg-red-500/20 text-red-600' : 'bg-emerald-500/20 text-emerald-700'}`}>
               {u.disabled ? 'SUSPENDED' : 'ACTIVE'}
             </span>
           </button>
@@ -138,25 +138,25 @@ export const UsersTab: React.FC = () => {
       </div>
 
       {user && (
-        <div className="rounded-2xl bg-slate-950/70 border border-slate-800 p-5">
+        <div className="rounded-2xl bg-temple-50 border border-temple-200 p-5">
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div>
-              <p className="font-bold text-white">{user.displayName || 'No name'}</p>
-              <p className="text-xs text-slate-400 font-mono">{user.email}</p>
-              <p className="text-[11px] text-slate-500 font-mono mt-1">UID: {user.uid}</p>
+              <p className="font-bold text-temple-900">{user.displayName || 'No name'}</p>
+              <p className="text-xs text-temple-500 font-mono">{user.email}</p>
+              <p className="text-[11px] text-temple-500 font-mono mt-1">UID: {user.uid}</p>
               <div className="flex gap-2 mt-2 text-[11px]">
-                <span className={`px-2 py-0.5 rounded-full font-bold ${user.disabled ? 'bg-red-500/20 text-red-300' : 'bg-emerald-500/20 text-emerald-300'}`}>
+                <span className={`px-2 py-0.5 rounded-full font-bold ${user.disabled ? 'bg-red-500/20 text-red-600' : 'bg-emerald-500/20 text-emerald-700'}`}>
                   {user.disabled ? 'SUSPENDED' : 'ACTIVE'}
                 </span>
-                {user.emailVerified && <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">email verified</span>}
+                {user.emailVerified && <span className="px-2 py-0.5 rounded-full bg-temple-100 text-temple-600">email verified</span>}
               </div>
-              {user.lastSignInTime && <p className="text-[11px] text-slate-500 mt-2">Last sign-in: {new Date(user.lastSignInTime).toLocaleString(appLocale())}</p>}
+              {user.lastSignInTime && <p className="text-[11px] text-temple-500 mt-2">Last sign-in: {new Date(user.lastSignInTime).toLocaleString(appLocale())}</p>}
             </div>
             <button
               type="button"
               onClick={() => { setConfirm(user.disabled ? 'unsuspend' : 'suspend'); setReason(''); setReasonError(null); }}
               className={`px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-black flex items-center gap-2 ${
-                user.disabled ? 'bg-emerald-600 text-white hover:bg-emerald-500' : 'bg-red-600/20 text-red-300 border border-red-500/40 hover:bg-red-600/30'
+                user.disabled ? 'bg-emerald-600 text-white hover:bg-emerald-500' : 'bg-red-600/20 text-red-600 border border-red-500/40 hover:bg-red-600/30'
               }`}
             >
               {user.disabled ? <><CheckCircle2 className="w-4 h-4" /> Unsuspend</> : <><Ban className="w-4 h-4" /> Suspend</>}
@@ -178,17 +178,17 @@ export const UsersTab: React.FC = () => {
         >
           {confirm === 'suspend' && (
             <div className="mt-3">
-              <label className="block text-[11px] font-bold text-slate-400 mb-1.5">
-                Reason <span className="text-red-400">*</span> <span className="font-normal text-slate-500">(required — shown to the user)</span>
+              <label className="block text-[11px] font-bold text-temple-500 mb-1.5">
+                Reason <span className="text-red-600">*</span> <span className="font-normal text-temple-500">(required — shown to the user)</span>
               </label>
               <textarea
                 value={reason}
                 onChange={(e) => { setReason(e.target.value); if (reasonError) setReasonError(validateSuspendReason(e.target.value)); }}
                 rows={3}
                 placeholder="e.g. Repeated spam links in community posts after two warnings…"
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 min-h-[44px] text-sm text-slate-200 outline-none focus:ring-2 focus:ring-saffron-500"
+                className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3.5 py-2.5 min-h-[44px] text-sm text-temple-700 outline-none focus:ring-2 focus:ring-saffron-500"
               />
-              {reasonError && <p className="text-[11px] text-red-400 mt-1.5">{reasonError}</p>}
+              {reasonError && <p className="text-[11px] text-red-600 mt-1.5">{reasonError}</p>}
             </div>
           )}
         </ConfirmDialog>
@@ -254,31 +254,31 @@ export const WorkspacesTab: React.FC = () => {
     ? items.filter((w) => `${w.name || ''} ${w.id} ${w.type || ''}`.toLowerCase().includes(filter.toLowerCase()))
     : items;
 
-  if (loading) return <p className="text-sm text-slate-500 py-10 text-center"><RefreshCw className="w-4 h-4 animate-spin inline mr-2" />Loading workspaces…</p>;
+  if (loading) return <p className="text-sm text-temple-500 py-10 text-center"><RefreshCw className="w-4 h-4 animate-spin inline mr-2" />Loading workspaces…</p>;
   if (backendDown) return <BackendDownBanner onRetry={load} />;
 
   return (
     <div className="space-y-4">
       <div className="relative">
-        <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+        <Search className="w-4 h-4 text-temple-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
         <input
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           placeholder="Filter by name, type, or ID…"
-          className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-3 min-h-[44px] text-sm text-slate-200 outline-none focus:ring-2 focus:ring-saffron-500"
+          className="w-full bg-temple-100 border border-temple-200 rounded-xl pl-10 pr-4 py-3 min-h-[44px] text-sm text-temple-700 outline-none focus:ring-2 focus:ring-saffron-500"
         />
       </div>
-      <p className="text-xs text-slate-500">{shown.length} workspace{shown.length === 1 ? '' : 's'} (live data)</p>
+      <p className="text-xs text-temple-500">{shown.length} workspace{shown.length === 1 ? '' : 's'} (live data)</p>
       <div className="space-y-2">
         {shown.map((w) => (
-          <div key={w.id} className="rounded-xl bg-slate-950/70 border border-slate-800 p-4 flex items-center gap-3 flex-wrap">
+          <div key={w.id} className="rounded-xl bg-temple-50 border border-temple-200 p-4 flex items-center gap-3 flex-wrap">
             <div className="flex-1 min-w-0">
-              <p className="font-bold text-slate-200 text-sm truncate">{w.name || w.id}</p>
-              <p className="text-[11px] text-slate-500 font-mono truncate">{w.id}{w.type ? ` · ${w.type}` : ''}{w.city ? ` · ${w.city}` : ''}</p>
+              <p className="font-bold text-temple-700 text-sm truncate">{w.name || w.id}</p>
+              <p className="text-[11px] text-temple-500 font-mono truncate">{w.id}{w.type ? ` · ${w.type}` : ''}{w.city ? ` · ${w.city}` : ''}</p>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] font-mono font-bold">{w.planId || 'LITE'}</span>
+            <span className="px-2.5 py-1 rounded-full bg-temple-100 text-temple-600 text-[11px] font-mono font-bold">{w.planId || 'LITE'}</span>
             {(w as WorkspaceRecord & { limitsBypassed?: boolean }).limitsBypassed && (
-              <span className="px-2.5 py-1 rounded-full bg-emerald-900/60 border border-emerald-700 text-emerald-300 text-[11px] font-bold">Limits bypassed</span>
+              <span className="px-2.5 py-1 rounded-full bg-emerald-900/60 border border-emerald-700 text-emerald-700 text-[11px] font-bold">Limits bypassed</span>
             )}
             <button
               type="button"
@@ -288,7 +288,7 @@ export const WorkspacesTab: React.FC = () => {
               className={`px-3 py-2 min-h-[44px] rounded-xl text-xs font-bold ${
                 (w as WorkspaceRecord & { limitsBypassed?: boolean }).limitsBypassed
                   ? 'bg-emerald-800 text-emerald-100 hover:bg-emerald-700'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  : 'bg-temple-100 text-temple-600 hover:bg-slate-700'
               }`}
             >
               {(w as WorkspaceRecord & { limitsBypassed?: boolean }).limitsBypassed ? '✓ Bypass on' : 'Bypass limits'}
@@ -296,13 +296,13 @@ export const WorkspacesTab: React.FC = () => {
             <button
               type="button"
               onClick={() => { setPlanFor(w); setNewPlan(w.planId || 'LITE'); }}
-              className="px-3 py-2 min-h-[44px] rounded-xl bg-slate-800 text-xs font-bold text-slate-200 hover:bg-slate-700"
+              className="px-3 py-2 min-h-[44px] rounded-xl bg-temple-100 text-xs font-bold text-temple-700 hover:bg-slate-700"
             >
               Change plan
             </button>
           </div>
         ))}
-        {shown.length === 0 && <p className="text-xs text-slate-500 text-center py-8">No workspaces found.</p>}
+        {shown.length === 0 && <p className="text-xs text-temple-500 text-center py-8">No workspaces found.</p>}
       </div>
 
       {planFor && (
@@ -318,8 +318,8 @@ export const WorkspacesTab: React.FC = () => {
       {/* Plan picker rendered inside the dialog flow */}
       {planFor && (
         <div className="fixed inset-0 z-[55] pointer-events-none flex items-end sm:items-center justify-center p-4 pb-24">
-          <div className="pointer-events-auto bg-slate-900 border border-slate-700 rounded-2xl p-4 w-full max-w-sm shadow-2xl">
-            <p className="text-xs font-bold text-slate-300 mb-2">New plan</p>
+          <div className="pointer-events-auto bg-white border border-temple-200 rounded-2xl p-4 w-full max-w-sm shadow-2xl">
+            <p className="text-xs font-bold text-temple-600 mb-2">New plan</p>
             <div className="grid grid-cols-2 gap-2">
               {['DEMO', 'LITE', 'STANDARD', 'ENTERPRISE'].map((p) => (
                 <button
@@ -327,7 +327,7 @@ export const WorkspacesTab: React.FC = () => {
                   type="button"
                   onClick={() => setNewPlan(p)}
                   className={`px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-black ${
-                    newPlan === p ? 'bg-saffron-500 text-slate-950' : 'bg-slate-800 text-slate-300'
+                    newPlan === p ? 'bg-saffron-500 text-slate-950' : 'bg-temple-100 text-temple-600'
                   }`}
                 >
                   {p}
@@ -396,7 +396,7 @@ export const VerificationTab: React.FC = () => {
     }
   };
 
-  if (loading) return <p className="text-sm text-slate-500 py-10 text-center"><RefreshCw className="w-4 h-4 animate-spin inline mr-2" />Loading verification queue…</p>;
+  if (loading) return <p className="text-sm text-temple-500 py-10 text-center"><RefreshCw className="w-4 h-4 animate-spin inline mr-2" />Loading verification queue…</p>;
   if (backendDown) return <BackendDownBanner onRetry={load} />;
 
   return (
@@ -408,37 +408,37 @@ export const VerificationTab: React.FC = () => {
             type="button"
             onClick={() => setKind(k)}
             className={`px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-black capitalize ${
-              kind === k ? 'bg-saffron-500 text-slate-950' : 'bg-slate-800 text-slate-300'
+              kind === k ? 'bg-saffron-500 text-slate-950' : 'bg-temple-100 text-temple-600'
             }`}
           >
             {k}
           </button>
         ))}
-        <button type="button" onClick={load} className="ml-auto p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-slate-400 hover:text-white" aria-label="Refresh">
+        <button type="button" onClick={load} className="ml-auto p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-500 hover:text-temple-900" aria-label="Refresh">
           <RefreshCw className="w-4 h-4" />
         </button>
       </div>
 
       {apps.length === 0 ? (
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-10 text-center">
+        <div className="rounded-2xl border border-temple-200 bg-temple-50 p-10 text-center">
           <p className="text-3xl mb-2">🪔</p>
-          <p className="text-sm font-bold text-slate-300">No pending applications</p>
-          <p className="text-xs text-slate-500 mt-1">New purohit/jyotishi tier requests appear here.</p>
+          <p className="text-sm font-bold text-temple-600">No pending applications</p>
+          <p className="text-xs text-temple-500 mt-1">New purohit/jyotishi tier requests appear here.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {apps.map((a) => (
-            <div key={a.id} className="rounded-2xl bg-slate-950/70 border border-slate-800 p-4">
+            <div key={a.id} className="rounded-2xl bg-temple-50 border border-temple-200 p-4">
               <div className="flex items-start justify-between gap-3 flex-wrap">
                 <div className="min-w-0">
-                  <p className="font-bold text-white text-sm">{a.displayName || a.profileId || a.id}</p>
-                  <p className="text-[11px] text-slate-500 font-mono">{a.kind} · profile {a.profileId || '—'}</p>
-                  <p className="text-xs text-slate-400 mt-1">
-                    {a.currentTier || 'REGISTERED'} → <span className="text-saffron-300 font-bold">{a.requestedTier || 'next tier'}</span>
+                  <p className="font-bold text-temple-900 text-sm">{a.displayName || a.profileId || a.id}</p>
+                  <p className="text-[11px] text-temple-500 font-mono">{a.kind} · profile {a.profileId || '—'}</p>
+                  <p className="text-xs text-temple-500 mt-1">
+                    {a.currentTier || 'REGISTERED'} → <span className="text-saffron-700 font-bold">{a.requestedTier || 'next tier'}</span>
                   </p>
-                  {a.notes && <p className="text-xs text-slate-500 mt-1.5">{a.notes}</p>}
+                  {a.notes && <p className="text-xs text-temple-500 mt-1.5">{a.notes}</p>}
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-black uppercase">pending</span>
+                <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 text-[11px] font-black uppercase">pending</span>
               </div>
               {rejectFor === a.id ? (
                 <div className="mt-3 space-y-2">
@@ -447,7 +447,7 @@ export const VerificationTab: React.FC = () => {
                     onChange={(e) => setReason(e.target.value)}
                     rows={2}
                     placeholder="Rejection reason (visible to applicant)…"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-200 outline-none focus:ring-2 focus:ring-saffron-500"
+                    className="w-full px-3 py-2.5 rounded-xl bg-white border border-temple-200 text-sm text-temple-700 outline-none focus:ring-2 focus:ring-saffron-500"
                   />
                   <div className="flex gap-2">
                     <button
@@ -461,7 +461,7 @@ export const VerificationTab: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => { setRejectFor(null); setReason(''); }}
-                      className="px-4 py-2.5 min-h-[44px] rounded-xl bg-slate-800 text-xs font-bold text-slate-200"
+                      className="px-4 py-2.5 min-h-[44px] rounded-xl bg-temple-100 text-xs font-bold text-temple-700"
                     >
                       Back
                     </button>
@@ -480,7 +480,7 @@ export const VerificationTab: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setRejectFor(a.id)}
-                    className="px-5 py-2.5 min-h-[44px] rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200"
+                    className="px-5 py-2.5 min-h-[44px] rounded-xl bg-temple-100 border border-temple-200 text-xs font-bold text-temple-700"
                   >
                     Reject with reason
                   </button>

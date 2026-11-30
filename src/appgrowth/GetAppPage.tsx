@@ -122,11 +122,11 @@ const CtaCluster: React.FC<CtaClusterProps> = ({
               onClick={() => stashCampaign(campaignId)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-[56px] items-center gap-3 rounded-2xl bg-stone-900 px-6 text-white shadow-xl transition-transform active:scale-[0.98]"
+              className="inline-flex min-h-[56px] items-center gap-3 rounded-2xl bg-white px-6 text-temple-900 shadow-xl transition-transform active:scale-[0.98]"
             >
               <Play className="h-7 w-7 fill-current" />
               <span className="text-left leading-tight">
-                <span className="block text-[10px] font-bold uppercase tracking-widest text-stone-400">
+                <span className="block text-[10px] font-bold uppercase tracking-widest text-temple-500">
                   <Tr en="Get it on" bn="ডাউনলোড করুন" hi="डाउनलोड करें" gloss={false} />
                 </span>
                 <span className="block text-lg font-black">Google Play</span>
@@ -308,7 +308,7 @@ export const GetAppPage: React.FC = () => {
 
   if (probing) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#2b1408] px-6 text-center text-orange-50">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FFF8F0] px-6 text-center text-stone-900">
         <div className="ag-diya-glow mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-orange-500/30 to-amber-400/10 text-5xl">
           🪔
         </div>
@@ -325,7 +325,7 @@ export const GetAppPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFF8F0] font-sans text-stone-900 selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#FFF8F0] font-sans text-stone-900 selection:bg-orange-500 selection:text-temple-900">
       {/* Header: brand + visible language switcher */}
       <header className="sticky top-0 z-40 border-b border-orange-100 bg-[#FFF8F0]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
@@ -342,7 +342,7 @@ export const GetAppPage: React.FC = () => {
       </header>
 
       {/* 1. Hero */}
-      <section className="relative overflow-hidden bg-[#2b1408] text-orange-50">
+      <section className="relative overflow-hidden bg-gradient-to-br from-sanctum-ivory via-white to-sanctum-sandal text-stone-900">
         {/* temple-gradient + diya glow backdrop */}
         <div
           className="pointer-events-none absolute inset-0"
@@ -367,7 +367,7 @@ export const GetAppPage: React.FC = () => {
         <div className="relative mx-auto max-w-3xl px-5 pb-16 pt-24 text-center sm:pb-24 sm:pt-28">
           {/* Campaign personalization */}
           {campaign?.templeName && (
-            <p className="mx-auto mb-5 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-amber-300/40 bg-amber-300/10 px-5 py-2 text-sm font-extrabold text-amber-200">
+            <p className="mx-auto mb-5 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-amber-300/40 bg-amber-300/10 px-5 py-2 text-sm font-extrabold text-amber-800">
               <Tr
                 en={`Welcome from ${campaign.templeName} 🪔`}
                 bn={`${campaign.templeName}-এর পক্ষ থেকে স্বাগতম 🪔`}
@@ -377,20 +377,20 @@ export const GetAppPage: React.FC = () => {
             </p>
           )}
 
-          <p className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.24em] text-amber-300/90">
+          <p className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.24em] text-amber-700/90">
             <Tr en="Sanatani Bandhan · The App" bn="সনাতনী বন্ধন · অ্যাপ" hi="सनातनी बंधन · ऐप" gloss={false} />
           </p>
           <h1 className="mx-auto mb-4 max-w-2xl text-4xl font-black leading-[1.08] tracking-tight sm:text-6xl">
             <TriText t={heroHeadline} gloss={false} as="span" />
           </h1>
-          <p className="mx-auto mb-9 max-w-xl text-base font-medium text-orange-100/85 sm:text-lg">
+          <p className="mx-auto mb-9 max-w-xl text-base font-medium text-stone-600 sm:text-lg">
             <TriText t={heroSubline} gloss={false} />
           </p>
 
           {/* Primary CTA — above the fold */}
           <div className="flex justify-center">{cta}</div>
 
-          <p className="mt-6 text-xs font-medium text-orange-100/60">
+          <p className="mt-6 text-xs font-medium text-stone-500">
             <Tr
               en="Free for devotees · Works offline · English, हिन्दी, বাংলা"
               bn="ভক্তদের জন্য বিনামূল্যে · অফলাইনে চলে · English, हिन्दी, বাংলা"
@@ -404,7 +404,7 @@ export const GetAppPage: React.FC = () => {
       {/* 2. One-tap download / PWA advantage band */}
       <section className="border-b border-orange-100 bg-white px-5 py-10">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-lg shadow-orange-500/25">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-orange-500 to-amber-400 text-temple-900 shadow-lg shadow-orange-500/25">
             <Smartphone className="h-8 w-8" />
           </span>
           <div className="flex-1">
@@ -426,7 +426,7 @@ export const GetAppPage: React.FC = () => {
           </div>
           <a
             href="/app"
-            className="inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-2xl bg-stone-900 px-7 text-sm font-black text-white transition-transform active:scale-[0.98]"
+            className="inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-2xl bg-white px-7 text-sm font-black text-temple-900 transition-transform active:scale-[0.98]"
           >
             <Tr en="Open the web app" bn="ওয়েব অ্যাপ খুলুন" hi="वेब ऐप खोलें" />
           </a>

@@ -18,13 +18,13 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { friendlyError } from '../../../lib/friendlyError';
 
 const Card: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <div className={`rounded-2xl bg-temple-950/70 border border-temple-800 p-4 ${className}`}>{children}</div>
+  <div className={`rounded-2xl bg-temple-50 border border-temple-200 p-4 ${className}`}>{children}</div>
 );
 const Empty: React.FC<{ text: string }> = ({ text }) => (
-  <p className="text-xs text-temple-300 py-6 text-center">{text}</p>
+  <p className="text-xs text-temple-600 py-6 text-center">{text}</p>
 );
 const Loading: React.FC<{ text?: string }> = ({ text = 'Loading…' }) => (
-  <div className="flex items-center justify-center py-16 text-temple-300 text-sm">
+  <div className="flex items-center justify-center py-16 text-temple-600 text-sm">
     <RefreshCw className="w-5 h-5 animate-spin mr-2" /> {text}
   </div>
 );
@@ -33,13 +33,13 @@ const SubTabs: React.FC<{ tabs: string[]; active: string; onChange: (t: string) 
     {tabs.map((t) => (
       <button key={t} type="button" onClick={() => onChange(t)}
         className={`px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold whitespace-nowrap shrink-0 ${
-          active === t ? 'bg-saffron-500/20 text-saffron-300 border border-saffron-500/40' : 'bg-temple-900 text-temple-300 border border-temple-800'
+          active === t ? 'bg-saffron-500/20 text-saffron-700 border border-saffron-500/40' : 'bg-white text-temple-600 border border-temple-200'
         }`}>{t}</button>
     ))}
   </div>
 );
 
-const inputCls = 'w-full bg-temple-900 border border-temple-700 rounded-xl px-3 py-2.5 min-h-[44px] text-sm text-temple-200 outline-none focus:ring-2 focus:ring-saffron-500';
+const inputCls = 'w-full bg-white border border-temple-200 rounded-xl px-3 py-2.5 min-h-[44px] text-sm text-temple-700 outline-none focus:ring-2 focus:ring-saffron-500';
 
 /* ------------------------------ Commission ------------------------------ */
 
@@ -81,14 +81,14 @@ const RulesView: React.FC = () => {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-xs text-temple-300">Platform fee per service type. Applies to future marketplace bookings.</p>
+        <p className="text-xs text-temple-600">Platform fee per service type. Applies to future marketplace bookings.</p>
         <button type="button" onClick={() => setForm(blank)}
           className="flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-saffron-500 text-temple-950 text-xs font-black">
           <Plus className="w-4 h-4" /> New rule
         </button>
       </div>
-      <p className="text-[11px] text-temple-300 bg-temple-950/50 border border-temple-800 rounded-xl p-3">
-        These are the SAME global rules edited in <b className="text-temple-200">Marketplace → Commission</b> — one collection, two doors; edits here appear there.
+      <p className="text-[11px] text-temple-600 bg-temple-50 border border-temple-200 rounded-xl p-3">
+        These are the SAME global rules edited in <b className="text-temple-700">Marketplace → Commission</b> — one collection, two doors; edits here appear there.
         An active rule overrides the tier rates (Settings → Plans &amp; Terms) for matching orders, and its min/max now clamp real orders too (QUEUED #31).
       </p>
       {rules.length === 0 && <Empty text="No commission rules yet. Create one to define the platform fee." />}
@@ -96,19 +96,19 @@ const RulesView: React.FC = () => {
         <Card key={r.id}>
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className="font-bold text-white text-sm capitalize">{r.serviceType} services</p>
-              <p className="text-xs text-temple-300 mt-1">
-                <span className="text-amber-300 font-black">{r.ratePercent}%</span>
+              <p className="font-bold text-temple-900 text-sm capitalize">{r.serviceType} services</p>
+              <p className="text-xs text-temple-600 mt-1">
+                <span className="text-amber-700 font-black">{r.ratePercent}%</span>
                 {r.minCommission > 0 && ` · min ₹${r.minCommission}`}
                 {r.maxCommission > 0 && ` · max ₹${r.maxCommission}`}
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <span className={`text-[10px] font-black uppercase px-2 py-1 rounded-full ${r.active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-temple-800 text-temple-300'}`}>
+              <span className={`text-[10px] font-black uppercase px-2 py-1 rounded-full ${r.active ? 'bg-emerald-500/20 text-emerald-700' : 'bg-temple-100 text-temple-600'}`}>
                 {r.active ? 'active' : 'off'}
               </span>
               <button type="button" aria-label="Edit rule" onClick={() => setForm({ ...r })}
-                className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-300 hover:text-white hover:bg-temple-800">
+                className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-600 hover:text-temple-900 hover:bg-temple-100">
                 <Pencil className="w-4 h-4" />
               </button>
             </div>
@@ -118,32 +118,32 @@ const RulesView: React.FC = () => {
 
       {/* Live calculator */}
       <Card className="border-amber-500/30">
-        <h4 className="text-xs font-bold text-amber-200 mb-2 flex items-center gap-1.5">
+        <h4 className="text-xs font-bold text-amber-800 mb-2 flex items-center gap-1.5">
           <Calculator className="w-4 h-4" /> Fee preview
         </h4>
         <div className="flex gap-2 items-center">
           <input value={testGross} onChange={(e) => setTestGross(e.target.value)} inputMode="decimal"
             className={inputCls + ' max-w-[140px]'} placeholder="₹ gross" />
-          <div className="text-xs text-temple-200">
+          <div className="text-xs text-temple-700">
             {rules.filter((r) => r.active).map((r) => {
               const p = previewCommission(Number(testGross) || 0, r.ratePercent, r.minCommission || 0, r.maxCommission || 0);
               return (
                 <p key={r.id} className="mb-1">
-                  <span className="capitalize text-temple-300">{r.serviceType}:</span>{' '}
-                  fee <span className="font-bold text-amber-300">₹{p.commission}</span> · provider gets{' '}
-                  <span className="font-bold text-emerald-300">₹{p.net}</span>
+                  <span className="capitalize text-temple-600">{r.serviceType}:</span>{' '}
+                  fee <span className="font-bold text-amber-700">₹{p.commission}</span> · provider gets{' '}
+                  <span className="font-bold text-emerald-700">₹{p.net}</span>
                 </p>
               );
             })}
-            {rules.filter((r) => r.active).length === 0 && <span className="text-temple-300">No active rules.</span>}
+            {rules.filter((r) => r.active).length === 0 && <span className="text-temple-600">No active rules.</span>}
           </div>
         </div>
       </Card>
 
       {form && (
         <div className="fixed inset-0 z-[60] bg-black/70 flex items-center justify-center p-4" onClick={() => setForm(null)}>
-          <div className="bg-temple-900 border border-temple-700 rounded-2xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
-            <h3 className="font-bold text-white mb-4">{form.id ? 'Edit rule' : 'New rule'}</h3>
+          <div className="bg-white border border-temple-200 rounded-2xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
+            <h3 className="font-bold text-temple-900 mb-4">{form.id ? 'Edit rule' : 'New rule'}</h3>
             <div className="space-y-3">
               <select value={form.serviceType} onChange={(e) => setForm({ ...form, serviceType: e.target.value })} className={inputCls}>
                 <option value="both">Both (purohit + jyotishi)</option>
@@ -151,19 +151,19 @@ const RulesView: React.FC = () => {
                 <option value="jyotishi">Jyotishi only</option>
               </select>
               <div className="grid grid-cols-3 gap-2">
-                <label className="text-[11px] text-temple-300">Rate %<input type="number" value={form.ratePercent}
+                <label className="text-[11px] text-temple-600">Rate %<input type="number" value={form.ratePercent}
                   onChange={(e) => setForm({ ...form, ratePercent: Number(e.target.value) })} className={inputCls} /></label>
-                <label className="text-[11px] text-temple-300">Min ₹<input type="number" value={form.minCommission || ''}
+                <label className="text-[11px] text-temple-600">Min ₹<input type="number" value={form.minCommission || ''}
                   onChange={(e) => setForm({ ...form, minCommission: Number(e.target.value) })} className={inputCls} /></label>
-                <label className="text-[11px] text-temple-300">Max ₹ (0=none)<input type="number" value={form.maxCommission || ''}
+                <label className="text-[11px] text-temple-600">Max ₹ (0=none)<input type="number" value={form.maxCommission || ''}
                   onChange={(e) => setForm({ ...form, maxCommission: Number(e.target.value) })} className={inputCls} /></label>
               </div>
-              <label className="flex items-center gap-2 text-sm text-temple-200 min-h-[44px]">
+              <label className="flex items-center gap-2 text-sm text-temple-700 min-h-[44px]">
                 <input type="checkbox" checked={!!form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })}
                   className="w-5 h-5 accent-amber-500" /> Active
               </label>
               <div className="flex gap-2">
-                <button type="button" onClick={() => setForm(null)} className="flex-1 py-3 min-h-[44px] rounded-xl bg-temple-800 text-sm font-bold text-temple-200">Cancel</button>
+                <button type="button" onClick={() => setForm(null)} className="flex-1 py-3 min-h-[44px] rounded-xl bg-temple-100 text-sm font-bold text-temple-700">Cancel</button>
                 <button type="button" onClick={save} disabled={working}
                   className="flex-1 py-3 min-h-[44px] rounded-xl bg-saffron-500 text-temple-950 text-sm font-black disabled:opacity-50">
                   {working ? 'Saving…' : 'Save rule'}
@@ -214,12 +214,12 @@ const TransactionsView: React.FC = () => {
   };
 
   const statusCls = (s: string) =>
-    s === 'released' ? 'bg-emerald-500/20 text-emerald-300' : s === 'disputed' ? 'bg-red-500/20 text-red-300' : 'bg-amber-500/20 text-amber-300';
+    s === 'released' ? 'bg-emerald-500/20 text-emerald-700' : s === 'disputed' ? 'bg-red-500/20 text-red-600' : 'bg-amber-500/20 text-amber-700';
 
   if (loading) return <Loading />;
   return (
     <div className="space-y-3">
-      <p className="text-[11px] text-amber-200/70 bg-amber-500/10 border border-amber-500/30 rounded-xl p-3">
+      <p className="text-[11px] text-amber-800/70 bg-amber-500/10 border border-amber-500/30 rounded-xl p-3">
         Foundation only: the booking → payment → split flow is not built yet. Transactions recorded here (by the
         future marketplace or manual entry via DB Explorer) can be reviewed and released.
       </p>
@@ -227,7 +227,7 @@ const TransactionsView: React.FC = () => {
         {['all', 'pending', 'released', 'disputed'].map((s) => (
           <button key={s} type="button" onClick={() => setFilter(s)}
             className={`px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs font-bold capitalize ${
-              filter === s ? 'bg-saffron-500/20 text-saffron-300 border border-saffron-500/40' : 'bg-temple-900 text-temple-300 border border-temple-800'
+              filter === s ? 'bg-saffron-500/20 text-saffron-700 border border-saffron-500/40' : 'bg-white text-temple-600 border border-temple-200'
             }`}>{s}</button>
         ))}
       </div>
@@ -236,22 +236,22 @@ const TransactionsView: React.FC = () => {
         <Card key={t.id}>
           <div className="flex items-start justify-between gap-2 mb-2">
             <div className="min-w-0">
-              <p className="text-sm font-bold text-white capitalize">{t.serviceType || 'service'}</p>
-              <p className="text-[11px] text-temple-300 font-mono truncate">provider {t.providerUid || t.providerId || '—'}</p>
+              <p className="text-sm font-bold text-temple-900 capitalize">{t.serviceType || 'service'}</p>
+              <p className="text-[11px] text-temple-600 font-mono truncate">provider {t.providerUid || t.providerId || '—'}</p>
             </div>
             <span className={`text-[10px] font-black uppercase px-2 py-1 rounded-full shrink-0 ${statusCls(t.status)}`}>{t.status}</span>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center text-xs mb-3">
-            <div className="bg-temple-900 rounded-xl p-2"><p className="text-temple-300 text-[10px]">Gross</p><p className="font-black text-white">₹{Number(t.grossAmount || 0).toLocaleString('en-IN')}</p></div>
-            <div className="bg-temple-900 rounded-xl p-2"><p className="text-temple-300 text-[10px]">Fee ({t.commissionPercent}%)</p><p className="font-black text-amber-300">₹{Number(t.commissionAmount || 0).toLocaleString('en-IN')}</p></div>
-            <div className="bg-temple-900 rounded-xl p-2"><p className="text-temple-300 text-[10px]">Provider</p><p className="font-black text-emerald-300">₹{Number(t.netAmount || 0).toLocaleString('en-IN')}</p></div>
+            <div className="bg-white rounded-xl p-2"><p className="text-temple-600 text-[10px]">Gross</p><p className="font-black text-temple-900">₹{Number(t.grossAmount || 0).toLocaleString('en-IN')}</p></div>
+            <div className="bg-white rounded-xl p-2"><p className="text-temple-600 text-[10px]">Fee ({t.commissionPercent}%)</p><p className="font-black text-amber-700">₹{Number(t.commissionAmount || 0).toLocaleString('en-IN')}</p></div>
+            <div className="bg-white rounded-xl p-2"><p className="text-temple-600 text-[10px]">Provider</p><p className="font-black text-emerald-700">₹{Number(t.netAmount || 0).toLocaleString('en-IN')}</p></div>
           </div>
           {t.status === 'pending' && (
             <div className="flex gap-2">
               <button type="button" onClick={() => setConfirm({ id: t.id, status: 'released' })}
-                className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-emerald-600/20 text-emerald-300 text-xs font-black border border-emerald-500/30">Release payout</button>
+                className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-emerald-600/20 text-emerald-700 text-xs font-black border border-emerald-500/30">Release payout</button>
               <button type="button" onClick={() => setConfirm({ id: t.id, status: 'disputed' })}
-                className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-red-600/20 text-red-300 text-xs font-black border border-red-500/30">Mark disputed</button>
+                className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-red-600/20 text-red-600 text-xs font-black border border-red-500/30">Mark disputed</button>
             </div>
           )}
         </Card>
@@ -259,7 +259,7 @@ const TransactionsView: React.FC = () => {
 
       {/* Provider earnings lookup */}
       <Card>
-        <h4 className="text-xs font-bold text-temple-200 mb-2">Provider earnings lookup</h4>
+        <h4 className="text-xs font-bold text-temple-700 mb-2">Provider earnings lookup</h4>
         <div className="flex gap-2">
           <input value={earnFor} onChange={(e) => setEarnFor(e.target.value)} placeholder="provider ID…"
             className={inputCls + ' font-mono'} />
@@ -268,10 +268,10 @@ const TransactionsView: React.FC = () => {
         </div>
         {earnings && (
           <div className="grid grid-cols-2 gap-2 mt-3 text-xs">
-            <div className="bg-temple-900 rounded-xl p-2.5"><p className="text-temple-300 text-[10px]">Lifetime gross</p><p className="font-black text-white">₹{earnings.gross.toLocaleString('en-IN')}</p></div>
-            <div className="bg-temple-900 rounded-xl p-2.5"><p className="text-temple-300 text-[10px]">Platform fees</p><p className="font-black text-amber-300">₹{earnings.commission.toLocaleString('en-IN')}</p></div>
-            <div className="bg-temple-900 rounded-xl p-2.5"><p className="text-temple-300 text-[10px]">Released to provider</p><p className="font-black text-emerald-300">₹{earnings.netReleased.toLocaleString('en-IN')}</p></div>
-            <div className="bg-temple-900 rounded-xl p-2.5"><p className="text-temple-300 text-[10px]">Pending ({earnings.txnCount} txns)</p><p className="font-black text-temple-200">₹{earnings.netPending.toLocaleString('en-IN')}</p></div>
+            <div className="bg-white rounded-xl p-2.5"><p className="text-temple-600 text-[10px]">Lifetime gross</p><p className="font-black text-temple-900">₹{earnings.gross.toLocaleString('en-IN')}</p></div>
+            <div className="bg-white rounded-xl p-2.5"><p className="text-temple-600 text-[10px]">Platform fees</p><p className="font-black text-amber-700">₹{earnings.commission.toLocaleString('en-IN')}</p></div>
+            <div className="bg-white rounded-xl p-2.5"><p className="text-temple-600 text-[10px]">Released to provider</p><p className="font-black text-emerald-700">₹{earnings.netReleased.toLocaleString('en-IN')}</p></div>
+            <div className="bg-white rounded-xl p-2.5"><p className="text-temple-600 text-[10px]">Pending ({earnings.txnCount} txns)</p><p className="font-black text-temple-700">₹{earnings.netPending.toLocaleString('en-IN')}</p></div>
           </div>
         )}
       </Card>
@@ -358,9 +358,9 @@ const PayoutsView: React.FC = () => {
   };
 
   const statusCls = (s: string) =>
-    s === 'paid' ? 'bg-emerald-500/20 text-emerald-300' : s === 'approved' ? 'bg-sky-500/20 text-sky-300'
-    : s === 'rejected' ? 'bg-red-500/20 text-red-300' : s === 'settlement_failed' ? 'bg-rose-500/20 text-rose-300'
-    : s === 'released' ? 'bg-zinc-500/20 text-zinc-300' : 'bg-amber-500/20 text-amber-300';
+    s === 'paid' ? 'bg-emerald-500/20 text-emerald-700' : s === 'approved' ? 'bg-sky-500/20 text-sky-700'
+    : s === 'rejected' ? 'bg-red-500/20 text-red-600' : s === 'settlement_failed' ? 'bg-rose-500/20 text-rose-600'
+    : s === 'released' ? 'bg-zinc-500/20 text-zinc-300' : 'bg-amber-500/20 text-amber-700';
 
   const statusLabel = (s: string) =>
     s === 'settlement_failed' ? 'Settlement failed' : s === 'released' ? 'Released' : s;
@@ -372,7 +372,7 @@ const PayoutsView: React.FC = () => {
         {['requested', 'approved', 'settlement_failed', 'paid', 'rejected', 'released', 'all'].map((s) => (
           <button key={s} type="button" onClick={() => setFilter(s)}
             className={`px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs font-bold capitalize shrink-0 ${
-              filter === s ? 'bg-saffron-500/20 text-saffron-300 border border-saffron-500/40' : 'bg-temple-900 text-temple-300 border border-temple-800'
+              filter === s ? 'bg-saffron-500/20 text-saffron-700 border border-saffron-500/40' : 'bg-white text-temple-600 border border-temple-200'
             }`}>{s}</button>
         ))}
       </div>
@@ -381,18 +381,18 @@ const PayoutsView: React.FC = () => {
         <Card key={p.id}>
           <div className="flex items-start justify-between gap-2 mb-2">
             <div className="min-w-0">
-              <p className="text-lg font-black text-white">₹{Number(p.amount || 0).toLocaleString('en-IN')}</p>
-              <p className="text-[11px] text-temple-300 font-mono truncate">provider {p.providerUid || p.providerId || '—'} · {p.method || '—'}</p>
-              {p.accountDetails && <p className="text-[11px] text-temple-300 font-mono truncate">{p.accountDetails}</p>}
+              <p className="text-lg font-black text-temple-900">₹{Number(p.amount || 0).toLocaleString('en-IN')}</p>
+              <p className="text-[11px] text-temple-600 font-mono truncate">provider {p.providerUid || p.providerId || '—'} · {p.method || '—'}</p>
+              {p.accountDetails && <p className="text-[11px] text-temple-600 font-mono truncate">{p.accountDetails}</p>}
             </div>
             <span className={`text-[10px] font-black uppercase px-2 py-1 rounded-full shrink-0 ${statusCls(p.status)}`}>{statusLabel(p.status)}</span>
           </div>
-          {p.requestedAt && <p className="text-[11px] text-temple-300 mb-3">Requested {new Date(p.requestedAt).toLocaleString(appLocale())}</p>}
-          {p.homeWorkspaceName && <p className="text-[11px] text-temple-300 mb-3">🏠 Home named by provider: <b className="text-temple-100">{p.homeWorkspaceName}</b> — routing hint only; the money is the provider’s.</p>}
+          {p.requestedAt && <p className="text-[11px] text-temple-600 mb-3">Requested {new Date(p.requestedAt).toLocaleString(appLocale())}</p>}
+          {p.homeWorkspaceName && <p className="text-[11px] text-temple-600 mb-3">🏠 Home named by provider: <b className="text-temple-900">{p.homeWorkspaceName}</b> — routing hint only; the money is the provider’s.</p>}
           {Array.isArray(p.settlementAttempts) && p.settlementAttempts.length > 0 && (
             <div className="mb-3 space-y-1">
               {p.settlementAttempts.map((a: any, i: number) => (
-                <p key={i} className="text-[11px] text-temple-300">
+                <p key={i} className="text-[11px] text-temple-600">
                   {a.outcome === 'paid' ? '✅ Sent' : '⚠️ Sending failed'} · {a.at ? new Date(a.at).toLocaleString(appLocale()) : ''}
                   {a.outcome === 'failed' && a.reason ? ` — ${a.reason}` : ''}
                   {a.outcome === 'paid' && a.reference ? ` · ref ${a.reference}` : ''}
@@ -405,7 +405,7 @@ const PayoutsView: React.FC = () => {
               <button type="button" onClick={() => setConfirm({ id: p.id, approve: true })}
                 className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-emerald-600 text-white text-xs font-black">Approve</button>
               <button type="button" onClick={() => setConfirm({ id: p.id, approve: false })}
-                className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-temple-800 text-xs font-bold text-temple-200">Reject</button>
+                className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-temple-100 text-xs font-bold text-temple-700">Reject</button>
             </div>
           )}
           {p.status === 'approved' && (
@@ -431,7 +431,7 @@ const PayoutsView: React.FC = () => {
                 Failed again
               </button>
               <button type="button" onClick={() => setReleaseFor({ id: p.id })}
-                className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-temple-800 text-xs font-bold text-temple-200">
+                className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-temple-100 text-xs font-bold text-temple-700">
                 Release to balance
               </button>
             </div>
@@ -440,15 +440,15 @@ const PayoutsView: React.FC = () => {
       ))}
       {confirm && (
         <div className="fixed inset-0 z-[60] bg-black/70 flex items-center justify-center p-4" onClick={() => setConfirm(null)}>
-          <div className="bg-temple-900 border border-temple-700 rounded-2xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
-            <h3 className="font-bold text-white mb-2">{confirm.approve ? 'Approve payout?' : 'Reject payout?'}</h3>
-            <p className="text-xs text-temple-300 mb-3">
+          <div className="bg-white border border-temple-200 rounded-2xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
+            <h3 className="font-bold text-temple-900 mb-2">{confirm.approve ? 'Approve payout?' : 'Reject payout?'}</h3>
+            <p className="text-xs text-temple-600 mb-3">
               {confirm.approve ? 'Verify the amount in your bank/UPI app before approving.' : 'The provider will see this as rejected.'}
             </p>
             <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Note (optional)"
               className={inputCls + ' mb-3'} />
             <div className="flex gap-2">
-              <button type="button" onClick={() => setConfirm(null)} className="flex-1 py-3 min-h-[44px] rounded-xl bg-temple-800 text-sm font-bold text-temple-200">Cancel</button>
+              <button type="button" onClick={() => setConfirm(null)} className="flex-1 py-3 min-h-[44px] rounded-xl bg-temple-100 text-sm font-bold text-temple-700">Cancel</button>
               <button type="button" onClick={decide} disabled={working}
                 className={`flex-1 py-3 min-h-[44px] rounded-xl text-sm font-black disabled:opacity-50 ${confirm.approve ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}`}>
                 {working ? 'Working…' : confirm.approve ? 'Approve' : 'Reject'}
@@ -459,16 +459,16 @@ const PayoutsView: React.FC = () => {
       )}
       {paidFor && (
         <div className="fixed inset-0 z-[60] bg-black/70 flex items-center justify-center p-4" onClick={() => setPaidFor(null)}>
-          <div className="bg-temple-900 border border-temple-700 rounded-2xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
-            <h3 className="font-bold text-white mb-2">Mark as paid</h3>
-            <p className="text-xs text-temple-300 mb-3">
+          <div className="bg-white border border-temple-200 rounded-2xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
+            <h3 className="font-bold text-temple-900 mb-2">Mark as paid</h3>
+            <p className="text-xs text-temple-600 mb-3">
               Only after the transfer has actually left your bank/UPI app. Paste the transaction
               reference so the provider — and any future audit — can match this record to the real payment.
             </p>
             <input value={reference} onChange={(e) => setReference(e.target.value)} placeholder="Bank / bKash / Wise reference (recommended)"
               className={inputCls + ' mb-3'} />
             <div className="flex gap-2">
-              <button type="button" onClick={() => setPaidFor(null)} className="flex-1 py-3 min-h-[44px] rounded-xl bg-temple-800 text-sm font-bold text-temple-200">Cancel</button>
+              <button type="button" onClick={() => setPaidFor(null)} className="flex-1 py-3 min-h-[44px] rounded-xl bg-temple-100 text-sm font-bold text-temple-700">Cancel</button>
               <button type="button" onClick={markPaid} disabled={working}
                 className="flex-1 py-3 min-h-[44px] rounded-xl text-sm font-black disabled:opacity-50 bg-sky-600 text-white">
                 {working ? 'Working…' : 'Mark paid'}
@@ -479,9 +479,9 @@ const PayoutsView: React.FC = () => {
       )}
       {failFor && (
         <div className="fixed inset-0 z-[60] bg-black/70 flex items-center justify-center p-4" onClick={() => setFailFor(null)}>
-          <div className="bg-temple-900 border border-temple-700 rounded-2xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
-            <h3 className="font-bold text-white mb-2">Payment failed</h3>
-            <p className="text-xs text-temple-300 mb-3">
+          <div className="bg-white border border-temple-200 rounded-2xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
+            <h3 className="font-bold text-temple-900 mb-2">Payment failed</h3>
+            <p className="text-xs text-temple-600 mb-3">
               Record what the bank or wallet actually said — this record is what you report the
               bank said, and the provider will see this reason word for word. Keep it factual
               (for example “bKash number not registered” or “Name mismatch at bank”) — never a
@@ -491,7 +491,7 @@ const PayoutsView: React.FC = () => {
             <input value={failReason} onChange={(e) => setFailReason(e.target.value)} placeholder="Reason from the bank / wallet (required)"
               className={inputCls + ' mb-3'} />
             <div className="flex gap-2">
-              <button type="button" onClick={() => setFailFor(null)} className="flex-1 py-3 min-h-[44px] rounded-xl bg-temple-800 text-sm font-bold text-temple-200">Cancel</button>
+              <button type="button" onClick={() => setFailFor(null)} className="flex-1 py-3 min-h-[44px] rounded-xl bg-temple-100 text-sm font-bold text-temple-700">Cancel</button>
               <button type="button" onClick={markFailed} disabled={working || !failReason.trim()}
                 className="flex-1 py-3 min-h-[44px] rounded-xl text-sm font-black disabled:opacity-50 bg-rose-600 text-white">
                 {working ? 'Working…' : 'Record failure'}
@@ -502,9 +502,9 @@ const PayoutsView: React.FC = () => {
       )}
       {releaseFor && (
         <div className="fixed inset-0 z-[60] bg-black/70 flex items-center justify-center p-4" onClick={() => setReleaseFor(null)}>
-          <div className="bg-temple-900 border border-temple-700 rounded-2xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
-            <h3 className="font-bold text-white mb-2">Release back to balance?</h3>
-            <p className="text-xs text-temple-300 mb-3">
+          <div className="bg-white border border-temple-200 rounded-2xl p-6 w-full max-w-sm" onClick={(e) => e.stopPropagation()}>
+            <h3 className="font-bold text-temple-900 mb-2">Release back to balance?</h3>
+            <p className="text-xs text-temple-600 mb-3">
               The amount returns to the provider’s available balance so they can request it
               again — use this only when this payout will not be retried (for example, the
               provider has given you new account details to start fresh).
@@ -512,7 +512,7 @@ const PayoutsView: React.FC = () => {
             <input value={releaseNote} onChange={(e) => setReleaseNote(e.target.value)} placeholder="Note (optional)"
               className={inputCls + ' mb-3'} />
             <div className="flex gap-2">
-              <button type="button" onClick={() => setReleaseFor(null)} className="flex-1 py-3 min-h-[44px] rounded-xl bg-temple-800 text-sm font-bold text-temple-200">Cancel</button>
+              <button type="button" onClick={() => setReleaseFor(null)} className="flex-1 py-3 min-h-[44px] rounded-xl bg-temple-100 text-sm font-bold text-temple-700">Cancel</button>
               <button type="button" onClick={release} disabled={working}
                 className="flex-1 py-3 min-h-[44px] rounded-xl text-sm font-black disabled:opacity-50 bg-amber-600 text-white">
                 {working ? 'Working…' : 'Release'}
@@ -588,23 +588,23 @@ const AnnouncementsView: React.FC = () => {
         <Card key={a.id} className={!a.active ? 'opacity-60' : ''}>
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="font-bold text-white text-sm">{a.title}</p>
-              <p className="text-xs text-temple-300 mt-1 line-clamp-2">{a.body}</p>
-              <p className="text-[11px] text-temple-300 mt-1.5 capitalize">{a.type} · {a.active ? 'visible' : 'hidden'}</p>
+              <p className="font-bold text-temple-900 text-sm">{a.title}</p>
+              <p className="text-xs text-temple-600 mt-1 line-clamp-2">{a.body}</p>
+              <p className="text-[11px] text-temple-600 mt-1.5 capitalize">{a.type} · {a.active ? 'visible' : 'hidden'}</p>
             </div>
             <div className="flex gap-1 shrink-0">
               <button type="button" aria-label="Edit" onClick={() => setForm({ ...a })}
-                className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-300 hover:text-white hover:bg-temple-800"><Pencil className="w-4 h-4" /></button>
+                className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-600 hover:text-temple-900 hover:bg-temple-100"><Pencil className="w-4 h-4" /></button>
               <button type="button" aria-label="Delete" onClick={() => setDel(a.id)}
-                className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-300 hover:text-red-300 hover:bg-temple-800"><Trash2 className="w-4 h-4" /></button>
+                className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-600 hover:text-red-600 hover:bg-temple-100"><Trash2 className="w-4 h-4" /></button>
             </div>
           </div>
         </Card>
       ))}
       {form && (
         <div className="fixed inset-0 z-[60] bg-black/70 flex items-center justify-center p-4" onClick={() => setForm(null)}>
-          <div className="bg-temple-900 border border-temple-700 rounded-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <h3 className="font-bold text-white mb-4">{form.id ? 'Edit' : 'New'} announcement</h3>
+          <div className="bg-white border border-temple-200 rounded-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <h3 className="font-bold text-temple-900 mb-4">{form.id ? 'Edit' : 'New'} announcement</h3>
             <div className="space-y-3">
               <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })}
                 placeholder="Title" className={inputCls} />
@@ -616,13 +616,13 @@ const AnnouncementsView: React.FC = () => {
                   <option value="warning">Warning</option>
                   <option value="festival">Festival</option>
                 </select>
-                <label className="flex items-center gap-2 text-sm text-temple-200 px-3 min-h-[44px]">
+                <label className="flex items-center gap-2 text-sm text-temple-700 px-3 min-h-[44px]">
                   <input type="checkbox" checked={!!form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })}
                     className="w-5 h-5 accent-amber-500" /> Visible
                 </label>
               </div>
               <div className="flex gap-2">
-                <button type="button" onClick={() => setForm(null)} className="flex-1 py-3 min-h-[44px] rounded-xl bg-temple-800 text-sm font-bold text-temple-200">Cancel</button>
+                <button type="button" onClick={() => setForm(null)} className="flex-1 py-3 min-h-[44px] rounded-xl bg-temple-100 text-sm font-bold text-temple-700">Cancel</button>
                 <button type="button" onClick={save} disabled={working}
                   className="flex-1 py-3 min-h-[44px] rounded-xl bg-saffron-500 text-temple-950 text-sm font-black disabled:opacity-50">
                   {working ? 'Saving…' : 'Save'}</button>
@@ -686,23 +686,23 @@ const TemplatesView: React.FC = () => {
         <Card key={t.id}>
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="font-bold text-white text-sm">{t.name}</p>
-              <p className="text-xs text-temple-300 mt-1 line-clamp-2">{t.body}</p>
-              <p className="text-[11px] text-temple-300 mt-1.5">{t.type} · {t.locale || 'en'}</p>
+              <p className="font-bold text-temple-900 text-sm">{t.name}</p>
+              <p className="text-xs text-temple-600 mt-1 line-clamp-2">{t.body}</p>
+              <p className="text-[11px] text-temple-600 mt-1.5">{t.type} · {t.locale || 'en'}</p>
             </div>
             <div className="flex gap-1 shrink-0">
               <button type="button" aria-label="Edit" onClick={() => setForm({ ...t })}
-                className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-300 hover:text-white hover:bg-temple-800"><Pencil className="w-4 h-4" /></button>
+                className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-600 hover:text-temple-900 hover:bg-temple-100"><Pencil className="w-4 h-4" /></button>
               <button type="button" aria-label="Delete" onClick={() => setDel(t.id)}
-                className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-300 hover:text-red-300 hover:bg-temple-800"><Trash2 className="w-4 h-4" /></button>
+                className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-600 hover:text-red-600 hover:bg-temple-100"><Trash2 className="w-4 h-4" /></button>
             </div>
           </div>
         </Card>
       ))}
       {form && (
         <div className="fixed inset-0 z-[60] bg-black/70 flex items-center justify-center p-4" onClick={() => setForm(null)}>
-          <div className="bg-temple-900 border border-temple-700 rounded-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <h3 className="font-bold text-white mb-4">{form.id ? 'Edit' : 'New'} template</h3>
+          <div className="bg-white border border-temple-200 rounded-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <h3 className="font-bold text-temple-900 mb-4">{form.id ? 'Edit' : 'New'} template</h3>
             <div className="space-y-3">
               <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Template name" className={inputCls} />
               <div className="flex gap-2">
@@ -721,7 +721,7 @@ const TemplatesView: React.FC = () => {
               <textarea value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })}
                 placeholder="Template body — use {{name}} for personalization" rows={5} className={inputCls} />
               <div className="flex gap-2">
-                <button type="button" onClick={() => setForm(null)} className="flex-1 py-3 min-h-[44px] rounded-xl bg-temple-800 text-sm font-bold text-temple-200">Cancel</button>
+                <button type="button" onClick={() => setForm(null)} className="flex-1 py-3 min-h-[44px] rounded-xl bg-temple-100 text-sm font-bold text-temple-700">Cancel</button>
                 <button type="button" onClick={save} disabled={working}
                   className="flex-1 py-3 min-h-[44px] rounded-xl bg-saffron-500 text-temple-950 text-sm font-black disabled:opacity-50">
                   {working ? 'Saving…' : 'Save'}</button>
@@ -768,28 +768,28 @@ const SiteContentView: React.FC = () => {
   if (loading) return <Loading />;
   return (
     <div className="space-y-3">
-      <p className="text-xs text-temple-300">
+      <p className="text-xs text-temple-600">
         Key-value content for the landing page. The app reads these keys when present, falling back to built-in copy.
       </p>
       {items.length === 0 && (
         <Card className="border-dashed">
-          <p className="text-xs text-temple-300 mb-2">No overrides yet. Suggested keys:</p>
+          <p className="text-xs text-temple-600 mb-2">No overrides yet. Suggested keys:</p>
           <div className="flex flex-wrap gap-1.5">
             {SUGGESTED.map((k) => (
               <button key={k} type="button" onClick={() => setNewKey(k)}
-                className="px-2.5 py-1.5 rounded-lg bg-temple-800 text-[11px] font-mono text-saffron-300 hover:bg-temple-700 min-h-[36px]">{k}</button>
+                className="px-2.5 py-1.5 rounded-lg bg-temple-100 text-[11px] font-mono text-saffron-700 hover:bg-temple-700 min-h-[36px]">{k}</button>
             ))}
           </div>
         </Card>
       )}
       {items.map((it) => (
         <Card key={it.id}>
-          <p className="font-mono text-xs text-saffron-300 mb-1.5">{it.key || it.id}</p>
+          <p className="font-mono text-xs text-saffron-700 mb-1.5">{it.key || it.id}</p>
           {editKey === it.id ? (
             <div className="space-y-2">
               <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={3} className={inputCls} />
               <div className="flex gap-2">
-                <button type="button" onClick={() => setEditKey(null)} className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-temple-800 text-xs font-bold text-temple-200">Cancel</button>
+                <button type="button" onClick={() => setEditKey(null)} className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-temple-100 text-xs font-bold text-temple-700">Cancel</button>
                 <button type="button" onClick={() => save(it.key || it.id, draft)} disabled={working}
                   className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-emerald-600 text-white text-xs font-black disabled:opacity-50">
                   {working ? '…' : 'Save'}</button>
@@ -797,9 +797,9 @@ const SiteContentView: React.FC = () => {
             </div>
           ) : (
             <div className="flex items-start justify-between gap-2">
-              <p className="text-xs text-temple-200 flex-1 line-clamp-3">{it.value || '—'}</p>
+              <p className="text-xs text-temple-700 flex-1 line-clamp-3">{it.value || '—'}</p>
               <button type="button" onClick={() => { setEditKey(it.id); setDraft(it.value || ''); }}
-                className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-300 hover:text-white hover:bg-temple-800 shrink-0">
+                className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-600 hover:text-temple-900 hover:bg-temple-100 shrink-0">
                 <Pencil className="w-4 h-4" />
               </button>
             </div>
@@ -807,7 +807,7 @@ const SiteContentView: React.FC = () => {
         </Card>
       ))}
       <Card>
-        <h4 className="text-xs font-bold text-temple-200 mb-2">Add content key</h4>
+        <h4 className="text-xs font-bold text-temple-700 mb-2">Add content key</h4>
         <div className="flex gap-2">
           <input value={newKey} onChange={(e) => setNewKey(e.target.value)} placeholder="e.g. hero_title"
             className={inputCls + ' font-mono'} />
@@ -818,7 +818,7 @@ const SiteContentView: React.FC = () => {
           <div className="space-y-2 mt-3">
             <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={3} placeholder="Content…" className={inputCls} />
             <div className="flex gap-2">
-              <button type="button" onClick={() => setEditKey(null)} className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-temple-800 text-xs font-bold text-temple-200">Cancel</button>
+              <button type="button" onClick={() => setEditKey(null)} className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-temple-100 text-xs font-bold text-temple-700">Cancel</button>
               <button type="button" onClick={() => save(newKey, draft)} disabled={working}
                 className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-emerald-600 text-white text-xs font-black disabled:opacity-50">
                 {working ? '…' : 'Save'}</button>
@@ -889,15 +889,15 @@ const PanjikaIntelView: React.FC = () => {
       <Card>
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div>
-            <h3 className="font-extrabold text-temple-100">🪔 Panjika Intelligence matrix</h3>
-            <p className="text-xs text-temple-300 mt-1 max-w-xl">
+            <h3 className="font-extrabold text-temple-900">🪔 Panjika Intelligence matrix</h3>
+            <p className="text-xs text-temple-600 mt-1 max-w-xl">
               Role-aware suchana before each tithi. Disable any reminder or adjust its lead
               days. Empty = built-in defaults. Changes apply to all users within minutes
               (local cache refresh).
             </p>
           </div>
           <button type="button" onClick={save} disabled={saving}
-            className="px-4 py-2.5 min-h-[44px] rounded-xl bg-saffron-500/20 text-saffron-300 border border-saffron-500/40 text-xs font-bold hover:bg-saffron-500/30 disabled:opacity-50">
+            className="px-4 py-2.5 min-h-[44px] rounded-xl bg-saffron-500/20 text-saffron-700 border border-saffron-500/40 text-xs font-bold hover:bg-saffron-500/30 disabled:opacity-50">
             <span className="inline-flex items-center gap-1.5"><Save className="w-3.5 h-3.5" /> {saving ? 'Saving…' : 'Save matrix'}</span>
           </button>
         </div>
@@ -905,27 +905,27 @@ const PanjikaIntelView: React.FC = () => {
 
       {roles.map(([role, defs]) => (
         <Card key={role}>
-          <h4 className="text-xs font-black uppercase tracking-widest text-saffron-400 mb-3">{role}</h4>
+          <h4 className="text-xs font-black uppercase tracking-widest text-saffron-700 mb-3">{role}</h4>
           <div className="space-y-2">
             {defs.map((d) => {
               const key = `${d.eventType}:${d.role}`;
               const off = disabled.includes(key);
               return (
-                <div key={key} className={`rounded-xl border p-3 ${off ? 'border-temple-800 opacity-50' : 'border-temple-700/60'}`}>
+                <div key={key} className={`rounded-xl border p-3 ${off ? 'border-temple-200 opacity-50' : 'border-temple-200/60'}`}>
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="flex-1 min-w-[200px]">
-                      <div className="text-sm font-bold text-temple-200">{d.title.en}</div>
-                      <div className="text-[11px] text-temple-300 font-mono">{key}</div>
+                      <div className="text-sm font-bold text-temple-700">{d.title.en}</div>
+                      <div className="text-[11px] text-temple-600 font-mono">{key}</div>
                     </div>
-                    <label className="flex items-center gap-1.5 text-[11px] text-temple-300">
+                    <label className="flex items-center gap-1.5 text-[11px] text-temple-600">
                       lead
                       <input type="number" min={0} max={90} value={leads[key] ?? d.leadDays}
                         onChange={(e) => setLead(key, Number(e.target.value))}
-                        className="w-16 bg-temple-900 border border-temple-700 rounded-lg px-2 py-1.5 text-sm text-temple-200" />
+                        className="w-16 bg-white border border-temple-200 rounded-lg px-2 py-1.5 text-sm text-temple-700" />
                       d
                     </label>
                     <button type="button" onClick={() => toggle(key)}
-                      className={`px-3 py-2 min-h-[44px] rounded-xl text-xs font-bold ${off ? 'bg-temple-800 text-temple-300' : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'}`}>
+                      className={`px-3 py-2 min-h-[44px] rounded-xl text-xs font-bold ${off ? 'bg-temple-100 text-temple-600' : 'bg-emerald-500/15 text-emerald-700 border border-emerald-500/40'}`}>
                       {off ? 'Disabled' : 'Enabled'}
                     </button>
                   </div>

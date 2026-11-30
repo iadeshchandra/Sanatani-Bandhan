@@ -271,22 +271,22 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
           transition={{ duration: 0.18 }}
-          className="bg-temple-900 border border-amber-600/40 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden text-temple-100 flex flex-col max-h-[92vh]"
+          className="bg-white border border-amber-600/40 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden text-temple-900 flex flex-col max-h-[92vh]"
         >
           {/* Top POS Header */}
-          <div className="px-5 py-3.5 bg-gradient-to-r from-temple-950 via-temple-900 to-amber-950/60 border-b border-temple-800 flex items-center justify-between">
+          <div className="px-5 py-3.5 bg-gradient-to-r from-sanctum-ivory via-white to-sanctum-sandal border-b border-temple-200 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shadow-inner">
+              <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-700 shadow-inner">
                 <Coins className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="font-bold text-base text-amber-300 tracking-wide">POS Donation Counter</h3>
-                  <span className="text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  <h3 className="font-bold text-base text-amber-700 tracking-wide">POS Donation Counter</h3>
+                  <span className="text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 border border-amber-500/30">
                     Express Chanda
                   </span>
                 </div>
-                <p className="text-xs text-temple-400 truncate max-w-xs sm:max-w-md">
+                <p className="text-xs text-temple-500 truncate max-w-xs sm:max-w-md">
                   {activeWorkspace?.name || 'Temple Trust'} • Form 10BE Ready
                 </p>
               </div>
@@ -294,7 +294,7 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-xl text-temple-400 hover:text-temple-100 hover:bg-temple-800 transition-colors"
+              className="p-2 rounded-xl text-temple-500 hover:text-temple-900 hover:bg-temple-100 transition-colors"
               title="Close (Esc)"
             >
               <X className="w-5 h-5" />
@@ -330,10 +330,10 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                     size={44}
                   />
                   <div className="flex-1 min-w-0 text-left">
-                    <div className="font-display text-base font-black text-amber-200">
+                    <div className="font-display text-base font-black text-amber-800">
                       {currentLang === 'bn' ? 'ধন্যবাদ 🙏' : currentLang === 'hi' ? 'धन्यवाद 🙏' : 'Dhanyavaad 🙏'}
                     </div>
-                    <div className="text-[11px] text-temple-300">
+                    <div className="text-[11px] text-temple-600">
                       {currentLang === 'bn'
                         ? 'আপনার সেবা কৃতজ্ঞতার সাথে গৃহীত হয়েছে'
                         : currentLang === 'hi'
@@ -351,8 +351,8 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                 </div>
 
                 {/* Statutory 80G Notification Tag — honest sample state when unregistered */}
-                <div className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs ${activeWorkspace?.trust80GRegistered ? 'bg-amber-500/10 border-amber-500/20 text-amber-300' : 'bg-red-500/10 border-dashed border-red-500/40 text-red-300'}`}>
-                  <ShieldCheck className={`w-4 h-4 shrink-0 ${activeWorkspace?.trust80GRegistered ? 'text-amber-400' : 'text-red-400'}`} />
+                <div className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs ${activeWorkspace?.trust80GRegistered ? 'bg-amber-500/10 border-amber-500/20 text-amber-700' : 'bg-red-500/10 border-dashed border-red-500/40 text-red-600'}`}>
+                  <ShieldCheck className={`w-4 h-4 shrink-0 ${activeWorkspace?.trust80GRegistered ? 'text-amber-700' : 'text-red-600'}`} />
                   <span>
                     {activeWorkspace?.trust80GRegistered
                       ? 'Sec 80G(5)(vi) eligible receipt. Recorded on the Mandir Treasury ledger.'
@@ -376,19 +376,19 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                     type="button"
                     onClick={handleDownload80G}
                     disabled={isGeneratingPdf}
-                    className="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl bg-temple-800 hover:bg-temple-750 border border-amber-500/40 text-amber-300 hover:text-amber-200 font-bold text-sm shadow-md transition-all transform active:scale-95 cursor-pointer disabled:opacity-60"
+                    className="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl bg-temple-100 hover:bg-temple-750 border border-amber-500/40 text-amber-700 hover:text-amber-800 font-bold text-sm shadow-md transition-all transform active:scale-95 cursor-pointer disabled:opacity-60"
                   >
-                    <FileText className="w-5 h-5 text-amber-400" />
+                    <FileText className="w-5 h-5 text-amber-700" />
                     <span>{isGeneratingPdf ? 'Generating...' : (activeWorkspace?.trust80GRegistered ? '📄 Download 80G Tax PDF' : '📄 Download SAMPLE 80G PDF')}</span>
                   </button>
                 </div>
 
                 {/* Reset for Next Donor Button */}
-                <div className="pt-2 border-t border-temple-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="pt-2 border-t border-temple-200 flex flex-col sm:flex-row items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="w-full sm:w-auto px-4 py-2.5 rounded-xl text-temple-400 hover:text-temple-200 text-xs font-semibold hover:bg-temple-800/60"
+                    className="w-full sm:w-auto px-4 py-2.5 rounded-xl text-temple-500 hover:text-temple-700 text-xs font-semibold hover:bg-temple-100/60"
                   >
                     Close Counter
                   </button>
@@ -410,13 +410,13 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
               /* ============================================================ */
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Amount Section with Quick Presets */}
-                <div className="bg-temple-950/60 border border-temple-800 rounded-2xl p-3.5 space-y-2.5">
+                <div className="bg-temple-50 border border-temple-200 rounded-2xl p-3.5 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <label htmlFor="quick-chanda-amount" className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                    <label htmlFor="quick-chanda-amount" className="text-xs font-bold text-amber-700 uppercase tracking-wider flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-700" />
                       Donation Amount ({wsCurrency.symbol}) *
                     </label>
-                    <span className="text-[11px] text-temple-400">Press Tab to navigate</span>
+                    <span className="text-[11px] text-temple-500">Press Tab to navigate</span>
                   </div>
 
                   {/* Primary Large Amount Input */}
@@ -434,7 +434,7 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                       value={amount}
                       onChange={(e) => setAmount(e.target.value ? Number(e.target.value) : '')}
                       placeholder="0"
-                      className="w-full bg-temple-900 border-2 border-amber-500/60 focus:border-amber-400 rounded-xl pl-9 pr-4 py-2.5 text-2xl font-black text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all font-mono tnum"
+                      className="w-full bg-white border-2 border-amber-500/60 focus:border-amber-400 rounded-xl pl-9 pr-4 py-2.5 text-2xl font-black text-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all font-mono tnum"
                     />
                   </div>
 
@@ -448,7 +448,7 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                         className={`py-1.5 rounded-lg text-xs font-bold transition-all ${
                           amount === preset
                             ? 'bg-amber-500 text-temple-950 shadow-md shadow-amber-500/30'
-                            : 'bg-temple-800 hover:bg-temple-750 text-temple-300 border border-temple-700/60'
+                            : 'bg-temple-100 hover:bg-temple-750 text-temple-600 border border-temple-200/60'
                         }`}
                       >
                         {inr(preset)}
@@ -463,14 +463,14 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                   <div className="space-y-3">
                     {/* Devotee Name (Select or Free-text) */}
                     <div>
-                      <label className="block text-xs font-semibold text-temple-300 mb-1">
+                      <label className="block text-xs font-semibold text-temple-600 mb-1">
                         Devotee Name *
                       </label>
                       <div className="space-y-1.5">
                         <select
                           value={selectedDevoteeId}
                           onChange={(e) => handleDevoteeSelect(e.target.value)}
-                          className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-1.5 text-xs text-temple-200 focus:outline-none focus:border-amber-500"
+                          className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-1.5 text-xs text-temple-700 focus:outline-none focus:border-amber-500"
                         >
                           <option value="">-- Quick select registered member --</option>
                           {devotees.slice(0, 50).map((d) => (
@@ -481,14 +481,14 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                           ))}
                         </select>
                         <div className="relative">
-                          <User className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-temple-400" />
+                          <User className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-temple-500" />
                           <input
                             type="text"
                             required
                             placeholder="Donor Name (e.g. Ramesh Sharma)"
                             value={devoteeName}
                             onChange={(e) => setDevoteeName(e.target.value)}
-                            className="w-full bg-temple-800 border border-temple-700 rounded-xl pl-8 pr-3 py-2 text-xs text-temple-100 placeholder-temple-500 focus:outline-none focus:border-amber-500"
+                            className="w-full bg-temple-100 border border-temple-200 rounded-xl pl-8 pr-3 py-2 text-xs text-temple-900 placeholder-stone-400 focus:outline-none focus:border-amber-500"
                           />
                         </div>
                       </div>
@@ -496,17 +496,17 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
 
                     {/* Phone Number */}
                     <div>
-                      <label className="block text-xs font-semibold text-temple-300 mb-1">
+                      <label className="block text-xs font-semibold text-temple-600 mb-1">
                         Phone Number
                       </label>
                       <div className="relative">
-                        <Phone className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-temple-400" />
+                        <Phone className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-temple-500" />
                         <input
                           type="tel"
                           placeholder="+91 98765 43210"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          className="w-full bg-temple-800 border border-temple-700 rounded-xl pl-8 pr-3 py-2 text-xs text-temple-100 placeholder-temple-500 focus:outline-none focus:border-amber-500"
+                          className="w-full bg-temple-100 border border-temple-200 rounded-xl pl-8 pr-3 py-2 text-xs text-temple-900 placeholder-stone-400 focus:outline-none focus:border-amber-500"
                         />
                       </div>
                     </div>
@@ -514,10 +514,10 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                     {/* Donor PAN (Crucial for 80G Form 10BE) */}
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="text-xs font-semibold text-temple-300">
+                        <label className="text-xs font-semibold text-temple-600">
                           Donor PAN (Form 10BE)
                         </label>
-                        <span className="text-[10px] text-amber-400 font-medium">80G Tax Exemption</span>
+                        <span className="text-[10px] text-amber-700 font-medium">80G Tax Exemption</span>
                       </div>
                       <input
                         type="text"
@@ -525,7 +525,7 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                         placeholder="ABCDE1234F (Optional)"
                         value={pan}
                         onChange={(e) => setPan(e.target.value.toUpperCase())}
-                        className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-xs uppercase font-mono text-amber-300 placeholder-temple-500 focus:outline-none focus:border-amber-500"
+                        className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs uppercase font-mono text-amber-700 placeholder-stone-400 focus:outline-none focus:border-amber-500"
                       />
                     </div>
                   </div>
@@ -534,7 +534,7 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                   <div className="space-y-3">
                     {/* Category Selector */}
                     <div>
-                      <label className="block text-xs font-semibold text-temple-300 mb-1.5">
+                      <label className="block text-xs font-semibold text-temple-600 mb-1.5">
                         Donation Category
                       </label>
                       <div className="grid grid-cols-2 gap-1.5">
@@ -545,8 +545,8 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                             onClick={() => setCategory(cat)}
                             className={`py-1.5 px-2 rounded-xl text-xs font-semibold transition-all text-left truncate ${
                               category === cat
-                                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50'
-                                : 'bg-temple-800 text-temple-400 hover:text-temple-200 border border-temple-700/60'
+                                ? 'bg-amber-500/20 text-amber-700 border border-amber-500/50'
+                                : 'bg-temple-100 text-temple-500 hover:text-temple-700 border border-temple-200/60'
                             }`}
                           >
                             • {cat}
@@ -557,7 +557,7 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
 
                     {/* Payment Mode (Cash, UPI, Card) */}
                     <div>
-                      <label className="block text-xs font-semibold text-temple-300 mb-1.5">
+                      <label className="block text-xs font-semibold text-temple-600 mb-1.5">
                         Payment Mode
                       </label>
                       <div className="grid grid-cols-3 gap-1.5">
@@ -575,7 +575,7 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                             className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-bold transition-all border ${
                               paymentMode === mode
                                 ? 'bg-amber-500 text-temple-950 border-amber-400 shadow-md shadow-amber-500/20'
-                                : 'bg-temple-800 text-temple-300 hover:bg-temple-750 border-temple-700/60'
+                                : 'bg-temple-100 text-temple-600 hover:bg-temple-750 border-temple-200/60'
                             }`}
                           >
                             <IconComponent className="w-4 h-4 mb-0.5" />
@@ -587,7 +587,7 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
 
                     {/* UTR / Ref field */}
                     <div>
-                      <label className="block text-xs font-semibold text-temple-300 mb-1">
+                      <label className="block text-xs font-semibold text-temple-600 mb-1">
                         Ref / UTR / Remarks
                       </label>
                       <input
@@ -595,7 +595,7 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                         placeholder="UPI Ref ID or Note..."
                         value={referenceNo}
                         onChange={(e) => setReferenceNo(e.target.value)}
-                        className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-xs text-temple-100 placeholder-temple-500 focus:outline-none focus:border-amber-500"
+                        className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-900 placeholder-stone-400 focus:outline-none focus:border-amber-500"
                       />
                     </div>
                   </div>
@@ -603,16 +603,16 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
 
                 {/* DYNAMIC UPI QR CODE (Rendered when UPI is selected) */}
                 {paymentMode === 'UPI' && (
-                  <div className="bg-temple-950/70 border border-amber-500/30 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="bg-temple-50 border border-amber-500/30 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div className="flex-1 text-center sm:text-left space-y-1">
-                      <div className="flex items-center justify-center sm:justify-start gap-1.5 text-amber-400 font-bold text-xs uppercase tracking-wider">
+                      <div className="flex items-center justify-center sm:justify-start gap-1.5 text-amber-700 font-bold text-xs uppercase tracking-wider">
                         <QrCode className="w-4 h-4" />
                         <span>Dynamic UPI QR Code</span>
                       </div>
-                      <p className="text-sm font-semibold text-temple-100">
-                        Scan to Pay Exactly <span className="text-amber-300 font-bold">{inr(amount || 0)}</span>
+                      <p className="text-sm font-semibold text-temple-900">
+                        Scan to Pay Exactly <span className="text-amber-700 font-bold">{inr(amount || 0)}</span>
                       </p>
-                      <p className="text-[11px] text-temple-400">
+                      <p className="text-[11px] text-temple-500">
                         Works with BHIM, Google Pay, PhonePe, Paytm, and any UPI app.
                       </p>
                       <p className="text-[10px] text-temple-500 font-mono truncate max-w-xs">
@@ -634,14 +634,14 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
 
                 {/* CASH TENDER & CHANGE CALCULATOR (When Cash is selected) */}
                 {paymentMode === 'Cash' && (
-                  <div className="bg-temple-950/70 border border-emerald-500/30 rounded-2xl p-3.5 space-y-2">
+                  <div className="bg-temple-50 border border-emerald-500/30 rounded-2xl p-3.5 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                      <span className="text-xs font-bold text-emerald-600 flex items-center gap-1.5">
                         <Banknote className="w-4 h-4" />
                         Cash Tender & Change Calculator
                       </span>
                       {cashChange > 0 && (
-                        <span className="text-xs font-bold text-emerald-300">
+                        <span className="text-xs font-bold text-emerald-700">
                           Return Change: {inr(cashChange)}
                         </span>
                       )}
@@ -655,7 +655,7 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                           className={`py-1 rounded-lg text-xs font-semibold ${
                             cashTendered === tender
                               ? 'bg-emerald-600 text-white'
-                              : 'bg-temple-800 text-temple-300 hover:bg-temple-750'
+                              : 'bg-temple-100 text-temple-600 hover:bg-temple-750'
                           }`}
                         >
                           Tender {inr(tender)}
@@ -666,11 +666,11 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
                 )}
 
                 {/* Bottom Action Submit Button */}
-                <div className="pt-2 flex items-center justify-between gap-3 border-t border-temple-800">
+                <div className="pt-2 flex items-center justify-between gap-3 border-t border-temple-200">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-4 py-2.5 rounded-xl bg-temple-800 hover:bg-temple-750 text-temple-300 text-xs font-bold transition-colors"
+                    className="px-4 py-2.5 rounded-xl bg-temple-100 hover:bg-temple-750 text-temple-600 text-xs font-bold transition-colors"
                   >
                     Cancel
                   </button>

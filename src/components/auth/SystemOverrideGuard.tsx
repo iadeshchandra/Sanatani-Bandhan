@@ -12,7 +12,7 @@ export const SystemOverrideGuard: React.FC<SystemOverrideGuardProps> = ({ childr
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-500 font-mono text-xs">
+      <div className="min-h-screen bg-temple-100 flex items-center justify-center text-temple-500 font-mono text-xs">
         Verifying authorization...
       </div>
     );

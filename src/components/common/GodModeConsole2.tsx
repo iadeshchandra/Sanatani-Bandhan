@@ -211,18 +211,18 @@ async function resolveRoleBounded(
 export const BackendDownBanner: React.FC<{ onRetry?: () => void }> = ({ onRetry }) => (
   <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-sm">
     <div className="flex items-start gap-3">
-      <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+      <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
       <div className="flex-1">
-        <p className="font-bold text-amber-200">Backend not reachable</p>
-        <p className="text-amber-200/70 text-xs mt-1 font-mono break-all">{BACKEND_DEPLOYED_HINT}</p>
-        <p className="text-amber-200/50 text-xs mt-2">
+        <p className="font-bold text-amber-800">Backend not reachable</p>
+        <p className="text-amber-800/70 text-xs mt-1 font-mono break-all">{BACKEND_DEPLOYED_HINT}</p>
+        <p className="text-amber-800/50 text-xs mt-2">
           Target: <span className="font-mono">{BACKEND_URL}</span>
         </p>
         {onRetry && (
           <button
             type="button"
             onClick={onRetry}
-            className="mt-3 px-4 py-2 min-h-[44px] rounded-xl bg-amber-500/20 text-amber-200 text-xs font-bold hover:bg-amber-500/30"
+            className="mt-3 px-4 py-2 min-h-[44px] rounded-xl bg-amber-500/20 text-amber-800 text-xs font-bold hover:bg-amber-500/30"
           >
             <span className="inline-flex items-center gap-2"><RefreshCw className="w-3.5 h-3.5" /> Retry</span>
           </button>
@@ -256,23 +256,23 @@ export const ConfirmDialog: React.FC<{
 }> = ({ title, body, confirmLabel = 'Confirm', onConfirm, onCancel, working, children }) => (
   <div className="fixed inset-0 z-[60] bg-black/70 flex items-center justify-center p-4" onClick={onCancel}>
     <div
-      className="bg-slate-900 border border-red-500/40 rounded-2xl p-6 max-w-sm w-full shadow-2xl"
+      className="bg-white border border-red-500/40 rounded-2xl p-6 max-w-sm w-full shadow-2xl"
       onClick={(e) => e.stopPropagation()}
     >
       <div className="flex items-center gap-3 mb-3">
         <div className="w-10 h-10 rounded-xl bg-red-500/15 flex items-center justify-center shrink-0">
-          <AlertTriangle className="w-5 h-5 text-red-400" />
+          <AlertTriangle className="w-5 h-5 text-red-600" />
         </div>
-        <h3 className="font-bold text-white">{title}</h3>
+        <h3 className="font-bold text-temple-900">{title}</h3>
       </div>
-      <p className="text-sm text-slate-400 mb-5">{body}</p>
+      <p className="text-sm text-temple-500 mb-5">{body}</p>
       {children}
       <div className="flex gap-2">
         <button
           type="button"
           onClick={onCancel}
           disabled={working}
-          className="flex-1 px-4 py-3 min-h-[44px] rounded-xl bg-slate-800 text-slate-200 text-sm font-bold hover:bg-slate-700"
+          className="flex-1 px-4 py-3 min-h-[44px] rounded-xl bg-temple-100 text-temple-700 text-sm font-bold hover:bg-slate-700"
         >
           Cancel
         </button>
@@ -322,9 +322,9 @@ const DueJobsCard: React.FC = () => {
   const totals = shown ? runTotals(shown) : null;
 
   return (
-    <div className="rounded-2xl bg-slate-950/70 border border-slate-800 p-5">
-      <h3 className="text-sm font-bold text-slate-200 mb-2">🕐 Scheduled jobs — run due jobs</h3>
-      <p className="text-xs text-slate-400 leading-relaxed mb-3">
+    <div className="rounded-2xl bg-temple-50 border border-temple-200 p-5">
+      <h3 className="text-sm font-bold text-temple-700 mb-2">🕐 Scheduled jobs — run due jobs</h3>
+      <p className="text-xs text-temple-500 leading-relaxed mb-3">
         Spark has no server cron and Cloud Functions are not deployed, so due work is dispatched
         from devices: every app open runs these jobs for the signed-in devotee (throttled,
         idempotent — a job can never send twice). This button runs them now, for your account,
@@ -334,36 +334,36 @@ const DueJobsCard: React.FC = () => {
         type="button"
         onClick={run}
         disabled={running || !firebaseUser?.uid}
-        className="px-4 py-2 min-h-[44px] rounded-xl bg-saffron-500/90 text-xs font-bold text-white hover:bg-saffron-500 disabled:opacity-50"
+        className="px-4 py-2 min-h-[44px] rounded-xl bg-saffron-500/90 text-xs font-bold text-temple-900 hover:bg-saffron-500 disabled:opacity-50"
       >
         {running ? 'Running…' : 'Run due jobs now'}
       </button>
       {shown && totals && (
         <div className="mt-4 text-xs space-y-2">
-          <p className="text-slate-400">
-            Last run: <span className="text-slate-200 font-semibold">{new Date(shown.at).toLocaleString(appLocale())}</span>
+          <p className="text-temple-500">
+            Last run: <span className="text-temple-700 font-semibold">{new Date(shown.at).toLocaleString(appLocale())}</span>
             {' '}({shown.trigger}) — scanned {totals.scanned} · due {totals.due} ·{' '}
-            <span className="text-emerald-400">delivered {totals.delivered}</span> · skipped {totals.skipped} ·{' '}
-            <span className={totals.failed > 0 ? 'text-red-400' : 'text-slate-400'}>failed {totals.failed}</span>
+            <span className="text-emerald-600">delivered {totals.delivered}</span> · skipped {totals.skipped} ·{' '}
+            <span className={totals.failed > 0 ? 'text-red-600' : 'text-temple-500'}>failed {totals.failed}</span>
           </p>
           {shown.outcomes.map((o) => (
-            <div key={o.job} className="rounded-lg bg-slate-900/70 border border-slate-800 px-3 py-2">
-              <p className="text-slate-200 font-semibold">{DUE_JOB_LABELS[o.job] ?? o.job}</p>
-              <p className="text-slate-400">
+            <div key={o.job} className="rounded-lg bg-white/70 border border-temple-200 px-3 py-2">
+              <p className="text-temple-700 font-semibold">{DUE_JOB_LABELS[o.job] ?? o.job}</p>
+              <p className="text-temple-500">
                 scanned {o.scanned} · due {o.due} · delivered {o.delivered} · skipped {o.skipped} · failed {o.failed}
               </p>
-              {o.note && <p className="text-slate-500 italic">{o.note}</p>}
+              {o.note && <p className="text-temple-500 italic">{o.note}</p>}
             </div>
           ))}
           {log.length > 1 && (
-            <p className="text-slate-500">
+            <p className="text-temple-500">
               Recent runs on this device: {log.slice(0, 5).map((r) => `${new Date(r.at).toLocaleDateString(appLocale())} ${new Date(r.at).toLocaleTimeString(appLocale(), { hour: '2-digit', minute: '2-digit' })} (${r.trigger}, ${runTotals(r).delivered} delivered)`).join(' · ')}
             </p>
           )}
         </div>
       )}
       {!shown && (
-        <p className="mt-3 text-xs text-slate-500">No runs recorded on this device yet.</p>
+        <p className="mt-3 text-xs text-temple-500">No runs recorded on this device yet.</p>
       )}
     </div>
   );
@@ -386,76 +386,76 @@ const SystemTab: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl bg-slate-950/70 border border-slate-800 p-5">
-        <h3 className="text-sm font-bold text-slate-200 mb-3">Backend configuration</h3>
+      <div className="rounded-2xl bg-temple-50 border border-temple-200 p-5">
+        <h3 className="text-sm font-bold text-temple-700 mb-3">Backend configuration</h3>
         <div className="text-xs space-y-2 font-mono break-all">
           {BACKEND_URL_CONFIGURED ? (
-            <p><span className="text-slate-500">VITE_BACKEND_URL = </span><span className="text-saffron-300">{BACKEND_URL}</span></p>
+            <p><span className="text-temple-500">VITE_BACKEND_URL = </span><span className="text-saffron-700">{BACKEND_URL}</span></p>
           ) : (
             // F2: production builds set no VITE_BACKEND_URL — the old line
             // printed the localhost fallback as if it were configuration.
             // The truth: not configured, nothing deployed (Spark plan).
-            <p><span className="text-slate-500">VITE_BACKEND_URL = </span><span className="text-saffron-300">Not configured — no backend deployed (Spark plan). Admin operations run Spark-native on Firestore.</span></p>
+            <p><span className="text-temple-500">VITE_BACKEND_URL = </span><span className="text-saffron-700">Not configured — no backend deployed (Spark plan). Admin operations run Spark-native on Firestore.</span></p>
           )}
           {health?.mode === 'spark-native' && (
-            <p className="font-sans text-sky-300/90 bg-sky-500/10 border border-sky-500/30 rounded-xl p-3">
+            <p className="font-sans text-sky-700/90 bg-sky-500/10 border border-sky-500/30 rounded-xl p-3">
               Spark-native mode is active: admin operations run directly on Firestore under owner-validated
               security rules — no server, no cost. Deploy Cloud Functions to unlock Auth user disable/enable,
               FCM push, and outbound email.
             </p>
           )}
-          <p className="text-slate-500 font-sans">Set this env var to your deployed Cloud Functions base URL. Deploy with:</p>
-          <p className="bg-slate-900 rounded-lg p-2.5 text-emerald-300">firebase deploy --only functions</p>
+          <p className="text-temple-500 font-sans">Set this env var to your deployed Cloud Functions base URL. Deploy with:</p>
+          <p className="bg-white rounded-lg p-2.5 text-emerald-700">firebase deploy --only functions</p>
         </div>
       </div>
 
       <DueJobsCard />
 
-      <div className="rounded-2xl bg-slate-950/70 border border-slate-800 p-5">
-        <h3 className="text-sm font-bold text-slate-200 mb-3">Live health</h3>
+      <div className="rounded-2xl bg-temple-50 border border-temple-200 p-5">
+        <h3 className="text-sm font-bold text-temple-700 mb-3">Live health</h3>
         {loading ? (
-          <p className="text-xs text-slate-500"><RefreshCw className="w-4 h-4 animate-spin inline mr-2" />Checking…</p>
+          <p className="text-xs text-temple-500"><RefreshCw className="w-4 h-4 animate-spin inline mr-2" />Checking…</p>
         ) : backendDown ? (
           <BackendDownBanner onRetry={load} />
         ) : health ? (
           <div className="text-xs space-y-2">
-            <p><span className="text-slate-500">Status:</span> <span className="font-bold text-white">{health.status}</span></p>
-            {health.version && <p><span className="text-slate-500">Version:</span> <span className="font-mono text-slate-300">{health.version}</span></p>}
-            {health.region && <p><span className="text-slate-500">Region:</span> <span className="font-mono text-slate-300">{health.region}</span></p>}
-            {typeof health.uptimeSeconds === 'number' && <p><span className="text-slate-500">Uptime:</span> <span className="text-slate-300">{Math.floor(health.uptimeSeconds / 60)} min</span></p>}
+            <p><span className="text-temple-500">Status:</span> <span className="font-bold text-temple-900">{health.status}</span></p>
+            {health.version && <p><span className="text-temple-500">Version:</span> <span className="font-mono text-temple-600">{health.version}</span></p>}
+            {health.region && <p><span className="text-temple-500">Region:</span> <span className="font-mono text-temple-600">{health.region}</span></p>}
+            {typeof health.uptimeSeconds === 'number' && <p><span className="text-temple-500">Uptime:</span> <span className="text-temple-600">{Math.floor(health.uptimeSeconds / 60)} min</span></p>}
             {health.checks && (
               <div className="pt-2">
-                <p className="text-slate-500 mb-1.5">Dependency checks:</p>
+                <p className="text-temple-500 mb-1.5">Dependency checks:</p>
                 {Object.entries(health.checks).map(([k, v]) => (
                   <p key={k} className="font-mono">
-                    <span className="text-slate-400">{k}:</span>{' '}
-                    <span className={v === 'ok' ? 'text-emerald-400' : v === 'degraded' ? 'text-amber-400' : 'text-red-400'}>{String(v)}</span>
+                    <span className="text-temple-500">{k}:</span>{' '}
+                    <span className={v === 'ok' ? 'text-emerald-600' : v === 'degraded' ? 'text-amber-700' : 'text-red-600'}>{String(v)}</span>
                   </p>
                 ))}
               </div>
             )}
-            <button type="button" onClick={load} className="mt-2 px-4 py-2 min-h-[44px] rounded-xl bg-slate-800 text-xs font-bold text-slate-200 hover:bg-slate-700">
+            <button type="button" onClick={load} className="mt-2 px-4 py-2 min-h-[44px] rounded-xl bg-temple-100 text-xs font-bold text-temple-700 hover:bg-slate-700">
               Re-check
             </button>
           </div>
         ) : (
-          <p className="text-xs text-slate-500">No health data.</p>
+          <p className="text-xs text-temple-500">No health data.</p>
         )}
       </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-5">
-        <h3 className="text-sm font-bold text-slate-200 mb-2">Deployment status</h3>
-        <ul className="text-xs text-slate-400 space-y-1.5">
-          <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" /> Hosting + Firestore rules — deployed via CI</li>
+      <div className="rounded-2xl border border-temple-200 bg-temple-50 p-5">
+        <h3 className="text-sm font-bold text-temple-700 mb-2">Deployment status</h3>
+        <ul className="text-xs text-temple-500 space-y-1.5">
+          <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> Hosting + Firestore rules — deployed via CI</li>
           <li className="flex items-center gap-2">
             {health?.functionsDeployed
-              ? <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              : <X className="w-4 h-4 text-amber-400 shrink-0" />}
+              ? <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              : <X className="w-4 h-4 text-amber-700 shrink-0" />}
             <span>Cloud Functions — {health?.functionsDeployed ? 'reachable' : 'not detected (deploy required)'}</span>
           </li>
           {health?.mode === 'spark-native' && (
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-sky-700 shrink-0" />
               <span>Spark-native admin — active (Firestore + owner rules)</span>
             </li>
           )}
@@ -718,7 +718,7 @@ export const GodModeConsole2: React.FC<GodModeConsole2Props> = ({ isOpen, onClos
   // (z-55/60/70), so this one value lifts the whole console coherently.
   return (
     <div className="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[10010] flex items-center justify-center p-2 sm:p-4">
-      <div className="bg-slate-900 text-slate-100 rounded-3xl shadow-2xl border border-saffron-500/40 w-full max-w-6xl max-h-[94vh] flex flex-col overflow-hidden">
+      <div className="bg-white text-temple-900 rounded-3xl shadow-2xl border border-saffron-500/40 w-full max-w-6xl max-h-[94vh] flex flex-col overflow-hidden">
         {/* Branded header + status strip (QUEUED #39) */}
         <ConsoleHeader
           unlocked={isUnlocked}
@@ -736,15 +736,15 @@ export const GodModeConsole2: React.FC<GodModeConsole2Props> = ({ isOpen, onClos
         {!isUnlocked ? (
           /* ------------------------- Login (unchanged security) ------------------------- */
           <div className="p-8 flex flex-col items-center justify-center text-center max-w-md mx-auto my-auto overflow-y-auto">
-            <div className="w-16 h-16 rounded-full bg-saffron-500/10 border border-saffron-500/30 flex items-center justify-center text-saffron-400 mb-4 animate-pulse">
+            <div className="w-16 h-16 rounded-full bg-saffron-500/10 border border-saffron-500/30 flex items-center justify-center text-saffron-700 mb-4 animate-pulse">
               <Lock className="w-8 h-8" />
             </div>
-            <h3 className="text-lg font-bold text-white mb-1">Sovereign Access</h3>
-            <p className="text-xs text-slate-400 mb-6">Platform admin authentication required. The console stays locked for accounts without owner status or a delegation grant — and a refused attempt never signs you out of the app.</p>
+            <h3 className="text-lg font-bold text-temple-900 mb-1">Sovereign Access</h3>
+            <p className="text-xs text-temple-500 mb-6">Platform admin authentication required. The console stays locked for accounts without owner status or a delegation grant — and a refused attempt never signs you out of the app.</p>
             {firebaseUser && (
-              <p className="text-[11px] text-slate-500 -mt-4 mb-4">
+              <p className="text-[11px] text-temple-500 -mt-4 mb-4">
                 Signed in to the app as{' '}
-                <span className="text-slate-300 font-semibold">{firebaseUser.email ?? firebaseUser.uid}</span>
+                <span className="text-temple-600 font-semibold">{firebaseUser.email ?? firebaseUser.uid}</span>
               </p>
             )}
             {gateNotice && (
@@ -781,16 +781,16 @@ export const GodModeConsole2: React.FC<GodModeConsole2Props> = ({ isOpen, onClos
                 value={godEmail}
                 onChange={(e) => setGodEmail(e.target.value)}
                 placeholder="Admin email"
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 min-h-[44px] text-sm text-saffron-300 focus:ring-2 focus:ring-saffron-500 outline-none"
+                className="w-full bg-temple-100 border border-temple-200 rounded-xl px-4 py-3 min-h-[44px] text-sm text-saffron-700 focus:ring-2 focus:ring-saffron-500 outline-none"
               />
               <div className="relative">
-                <KeyRound className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <KeyRound className="w-4 h-4 text-temple-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="password"
                   value={godAccessKey}
                   onChange={(e) => setGodAccessKey(e.target.value)}
                   placeholder="Password"
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-3 min-h-[44px] text-sm text-saffron-300 font-mono focus:ring-2 focus:ring-saffron-500 outline-none"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl pl-10 pr-4 py-3 min-h-[44px] text-sm text-saffron-700 font-mono focus:ring-2 focus:ring-saffron-500 outline-none"
                 />
               </div>
               <button
@@ -804,14 +804,14 @@ export const GodModeConsole2: React.FC<GodModeConsole2Props> = ({ isOpen, onClos
                 type="button"
                 onClick={handleForgotPassword}
                 disabled={resetCooldown > 0}
-                className="w-full text-xs text-slate-500 hover:text-saffron-400 underline underline-offset-2 disabled:opacity-50 disabled:no-underline"
+                className="w-full text-xs text-temple-500 hover:text-saffron-700 underline underline-offset-2 disabled:opacity-50 disabled:no-underline"
               >
                 {resetCooldown > 0 ? `Reset email sent — retry in ${resetCooldown}s` : resetSent ? 'Resend password reset email' : 'Forgot password?'}
               </button>
             </form>
             <div className="w-full flex items-center gap-3 my-4">
               <div className="flex-1 h-px bg-slate-700" />
-              <span className="text-[10px] uppercase tracking-wider text-slate-500">or</span>
+              <span className="text-[10px] uppercase tracking-wider text-temple-500">or</span>
               <div className="flex-1 h-px bg-slate-700" />
             </div>
             <button
@@ -833,14 +833,14 @@ export const GodModeConsole2: React.FC<GodModeConsole2Props> = ({ isOpen, onClos
           /* ------------------------- Console body ------------------------- */
           <div className="flex flex-1 min-h-0">
             {/* Sidebar — desktop */}
-            <nav className="hidden md:flex flex-col w-52 shrink-0 border-r border-slate-800 p-3 space-y-1 overflow-y-auto">
+            <nav className="hidden md:flex flex-col w-52 shrink-0 border-r border-temple-200 p-3 space-y-1 overflow-y-auto">
               {visibleTabs.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
                   className={`flex items-center gap-3 px-3 py-3 min-h-[44px] rounded-xl text-sm font-semibold text-left transition-colors ${
-                    tab === t.id ? 'bg-saffron-500/15 text-saffron-300 border border-saffron-500/30' : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                    tab === t.id ? 'bg-saffron-500/15 text-saffron-700 border border-saffron-500/30' : 'text-temple-500 hover:bg-temple-100 hover:text-temple-700'
                   }`}
                 >
                   {t.icon}
@@ -852,14 +852,14 @@ export const GodModeConsole2: React.FC<GodModeConsole2Props> = ({ isOpen, onClos
             {/* Mobile tab bar — F2: F1 strip law (.sb-strip: no visible
                 scrollbar, end air on the last item) + nowrap labels, so
                 long desk names scroll cleanly instead of truncating. */}
-            <div className="md:hidden absolute bottom-0 left-0 right-0 z-10 bg-slate-950/95 border-t border-slate-800 px-1 py-1 flex overflow-x-auto gap-1 sb-strip">
+            <div className="md:hidden absolute bottom-0 left-0 right-0 z-10 bg-temple-100/95 border-t border-temple-200 px-1 py-1 flex overflow-x-auto gap-1 sb-strip">
               {visibleTabs.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
                   className={`flex flex-col items-center gap-0.5 px-3 py-2 min-w-[64px] min-h-[52px] rounded-lg text-[10px] font-semibold shrink-0 whitespace-nowrap ${
-                    tab === t.id ? 'text-saffron-300 bg-saffron-500/10' : 'text-slate-500'
+                    tab === t.id ? 'text-saffron-700 bg-saffron-500/10' : 'text-temple-500'
                   }`}
                 >
                   {t.icon}
@@ -872,7 +872,7 @@ export const GodModeConsole2: React.FC<GodModeConsole2Props> = ({ isOpen, onClos
                 inner scrollers, so console content keeps the same
                 bottom clearance as every other surface. */}
             <main className="flex-1 min-w-0 overflow-y-auto p-4 sm:p-6 pb-24 md:pb-6 sb-sos-clear">
-              <h2 className="text-lg font-black text-white mb-4 md:hidden">
+              <h2 className="text-lg font-black text-temple-900 mb-4 md:hidden">
                 {TABS.find((t) => t.id === tab)?.label}
               </h2>
               {tab === 'overview' && (

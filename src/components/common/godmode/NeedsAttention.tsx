@@ -85,7 +85,7 @@ export const NeedsAttention: React.FC<NeedsAttentionProps> = ({
             type="button"
             onClick={onRefresh}
             disabled={loading}
-            className="p-2 min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center disabled:opacity-50"
+            className="p-2 min-w-[44px] min-h-[44px] rounded-xl bg-temple-100 hover:bg-temple-200 text-temple-600 flex items-center justify-center disabled:opacity-50"
             title="Re-check now"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -104,7 +104,7 @@ export const NeedsAttention: React.FC<NeedsAttentionProps> = ({
               key={item.id}
               type="button"
               onClick={() => onNavigate(item.tab)}
-              className="w-full flex items-center gap-3 px-3 py-2 min-h-[44px] rounded-xl text-left hover:bg-slate-800/80"
+              className="w-full flex items-center gap-3 px-3 py-2 min-h-[44px] rounded-xl text-left hover:bg-temple-50"
             >
               <span
                 className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 ${GM_TONE_CLASSES[item.tone]}`}

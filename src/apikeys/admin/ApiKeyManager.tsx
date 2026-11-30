@@ -303,10 +303,10 @@ export const ApiKeyManagerView: React.FC<ApiKeyManagerViewProps> = (p) => {
           add action is never below the fold. */}
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-black text-white flex items-center gap-2">
-            <KeyRound className="w-5 h-5 text-amber-400" /> {t('title', lang)}
+          <h2 className="text-base font-black text-temple-900 flex items-center gap-2">
+            <KeyRound className="w-5 h-5 text-amber-700" /> {t('title', lang)}
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5 max-w-xl">{t('subtitle', lang)}</p>
+          <p className="text-xs text-temple-500 mt-0.5 max-w-xl">{t('subtitle', lang)}</p>
         </div>
         <button
           onClick={p.onOpenAdd}
@@ -324,7 +324,7 @@ export const ApiKeyManagerView: React.FC<ApiKeyManagerViewProps> = (p) => {
           role="alert"
           className="rounded-2xl border-2 border-red-500/60 bg-red-500/10 px-4 py-3.5 flex items-start gap-3"
         >
-          <ShieldAlert className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+          <ShieldAlert className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
             <p className="text-sm font-black text-red-200">{t('loadFailTitle', lang)}</p>
             <p className="text-xs leading-relaxed text-red-200/80 mt-1">{t('loadFailBody', lang)}</p>
@@ -339,17 +339,17 @@ export const ApiKeyManagerView: React.FC<ApiKeyManagerViewProps> = (p) => {
       )}
 
       {p.msg && (
-        <div className="rounded-xl border border-slate-700 bg-slate-800/60 px-3.5 py-2.5 text-sm text-slate-200">
+        <div className="rounded-xl border border-temple-200 bg-temple-100 px-3.5 py-2.5 text-sm text-temple-700">
           {p.msg}
         </div>
       )}
 
       {/* Key table */}
-      <div className="rounded-2xl border border-slate-800 overflow-hidden">
+      <div className="rounded-2xl border border-temple-200 overflow-hidden">
         {loading ? (
-          <div className="p-6 text-sm text-slate-500">Loading…</div>
+          <div className="p-6 text-sm text-temple-500">Loading…</div>
         ) : keys.length === 0 ? (
-          <div className="p-6 text-sm text-slate-500">
+          <div className="p-6 text-sm text-temple-500">
             <p>{t('empty', lang)}</p>
             <button
               onClick={p.onOpenAdd}
@@ -359,25 +359,25 @@ export const ApiKeyManagerView: React.FC<ApiKeyManagerViewProps> = (p) => {
             </button>
           </div>
         ) : (
-          <div className="divide-y divide-slate-800">
+          <div className="divide-y divide-temple-200">
             {keys.map((k) => (
               <div key={k.id} className="p-4 flex flex-wrap items-center gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-bold text-slate-100 text-sm">{k.name}</span>
-                    <span className="text-[11px] text-slate-500">{k.provider}</span>
+                    <span className="font-bold text-temple-900 text-sm">{k.name}</span>
+                    <span className="text-[11px] text-temple-500">{k.provider}</span>
                     {k.clientSafe ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 px-2 py-0.5 text-[11px] font-bold text-emerald-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
                         <ShieldCheck className="w-3 h-3" /> {t('clientSafe', lang)}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/40 px-2 py-0.5 text-[11px] font-bold text-amber-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/40 px-2 py-0.5 text-[11px] font-bold text-amber-700">
                         <ShieldAlert className="w-3 h-3" /> {t('serverOnly', lang)}
                       </span>
                     )}
                     <span
                       className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
-                        k.enabled ? 'bg-slate-700 text-slate-300' : 'bg-red-500/15 text-red-300'
+                        k.enabled ? 'bg-slate-700 text-temple-600' : 'bg-red-500/15 text-red-600'
                       }`}
                     >
                       {k.enabled ? t('enabled', lang) : t('disabled', lang)}
@@ -385,18 +385,18 @@ export const ApiKeyManagerView: React.FC<ApiKeyManagerViewProps> = (p) => {
                   </div>
                   <button
                     onClick={() => p.onToggleReveal(k)}
-                    className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-xs text-slate-400 hover:text-slate-200"
+                    className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-xs text-temple-500 hover:text-temple-700"
                     title={t('revealWarn', lang)}
                   >
                     {revealed[k.id] ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     {revealed[k.id] ? k.keyValue : mask(k.keyValue)}
                   </button>
-                  {k.notes && <div className="text-[11px] text-slate-500 mt-1">{k.notes}</div>}
+                  {k.notes && <div className="text-[11px] text-temple-500 mt-1">{k.notes}</div>}
                 </div>
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => p.onOpenEdit(k)}
-                    className="p-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 min-w-[44px] min-h-[44px] inline-flex items-center justify-center"
+                    className="p-2.5 rounded-xl border border-temple-200 text-temple-600 hover:bg-temple-100 min-w-[44px] min-h-[44px] inline-flex items-center justify-center"
                     title="Edit"
                   >
                     <Pencil className="w-4 h-4" />
@@ -404,7 +404,7 @@ export const ApiKeyManagerView: React.FC<ApiKeyManagerViewProps> = (p) => {
                   <button
                     onClick={() => p.onToggleEnabled(k)}
                     disabled={busy}
-                    className="p-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 min-w-[44px] min-h-[44px] inline-flex items-center justify-center"
+                    className="p-2.5 rounded-xl border border-temple-200 text-temple-600 hover:bg-temple-100 min-w-[44px] min-h-[44px] inline-flex items-center justify-center"
                     title={k.enabled ? 'Disable' : 'Enable'}
                   >
                     {k.enabled ? <PowerOff className="w-4 h-4" /> : <Power className="w-4 h-4" />}
@@ -423,24 +423,24 @@ export const ApiKeyManagerView: React.FC<ApiKeyManagerViewProps> = (p) => {
 
       {/* Add / edit form */}
       {showForm && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-700 bg-slate-900 p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-temple-50 p-4">
+          <div className="w-full max-w-lg rounded-2xl border border-temple-200 bg-white p-5 space-y-4 max-h-[92vh] overflow-y-auto">
             <div className="flex items-center justify-between">
-              <h3 className="font-black text-white">{editing ? 'Edit key' : t('addKey', lang)}</h3>
+              <h3 className="font-black text-temple-900">{editing ? 'Edit key' : t('addKey', lang)}</h3>
               <button
                 onClick={p.onCloseForm}
-                className="p-2 rounded-xl text-slate-400 hover:bg-slate-800 min-w-[44px] min-h-[44px] inline-flex items-center justify-center"
+                className="p-2 rounded-xl text-temple-500 hover:bg-temple-100 min-w-[44px] min-h-[44px] inline-flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <label className="block">
-              <span className="text-xs font-bold text-slate-400">{t('provider', lang)}</span>
+              <span className="text-xs font-bold text-temple-500">{t('provider', lang)}</span>
               <select
                 value={p.fProvider}
                 onChange={p.onProviderChange}
-                className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2.5 text-sm text-slate-100 min-h-[44px]"
+                className="mt-1 w-full rounded-xl border border-temple-200 bg-temple-100 px-3 py-2.5 text-sm text-temple-900 min-h-[44px]"
               >
                 {PROVIDERS.map((pr) => (
                   <option key={pr.id} value={pr.id}>
@@ -451,24 +451,24 @@ export const ApiKeyManagerView: React.FC<ApiKeyManagerViewProps> = (p) => {
             </label>
 
             <label className="block">
-              <span className="text-xs font-bold text-slate-400">{t('name', lang)}</span>
+              <span className="text-xs font-bold text-temple-500">{t('name', lang)}</span>
               <input
                 value={p.fName}
                 onChange={p.onNameChange}
                 placeholder="youtubeDataApi"
-                className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2.5 text-sm text-slate-100 font-mono min-h-[44px]"
+                className="mt-1 w-full rounded-xl border border-temple-200 bg-temple-100 px-3 py-2.5 text-sm text-temple-900 font-mono min-h-[44px]"
               />
             </label>
 
             <label className="block">
-              <span className="text-xs font-bold text-slate-400">{t('value', lang)}</span>
+              <span className="text-xs font-bold text-temple-500">{t('value', lang)}</span>
               <input
                 value={p.fValue}
                 onChange={p.onValueChange}
                 type="password"
                 autoComplete="off"
                 placeholder="Paste the key — it is never logged"
-                className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2.5 text-sm text-slate-100 font-mono min-h-[44px]"
+                className="mt-1 w-full rounded-xl border border-temple-200 bg-temple-100 px-3 py-2.5 text-sm text-temple-900 font-mono min-h-[44px]"
               />
             </label>
 
@@ -480,47 +480,47 @@ export const ApiKeyManagerView: React.FC<ApiKeyManagerViewProps> = (p) => {
                 className="mt-1 w-5 h-5 accent-amber-500"
               />
               <span>
-                <span className="text-sm font-bold text-slate-200">{t('clientSafeLabel', lang)}</span>
-                <span className="block text-[11px] text-slate-500 mt-0.5">
+                <span className="text-sm font-bold text-temple-700">{t('clientSafeLabel', lang)}</span>
+                <span className="block text-[11px] text-temple-500 mt-0.5">
                   {p.fClientSafe ? t('clientSafeWarn', lang) : t('serverOnlyWarn', lang)}
                 </span>
               </span>
             </label>
 
             <label className="block">
-              <span className="text-xs font-bold text-slate-400">{t('notes', lang)}</span>
+              <span className="text-xs font-bold text-temple-500">{t('notes', lang)}</span>
               <input
                 value={p.fNotes}
                 onChange={p.onNotesChange}
                 placeholder="e.g. Restricted to sanatanibandhan.web.app in Cloud Console"
-                className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2.5 text-sm text-slate-100 min-h-[44px]"
+                className="mt-1 w-full rounded-xl border border-temple-200 bg-temple-100 px-3 py-2.5 text-sm text-temple-900 min-h-[44px]"
               />
             </label>
 
             {/* Test */}
-            <div className="rounded-xl border border-slate-800 bg-slate-800/40 p-3">
+            <div className="rounded-xl border border-temple-200 bg-temple-100 p-3">
               {preset.testUrl ? (
                 <div className="flex items-center gap-2 flex-wrap">
                   <button
                     onClick={p.onRunTest}
                     disabled={p.testState === 'testing' || !p.fValue.trim() || busy}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-600 px-3 py-2 text-sm font-bold text-slate-200 hover:bg-slate-700 disabled:opacity-50 min-h-[44px]"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-600 px-3 py-2 text-sm font-bold text-temple-700 hover:bg-slate-700 disabled:opacity-50 min-h-[44px]"
                   >
                     <FlaskConical className="w-4 h-4" />
                     {p.testState === 'testing' ? t('testing', lang) : t('test', lang)}
                   </button>
                   {p.testState === 'ok' && (
-                    <span className="inline-flex items-center gap-1 text-sm font-bold text-emerald-300">
+                    <span className="inline-flex items-center gap-1 text-sm font-bold text-emerald-700">
                       <CheckCircle2 className="w-4 h-4" /> {t('testOk', lang)}
                     </span>
                   )}
                   {p.testState === 'fail' && (
-                    <span className="text-sm font-bold text-red-300">{t('testFail', lang)}</span>
+                    <span className="text-sm font-bold text-red-600">{t('testFail', lang)}</span>
                   )}
-                  {preset.quotaNote && <span className="text-[11px] text-slate-500 w-full">{preset.quotaNote}</span>}
+                  {preset.quotaNote && <span className="text-[11px] text-temple-500 w-full">{preset.quotaNote}</span>}
                 </div>
               ) : (
-                <p className="text-[11px] text-slate-500">{t('noTest', lang)}</p>
+                <p className="text-[11px] text-temple-500">{t('noTest', lang)}</p>
               )}
             </div>
 
@@ -528,7 +528,7 @@ export const ApiKeyManagerView: React.FC<ApiKeyManagerViewProps> = (p) => {
               <button
                 onClick={() => p.onSave(false)}
                 disabled={busy}
-                className="flex-1 rounded-xl border border-slate-600 px-3 py-2.5 text-sm font-bold text-slate-200 hover:bg-slate-800 disabled:opacity-50 min-h-[44px]"
+                className="flex-1 rounded-xl border border-slate-600 px-3 py-2.5 text-sm font-bold text-temple-700 hover:bg-temple-100 disabled:opacity-50 min-h-[44px]"
               >
                 {t('save', lang)}
               </button>
@@ -548,15 +548,15 @@ export const ApiKeyManagerView: React.FC<ApiKeyManagerViewProps> = (p) => {
 
       {/* Audit */}
       <div>
-        <h3 className="text-sm font-black text-slate-300 mb-2">{t('auditTitle', lang)}</h3>
-        <div className="rounded-2xl border border-slate-800 divide-y divide-slate-800">
+        <h3 className="text-sm font-black text-temple-600 mb-2">{t('auditTitle', lang)}</h3>
+        <div className="rounded-2xl border border-temple-200 divide-y divide-temple-200">
           {audit.length === 0 ? (
             <div className="p-4 text-xs text-slate-600">—</div>
           ) : (
             audit.map((a) => (
-              <div key={a.id} className="px-4 py-2.5 text-xs text-slate-400 flex flex-wrap gap-x-3">
-                <span className="text-slate-500">{fmtTime(a.at)}</span>
-                <span className="font-bold text-slate-300">{a.action}</span>
+              <div key={a.id} className="px-4 py-2.5 text-xs text-temple-500 flex flex-wrap gap-x-3">
+                <span className="text-temple-500">{fmtTime(a.at)}</span>
+                <span className="font-bold text-temple-600">{a.action}</span>
                 <span className="font-mono">{a.keyName}</span>
                 {a.detail && <span className="text-slate-600">{a.detail}</span>}
               </div>

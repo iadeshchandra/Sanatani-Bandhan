@@ -63,7 +63,7 @@ const LineChart: React.FC<{ series: { label: string; color: string; points: numb
       <div className="flex items-center justify-between mt-1">
         <div className="flex gap-3">
           {series.map((s) => (
-            <span key={s.label} className="flex items-center gap-1 text-[11px] text-slate-400">
+            <span key={s.label} className="flex items-center gap-1 text-[11px] text-temple-500">
               <span className="w-2.5 h-2.5 rounded-full" style={{ background: s.color }} /> {s.label}
             </span>
           ))}
@@ -80,11 +80,11 @@ const BarChart: React.FC<{ rows: { label: string; value: number }[]; color: stri
     <div className="space-y-1.5">
       {rows.map((r) => (
         <div key={r.label} className="flex items-center gap-2">
-          <span className="w-32 shrink-0 truncate text-[11px] text-slate-400" title={r.label}>{r.label}</span>
-          <div className="flex-1 h-5 rounded bg-slate-900 overflow-hidden">
+          <span className="w-32 shrink-0 truncate text-[11px] text-temple-500" title={r.label}>{r.label}</span>
+          <div className="flex-1 h-5 rounded bg-white overflow-hidden">
             <div className="h-full rounded transition-all" style={{ width: `${(r.value / max) * 100}%`, background: color }} />
           </div>
-          <span className="w-10 shrink-0 text-right text-[11px] font-bold text-slate-200">{r.value}</span>
+          <span className="w-10 shrink-0 text-right text-[11px] font-bold text-temple-700">{r.value}</span>
         </div>
       ))}
     </div>
@@ -182,16 +182,16 @@ export const GrowthAnalytics: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-sm font-bold text-white">Performance</h3>
-          <p className="text-xs text-slate-500 mt-0.5">QR scans → confirmed installs, from the public /get-app page.</p>
+          <h3 className="text-sm font-bold text-temple-900">Performance</h3>
+          <p className="text-xs text-temple-500 mt-0.5">QR scans → confirmed installs, from the public /get-app page.</p>
         </div>
-        <div className="flex rounded-xl border border-slate-700 overflow-hidden">
+        <div className="flex rounded-xl border border-temple-200 overflow-hidden">
           {PRESETS.map((p) => (
             <button
               key={p.days}
               type="button"
               onClick={() => setPreset(p.days)}
-              className={`px-4 py-2 min-h-[44px] text-xs font-bold ${preset === p.days ? 'bg-saffron-500 text-slate-950' : 'text-slate-300'}`}
+              className={`px-4 py-2 min-h-[44px] text-xs font-bold ${preset === p.days ? 'bg-saffron-500 text-slate-950' : 'text-temple-600'}`}
             >
               {p.label}
             </button>
@@ -205,14 +205,14 @@ export const GrowthAnalytics: React.FC = () => {
           <Card className="border-saffron-500/30">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-xl bg-saffron-500/15 border border-saffron-500/30 flex items-center justify-center shrink-0">
-                <TrendingUp className="w-5 h-5 text-saffron-400" />
+                <TrendingUp className="w-5 h-5 text-saffron-700" />
               </div>
               <div>
-                <p className="text-xs uppercase tracking-wider text-slate-500 font-bold">Digest — last {preset}d</p>
-                <p className="text-lg font-black text-white mt-1">
+                <p className="text-xs uppercase tracking-wider text-temple-500 font-bold">Digest — last {preset}d</p>
+                <p className="text-lg font-black text-temple-900 mt-1">
                   {stats.scanCount} scans → {stats.installCount} installs ({stats.conv.toFixed(0)}%)
                 </p>
-                <p className="text-xs text-slate-400 mt-0.5">Top campaign: <span className="text-saffron-300 font-semibold">{stats.topCampaign}</span></p>
+                <p className="text-xs text-temple-500 mt-0.5">Top campaign: <span className="text-saffron-700 font-semibold">{stats.topCampaign}</span></p>
               </div>
             </div>
           </Card>
@@ -221,18 +221,18 @@ export const GrowthAnalytics: React.FC = () => {
           <Card>
             <SectionTitle>Funnel</SectionTitle>
             <div className="flex items-center gap-3">
-              <div className="flex-1 text-center rounded-xl bg-slate-900 border border-slate-800 p-3">
-                <p className="text-2xl font-black text-white">{stats.scanCount}</p>
-                <p className="text-[11px] text-slate-500 uppercase tracking-wider">Scans</p>
+              <div className="flex-1 text-center rounded-xl bg-white border border-temple-200 p-3">
+                <p className="text-2xl font-black text-temple-900">{stats.scanCount}</p>
+                <p className="text-[11px] text-temple-500 uppercase tracking-wider">Scans</p>
               </div>
-              <div className="text-saffron-400 font-black">→</div>
-              <div className="flex-1 text-center rounded-xl bg-slate-900 border border-saffron-500/40 p-3">
-                <p className="text-2xl font-black text-saffron-300">{stats.installCount}</p>
-                <p className="text-[11px] text-slate-500 uppercase tracking-wider">Installs</p>
+              <div className="text-saffron-700 font-black">→</div>
+              <div className="flex-1 text-center rounded-xl bg-white border border-saffron-500/40 p-3">
+                <p className="text-2xl font-black text-saffron-700">{stats.installCount}</p>
+                <p className="text-[11px] text-temple-500 uppercase tracking-wider">Installs</p>
               </div>
-              <div className="flex-1 text-center rounded-xl bg-slate-900 border border-slate-800 p-3">
-                <p className="text-2xl font-black text-emerald-300">{stats.conv.toFixed(0)}%</p>
-                <p className="text-[11px] text-slate-500 uppercase tracking-wider">Conversion</p>
+              <div className="flex-1 text-center rounded-xl bg-white border border-temple-200 p-3">
+                <p className="text-2xl font-black text-emerald-700">{stats.conv.toFixed(0)}%</p>
+                <p className="text-[11px] text-temple-500 uppercase tracking-wider">Conversion</p>
               </div>
             </div>
           </Card>
@@ -262,10 +262,10 @@ export const GrowthAnalytics: React.FC = () => {
             <SectionTitle>By platform</SectionTitle>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {stats.byPlatform.map((p) => (
-                <div key={p.label} className="rounded-xl bg-slate-900 border border-slate-800 p-3 text-center">
-                  <p className="text-[11px] uppercase tracking-wider text-slate-500 font-bold">{p.label}</p>
-                  <p className="text-xl font-black text-white mt-1">{p.scans}</p>
-                  <p className="text-[11px] text-slate-500">{p.installs} installs</p>
+                <div key={p.label} className="rounded-xl bg-white border border-temple-200 p-3 text-center">
+                  <p className="text-[11px] uppercase tracking-wider text-temple-500 font-bold">{p.label}</p>
+                  <p className="text-xl font-black text-temple-900 mt-1">{p.scans}</p>
+                  <p className="text-[11px] text-temple-500">{p.installs} installs</p>
                 </div>
               ))}
             </div>
@@ -274,13 +274,13 @@ export const GrowthAnalytics: React.FC = () => {
           {/* waitlist */}
           <Card>
             <SectionTitle hint="Visitors who asked to be told when their platform's app is ready.">
-              <span className="flex items-center gap-2"><Users className="w-4 h-4 text-saffron-400" /> Waitlist</span>
+              <span className="flex items-center gap-2"><Users className="w-4 h-4 text-saffron-700" /> Waitlist</span>
             </SectionTitle>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {stats.waitByPlatform.map((p) => (
-                <div key={p.label} className="rounded-xl bg-slate-900 border border-slate-800 p-3 text-center">
-                  <p className="text-[11px] uppercase tracking-wider text-slate-500 font-bold">{p.label}</p>
-                  <p className="text-xl font-black text-white mt-1 flex items-center justify-center gap-1.5"><CalendarDays className="w-4 h-4 text-slate-500" />{p.value}</p>
+                <div key={p.label} className="rounded-xl bg-white border border-temple-200 p-3 text-center">
+                  <p className="text-[11px] uppercase tracking-wider text-temple-500 font-bold">{p.label}</p>
+                  <p className="text-xl font-black text-temple-900 mt-1 flex items-center justify-center gap-1.5"><CalendarDays className="w-4 h-4 text-temple-500" />{p.value}</p>
                 </div>
               ))}
             </div>

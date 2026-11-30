@@ -142,22 +142,22 @@ export const TawkToWidget: React.FC = () => {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-20 left-6 z-50 w-80 sm:w-96 rounded-2xl bg-temple-900 border border-temple-700/80 shadow-2xl flex flex-col overflow-hidden text-temple-100 max-h-[500px]"
+            className="fixed bottom-20 left-6 z-50 w-80 sm:w-96 rounded-2xl bg-white border border-temple-200/80 shadow-2xl flex flex-col overflow-hidden text-temple-900 max-h-[500px]"
           >
             {/* Header */}
-            <div className="p-3.5 bg-gradient-to-r from-saffron-600 via-saffron-700 to-temple-900 border-b border-temple-800 flex items-center justify-between text-temple-950">
+            <div className="p-3.5 bg-gradient-to-r from-saffron-600 via-saffron-700 to-temple-900 border-b border-temple-200 flex items-center justify-between text-temple-950">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-saffron-200 flex items-center justify-center font-bold text-xs shadow">
                   ॐ
                 </div>
                 <div>
-                  <h4 className="font-extrabold text-xs text-saffron-50 leading-tight">
+                  <h4 className="font-extrabold text-xs text-temple-900 leading-tight">
                     {activeWorkspace.name} Helpdesk
                   </h4>
-                  <p className="text-[10px] text-saffron-200 flex items-center gap-1.5">
+                  <p className="text-[10px] text-saffron-800 flex items-center gap-1.5">
                     AI Dharma Assistant & Sevadar Desk
                     {offlineMode && (
-                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-temple-950/60 border border-saffron-400/40 text-saffron-300 text-[8px] font-extrabold uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-temple-50 border border-saffron-400/40 text-saffron-700 text-[8px] font-extrabold uppercase tracking-wider">
                         <WifiOff className="w-2.5 h-2.5" />
                         Offline answers
                       </span>
@@ -169,7 +169,7 @@ export const TawkToWidget: React.FC = () => {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close helpdesk"
-                className="p-1 -m-1 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-saffron-200 hover:text-saffron-50 hover:bg-temple-950/20"
+                className="p-1 -m-1 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-saffron-800 hover:text-temple-900 hover:bg-temple-100/20"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -188,17 +188,17 @@ export const TawkToWidget: React.FC = () => {
                     className={`max-w-[85%] rounded-2xl px-3 py-2 leading-relaxed ${
                       m.sender === 'user'
                         ? 'bg-saffron-600 text-temple-950 font-medium rounded-br-none'
-                        : 'bg-temple-800 border border-temple-700/80 text-temple-200 rounded-bl-none'
+                        : 'bg-temple-100 border border-temple-200/80 text-temple-700 rounded-bl-none'
                     }`}
                   >
                     {m.text}
                   </div>
-                  <span className="text-[9px] text-temple-400 mt-0.5 px-1 font-mono">{m.time}</span>
+                  <span className="text-[9px] text-temple-500 mt-0.5 px-1 font-mono">{m.time}</span>
                 </div>
               ))}
 
               {isTyping && (
-                <div className="flex items-center gap-1.5 text-xs text-saffron-400 bg-temple-800/80 px-3 py-2 rounded-xl w-fit">
+                <div className="flex items-center gap-1.5 text-xs text-saffron-700 bg-temple-100 px-3 py-2 rounded-xl w-fit">
                   <Bot className="w-3.5 h-3.5 animate-spin" />
                   <span className="text-[11px]">Consulting Shastras & Mandir Karyalaya...</span>
                 </div>
@@ -206,13 +206,13 @@ export const TawkToWidget: React.FC = () => {
             </div>
 
             {/* Input Bar */}
-            <form onSubmit={handleSend} className="p-2 border-t border-temple-800 bg-temple-950/60 flex items-center gap-2">
+            <form onSubmit={handleSend} className="p-2 border-t border-temple-200 bg-temple-50 flex items-center gap-2">
               <input
                 type="text"
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 placeholder="Ask about Pujas, Chanda, Tithis..."
-                className="flex-1 bg-temple-800 border border-temple-700 rounded-xl px-3 py-1.5 text-xs text-temple-200 placeholder-temple-400 focus:outline-none focus:border-saffron-500"
+                className="flex-1 bg-temple-100 border border-temple-200 rounded-xl px-3 py-1.5 text-xs text-temple-700 placeholder-temple-400 focus:outline-none focus:border-saffron-500"
               />
               <button
                 type="submit"

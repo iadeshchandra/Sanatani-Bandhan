@@ -23,25 +23,25 @@ const DeviceMock: React.FC<{ kind: 'android' | 'ios' | 'desktop'; playLive: bool
   const body = (() => {
     if (kind === 'android') {
       return playLive && playUrl
-        ? <a href={playUrl} target="_blank" rel="noreferrer" className="block w-full rounded-xl bg-slate-950 border border-saffron-500/50 px-3 py-2.5 text-center text-xs font-bold text-saffron-300">⬇ Get it on Google Play</a>
-        : <div className="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-center text-xs text-slate-300">📲 Install the app (PWA)<br /><span className="text-slate-500">Tap ⋮ → Add to Home screen</span></div>;
+        ? <a href={playUrl} target="_blank" rel="noreferrer" className="block w-full rounded-xl bg-temple-100 border border-saffron-500/50 px-3 py-2.5 text-center text-xs font-bold text-saffron-700">⬇ Get it on Google Play</a>
+        : <div className="rounded-xl bg-white border border-temple-200 px-3 py-2.5 text-center text-xs text-temple-600">📲 Install the app (PWA)<br /><span className="text-temple-500">Tap ⋮ → Add to Home screen</span></div>;
     }
     if (kind === 'ios') {
-      return <div className="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-center text-xs text-slate-300">📲 Install the app (PWA)<br /><span className="text-slate-500">Share → Add to Home Screen</span></div>;
+      return <div className="rounded-xl bg-white border border-temple-200 px-3 py-2.5 text-center text-xs text-temple-600">📲 Install the app (PWA)<br /><span className="text-temple-500">Share → Add to Home Screen</span></div>;
     }
-    return <div className="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-center text-xs text-slate-300">💻 Install the app (PWA)<br /><span className="text-slate-500">Click the install icon in the address bar</span></div>;
+    return <div className="rounded-xl bg-white border border-temple-200 px-3 py-2.5 text-center text-xs text-temple-600">💻 Install the app (PWA)<br /><span className="text-temple-500">Click the install icon in the address bar</span></div>;
   })();
   const icon = kind === 'android' ? <Play className="w-4 h-4" /> : kind === 'ios' ? <Apple className="w-4 h-4" /> : <Monitor className="w-4 h-4" />;
   return (
     <div className="flex-1 min-w-[150px]">
-      <div className="mx-auto w-36 rounded-[1.6rem] border-2 border-slate-700 bg-slate-950 p-2">
+      <div className="mx-auto w-36 rounded-[1.6rem] border-2 border-temple-200 bg-temple-100 p-2">
         <div className="rounded-[1.1rem] bg-gradient-to-b from-amber-950/60 to-slate-950 p-3 space-y-2">
-          <div className="flex items-center gap-1.5 text-saffron-300">{icon}<span className="text-[10px] font-black tracking-widest uppercase">{kind}</span></div>
-          <p className="text-[11px] font-bold text-white leading-snug">Carry your sacred space in your pocket</p>
+          <div className="flex items-center gap-1.5 text-saffron-700">{icon}<span className="text-[10px] font-black tracking-widest uppercase">{kind}</span></div>
+          <p className="text-[11px] font-bold text-temple-900 leading-snug">Carry your sacred space in your pocket</p>
           {body}
         </div>
       </div>
-      <p className="text-center text-[10px] text-slate-500 mt-1 capitalize">{kind} preview</p>
+      <p className="text-center text-[10px] text-temple-500 mt-1 capitalize">{kind} preview</p>
     </div>
   );
 };
@@ -100,15 +100,15 @@ export const LinkManager: React.FC = () => {
             />
           </Field>
           {!urlOk && (
-            <p className="flex items-center gap-1.5 text-xs text-red-400"><AlertCircle className="w-3.5 h-3.5" /> URL format not recognised — save is blocked until fixed.</p>
+            <p className="flex items-center gap-1.5 text-xs text-red-600"><AlertCircle className="w-3.5 h-3.5" /> URL format not recognised — save is blocked until fixed.</p>
           )}
-          <div className="flex items-center justify-between rounded-xl bg-slate-900 border border-slate-800 px-3 py-2.5">
+          <div className="flex items-center justify-between rounded-xl bg-white border border-temple-200 px-3 py-2.5">
             <div>
-              <p className="text-sm font-bold text-white flex items-center gap-1.5">
-                {live ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Smartphone className="w-4 h-4 text-slate-400" />}
+              <p className="text-sm font-bold text-temple-900 flex items-center gap-1.5">
+                {live ? <CheckCircle2 className="w-4 h-4 text-emerald-600" /> : <Smartphone className="w-4 h-4 text-temple-500" />}
                 {live ? 'Android is LIVE' : 'Android shows PWA'}
               </p>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <p className="text-[11px] text-temple-500 mt-0.5">
                 {live ? '/get-app shows the Play Store button to Android visitors.' : 'Flip this when the Play listing is approved — visitors get the PWA path until then.'}
               </p>
             </div>
@@ -125,7 +125,7 @@ export const LinkManager: React.FC = () => {
             </button>
           </div>
           {playUrl.trim() && (
-            <a href={playUrl.trim()} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-saffron-300 hover:underline">
+            <a href={playUrl.trim()} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-saffron-700 hover:underline">
               <ExternalLink className="w-3.5 h-3.5" /> Open listing to verify
             </a>
           )}
@@ -134,12 +134,12 @@ export const LinkManager: React.FC = () => {
 
       <Card>
         <SectionTitle hint="Product decision: iOS users get the PWA — instant install, no App Store review queue.">Apple — iOS (PWA locked)</SectionTitle>
-        <div className="rounded-xl border border-saffron-500/30 bg-saffron-500/5 p-3 text-xs text-slate-300">
-          <p className="font-bold text-saffron-200 mb-1">Why PWA on iOS?</p>
-          <p className="text-slate-400 leading-relaxed">
+        <div className="rounded-xl border border-saffron-500/30 bg-saffron-500/5 p-3 text-xs text-temple-600">
+          <p className="font-bold text-saffron-800 mb-1">Why PWA on iOS?</p>
+          <p className="text-temple-500 leading-relaxed">
             iOS users get the full app as a PWA — installable from Safari in two taps, updates instantly,
             zero review risk. The App Store path stays reserved for later; the config contract already
-            carries <span className="font-mono text-slate-300">iosMode</span> + <span className="font-mono text-slate-300">appStoreUrl</span>,
+            carries <span className="font-mono text-temple-600">iosMode</span> + <span className="font-mono text-temple-600">appStoreUrl</span>,
             so a future listing needs no migration.
           </p>
         </div>
@@ -152,7 +152,7 @@ export const LinkManager: React.FC = () => {
 
       <Card>
         <SectionTitle hint="Always on — every visitor has a working install path.">PWA fallback</SectionTitle>
-        <p className="flex items-center gap-2 text-xs text-emerald-300"><CheckCircle2 className="w-4 h-4" /> Always on — the PWA install path works on Android, iOS and desktop regardless of store status.</p>
+        <p className="flex items-center gap-2 text-xs text-emerald-700"><CheckCircle2 className="w-4 h-4" /> Always on — the PWA install path works on Android, iOS and desktop regardless of store status.</p>
       </Card>
 
       <Card>
@@ -162,7 +162,7 @@ export const LinkManager: React.FC = () => {
           <DeviceMock kind="ios" playLive={config.playStoreLive} playUrl={config.playStoreUrl} />
           <DeviceMock kind="desktop" playLive={config.playStoreLive} playUrl={config.playStoreUrl} />
         </div>
-        {dirty && <p className="text-center text-[11px] text-amber-400 mt-2">You have unsaved changes — previews reflect the last saved config.</p>}
+        {dirty && <p className="text-center text-[11px] text-amber-700 mt-2">You have unsaved changes — previews reflect the last saved config.</p>}
       </Card>
 
       <div className="sticky bottom-0 pb-1">

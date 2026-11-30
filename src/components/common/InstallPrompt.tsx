@@ -68,13 +68,13 @@ export const InstallPrompt: React.FC = () => {
   if (deferredPrompt) {
     return (
       <div className="fixed bottom-4 left-4 right-4 z-50 max-w-md mx-auto">
-        <div className="bg-slate-900 border border-saffron-500/30 rounded-2xl p-4 shadow-2xl flex items-center gap-3">
+        <div className="bg-white border border-saffron-500/30 rounded-2xl p-4 shadow-2xl flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-saffron-500/15 flex items-center justify-center shrink-0">
-            <Download className="w-5 h-5 text-saffron-400" />
+            <Download className="w-5 h-5 text-saffron-700" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-white">Install Sanatani Bandhan</p>
-            <p className="text-xs text-slate-400">Full-screen app, works offline, faster access.</p>
+            <p className="text-sm font-semibold text-temple-900">Install Sanatani Bandhan</p>
+            <p className="text-xs text-temple-500">Full-screen app, works offline, faster access.</p>
           </div>
           <button
             onClick={handleInstall}
@@ -85,7 +85,7 @@ export const InstallPrompt: React.FC = () => {
           <button
             onClick={dismiss}
             aria-label="Dismiss"
-            className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-slate-500 hover:text-slate-300 shrink-0"
+            className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-500 hover:text-temple-600 shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -98,22 +98,22 @@ export const InstallPrompt: React.FC = () => {
   if (showIOSHint) {
     return (
       <div className="fixed bottom-4 left-4 right-4 z-50 max-w-md mx-auto">
-        <div className="bg-slate-900 border border-saffron-500/30 rounded-2xl p-4 shadow-2xl">
+        <div className="bg-white border border-saffron-500/30 rounded-2xl p-4 shadow-2xl">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-saffron-500/15 flex items-center justify-center shrink-0">
-              <Download className="w-5 h-5 text-saffron-400" />
+              <Download className="w-5 h-5 text-saffron-700" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-white">Add to Home Screen</p>
-              <p className="text-xs text-slate-400 mt-1">
-                Tap <span className="text-slate-200 font-medium">Share</span> →{' '}
-                <span className="text-slate-200 font-medium">Add to Home Screen</span> for the full app experience.
+              <p className="text-sm font-semibold text-temple-900">Add to Home Screen</p>
+              <p className="text-xs text-temple-500 mt-1">
+                Tap <span className="text-temple-700 font-medium">Share</span> →{' '}
+                <span className="text-temple-700 font-medium">Add to Home Screen</span> for the full app experience.
               </p>
             </div>
             <button
               onClick={dismiss}
               aria-label="Dismiss"
-              className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-slate-500 hover:text-slate-300 shrink-0"
+              className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-temple-500 hover:text-temple-600 shrink-0"
             >
               <X className="w-4 h-4" />
             </button>

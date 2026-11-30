@@ -282,7 +282,7 @@ export const OrgRequestLedger: React.FC<OrgRequestLedgerProps> = ({
                 />
                 <button
                   onClick={exportCsv}
-                  className="rounded-xl bg-stone-800 text-white text-sm font-bold px-4 min-h-[44px]"
+                  className="rounded-xl bg-cta text-white shadow-md shadow-saffron-700/20 text-sm font-bold px-4 min-h-[44px]"
                 >
                   ⬇ CSV
                 </button>
