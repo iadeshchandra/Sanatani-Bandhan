@@ -221,7 +221,14 @@ describe('surfaces + vibe dict completeness (en/hi/bn authored)', () => {
     // completeness card over the essential fields), taking the pin
     // to 1536. en/hi/bn authored; the other seven languages ride
     // the house fallback chain (never padded with invented copy).
-    expect(keysOf(en).length).toBe(1536);
+    // AUDIT BATCH 3 (2026-12-01) raises the slice pin to 2447:
+    // +911 core-surfaces leaves (panchangDesk 165 + panchangSolo 7,
+    // vivahDesk 82, yatraDesk 93 + yatraCommand 56, tacticalRadar 86,
+    // landing +339, institutions +64, godmode 19). This pin now guards
+    // ONLY the core-fragment surfaces slice, as it always did; the
+    // FULL dictionary (all namespaces, all 10 languages, exact total
+    // 7,905 + parity) is guarded by languageCensusBatch3.test.ts.
+    expect(keysOf(en).length).toBe(2447);
     for (const bucket of Object.keys(en)) {
       for (const leaf of Object.keys(en[bucket])) {
         for (const dict of [en, hi, bn]) {

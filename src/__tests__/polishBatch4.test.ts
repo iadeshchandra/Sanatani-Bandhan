@@ -183,7 +183,11 @@ describe('U6 — no shell-wide "Saved on this device" pill', () => {
 
   it('the translated Profile instance stays', () => {
     const profile = read('src/solo/ProfileTab.tsx');
-    expect(profile).toContain('Saved on this device');
+    // AUDIT BATCH 3 (2026-12-01): the label moved into the dictionary
+    // (solo.labels.savedOnThisDevice) — pin the wiring in ProfileTab
+    // AND the label in its dictionary home.
+    expect(profile).toContain('solo.labels.savedOnThisDevice');
+    expect(read('src/i18n/lang/en/core.ts')).toContain("savedOnThisDevice: 'Saved on this device',");
   });
 
   it('the badge component itself survives for the local-only forms it was designed for', () => {

@@ -48,7 +48,12 @@ describe('offense #10 — OrgsTab rows gain a public-page door', () => {
   const tab = () => src('solo/OrgsTab.tsx');
 
   it('renders a labeled public-page button per row', () => {
-    expect(tab()).toMatch(/View public page/);
+    // AUDIT BATCH 3 (2026-12-01): the label moved into the dictionary
+    // (solo.labels.viewPublicPage) — pin the wiring in OrgsTab AND
+    // the label in its dictionary home.
+    expect(tab()).toContain('solo.labels.viewPublicPage');
+    const enCore = fs.readFileSync(path.join(__dirname, '../../i18n/lang/en/core.ts'), 'utf8');
+    expect(enCore).toContain("viewPublicPage: 'View public page',");
   });
 
   it('navigates to /org/:id (workspace id == orgPages id)', () => {

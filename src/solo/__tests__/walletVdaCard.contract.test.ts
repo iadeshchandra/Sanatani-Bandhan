@@ -26,14 +26,19 @@ describe('U8b: Spoken ID card — gloss wraps, Claim is reachable', () => {
   });
 
   it('the unclaimed gloss wraps inside the card (break-words)', () => {
-    const glossAt = SRC.indexOf('Claim a name@scope');
+    // AUDIT BATCH 3 (2026-12-01): the gloss text moved into the
+    // dictionary (solo.labels.claimANameScopeSay) — the key is the
+    // anchor now; the gloss text itself is pinned at its home.
+    const enCore = fs.readFileSync(path.join(__dirname, '../../i18n/lang/en/core.ts'), 'utf8');
+    expect(enCore).toContain("claimANameScopeSay: 'Claim a name@scope");
+    const glossAt = SRC.indexOf('solo.labels.claimANameScopeSay');
     expect(glossAt).toBeGreaterThan(-1);
     const glossTag = SRC.slice(Math.max(0, glossAt - 300), glossAt);
     expect(glossTag).toContain('break-words');
   });
 
   it('the Claim button is stacked below the gloss, not squeezed beside it', () => {
-    const glossAt = SRC.indexOf('Claim a name@scope');
+    const glossAt = SRC.indexOf('solo.labels.claimANameScopeSay');
     const buttonAt = SRC.indexOf("tr('Claim →'");
     expect(buttonAt).toBeGreaterThan(glossAt);
   });

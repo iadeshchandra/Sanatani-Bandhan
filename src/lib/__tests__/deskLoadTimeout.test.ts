@@ -72,8 +72,16 @@ describe('wiring contracts (source guards)', () => {
     for (const src of [sadhana, vivah]) {
       expect(src).toContain('setLoadError(');
       expect(src).toContain('role="alert"');
-      expect(src).toContain('Try again');
-      expect(src).toContain('Back to Command Center');
     }
+    expect(sadhana).toContain('Try again');
+    expect(sadhana).toContain('Back to Command Center');
+    // AUDIT BATCH 3 (2026-12-01): the Vivah desk's way-out labels
+    // moved into the dictionary (surfaces.vivahDesk) — pin the wiring
+    // in the desk AND the labels in their dictionary home.
+    expect(vivah).toContain("t('surfaces.vivahDesk.tryAgain')");
+    expect(vivah).toContain("t('surfaces.vivahDesk.backToCommandCenter')");
+    const enCore = readFileSync(pathResolve(root, 'src', 'i18n', 'lang', 'en', 'core.ts'), 'utf8');
+    expect(enCore).toContain("tryAgain: 'Try again',");
+    expect(enCore).toContain("backToCommandCenter: 'Back to Command Center',");
   });
 });
