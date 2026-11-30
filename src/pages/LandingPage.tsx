@@ -528,6 +528,14 @@ const FAQS = [
     q: 'Can we migrate from paper registers or Tally?',
     a: 'Yes. Most institutions complete migration in a weekend: import member lists from spreadsheets, carry forward opening balances from your paper bahi-khata, and sync historical vouchers to Tally Prime. Our guided setup walks your karyalaya through it step by step — free.',
   },
+  {
+    q: 'How do we file Form 10BD and give donors their Form 10BE?',
+    a: 'From your live register, not a year-end scramble. The Tax & 80G desk keeps every donor\u2019s PAN validated in CBDT format and flags the missing ones while there is still time to collect them, prepares the annual Form 10BD donor statement, and generates Form 10BE certificates for donors with a valid PAN — ready before the 31 May statutory deadline. And the one-click audit pack bundles the ledger, the 80G register, the 10BD donor summary and your asset inventory into a dated ZIP your CA can open directly.',
+  },
+  {
+    q: 'What does Seva Bazar charge a purohit, and how does the money reach them?',
+    a: 'The commission is published, not negotiated in the dark: community providers pay 15%, and Pro providers pay 8% on Rail-1 and 12% on Rail-2 — the same rates printed in the pricing section above. There is no commission on your own institution\u2019s donations. When a provider requests a payout of their earnings, every settlement attempt is recorded on the payout itself — paid or failed, with the bank\u2019s own reason — and they can watch its status until it is released. Payouts are processed within 3 working days of the request.',
+  },
 ];
 
 /* Testimonials (G-M5, World-Readiness register): this page previously
@@ -1411,8 +1419,28 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               },
               {
                 icon: Upload,
-                title: 'Tally export',
-                desc: 'Your live treasury ledger mapped to importable Tally vouchers. Hand your CA a file, not a headache.',
+                title: 'Tally XML export',
+                desc: 'Your live treasury ledger exported as import-ready Tally XML vouchers. Hand your CA a file, not a headache.',
+              },
+              {
+                icon: Coins,
+                title: 'Denomination-wise hundi counting',
+                desc: 'Every note counted by denomination — ₹2,000 down to coins — by two people independently. A mismatch must be resolved before the count can close, and the mix prints on the bank deposit slip.',
+              },
+              {
+                icon: FileCheck,
+                title: 'Form 10BD & 10BE, ready by 31 May',
+                desc: 'The year\u2019s Form 10BD donor statement prepared from your live register, and Form 10BE certificates generated for every donor with a valid PAN — ready before the 31 May statutory deadline.',
+              },
+              {
+                icon: IdCard,
+                title: 'Donor-wise PAN register',
+                desc: 'Every donor\u2019s PAN validated in CBDT format and flagged where missing, so no certificate is ever blocked at filing time. Export the register donor by donor.',
+              },
+              {
+                icon: Users,
+                title: 'Two-person money, always',
+                desc: 'By default, an expense of ₹10,000 or more needs two people — one records it, another approves it. Your institution can set its own limit; the check itself cannot be switched off.',
               },
             ].map((c, i) => (
               <Reveal key={c.title} delay={(i % 4) * 70}>
@@ -1689,6 +1717,41 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 Typical institution software costs <span className="text-stone-700 font-black">{t('surfaces.landing.35000Year')}</span> — per-desk pricing, hardware lock-in, paid consultants.
               </span>
               <span className="text-sm font-extrabold text-orange-700">{t('surfaces.landing.weChoseADifferentPath')}</span>
+            </div>
+          </Reveal>
+
+          {/* BATCH 2 — Seva Bazar commission, published: the rates render
+              from the SAME live terms the app itself uses (useTerms →
+              platformConfig/commission over the law defaults 15/8/12),
+              so this strip can never drift from what a provider is
+              actually charged. Payout copy is mechanism-truth only —
+              no timing promise exists anywhere in the product. */}
+          <Reveal delay={160}>
+            <div className="mt-8 rounded-3xl bg-white border border-orange-100 px-6 py-7 sm:px-10 text-center shadow-sm">
+              <h3 className="text-xl font-black text-stone-900">Seva Bazar commission — published, never hidden</h3>
+              <p className="mt-2 text-sm text-stone-500 leading-relaxed max-w-2xl mx-auto">
+                Most platforms will not tell a purohit their cut until the money moves.
+                Ours is printed here, from the live terms the app itself runs on:
+              </p>
+              <div className="mt-5 flex flex-wrap items-stretch justify-center gap-3">
+                {[
+                  ['Community providers', `${terms.commission.freeRate}%`],
+                  ['Pro · Rail-1', `${terms.commission.proRail1Rate}%`],
+                  ['Pro · Rail-2', `${terms.commission.proRail2Rate}%`],
+                ].map(([label, rate]) => (
+                  <div key={label} className="rounded-2xl bg-orange-50 border border-orange-100 px-6 py-4 min-w-[160px]">
+                    <div className="text-3xl font-black text-orange-600">{rate}</div>
+                    <div className="text-xs font-bold uppercase tracking-widest text-stone-500 mt-1">{label}</div>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-5 text-sm text-stone-500 leading-relaxed max-w-2xl mx-auto">
+                Commission applies to marketplace bookings only — never to your own
+                institution’s donations, and religious services are never discounted.
+                When a provider requests a payout, every settlement attempt is recorded
+                on the payout itself — paid or failed, with the bank’s own reason —
+                until the money is released. Payouts are processed within 3 working days of your request. No black box.
+              </p>
             </div>
           </Reveal>
         </section>

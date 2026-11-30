@@ -115,6 +115,10 @@ const FAQS: Array<{ q: string; a: string }> = [
     a: 'The system is role-based: a trustee, an accountant and a volunteer each see only their own work, in their own language, on their own phone. If your team can use a messaging app, they can use this — and onboarding help is part of the conversation when you write to us.',
   },
   {
+    q: 'Our CA asks for Form 10BD, Form 10BE and a Tally file. Can you produce them?',
+    a: 'Yes — all from the same live register your team already keeps. Donor PANs are validated in CBDT format as donations are recorded and missing ones are flagged early, the annual Form 10BD donor statement and Form 10BE certificates are prepared from that register, and the treasury ledger exports as import-ready Tally XML vouchers. A one-click audit pack bundles the ledger, the 80G register, the 10BD donor summary and your asset inventory into a single dated ZIP.',
+  },
+  {
     q: 'How do we start?',
     a: 'Send the inquiry on our contact page and tell us about your institution — its type, its size, and what you still keep on paper. We reply within one working day, usually much sooner, with an honest recommendation. There is no obligation and no sales pressure.',
   },
@@ -328,6 +332,7 @@ export const ForInstitutionsPage: React.FC = () => {
                 'Hash-chained audit trail: every financial entry is linked to the one before it, so editing history breaks the chain where everyone can see.',
                 'Published accounts: choose to place your accounts on a public transparency board, and let your accounts answer donor questions for you.',
                 'Roles, not shared passwords: trustees, accountants and volunteers each see and sign only their own work.',
+                'Two-person money: by default, an expense of ₹10,000 or more needs a second approver — one records it, another approves it — and that check cannot be switched off.',
                 'Your data stays yours: records belong to your institution, exportable, never sold and never used for advertising.',
               ].map((line) => (
                 <li key={line.slice(0, 24)} className="flex gap-3">
