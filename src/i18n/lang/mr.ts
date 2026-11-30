@@ -763,7 +763,7 @@ const dict: TranslationSchema =  {
         searchPlaceholder: "पूजा, कुंडली शोधा…",
         step2: "टप्पा 2 — पुरावा द्या व बुक करा",
         submitDispute: "वाद सादर करा",
-        escrowNote: "वॉलेटमधून — एस्क्रोमध्ये",
+        dakshinaNote: "वॉलेटमधून — दक्षिणा सुरक्षित",
       },
     },
     devotee: {
