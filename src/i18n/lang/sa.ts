@@ -763,7 +763,7 @@ const dict: TranslationSchema =  {
         searchPlaceholder: "अन्विष्यतु…",
         step2: "चरणम् 2 — प्रमाणं दत्त्वा आरक्षयतु",
         submitDispute: "विवादं समर्पयतु",
-        escrowNote: "कोषात् — निक्षेपे",
+        dakshinaNote: "कोषात् — निक्षेपे",
       },
     },
     devotee: {
