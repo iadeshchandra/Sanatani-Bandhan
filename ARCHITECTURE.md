@@ -672,3 +672,48 @@ rules changes.
   set), the remaining desks' hand-rolled surfaces, shell geometry
   (DS-4), dark-desk theme unification (DS-5), portal/layer (DS-3, Batch
   6), empty/loading/error kit (DS-6), contrast + labels (DS-7, Batch 5).
+
+
+## One System Shell+Theme — DS-4 + DS-5 (2026-11-30)
+
+The second ship of the One System design pass. Presentation + shell
+geometry only — no behaviour, data or rules changes.
+
+- DS-4.1 HEADER OVERLAP (root-caused): in `src/components/common/Header.tsx`
+  the right-hand controls cluster was `shrink-0` with ~1,600px of
+  min-content at >=2xl (palette label, panchang, five 2xl-only labelled
+  buttons), while the workspace title's shrink chain was broken in the
+  middle (the logo+title wrapper had no `min-w-0`/`flex-1`), so the title
+  was overrun on every console screen. Fix: the shrink chain is completed
+  (root gap, left cluster + wrapper `flex-1 min-w-0`), the right cluster
+  may yield, the panchang is capped/truncated, and the 2xl luxury labels
+  shed to icon-only below 1800px (`min-[1800px]:` gates, aria-labels
+  added). Width budget proven at 360 / 768 / 1536 / 1919px.
+  OrgSpaceShell's own bar was audited and is sound — unchanged.
+- DS-4.2 PERSONAL SHELL: `MemberAppShell`'s selected nav row now matches
+  the org Sidebar exactly (`bg-cta`, white text/icon, `bg-white/20`
+  badge) — both shells speak the one selection language.
+- DS-4.3 SIDEBAR: DeskRow label truncation fixed (the `min-w-0` chain —
+  the span's `truncate` could never engage). Per-desk count badges were
+  NOT added: the Sidebar holds no honest per-desk counts (only the
+  visible/total and per-domain counts, which already render) — no new
+  subscriptions, no fabricated numbers.
+- DS-4.4 `.sb-strip` adopted on DevoteeGrid's Quick-Filters strip and
+  detail tab row (the adoption set's other overflow sites are a wrapping
+  toolbar and two table containers — not strips). Primitive-level strip
+  convergence (Tabs/Segmented) deferred — it would touch every consumer.
+- DS-4.5 DEFERRED: desktop filter side-columns for the adoption-set
+  desks — their filter rows are single wrapping flex rows above
+  full-width content; a rail means restructuring each desk's layout
+  grid, a per-desk job, not a shell job.
+- DS-5 DARK DESKS: PanchayatPollingDesk, AshramGoshalaGurukulDesk,
+  HundiCountingAuditDesk, PurohitPortalUnified and YatraNetDesk card/
+  panel surfaces converged onto the one sanctum recipe
+  (`bg-temple-900/90 border-temple-800 rounded-card shadow-card-sanctum`);
+  status borders and semantic data colours kept. CommunityPollsTab is a
+  LIGHT-card tab inside the dark desk — its panels converged to the DS
+  standard recipe instead. Modal cards took radius+shadow only.
+- NILAM: the page-level title/intro/empty-line sat pale-on-pale;
+  the header block is now `text-temple-900/600` (its cards were already
+  sanctum from Core). Flagged for later: the solo AppShell carries a
+  third nav treatment (`bg-amber-500`) — outside this ship's scope.
