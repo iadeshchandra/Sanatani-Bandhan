@@ -832,7 +832,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="flex items-center gap-3 bg-stone-950/70 p-3 rounded-2xl border border-stone-800 backdrop-blur-md shrink-0">
+          <div className="flex items-center gap-3 bg-temple-900/70 p-3 rounded-card border border-temple-800 backdrop-blur-md shrink-0">
             <div className="text-center px-3 border-r border-stone-800">
               <span className="text-[10px] text-stone-400 uppercase font-black block">{t('surfaces.ashram.kutirRooms')}</span>
               <span className="text-lg font-black text-amber-300">{roomsList.length}</span>
@@ -912,7 +912,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
       {activeTab === 'KUTIRS' && (
         <section className="space-y-6 animate-fadeIn">
           {/* Controls Bar */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-stone-900/80 p-4 rounded-3xl border border-stone-800">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-temple-900/90 p-4 rounded-card border border-temple-800 shadow-card-sanctum">
             {/* Search and Filters */}
             <div className="flex flex-wrap items-center gap-3 flex-1">
               <div className="relative flex-1 min-w-[220px]">
@@ -1028,7 +1028,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
 
                     {/* Room Details / Guest Details */}
                     {room.isOccupied ? (
-                      <div className="bg-stone-950/70 p-3.5 rounded-2xl border border-stone-800 space-y-2 mb-4 text-xs">
+                      <div className="bg-temple-900/70 p-3.5 rounded-card border border-temple-800 space-y-2 mb-4 text-xs">
                         <div className="flex items-center justify-between text-stone-300">
                           <span className="text-[10px] uppercase font-bold text-stone-500">{t('surfaces.ashram.currentPilgrim')}</span>
                           <span className="font-black text-amber-200">{room.currentGuestName}</span>
@@ -1047,7 +1047,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
                         </div>
                       </div>
                     ) : (
-                      <div className="bg-stone-950/40 p-3.5 rounded-2xl border border-stone-800/60 space-y-1.5 mb-4 text-xs">
+                      <div className="bg-temple-900/40 p-3.5 rounded-card border border-temple-800/60 space-y-1.5 mb-4 text-xs">
                         <div className="flex items-center justify-between text-stone-400">
                           <span>Capacity:</span>
                           <span className="font-bold text-stone-200">{room.capacity} Persons</span>
@@ -1128,7 +1128,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
         <section className="space-y-6 animate-fadeIn">
           {/* Summary Stats Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-stone-900/90 border border-stone-800 p-4 rounded-2xl">
+            <div className="bg-temple-900/90 border border-temple-800 p-4 rounded-card shadow-card-sanctum">
               <span className="text-[10px] text-stone-400 uppercase font-black block">{t('surfaces.ashram.totalGomataNandi')}</span>
               <div className="text-2xl font-black text-amber-300 mt-1 flex items-center gap-2">
                 <span>{goshalaMetrics.total}</span>
@@ -1136,7 +1136,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-stone-900/90 border border-stone-800 p-4 rounded-2xl">
+            <div className="bg-temple-900/90 border border-temple-800 p-4 rounded-card shadow-card-sanctum">
               <span className="text-[10px] text-stone-400 uppercase font-black block">{t('surfaces.ashram.dailyMilkYield')}</span>
               <div className="text-2xl font-black text-emerald-400 mt-1 flex items-center gap-2">
                 <span>{goshalaMetrics.totalMilk} L</span>
@@ -1144,7 +1144,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-stone-900/90 border border-stone-800 p-4 rounded-2xl">
+            <div className="bg-temple-900/90 border border-temple-800 p-4 rounded-card shadow-card-sanctum">
               <span className="text-[10px] text-stone-400 uppercase font-black block">{t('surfaces.ashram.devoteeAdopted')}</span>
               <div className="text-2xl font-black text-sky-400 mt-1 flex items-center gap-2">
                 <span>{goshalaMetrics.adoptionPct}%</span>
@@ -1152,7 +1152,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-stone-900/90 border border-stone-800 p-4 rounded-2xl flex flex-col justify-between">
+            <div className="bg-temple-900/90 border border-temple-800 p-4 rounded-card shadow-card-sanctum flex flex-col justify-between">
               <span className="text-[10px] text-stone-400 uppercase font-black block">{t('surfaces.ashram.quickPunyaAction')}</span>
               <button
                 type="button"
@@ -1169,7 +1169,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
           </div>
 
           {/* Search and Filters */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-stone-900/80 p-4 rounded-3xl border border-stone-800">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-temple-900/90 p-4 rounded-card border border-temple-800 shadow-card-sanctum">
             <div className="flex flex-wrap items-center gap-3 flex-1">
               <div className="relative flex-1 min-w-[200px]">
                 <Search className="w-4 h-4 text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -1237,7 +1237,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
               return (
                 <div
                   key={cow.id}
-                  className="bg-stone-900/90 rounded-3xl border border-stone-800 p-5 shadow-xl flex flex-col justify-between space-y-4 hover:border-amber-500/40 transition-colors"
+                  className="bg-temple-900/90 rounded-card border border-temple-800 p-5 shadow-card-sanctum flex flex-col justify-between space-y-4 hover:border-amber-500/40 transition-colors"
                 >
                   <div>
                     {/* Header */}
@@ -1289,7 +1289,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
                     </div>
 
                     {/* Adoption Status Box */}
-                    <div className="mt-3 p-3 rounded-2xl bg-stone-950/80 border border-stone-800 text-xs">
+                    <div className="mt-3 p-3 rounded-card bg-temple-900/90 border border-temple-800 text-xs">
                       {isAdopted ? (
                         <div className="space-y-1">
                           <span className="text-[10px] text-amber-400 font-black uppercase tracking-wider block">
@@ -1371,7 +1371,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
             </span>
           </div>
           {/* Header Controls */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-stone-900/80 p-4 rounded-3xl border border-stone-800">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-temple-900/90 p-4 rounded-card border border-temple-800 shadow-card-sanctum">
             <div className="flex flex-wrap items-center gap-3 flex-1">
               <div className="relative flex-1 min-w-[200px]">
                 <Search className="w-4 h-4 text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -1417,7 +1417,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
               return (
                 <div
                   key={stud.id}
-                  className="bg-stone-900/90 rounded-3xl border border-stone-800 p-5 shadow-xl flex flex-col justify-between space-y-4 hover:border-amber-500/40 transition-colors"
+                  className="bg-temple-900/90 rounded-card border border-temple-800 p-5 shadow-card-sanctum flex flex-col justify-between space-y-4 hover:border-amber-500/40 transition-colors"
                 >
                   <div>
                     {/* Card Top */}
@@ -1562,7 +1562,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
           </div>
 
           {/* Exam History Log */}
-          <div className="bg-stone-900/90 rounded-3xl border border-stone-800 p-6 space-y-4 shadow-xl">
+          <div className="bg-temple-900/90 rounded-card border border-temple-800 p-6 space-y-4 shadow-card-sanctum">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-base font-black text-white flex items-center gap-2">
@@ -1579,7 +1579,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
               {examRecords.map((rec) => (
                 <div
                   key={rec.id}
-                  className="bg-stone-950/80 p-3.5 rounded-2xl border border-stone-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                  className="bg-temple-900/90 p-3.5 rounded-card border border-temple-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                 >
                   <div>
                     <div className="flex items-center gap-2">
@@ -1610,7 +1610,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
       ===================================================================== */}
       {isBookModalOpen && selectedRoomForBooking && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+          <div className="bg-stone-900 border border-amber-500/40 rounded-card max-w-lg w-full p-6 space-y-4 shadow-card-sanctum relative max-h-[90vh] overflow-y-auto custom-scrollbar">
             <button
               type="button"
               onClick={() => setIsBookModalOpen(false)}
@@ -1797,7 +1797,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
             </div>
 
             {/* Pass Metadata Grid */}
-            <div className="bg-stone-950 p-4 rounded-2xl border border-stone-800 text-left text-xs space-y-1.5">
+            <div className="bg-temple-900/90 p-4 rounded-card border border-temple-800 text-left text-xs space-y-1.5">
               <div className="flex justify-between">
                 <span className="text-stone-400">{t('surfaces.ashram.devoteePilgrim')}</span>
                 <span className="font-black text-amber-200">{activeStayPass.guestName}</span>
@@ -1849,7 +1849,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
       ===================================================================== */}
       {isFodderModalOpen && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+          <div className="bg-stone-900 border border-amber-500/40 rounded-card max-w-lg w-full p-6 space-y-4 shadow-card-sanctum relative max-h-[90vh] overflow-y-auto custom-scrollbar">
             <button
               type="button"
               onClick={() => setIsFodderModalOpen(false)}
@@ -1971,7 +1971,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
       ===================================================================== */}
       {isAdoptModalOpen && selectedCowForSeva && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+          <div className="bg-stone-900 border border-amber-500/40 rounded-card max-w-md w-full p-6 space-y-4 shadow-card-sanctum relative">
             <button
               type="button"
               onClick={() => setIsAdoptModalOpen(false)}
@@ -2036,7 +2036,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
                 />
               </div>
 
-              <div className="p-3 bg-stone-950 rounded-2xl border border-stone-800 text-[11px] text-stone-400">
+              <div className="p-3 bg-temple-900/90 rounded-card border border-temple-800 text-[11px] text-stone-400">
                 You will receive monthly photos, health checkup updates, and sacred Gomata milk prasad dispatch during festivals.
               </div>
 
@@ -2090,7 +2090,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-stone-950 p-4 rounded-2xl border border-stone-800 text-left text-xs space-y-2">
+            <div className="bg-temple-900/90 p-4 rounded-card border border-temple-800 text-left text-xs space-y-2">
               <div className="flex justify-between">
                 <span className="text-stone-400">{t('surfaces.ashram.devoteeDonor')}</span>
                 <span className="font-black text-white">{gauReceipt.donorName}</span>
@@ -2141,7 +2141,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
       ===================================================================== */}
       {isExamModalOpen && selectedStudentForExam && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+          <div className="bg-stone-900 border border-amber-500/40 rounded-card max-w-md w-full p-6 space-y-4 shadow-card-sanctum relative">
             <button
               type="button"
               onClick={() => setIsExamModalOpen(false)}
@@ -2247,7 +2247,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
       ===================================================================== */}
       {isEnrollModalOpen && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+          <div className="bg-stone-900 border border-amber-500/40 rounded-card max-w-lg w-full p-6 space-y-4 shadow-card-sanctum relative max-h-[90vh] overflow-y-auto custom-scrollbar">
             <button
               type="button"
               onClick={() => setIsEnrollModalOpen(false)}
@@ -2397,7 +2397,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
       ===================================================================== */}
       {isSamskaraModalOpen && selectedStudentForSamskara && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+          <div className="bg-stone-900 border border-amber-500/40 rounded-card max-w-md w-full p-6 space-y-4 shadow-card-sanctum relative">
             <button
               type="button"
               onClick={() => setIsSamskaraModalOpen(false)}
@@ -2476,7 +2476,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
       ===================================================================== */}
       {isAddCowModalOpen && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+          <div className="bg-stone-900 border border-amber-500/40 rounded-card max-w-lg w-full p-6 space-y-4 shadow-card-sanctum relative max-h-[90vh] overflow-y-auto custom-scrollbar">
             <button
               type="button"
               onClick={() => setIsAddCowModalOpen(false)}
@@ -2607,7 +2607,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
       ===================================================================== */}
       {isAddRoomModalOpen && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+          <div className="bg-stone-900 border border-amber-500/40 rounded-card max-w-md w-full p-6 space-y-4 shadow-card-sanctum relative">
             <button
               type="button"
               onClick={() => setIsAddRoomModalOpen(false)}

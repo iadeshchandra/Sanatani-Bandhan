@@ -309,7 +309,7 @@ const DeskRow: React.FC<DeskRowProps> = ({
                 : 'text-temple-300 hover:bg-temple-800/70 hover:text-white border border-transparent'
           }`}
         >
-          <div className={`flex items-center gap-3 truncate ${isCollapsed ? 'justify-center' : ''}`}>
+          <div className={`flex items-center gap-3 min-w-0 flex-1 ${isCollapsed ? 'justify-center' : ''}`}>
             {isLocked ? (
               <Lock className="w-4 h-4 shrink-0 text-amber-500/80" />
             ) : (
@@ -320,7 +320,7 @@ const DeskRow: React.FC<DeskRowProps> = ({
               />
             )}
             {!isCollapsed && (
-              <span className="text-xs truncate font-medium">{displayLabel}</span>
+              <span className="text-xs truncate font-medium min-w-0">{displayLabel}</span>
             )}
           </div>
 

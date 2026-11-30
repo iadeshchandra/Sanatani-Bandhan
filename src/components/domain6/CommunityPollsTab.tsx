@@ -2073,7 +2073,7 @@ export const CommunityPollsTab: React.FC = () => {
                        path; the deterministic item id makes the
                        step idempotent). A tie makes no event. */}
                    {poll.status === 'CONCLUDED' && kind === 'time' && storedOutcome && showResults && (
-                     <div className="mt-5 bg-saffron-50 border border-saffron-100 p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center gap-4 shadow-sm">
+                     <div className="mt-5 bg-saffron-50 border border-saffron-100 p-5 rounded-card flex flex-col sm:flex-row sm:items-center gap-4 shadow-sm">
                        <CalendarDays size={20} className="text-saffron-600 shrink-0"/>
                        <div className="flex-1 min-w-0">
                          {winningSlot ? (
@@ -2108,7 +2108,7 @@ export const CommunityPollsTab: React.FC = () => {
                        it was decided on. Read from the stored
                        outcome — never re-derived at render. */}
                    {poll.status === 'CONCLUDED' && cls === 'decision' && storedOutcome?.verdict && showResults && (
-                     <div className="mt-5 bg-amber-50 border border-amber-100 p-5 rounded-2xl flex items-start gap-4 shadow-sm relative overflow-hidden">
+                     <div className="mt-5 bg-amber-50 border border-amber-100 p-5 rounded-card flex items-start gap-4 shadow-sm relative overflow-hidden">
                        <div className="absolute top-0 left-0 w-1.5 h-full bg-amber-500"></div>
                        <Award size={20} className="text-amber-600 shrink-0"/>
                        <div>
@@ -2134,7 +2134,7 @@ export const CommunityPollsTab: React.FC = () => {
                    )}
 
                    {poll.status === 'CONCLUDED' && poll.adminNote && (
-                     <div className="mt-5 bg-peacock-100/50 border border-peacock-300 p-5 rounded-2xl flex items-start gap-4 shadow-sm relative overflow-hidden">
+                     <div className="mt-5 bg-peacock-100/50 border border-peacock-300 p-5 rounded-card flex items-start gap-4 shadow-sm relative overflow-hidden">
                        <div className="absolute top-0 left-0 w-1.5 h-full bg-peacock-100/500"></div>
                        <MessageSquare size={20} className="text-peacock-500 shrink-0"/>
                        <div>
@@ -2214,7 +2214,7 @@ export const CommunityPollsTab: React.FC = () => {
                        poll: composed from the poll's real data, sent
                        from the organiser's own WhatsApp. */}
                    {isManagerOrAdmin && poll.status === 'ACTIVE' && waPollId === poll.id && (
-                     <div className="mt-4 bg-emerald-50/60 border border-emerald-100 rounded-2xl p-4 sm:p-5">
+                     <div className="mt-4 bg-emerald-50/60 border border-emerald-100 rounded-card p-4 sm:p-5">
                        <p className="text-[10px] font-black text-emerald-800 uppercase tracking-widest mb-1.5">
                          {t('surfaces.events.pollWaTitle')}
                        </p>
@@ -2809,7 +2809,7 @@ export const CommunityPollsTab: React.FC = () => {
                  <p className="text-[10px] font-bold text-peacock-700 mt-1">{pollTotalVotes(auditPoll)} total votes counted</p>
                </div>
                {pollBallotMode(auditPoll) !== 'named' && pollKind(auditPoll) !== 'text' && (
-                 <p className="text-xs font-bold text-stone-500 leading-relaxed bg-stone-50 border border-stone-100 rounded-2xl p-4">
+                 <p className="text-xs font-bold text-stone-500 leading-relaxed bg-stone-50 border border-stone-100 rounded-card p-4">
                    This is a secret ballot — each vote is stored under the voter's own account, and not even the committee can see who chose what. Only the counts below are visible.
                  </p>
                )}
@@ -2828,7 +2828,7 @@ export const CommunityPollsTab: React.FC = () => {
                        const member = devotees.find(m => m.id === row.uid || (m as any).userId === row.uid);
                        const displayName = member ? ((member as any).name || (member as any).fullName || 'Member') : 'Member';
                        return (
-                         <div key={row.uid} className="border border-stone-200 rounded-2xl p-4 bg-white shadow-sm">
+                         <div key={row.uid} className="border border-amber-100 rounded-card p-4 bg-white shadow-card">
                            <p className="text-[10px] font-black text-stone-600 uppercase tracking-widest mb-1">{displayName}</p>
                            <p className="text-sm font-bold text-stone-800 leading-relaxed">“{row.text}”</p>
                          </div>
@@ -2844,7 +2844,7 @@ export const CommunityPollsTab: React.FC = () => {
                    produced. There are no per-option counters to
                    show — they never moved. */}
                {pollCountedKind(auditPoll) && (
-                 <div className="border border-stone-200 rounded-2xl p-4 bg-white shadow-sm space-y-2">
+                 <div className="border border-amber-100 rounded-card p-4 bg-white shadow-card space-y-2">
                    <p className="text-[10px] font-black text-stone-500 uppercase tracking-widest">{t('surfaces.events.countedFromBallots')}</p>
                    {(() => {
                      const outcome = pollStoredOutcome(auditPoll);

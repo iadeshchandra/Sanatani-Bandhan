@@ -1098,7 +1098,7 @@ export const PurohitPortalUnified: React.FC<{
                     </div>
 
                     <div className="space-y-2 text-xs">
-                      <div className="p-3 bg-stone-900/80 rounded-2xl border border-stone-800/80 space-y-1">
+                      <div className="p-3 bg-temple-900/90 rounded-card border border-temple-800 space-y-1">
                         <span className="text-[10px] text-stone-400 uppercase font-bold block">{t('surfaces.purohitPortal.accreditation')}</span>
                         <p className="text-stone-200">{t('surfaces.purohitPortal.sampurnanandSanskritVishwavidyalayaKashi')}</p>
                         <p className="text-[11px] text-emerald-400 font-mono">{t('surfaces.purohitPortal.regIdUpPv881204')}</p>
@@ -1118,7 +1118,7 @@ export const PurohitPortalUnified: React.FC<{
                         </div>
                       </div>
 
-                      <div className="p-3 bg-stone-900/80 rounded-2xl border border-stone-800/80 space-y-1">
+                      <div className="p-3 bg-temple-900/90 rounded-card border border-temple-800 space-y-1">
                         <span className="text-[10px] text-stone-400 uppercase font-bold block">{t('purohit.verification.specializations')}</span>
                         <div className="flex flex-wrap gap-1">
                           {['Maharudrabhishek', 'Vastu Shanti', 'Navagraha Havan', 'Vivah Samskara'].map((spec, i) => (
@@ -1136,7 +1136,7 @@ export const PurohitPortalUnified: React.FC<{
                     
                     {/* Escrow & Contract Highlights */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      <div className="bg-stone-950/80 p-4 rounded-2xl border border-stone-800">
+                      <div className="bg-temple-900/90 p-4 rounded-card border border-temple-800 shadow-card-sanctum">
                         <span className="text-[10px] text-stone-400 uppercase font-bold block">{t('surfaces.purohitPortal.escrowProtectedDakshina')}</span>
                         <div className="text-xl font-black text-amber-300 mt-1">
                           {inr(escrowMetrics.locked)}
@@ -1144,7 +1144,7 @@ export const PurohitPortalUnified: React.FC<{
                         <p className="text-[10px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.heldSafelyInPlatformVault')}</p>
                       </div>
 
-                      <div className="bg-stone-950/80 p-4 rounded-2xl border border-stone-800">
+                      <div className="bg-temple-900/90 p-4 rounded-card border border-temple-800 shadow-card-sanctum">
                         <span className="text-[10px] text-stone-400 uppercase font-bold block">{t('surfaces.purohitPortal.activeSanctumContracts')}</span>
                         <div className="text-xl font-black text-emerald-400 mt-1">
                           {contracts.filter(c => c.status === 'ACTIVE').length} Long-Term
@@ -1152,7 +1152,7 @@ export const PurohitPortalUnified: React.FC<{
                         <p className="text-[10px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.withKutirAshramStay')}</p>
                       </div>
 
-                      <div className="bg-stone-950/80 p-4 rounded-2xl border border-stone-800">
+                      <div className="bg-temple-900/90 p-4 rounded-card border border-temple-800 shadow-card-sanctum">
                         <span className="text-[10px] text-stone-400 uppercase font-bold block">{t('surfaces.purohitPortal.totalDisbursedEarnings')}</span>
                         <div className="text-xl font-black text-white mt-1">
                           {inr(escrowMetrics.released)}
@@ -1205,7 +1205,7 @@ export const PurohitPortalUnified: React.FC<{
               <div className="space-y-6">
                 
                 {/* Marketplace Header */}
-                <div className="bg-stone-950/80 p-5 rounded-3xl border border-stone-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="bg-temple-900/90 p-5 rounded-card border border-temple-800 shadow-card-sanctum flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <h3 className="text-lg font-black text-amber-100 flex items-center gap-2">
                       <Flame className="w-5 h-5 text-amber-400" />
@@ -1346,7 +1346,7 @@ export const PurohitPortalUnified: React.FC<{
             {proTab === 'LONG_TERM_CONTRACTS' && (
               <div className="space-y-6">
                 
-                <div className="bg-stone-950/80 p-5 rounded-3xl border border-stone-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="bg-temple-900/90 p-5 rounded-card border border-temple-800 shadow-card-sanctum flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <h3 className="text-lg font-black text-amber-100 flex items-center gap-2">
                       <Building2 className="w-5 h-5 text-amber-400" />
@@ -1458,7 +1458,7 @@ export const PurohitPortalUnified: React.FC<{
                 
                 {/* Metric Summary Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="bg-stone-950/80 p-5 rounded-3xl border border-stone-800 shadow-xl">
+                  <div className="bg-temple-900/90 p-5 rounded-card border border-temple-800 shadow-card-sanctum">
                     <span className="text-xs font-bold text-stone-400 uppercase tracking-wider block">
                       Escrow Vault Held
                     </span>
@@ -1468,7 +1468,7 @@ export const PurohitPortalUnified: React.FC<{
                     <p className="text-[11px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.secureFundsPendingCeremonyCompletion')}</p>
                   </div>
 
-                  <div className="bg-stone-950/80 p-5 rounded-3xl border border-stone-800 shadow-xl">
+                  <div className="bg-temple-900/90 p-5 rounded-card border border-temple-800 shadow-card-sanctum">
                     <span className="text-xs font-bold text-stone-400 uppercase tracking-wider block">
                       Total Disbursed Net
                     </span>
@@ -1478,7 +1478,7 @@ export const PurohitPortalUnified: React.FC<{
                     <p className="text-[11px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.settledDirectlyToBankUpi')}</p>
                   </div>
 
-                  <div className="bg-stone-950/80 p-5 rounded-3xl border border-stone-800 shadow-xl">
+                  <div className="bg-temple-900/90 p-5 rounded-card border border-temple-800 shadow-card-sanctum">
                     <span className="text-xs font-bold text-stone-400 uppercase tracking-wider block">
                       Platform Fee (Take Rate)
                     </span>
@@ -1488,7 +1488,7 @@ export const PurohitPortalUnified: React.FC<{
                     <p className="text-[11px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.5TempleSoftwareInsuranceLevy')}</p>
                   </div>
 
-                  <div className="bg-stone-950/80 p-5 rounded-3xl border border-stone-800 shadow-xl flex flex-col justify-between">
+                  <div className="bg-temple-900/90 p-5 rounded-card border border-temple-800 shadow-card-sanctum flex flex-col justify-between">
                     <div>
                       <span className="text-xs font-bold text-stone-400 uppercase tracking-wider block">
                         Instant Payout
@@ -1826,7 +1826,7 @@ export const PurohitPortalUnified: React.FC<{
             </div>
 
             <div className="space-y-3 text-xs overflow-y-auto min-h-0 grow px-6 py-4">
-              <div className="p-3 bg-stone-900 rounded-2xl border border-stone-800 space-y-1">
+              <div className="p-3 bg-temple-900/90 rounded-card border border-temple-800 space-y-1">
                 <div className="flex justify-between">
                   <span className="text-stone-400">{t('surfaces.purohitPortal.hostEscrowBudget')}</span>
                   <span className="font-bold text-white">{inr(selectedGigForBid.escrowDakshina)}</span>
@@ -1884,7 +1884,7 @@ export const PurohitPortalUnified: React.FC<{
       ===================================================================== */}
       {selectedContractForLeave && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn">
-          <div className="bg-stone-950 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl max-w-md w-full flex flex-col overflow-hidden shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+          <div className="bg-stone-950 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl max-w-md w-full flex flex-col overflow-hidden shadow-card-sanctum max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
             <div className="flex items-start justify-between border-b border-stone-800 pb-3 px-6 pt-5 shrink-0">
               <div>
                 <h3 className="text-base font-black text-white">{t('surfaces.purohitPortal.applyForSevaLeave')}</h3>
@@ -1900,7 +1900,7 @@ export const PurohitPortalUnified: React.FC<{
             </div>
 
             <div className="space-y-3 text-xs overflow-y-auto min-h-0 grow px-6 py-4">
-              <div className="p-3 bg-stone-900 rounded-2xl border border-stone-800 space-y-1">
+              <div className="p-3 bg-temple-900/90 rounded-card border border-temple-800 space-y-1">
                 <div className="flex justify-between">
                   <span className="text-stone-400">{t('surfaces.purohitPortal.availableLeaveBalance')}</span>
                   <span className="font-bold text-emerald-400">
@@ -1958,7 +1958,7 @@ export const PurohitPortalUnified: React.FC<{
       ===================================================================== */}
       {isPayoutModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn">
-          <div className="bg-stone-950 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl max-w-md w-full flex flex-col overflow-hidden shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+          <div className="bg-stone-950 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl max-w-md w-full flex flex-col overflow-hidden shadow-card-sanctum max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
             <div className="flex items-start justify-between border-b border-stone-800 pb-3 px-6 pt-5 shrink-0">
               <div>
                 <h3 className="text-base font-black text-white">{t('surfaces.purohitPortal.disburseEscrowDakshina')}</h3>
@@ -1974,7 +1974,7 @@ export const PurohitPortalUnified: React.FC<{
             </div>
 
             <div className="space-y-3 text-xs overflow-y-auto min-h-0 grow px-6 py-4">
-              <div className="p-3 bg-stone-900 rounded-2xl border border-stone-800 space-y-1">
+              <div className="p-3 bg-temple-900/90 rounded-card border border-temple-800 space-y-1">
                 <div className="flex justify-between">
                   <span className="text-stone-400">{t('surfaces.purohitPortal.availableEscrow')}</span>
                   <span className="font-bold text-amber-300">{inr(escrowMetrics.locked)}</span>

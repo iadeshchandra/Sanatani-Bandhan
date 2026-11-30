@@ -726,7 +726,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
       ===================================================================== */}
       <div className="print:hidden space-y-6">
         {/* Desk Header Banner */}
-        <div className="bg-gradient-to-r from-stone-900 via-stone-950 to-stone-900 p-6 rounded-3xl border border-amber-500/30 shadow-2xl relative overflow-hidden">
+        <div className="bg-gradient-to-r from-temple-900 via-temple-950 to-temple-900 p-6 rounded-card border border-amber-500/30 shadow-card-sanctum relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
 
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 relative z-10">
@@ -1237,7 +1237,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
             {currentStep === 'COUNTING_IN_PROGRESS' && (
               <div className="space-y-6">
                 {/* Live Running Total Sticky Banner */}
-                <div className="bg-gradient-to-r from-amber-950/60 via-stone-900 to-amber-950/60 border-2 border-amber-500/40 rounded-3xl p-5 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-4">
+                <div className="bg-gradient-to-r from-amber-950/60 via-temple-900 to-amber-950/60 border-2 border-amber-500/40 rounded-card p-5 shadow-card-sanctum flex flex-col md:flex-row items-center justify-between gap-4">
                   <div className="space-y-1 text-center md:text-left">
                     <span className="text-[10px] uppercase font-black tracking-wider text-amber-400 flex items-center gap-1.5 justify-center md:justify-start">
                       <Coins className="w-3.5 h-3.5 text-amber-400" />
@@ -1511,7 +1511,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                 STEP 3: REVIEW & TREASURY HANDOFF
             ------------------------------------------------------------- */}
             {currentStep === 'REVIEW_AND_VERIFY' && (
-              <div className="bg-stone-900/90 rounded-3xl border-2 border-amber-500/30 p-6 sm:p-8 space-y-6 shadow-2xl">
+              <div className="bg-temple-900/90 rounded-card border-2 border-amber-500/30 p-6 sm:p-8 space-y-6 shadow-card-sanctum">
                 <div className="flex items-center justify-between border-b border-stone-800 pb-4">
                   <div>
                     <h2 className="text-lg font-black text-white">{t('org.finance.hundiAudit.physicalCountAuditVerificationTreasuryHa')}</h2>
@@ -1734,7 +1734,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                 STEP 4: POSTED TO TREASURY SUCCESS STATE & PRINT VOUCHER
             ------------------------------------------------------------- */}
             {currentStep === 'POSTED_TO_TREASURY' && (
-              <div className="bg-stone-900/90 rounded-3xl border-2 border-emerald-500/40 p-6 sm:p-8 space-y-6 text-center shadow-2xl">
+              <div className="bg-temple-900/90 rounded-card border-2 border-emerald-500/40 p-6 sm:p-8 space-y-6 text-center shadow-card-sanctum">
                 <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center text-emerald-400 shadow-xl shadow-emerald-500/20">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
@@ -1822,7 +1822,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
               {pastSessions.map((session) => (
                 <div
                   key={session.id}
-                  className="p-5 rounded-2xl bg-stone-900 border border-stone-800 hover:border-amber-500/30 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+                  className="p-5 rounded-card bg-temple-900/90 border border-temple-800 shadow-card-sanctum hover:border-amber-500/30 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">

@@ -153,8 +153,8 @@ export const Header: React.FC<HeaderProps> = ({
     : effectiveRole.substring(0, 2).toUpperCase();
 
   return (
-    <header className="h-16 lg:h-20 bg-gradient-to-b from-temple-900 to-temple-800 border-b border-temple-700 flex items-center justify-between px-3 sm:px-6 shrink-0 z-50 shadow-md">
-      <div className="flex items-center gap-3 sm:gap-5 min-w-0">
+    <header className="h-16 lg:h-20 bg-gradient-to-b from-temple-900 to-temple-800 border-b border-temple-700 flex items-center justify-between gap-3 sm:gap-4 px-3 sm:px-6 shrink-0 z-50 shadow-md">
+      <div className="flex items-center gap-3 sm:gap-5 min-w-0 flex-1">
         <button
           type="button"
           onClick={onOpenSidebar}
@@ -176,7 +176,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         )}
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
           {activeWorkspace.logoUrl ? (
             <img 
               src={activeWorkspace.logoUrl || undefined} 
@@ -223,29 +223,32 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Center/Right side controls */}
-      <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+      {/* Center/Right side controls — DS-4: this cluster yields (no
+          blanket shrink-0); the fixed controls inside keep their own
+          sizes and the text-bearing luxuries truncate or shed their
+          labels by width, so the title can never be overrun. */}
+      <div className="flex items-center gap-2 sm:gap-4 min-w-0">
         {/* Command palette trigger (⌘K) — the fastest way across 72 desks */}
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent(OPEN_PALETTE_EVENT))}
           data-guide-anchor="org-desk-palette"
-          className="hidden sm:flex items-center gap-2 min-h-[44px] px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-temple-400 hover:text-temple-200 text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron-500"
+          className="hidden sm:flex items-center gap-2 min-h-[44px] px-3 shrink-0 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-temple-400 hover:text-temple-200 text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron-500"
           title="Jump to any desk (Ctrl/⌘ + K)"
           aria-label="Search desks, shortcut Control or Command K"
         >
           <Search className="w-4 h-4" aria-hidden="true" />
-          <span className="hidden 2xl:inline text-temple-500 font-medium">Search desks…</span>
-          <kbd className="kbd hidden 2xl:inline-flex" aria-hidden="true">⌘K</kbd>
+          <span className="hidden min-[1800px]:inline text-temple-500 font-medium">Search desks…</span>
+          <kbd className="kbd hidden min-[1800px]:inline-flex" aria-hidden="true">⌘K</kbd>
         </button>
 
         {/* Live Panjika (Hidden on mobile) — canonical today line, live Samvat (no hardcoded years).
             F-DASH-2: whitespace-nowrap so the tithi line never wraps into the workspace name.
             Progressive disclosure: the dashboard hero carries the tithi card, so the
             header Panjika yields below 2xl to give the workspace name room. */}
-        <div className="hidden 2xl:flex flex-col items-end border-r border-temple-700 pr-5 mr-1 min-w-0">
+        <div className="hidden 2xl:flex flex-col items-end border-r border-temple-700 pr-5 mr-1 min-w-0 max-w-[210px]">
           <span className="text-[10px] uppercase font-bold text-temple-400 tracking-widest whitespace-nowrap">Vikram {panchang.vikramSamvat} / San {panchang.bengaliSan}</span>
-          <span className="text-sm font-medium text-saffron-500 italic whitespace-nowrap">
+          <span className="text-sm font-medium text-saffron-500 italic truncate max-w-full">
             {getPanchangTodayLine(panchang)}
           </span>
         </div>
@@ -256,7 +259,7 @@ export const Header: React.FC<HeaderProps> = ({
             and its ~2.6:1 white-on-saffron-500 contrast retire (E1 §10). */}
         <Button
           onClick={handleQuickPay}
-          className="px-2.5 sm:px-4"
+          className="px-2.5 sm:px-4 shrink-0"
         >
           <Coins className="w-4 h-4" />
           {/* H-7: was t('quickPay') with no dictionary entry — rendered the literal key in production. */}
@@ -265,7 +268,7 @@ export const Header: React.FC<HeaderProps> = ({
         </Button>
 
         {/* Desktop Icons */}
-        <div className="hidden md:flex items-center gap-2">
+        <div className="hidden md:flex items-center gap-2 shrink-0">
           {/* World-Readiness B4 (G-L6/G-L9): the canonical language door —
               this header's private 4-language dropdown is gone; one
               registry, one sheet, all 10 languages. */}
@@ -275,21 +278,23 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onOpenGuide}
-              className="hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 hover:text-amber-200 text-xs font-bold transition-all shadow-xs cursor-pointer group"
+              className="hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] shrink-0 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 hover:text-amber-200 text-xs font-bold transition-all shadow-xs cursor-pointer group"
               title="Shastric & Statutory Quick Guide (SOP) & Lexicon"
+              aria-label="SOP Guide"
             >
               <BookOpen className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
-              <span>SOP Guide</span>
+              <span className="hidden min-[1800px]:inline">SOP Guide</span>
             </button>
           )}
           {onOpenAssistant && (
             <button
               type="button"
               onClick={onOpenAssistant}
-              className="hidden 2xl:flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-saffron-500/10 hover:bg-saffron-500/20 border border-saffron-500/30 text-saffron-500 text-xs font-bold transition-all"
+              className="hidden 2xl:flex items-center gap-1.5 px-3 py-2 min-h-[44px] shrink-0 rounded-xl bg-saffron-500/10 hover:bg-saffron-500/20 border border-saffron-500/30 text-saffron-500 text-xs font-bold transition-all"
+              aria-label="Dharmic AI"
             >
               <Sparkles className="w-4 h-4 animate-pulse" />
-              <span>Dharmic AI</span>
+              <span className="hidden min-[1800px]:inline">Dharmic AI</span>
             </button>
           )}
 
@@ -297,10 +302,11 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onOpenSahayata}
-              className="hidden 2xl:flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-peacock-500/10 hover:bg-peacock-500/20 border border-peacock-500/30 text-peacock-300 text-xs font-bold transition-all"
+              className="hidden 2xl:flex items-center gap-1.5 px-3 py-2 min-h-[44px] shrink-0 rounded-xl bg-peacock-500/10 hover:bg-peacock-500/20 border border-peacock-500/30 text-peacock-300 text-xs font-bold transition-all"
+              aria-label="Community"
             >
               <MessageSquare className="w-4 h-4" />
-              <span>Community</span>
+              <span className="hidden min-[1800px]:inline">Community</span>
             </button>
           )}
 
@@ -314,11 +320,12 @@ export const Header: React.FC<HeaderProps> = ({
               }
               showToast('Here is what your community members see 🙏', 'success', 'Personal preview');
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-amber-500/20 hover:from-amber-500 hover:to-orange-500 text-amber-300 hover:text-slate-950 rounded-xl transition-all border border-amber-500/40 font-bold text-xs shadow-xs cursor-pointer group"
+            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] shrink-0 bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-amber-500/20 hover:from-amber-500 hover:to-orange-500 text-amber-300 hover:text-slate-950 rounded-xl transition-all border border-amber-500/40 font-bold text-xs shadow-xs cursor-pointer group"
             title="See what your community members see"
+            aria-label="Personal preview"
           >
             <Sparkles className="w-4 h-4 text-amber-400 group-hover:text-slate-950 transition-colors" />
-            <span className="font-bold">👁 Personal preview</span>
+            <span className="font-bold hidden min-[1800px]:inline">👁 Personal preview</span>
           </button>
 
           <button
@@ -327,20 +334,21 @@ export const Header: React.FC<HeaderProps> = ({
               setViewMode('MEMBER');
               showToast('Switched to Personal Space 🙏', 'success', 'Personal Mode Active');
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] bg-gradient-to-r from-saffron-500/20 to-saffron-500/20 hover:from-saffron-500 hover:to-saffron-500 text-saffron-300 hover:text-temple-950 rounded-xl transition-all border border-saffron-500/40 font-bold text-xs shadow-xs cursor-pointer group"
+            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] shrink-0 bg-gradient-to-r from-saffron-500/20 to-saffron-500/20 hover:from-saffron-500 hover:to-saffron-500 text-saffron-300 hover:text-temple-950 rounded-xl transition-all border border-saffron-500/40 font-bold text-xs shadow-xs cursor-pointer group"
             title="Switch to Personal View (Darshan, Sadhana Japa, Vivah, e-Pass & 80G Receipts)"
+            aria-label="Personal View"
           >
             <UserCircle className="w-4 h-4 text-saffron-400 group-hover:text-temple-950 transition-colors" />
-            <span className="font-bold hidden 2xl:inline">Personal View</span>
+            <span className="font-bold hidden min-[1800px]:inline">Personal View</span>
           </button>
         {checkPermission(['SUPER_ADMIN', 'SUPER_ADMIN', 'SUPER_ADMIN']) && (
           <button onClick={onOpenTelemetry} aria-label="Live Telemetry" className="p-2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 text-temple-400 hover:text-emerald-400 transition-colors border border-white/5">
             <Activity className="w-4 h-4" />
           </button>
         )}
-          <button onClick={onOpenMySpace} className="px-3 py-2 min-h-[44px] rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 transition-colors border border-indigo-500/20 flex items-center gap-2 shadow-inner">
+          <button onClick={onOpenMySpace} aria-label="Smart Pass" className="px-3 py-2 min-h-[44px] shrink-0 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 transition-colors border border-indigo-500/20 flex items-center gap-2 shadow-inner">
             <QrCode className="w-4 h-4" />
-            <span className="text-xs font-bold hidden 2xl:block">Smart Pass</span>
+            <span className="text-xs font-bold hidden min-[1800px]:block">Smart Pass</span>
           </button>
           
           {/* QUEUED #61 (A3-1): ONE Suchana bell law — the org shell's
@@ -352,17 +360,17 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Unified Profile & Settings (Always Visible) */}
-        <div className="relative border-l border-temple-700 pl-3 sm:pl-4 ml-1 sm:ml-2">
+        <div className="relative border-l border-temple-700 pl-3 sm:pl-4 ml-1 sm:ml-2 shrink-0">
           <button
             type="button"
             onClick={() => setShowRoleDropdown(!showRoleDropdown)}
             className="flex items-center gap-2 sm:gap-3 text-left cursor-pointer group min-h-[44px] min-w-[44px]"
           >
-            <div className="hidden md:block text-right">
+            <div className="hidden md:block text-right min-w-0">
               {/* QUEUED #61 (A3-1): the label shows the PER-ORG resolved
                   role (effectiveRole), so it can never contradict the
                   shell's role chip when the two sessions differ. */}
-              <p className="text-sm font-bold text-white group-hover:text-saffron-500 transition-colors">{getRoleLabel(effectiveRole)}</p>
+              <p className="text-sm font-bold text-white group-hover:text-saffron-500 transition-colors truncate max-w-[160px]">{getRoleLabel(effectiveRole)}</p>
               <p className="text-[10px] uppercase text-temple-400 font-bold tracking-wider">Settings & Profile</p>
             </div>
             <div className="w-10 h-10 rounded-full bg-temple-800 border-2 border-temple-600 shadow-sm overflow-hidden shrink-0 transition-transform group-hover:scale-105 group-hover:border-saffron-500">

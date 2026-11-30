@@ -299,17 +299,17 @@ export default function MemberAppShell() {
                   onClick={() => setActiveTab(item.id as any)}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer min-h-[44px] ${
                     isActive
-                      ? 'bg-saffron-50 text-saffron-700 shadow-sm border border-saffron-200 font-semibold'
+                      ? 'bg-cta text-white shadow-md shadow-saffron-700/20 border border-transparent'
                       : 'text-temple-600 hover:bg-temple-50 hover:text-temple-900 border border-transparent'
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-temple-950 stroke-[2.5]' : 'text-temple-400'}`} />
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-white stroke-[2.5]' : 'text-temple-400'}`} />
                     <span>{item.label}</span>
                   </div>
                   {item.badge && (
                     <span className={`text-[9px] font-semibold px-2 py-0.5 rounded-full ${
-                      isActive ? 'bg-temple-50 text-temple-900 border border-temple-300' : 'bg-white text-temple-600 border border-temple-200'
+                      isActive ? 'bg-white/20 text-white border border-transparent' : 'bg-white text-temple-600 border border-temple-200'
                     }`}>
                       {item.badge}
                     </span>

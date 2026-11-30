@@ -1331,11 +1331,11 @@ export const NilamDesk: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start gap-3">
         <div className="flex-1 min-w-[220px]">
-          <h2 className="text-xl sm:text-2xl font-black text-temple-100 flex items-center gap-2">
+          <h2 className="text-xl sm:text-2xl font-black text-temple-900 flex items-center gap-2">
             <Gavel className="text-saffron-500" /> {t('surfaces.nilam.deskTitle')}
           </h2>
-          <p className="text-sm text-temple-400 mt-1">{t('surfaces.nilam.deskIntro')}</p>
-          <p className="text-xs text-temple-500 mt-1">{t('surfaces.nilam.honestyNote')}</p>
+          <p className="text-sm text-temple-600 mt-1">{t('surfaces.nilam.deskIntro')}</p>
+          <p className="text-xs text-temple-600 mt-1">{t('surfaces.nilam.honestyNote')}</p>
         </div>
         <button
           type="button" className={btnPrimary}
@@ -1361,7 +1361,7 @@ export const NilamDesk: React.FC = () => {
       )}
 
       {lots.length === 0 && !creating && (
-        <p className="text-sm text-temple-400">{t('surfaces.nilam.emptyLots')}</p>
+        <p className="text-sm text-temple-600">{t('surfaces.nilam.emptyLots')}</p>
       )}
 
       <div className="space-y-3">

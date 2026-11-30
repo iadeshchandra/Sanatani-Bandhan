@@ -549,7 +549,7 @@ export default function YatraNetDesk() {
   return (
     <div className="space-y-5 animate-in fade-in duration-300 pb-20 font-sans text-stone-100">
       {/* 1. Header & Desk Mode Controls */}
-      <div className="bg-stone-900/90 border border-stone-800 rounded-3xl p-5 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-temple-900/90 border border-temple-800 rounded-card p-5 shadow-card-sanctum flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
             <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700 flex items-center justify-center text-slate-950 shadow-md font-serif font-black text-xl shrink-0 border border-amber-300/40">
@@ -609,7 +609,7 @@ export default function YatraNetDesk() {
 
       {/* 2. Top Analytics Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-stone-900 border border-stone-800 rounded-2xl p-3.5 flex items-center gap-3">
+        <div className="bg-temple-900/90 border border-temple-800 rounded-card shadow-card-sanctum p-3.5 flex items-center gap-3">
           <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
             <Footprints className="w-5 h-5" />
           </div>
@@ -623,7 +623,7 @@ export default function YatraNetDesk() {
           </div>
         </div>
 
-        <div className="bg-stone-900 border border-stone-800 rounded-2xl p-3.5 flex items-center gap-3">
+        <div className="bg-temple-900/90 border border-temple-800 rounded-card shadow-card-sanctum p-3.5 flex items-center gap-3">
           <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
             <Clock className="w-5 h-5" />
           </div>
@@ -637,7 +637,7 @@ export default function YatraNetDesk() {
           </div>
         </div>
 
-        <div className="bg-stone-900 border border-stone-800 rounded-2xl p-3.5 flex items-center gap-3">
+        <div className="bg-temple-900/90 border border-temple-800 rounded-card shadow-card-sanctum p-3.5 flex items-center gap-3">
           <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
             <Users className="w-5 h-5" />
           </div>
@@ -651,7 +651,7 @@ export default function YatraNetDesk() {
           </div>
         </div>
 
-        <div className="bg-stone-900 border border-stone-800 rounded-2xl p-3.5 flex items-center gap-3">
+        <div className="bg-temple-900/90 border border-temple-800 rounded-card shadow-card-sanctum p-3.5 flex items-center gap-3">
           <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
             <ShieldCheck className="w-5 h-5" />
           </div>
@@ -670,7 +670,7 @@ export default function YatraNetDesk() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* MAP COLUMN (7 Cols on desktop) */}
         <div className="lg:col-span-7 space-y-3">
-          <div className="bg-stone-900 border border-stone-800 rounded-3xl p-3.5 shadow-xl relative overflow-hidden flex flex-col">
+          <div className="bg-temple-900/90 border border-temple-800 rounded-card p-3.5 shadow-card-sanctum relative overflow-hidden flex flex-col">
             {/* Map Action Toolbar */}
             <div className="flex items-center justify-between gap-2 mb-3 px-1.5 flex-wrap">
               <div className="flex items-center gap-2">
@@ -890,7 +890,7 @@ export default function YatraNetDesk() {
 
         {/* FEED & ROSTER COLUMN (5 Cols on desktop) */}
         <div className="lg:col-span-5 space-y-3">
-          <div className="bg-stone-900 border border-stone-800 rounded-3xl p-4 shadow-xl flex flex-col h-[520px] sm:h-[600px]">
+          <div className="bg-temple-900/90 border border-temple-800 rounded-card p-4 shadow-card-sanctum flex flex-col h-[520px] sm:h-[600px]">
             {/* Header & Search */}
             <div className="space-y-3 border-b border-stone-800 pb-3">
               <div className="flex items-center justify-between">
@@ -1078,7 +1078,7 @@ export default function YatraNetDesk() {
       {/* 4. Devotee Geo Check-In Modal */}
       {showCheckInModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col font-sans">
+          <div className="bg-stone-900 border border-amber-500/40 rounded-card w-full max-w-lg shadow-card-sanctum overflow-hidden flex flex-col font-sans">
             {/* Modal Header */}
             <div className="bg-gradient-to-r from-amber-950 via-stone-900 to-amber-950 px-5 py-4 border-b border-amber-500/30 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -1273,7 +1273,7 @@ export default function YatraNetDesk() {
       {/* 5. QR Code Check-In Scanner Modal */}
       {showQRScannerModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in">
-          <div className="bg-stone-950 border border-amber-500/40 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col font-sans">
+          <div className="bg-stone-950 border border-amber-500/40 rounded-card w-full max-w-lg shadow-card-sanctum overflow-hidden flex flex-col font-sans">
             <div className="bg-gradient-to-r from-amber-950 to-stone-900 px-5 py-4 border-b border-amber-500/30 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <QrCode className="w-5 h-5 text-amber-400" />

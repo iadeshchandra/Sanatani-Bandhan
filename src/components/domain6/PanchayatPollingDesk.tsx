@@ -233,7 +233,7 @@ export const PanchayatPollingDesk: React.FC = () => {
           </div>
 
           {/* Controls */}
-          <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-temple-900/50 p-4 rounded-2xl border border-temple-800">
+          <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-temple-900/50 p-4 rounded-card border border-temple-800">
             <div className="flex items-center bg-temple-950 rounded-xl p-1 border border-temple-800 w-full sm:w-auto shrink-0">
               <button
                 onClick={() => setViewMode('Active')}
@@ -389,7 +389,7 @@ export const PanchayatPollingDesk: React.FC = () => {
             })}
             
             {filteredResolutions.length === 0 && (
-              <div className="col-span-1 lg:col-span-2 py-16 flex flex-col items-center justify-center bg-temple-900/30 border border-temple-800 border-dashed rounded-3xl">
+              <div className="col-span-1 lg:col-span-2 py-16 flex flex-col items-center justify-center bg-temple-900/30 border border-temple-800 border-dashed rounded-card">
                 <div className="w-16 h-16 rounded-2xl bg-temple-800/50 flex items-center justify-center mb-4">
                   <Archive className="w-8 h-8 text-temple-600" />
                 </div>

@@ -835,7 +835,7 @@ export const DevoteeGrid: React.FC = () => {
       )}
 
       {/* Quick Filters */}
-      <div className="flex gap-2 overflow-x-auto pb-1 -mt-2 mb-2 scrollbar-hide">
+      <div className="flex gap-2 overflow-x-auto pb-1 -mt-2 mb-2 sb-strip">
         {(['all', 'staff', 'donors', 'revoked'] as const).map((filter, idx) => (
           <button
             key={filter}
@@ -1345,7 +1345,7 @@ export const DevoteeGrid: React.FC = () => {
             </div>
 
             {/* Tabs */}
-            <div className="flex border-b border-temple-200 bg-temple-50 px-6 overflow-x-auto scrollbar-hide">
+            <div className="flex border-b border-temple-200 bg-temple-50 px-6 overflow-x-auto sb-strip">
               <button
                 onClick={() => setDetailTab('profile' as any)}
                 className={`my-2 py-2 px-4 min-h-[44px] rounded-full whitespace-nowrap text-sm font-semibold transition-all flex items-center gap-2 ${detailTab === 'profile' ? 'bg-cta text-white shadow-md shadow-saffron-700/20' : 'text-temple-600 hover:text-temple-900'}`}
