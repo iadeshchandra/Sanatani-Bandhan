@@ -385,28 +385,28 @@ export const YatraNetCommandCenter: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans pb-24 selection:bg-amber-500 selection:text-slate-950">
+    <div className="min-h-screen bg-temple-100 text-temple-900 font-sans pb-24 selection:bg-amber-500 selection:text-slate-950">
       {/* ========================================================================= */}
       {/* 1. TOP COMMAND HEADER                                                     */}
       {/* ========================================================================= */}
-      <header className="bg-slate-900/95 border-b border-amber-500/20 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-2xl">
+      <header className="bg-white border-b border-amber-500/20 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-2xl">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 via-amber-600 to-amber-500 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-red-500/20">
-            <Radio className="w-6 h-6 text-white animate-pulse" />
+            <Radio className="w-6 h-6 text-temple-900 animate-pulse" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-lg sm:text-xl font-black text-white tracking-tight flex items-center gap-2">
+              <h1 className="text-lg sm:text-xl font-black text-temple-900 tracking-tight flex items-center gap-2">
                 {t('surfaces.yatraCommand.ccTitle')}
               </h1>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/30 flex items-center gap-1">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-red-500/20 text-red-600 border border-red-500/30 flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-ping"></span>
                 {t('surfaces.yatraCommand.ccBadge')}
               </span>
             </div>
-            <p className="text-xs text-slate-400 font-medium">
+            <p className="text-xs text-temple-500 font-medium">
               {activeWorkspace.name} {t('surfaces.yatraCommand.ccSubSuffix')}{' '}
-              <span className="text-amber-400 font-bold">
+              <span className="text-amber-700 font-bold">
                 {currentUser?.fullName || currentUser?.name || 'Central Command'}
               </span>
             </p>
@@ -418,20 +418,20 @@ export const YatraNetCommandCenter: React.FC = () => {
           <button
             type="button"
             onClick={handleTriggerTelemetryPulse}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-bold transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-temple-50 border border-temple-200 text-temple-700 text-xs sm:text-sm font-bold transition-all cursor-pointer"
             title={t('surfaces.yatraCommand.ccRefreshTitle')}
           >
-            <RefreshCw className="w-3.5 h-3.5 text-amber-400" />
+            <RefreshCw className="w-3.5 h-3.5 text-amber-700" />
             <span className="hidden sm:inline">{t('surfaces.yatraCommand.ccSyncRadar')}</span>
           </button>
 
           <button
             type="button"
             onClick={() => openGuide('YATRANET_GIS')}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer group"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-700 text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer group"
             title={t('surfaces.yatraCommand.ccSopTitle')}
           >
-            <BookOpen className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
+            <BookOpen className="w-4 h-4 text-amber-700 group-hover:scale-110 transition-transform" />
             <span className="hidden sm:inline">{t('surfaces.yatraCommand.ccSopGuide')}</span>
             <span className="sm:hidden">{t('surfaces.yatraCommand.ccSopShort')}</span>
           </button>
@@ -441,67 +441,67 @@ export const YatraNetCommandCenter: React.FC = () => {
       {/* ========================================================================= */}
       {/* 2. REAL-TIME KPI HUD BAR                                                  */}
       {/* ========================================================================= */}
-      <section className="bg-slate-900/60 border-b border-slate-800 px-4 sm:px-6 py-3">
+      <section className="bg-white border-b border-temple-200 px-4 sm:px-6 py-3">
         <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           {/* Total Live Pilgrims */}
-          <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
+          <div className="p-3 rounded-xl bg-temple-50 border border-temple-200 flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-temple-500 block">
                 {t('surfaces.yatraCommand.ccOccupancy')}
               </span>
-              <p className="text-lg sm:text-xl font-mono font-black text-white mt-0.5">
+              <p className="text-lg sm:text-xl font-mono font-black text-temple-900 mt-0.5">
                 {totalOccupancy.toLocaleString('en-IN')}{' '}
-                <span className="text-xs font-normal text-slate-400">
+                <span className="text-xs font-normal text-temple-500">
                   / {totalMaxCapacity.toLocaleString('en-IN')}
                 </span>
               </p>
             </div>
-            <Users className="w-6 h-6 text-amber-400 opacity-80" />
+            <Users className="w-6 h-6 text-amber-700 opacity-80" />
           </div>
 
           {/* Aggregate Density */}
-          <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
+          <div className="p-3 rounded-xl bg-temple-50 border border-temple-200 flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-temple-500 block">
                 {t('surfaces.yatraCommand.ccDensityIndex')}
               </span>
               <p
                 className={`text-lg sm:text-xl font-mono font-black mt-0.5 ${
                   complexDensityPercent >= 86
-                    ? 'text-red-400'
+                    ? 'text-red-600'
                     : complexDensityPercent >= 51
-                    ? 'text-amber-400'
-                    : 'text-emerald-400'
+                    ? 'text-amber-700'
+                    : 'text-emerald-600'
                 }`}
               >
                 {t('surfaces.yatraCommand.ccCapacityPct').replace('{d}', String(complexDensityPercent))}
               </p>
             </div>
-            <Activity className="w-6 h-6 text-emerald-400 opacity-80" />
+            <Activity className="w-6 h-6 text-emerald-600 opacity-80" />
           </div>
 
           {/* Active Sevadars on Field */}
-          <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
+          <div className="p-3 rounded-xl bg-temple-50 border border-temple-200 flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-temple-500 block">
                 {t('surfaces.yatraCommand.ccDeployed')}
               </span>
-              <p className="text-lg sm:text-xl font-mono font-black text-amber-300 mt-0.5">
+              <p className="text-lg sm:text-xl font-mono font-black text-amber-700 mt-0.5">
                 {totalActiveSevadars} Active Volunteers
               </p>
             </div>
-            <ShieldCheck className="w-6 h-6 text-indigo-400 opacity-80" />
+            <ShieldCheck className="w-6 h-6 text-indigo-700 opacity-80" />
           </div>
 
           {/* Active SOS Alerts */}
-          <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
+          <div className="p-3 rounded-xl bg-temple-50 border border-temple-200 flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-temple-500 block">
                 {t('surfaces.yatraCommand.ccUnresolved')}
               </span>
               <p
                 className={`text-lg sm:text-xl font-mono font-black mt-0.5 ${
-                  activeAlertCount > 0 ? 'text-red-400 animate-pulse' : 'text-emerald-400'
+                  activeAlertCount > 0 ? 'text-red-600 animate-pulse' : 'text-emerald-600'
                 }`}
               >
                 {activeAlertCount} Critical Signals
@@ -509,7 +509,7 @@ export const YatraNetCommandCenter: React.FC = () => {
             </div>
             <AlertTriangle
               className={`w-6 h-6 ${
-                activeAlertCount > 0 ? 'text-red-400' : 'text-slate-600'
+                activeAlertCount > 0 ? 'text-red-600' : 'text-slate-600'
               }`}
             />
           </div>
@@ -526,26 +526,26 @@ export const YatraNetCommandCenter: React.FC = () => {
         <div className="lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
-                <Compass className="w-5 h-5 text-amber-400" />
+              <h2 className="text-base sm:text-lg font-black text-temple-900 flex items-center gap-2">
+                <Compass className="w-5 h-5 text-amber-700" />
                 {t('surfaces.yatraCommand.ccHeatmapTitle')}
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-temple-500">
                 {t('surfaces.yatraCommand.ccHeatmapSub')}
               </p>
             </div>
 
             {/* Heatmap Legend */}
             <div className="hidden sm:flex items-center gap-3 text-[11px] font-mono">
-              <span className="flex items-center gap-1.5 text-emerald-400">
+              <span className="flex items-center gap-1.5 text-emerald-600">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                 0-50% Safe
               </span>
-              <span className="flex items-center gap-1.5 text-amber-400">
+              <span className="flex items-center gap-1.5 text-amber-700">
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
                 51-85% Crowded
               </span>
-              <span className="flex items-center gap-1.5 text-red-400">
+              <span className="flex items-center gap-1.5 text-red-600">
                 <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
                 86-100% Critical
               </span>
@@ -559,39 +559,39 @@ export const YatraNetCommandCenter: React.FC = () => {
               const status = getSectorStatus(density);
 
               // Styling per density
-              let borderClass = 'border-slate-800';
-              let badgeColor = 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30';
+              let borderClass = 'border-temple-200';
+              let badgeColor = 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30';
               let progressColor = 'bg-emerald-500';
               let pulseClass = '';
 
               if (status === 'CRITICAL') {
                 borderClass = 'border-red-500/80 shadow-lg shadow-red-500/20';
-                badgeColor = 'bg-red-500/20 text-red-300 border-red-500/40';
+                badgeColor = 'bg-red-500/20 text-red-600 border-red-500/40';
                 progressColor = 'bg-red-500';
                 pulseClass = 'animate-pulse';
               } else if (status === 'CROWDED') {
                 borderClass = 'border-amber-500/50 shadow-md shadow-amber-500/10';
-                badgeColor = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+                badgeColor = 'bg-amber-500/20 text-amber-700 border-amber-500/40';
                 progressColor = 'bg-amber-500';
               }
 
               return (
                 <div
                   key={sec.id}
-                  className={`p-4 sm:p-5 rounded-2xl bg-slate-900 border ${borderClass} transition-all duration-200 relative overflow-hidden group`}
+                  className={`p-4 sm:p-5 rounded-2xl bg-white border ${borderClass} transition-all duration-200 relative overflow-hidden group`}
                 >
                   {/* Top Header of Sector */}
                   <div className="flex items-start justify-between gap-3 mb-2.5">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-[11px] font-bold text-slate-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
+                        <span className="font-mono text-[11px] font-bold text-temple-500 bg-temple-100 px-2 py-0.5 rounded border border-temple-200">
                           {sec.code}
                         </span>
-                        <h3 className="font-black text-sm sm:text-base text-white group-hover:text-amber-300 transition-colors">
+                        <h3 className="font-black text-sm sm:text-base text-temple-900 group-hover:text-amber-700 transition-colors">
                           {sec.name}
                         </h3>
                       </div>
-                      <p className="text-xs text-slate-400 mt-1 line-clamp-1">
+                      <p className="text-xs text-temple-500 mt-1 line-clamp-1">
                         {sec.description}
                       </p>
                     </div>
@@ -610,7 +610,7 @@ export const YatraNetCommandCenter: React.FC = () => {
 
                   {/* Visual Density Progress Bar */}
                   <div className="space-y-1 my-3">
-                    <div className="w-full h-3 rounded-full bg-slate-950 overflow-hidden border border-slate-800 p-0.5">
+                    <div className="w-full h-3 rounded-full bg-temple-100 overflow-hidden border border-temple-200 p-0.5">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${progressColor}`}
                         style={{ width: `${Math.min(100, density)}%` }}
@@ -619,32 +619,32 @@ export const YatraNetCommandCenter: React.FC = () => {
                   </div>
 
                   {/* Sector Metric Counters */}
-                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800/80 text-xs">
+                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-temple-200 text-xs">
                     <div>
-                      <span className="text-[10px] text-slate-400 uppercase font-bold block">
+                      <span className="text-[10px] text-temple-500 uppercase font-bold block">
                         {t('surfaces.yatraCommand.ccHeadcount')}
                       </span>
-                      <p className="font-mono font-bold text-white mt-0.5">
+                      <p className="font-mono font-bold text-temple-900 mt-0.5">
                         {sec.currentCapacity}{' '}
-                        <span className="text-slate-400 font-normal">/ {sec.maxCapacity}</span>
+                        <span className="text-temple-500 font-normal">/ {sec.maxCapacity}</span>
                       </p>
                     </div>
 
                     <div>
-                      <span className="text-[10px] text-slate-400 uppercase font-bold block">
+                      <span className="text-[10px] text-temple-500 uppercase font-bold block">
                         {t('surfaces.yatraCommand.ccSevadars')}
                       </span>
-                      <p className="font-mono font-bold text-indigo-300 mt-0.5 flex items-center gap-1">
-                        <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
+                      <p className="font-mono font-bold text-indigo-700 mt-0.5 flex items-center gap-1">
+                        <ShieldCheck className="w-3.5 h-3.5 text-indigo-700" />
                         {t('surfaces.yatraCommand.ccStationed').replace('{n}', String(sec.assignedSevadars))}
                       </p>
                     </div>
 
                     <div className="text-right">
-                      <span className="text-[10px] text-slate-400 uppercase font-bold block">
+                      <span className="text-[10px] text-temple-500 uppercase font-bold block">
                         {t('surfaces.yatraCommand.ccFlow')}
                       </span>
-                      <p className="font-mono font-bold text-amber-400 mt-0.5">
+                      <p className="font-mono font-bold text-amber-700 mt-0.5">
                         ~{sec.flowRatePerMin} / min
                       </p>
                     </div>
@@ -662,12 +662,12 @@ export const YatraNetCommandCenter: React.FC = () => {
           {/* ===================================================================== */}
           {/* COMPONENT 1: EMERGENCY SOS & DISPATCH FEED                            */}
           {/* ===================================================================== */}
-          <div className="p-5 rounded-3xl bg-slate-900 border border-red-500/30 shadow-xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div className="p-5 rounded-3xl bg-white border border-red-500/30 shadow-xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-temple-200">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
-                <h3 className="text-sm sm:text-base font-black text-white uppercase tracking-wider flex items-center gap-1.5">
-                  <HeartPulse className="w-4 h-4 text-red-400" />
+                <h3 className="text-sm sm:text-base font-black text-temple-900 uppercase tracking-wider flex items-center gap-1.5">
+                  <HeartPulse className="w-4 h-4 text-red-600" />
                   {t('surfaces.yatraCommand.ccSosFeed')}
                 </h3>
               </div>
@@ -675,13 +675,13 @@ export const YatraNetCommandCenter: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleBroadcastSOS}
-                  className="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-300 text-[10px] font-black uppercase tracking-wider flex items-center gap-1 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-600 text-[10px] font-black uppercase tracking-wider flex items-center gap-1 transition-colors cursor-pointer"
                   title={t('surfaces.yatraCommand.ccBroadcastTitle')}
                 >
-                  <Bell className="w-3 h-3 text-red-400" />
+                  <Bell className="w-3 h-3 text-red-600" />
                   <span>{t('surfaces.yatraCommand.ccNewSos')}</span>
                 </button>
-                <span className="text-[11px] font-mono text-red-400 font-bold">
+                <span className="text-[11px] font-mono text-red-600 font-bold">
                   {t('surfaces.yatraCommand.ccActiveCalls').replace('{n}', String(activeAlertCount))}
                 </span>
               </div>
@@ -692,10 +692,10 @@ export const YatraNetCommandCenter: React.FC = () => {
               {loading ? (
                 <div className="flex flex-col items-center justify-center py-8 text-center">
                   <div className="w-6 h-6 border-2 border-red-500 border-t-transparent rounded-full animate-spin mb-2"></div>
-                  <p className="text-xs font-semibold text-slate-400">{t('surfaces.yatraCommand.ccSyncing')}</p>
+                  <p className="text-xs font-semibold text-temple-500">{t('surfaces.yatraCommand.ccSyncing')}</p>
                 </div>
               ) : alerts.length === 0 ? (
-                <p className="text-center text-xs text-slate-500 py-6">
+                <p className="text-center text-xs text-temple-500 py-6">
                   {t('surfaces.yatraCommand.ccNoIncidents')}
                 </p>
               ) : (
@@ -703,17 +703,17 @@ export const YatraNetCommandCenter: React.FC = () => {
                   const isResolved = al.status === 'RESOLVED';
                   const isResponding = al.status === 'RESPONDING';
 
-                  let alertCardStyle = 'bg-slate-950 border-slate-800 text-slate-300';
+                  let alertCardStyle = 'bg-temple-100 border-temple-200 text-temple-600';
                   if (al.severity === 'CRITICAL_SOS') {
                     alertCardStyle =
                       al.status === 'ACTIVE'
                         ? 'bg-red-950/40 border-red-500/50 shadow-md shadow-red-500/10'
-                        : 'bg-slate-950 border-slate-800';
+                        : 'bg-temple-100 border-temple-200';
                   } else if (al.severity === 'MEDICAL_HIGH') {
                     alertCardStyle =
                       al.status === 'ACTIVE'
-                        ? 'bg-amber-950/30 border-amber-500/50'
-                        : 'bg-slate-950 border-slate-800';
+                        ? 'bg-amber-50 border-amber-500/50'
+                        : 'bg-temple-100 border-temple-200';
                   }
 
                   return (
@@ -727,20 +727,20 @@ export const YatraNetCommandCenter: React.FC = () => {
                             <span
                               className={`px-1.5 py-0.5 rounded text-[10px] font-black uppercase font-mono ${
                                 al.severity === 'CRITICAL_SOS'
-                                  ? 'bg-red-500/20 text-red-300 border border-red-500/30'
-                                  : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                                  ? 'bg-red-500/20 text-red-600 border border-red-500/30'
+                                  : 'bg-amber-500/20 text-amber-700 border border-amber-500/30'
                               }`}
                             >
                               {al.severity.replace('_', ' ')}
                             </span>
-                            <span className="text-[11px] text-slate-400 font-mono">
+                            <span className="text-[11px] text-temple-500 font-mono">
                               {al.timestamp}
                             </span>
                           </div>
-                          <h4 className="font-bold text-xs sm:text-sm text-white mt-1">
+                          <h4 className="font-bold text-xs sm:text-sm text-temple-900 mt-1">
                             {al.title}
                           </h4>
-                          <p className="text-[11px] text-amber-300/90 font-medium">
+                          <p className="text-[11px] text-amber-700/90 font-medium">
                             📍 {al.sectorName}
                           </p>
                         </div>
@@ -749,32 +749,32 @@ export const YatraNetCommandCenter: React.FC = () => {
                         <span
                           className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
                             isResolved
-                              ? 'bg-slate-800 text-slate-400 border border-slate-700'
+                              ? 'bg-temple-100 text-temple-500 border border-temple-200'
                               : isResponding
-                              ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 animate-pulse'
-                              : 'bg-red-500/20 text-red-300 border border-red-500/40'
+                              ? 'bg-indigo-500/20 text-indigo-700 border border-indigo-500/40 animate-pulse'
+                              : 'bg-red-500/20 text-red-600 border border-red-500/40'
                           }`}
                         >
                           {al.status}
                         </span>
                       </div>
 
-                      <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+                      <p className="text-xs text-temple-600 mt-1 leading-relaxed">
                         {al.description}
                       </p>
 
-                      <div className="mt-2 text-[10px] text-slate-400 font-mono">
-                        {t('surfaces.yatraCommand.ccReportedBy')} <span className="text-slate-200">{al.reportedBy}</span>
+                      <div className="mt-2 text-[10px] text-temple-500 font-mono">
+                        {t('surfaces.yatraCommand.ccReportedBy')} <span className="text-temple-700">{al.reportedBy}</span>
                       </div>
 
                       {/* Action Triggers */}
                       {!isResolved && (
-                        <div className="mt-3 pt-2.5 border-t border-slate-800 flex items-center gap-2">
+                        <div className="mt-3 pt-2.5 border-t border-temple-200 flex items-center gap-2">
                           {al.status === 'ACTIVE' && (
                             <button
                               type="button"
                               onClick={() => handleDispatchMedical(al.id)}
-                              className="flex-1 min-h-[40px] py-2 px-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-md shadow-red-500/20 active:scale-95 transition-all cursor-pointer"
+                              className="flex-1 min-h-[40px] py-2 px-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-temple-900 font-black text-xs flex items-center justify-center gap-1.5 shadow-md shadow-red-500/20 active:scale-95 transition-all cursor-pointer"
                             >
                               <HeartPulse className="w-3.5 h-3.5" />
                               <span>{t('surfaces.yatraCommand.ccDispatchMedical')}</span>
@@ -782,9 +782,9 @@ export const YatraNetCommandCenter: React.FC = () => {
                           )}
 
                           {isResponding && (
-                            <div className="flex-1 flex items-center justify-between text-xs text-indigo-300 bg-indigo-950/40 px-3 py-2 rounded-xl border border-indigo-500/30">
+                            <div className="flex-1 flex items-center justify-between text-xs text-indigo-700 bg-indigo-950/40 px-3 py-2 rounded-xl border border-indigo-500/30">
                               <span className="flex items-center gap-1.5 font-bold">
-                                <Activity className="w-3.5 h-3.5 animate-spin text-indigo-400" />
+                                <Activity className="w-3.5 h-3.5 animate-spin text-indigo-700" />
                                 {t('surfaces.yatraCommand.ccSquadResponding').replace('{n}', String(al.respondersAssigned))}
                               </span>
                             </div>
@@ -793,7 +793,7 @@ export const YatraNetCommandCenter: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleResolveAlert(al.id)}
-                            className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold transition-all cursor-pointer"
+                            className="px-3 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-600 hover:text-temple-900 text-xs font-bold transition-all cursor-pointer"
                           >
                             {t('surfaces.yatraCommand.ccMarkResolved')}
                           </button>
@@ -809,33 +809,33 @@ export const YatraNetCommandCenter: React.FC = () => {
           {/* ===================================================================== */}
           {/* COMPONENT 2: SEVADAR REDEPLOYMENT TOOL                                */}
           {/* ===================================================================== */}
-          <div className="p-5 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div className="p-5 rounded-3xl bg-white border border-temple-200 shadow-xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-temple-200">
               <div className="flex items-center gap-2">
-                <Shuffle className="w-4 h-4 text-amber-400" />
-                <h3 className="text-sm sm:text-base font-black text-white uppercase tracking-wider">
+                <Shuffle className="w-4 h-4 text-amber-700" />
+                <h3 className="text-sm sm:text-base font-black text-temple-900 uppercase tracking-wider">
                   {t('surfaces.yatraCommand.ccRedeployTitle')}
                 </h3>
               </div>
-              <span className="text-[10px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30">
+              <span className="text-[10px] font-bold text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30">
                 {t('surfaces.yatraCommand.ccLoadBalancer')}
               </span>
             </div>
 
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-temple-500">
               {t('surfaces.yatraCommand.ccExplainerA')} <strong>Garbhagriha</strong> {t('surfaces.yatraCommand.ccExplainerB')}
             </p>
 
             <div className="space-y-3">
               {/* From Source Sector */}
               <div>
-                <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                <label className="text-[11px] font-bold text-temple-500 uppercase tracking-wider block mb-1">
                   {t('surfaces.yatraCommand.ccFromZone')}
                 </label>
                 <select
                   value={fromSectorId}
                   onChange={(e) => setFromSectorId(e.target.value)}
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold text-xs sm:text-sm focus:border-amber-400 focus:outline-none transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-temple-100 border border-temple-200 text-temple-900 font-bold text-xs sm:text-sm focus:border-amber-400 focus:outline-none transition-colors cursor-pointer"
                 >
                   {sectors.map((s) => (
                     <option key={`from-${s.id}`} value={s.id}>
@@ -847,13 +847,13 @@ export const YatraNetCommandCenter: React.FC = () => {
 
               {/* To Destination Sector */}
               <div>
-                <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                <label className="text-[11px] font-bold text-temple-500 uppercase tracking-wider block mb-1">
                   {t('surfaces.yatraCommand.ccToZone')}
                 </label>
                 <select
                   value={toSectorId}
                   onChange={(e) => setToSectorId(e.target.value)}
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-amber-300 font-bold text-xs sm:text-sm focus:border-amber-400 focus:outline-none transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-temple-100 border border-temple-200 text-amber-700 font-bold text-xs sm:text-sm focus:border-amber-400 focus:outline-none transition-colors cursor-pointer"
                 >
                   {sectors.map((s) => (
                     <option key={`to-${s.id}`} value={s.id}>
@@ -866,10 +866,10 @@ export const YatraNetCommandCenter: React.FC = () => {
               {/* Volunteer Count Slider/Input */}
               <div>
                 <div className="flex items-center justify-between text-xs mb-1 font-bold">
-                  <span className="text-slate-400 uppercase tracking-wider text-[11px]">
+                  <span className="text-temple-500 uppercase tracking-wider text-[11px]">
                     {t('surfaces.yatraCommand.ccTransferQty')}
                   </span>
-                  <span className="text-amber-400 font-mono text-sm">
+                  <span className="text-amber-700 font-mono text-sm">
                     {t('surfaces.yatraCommand.ccSevadarsCount').replace('{n}', String(sevadarCountToMove))}
                   </span>
                 </div>
@@ -879,7 +879,7 @@ export const YatraNetCommandCenter: React.FC = () => {
                   max={10}
                   value={sevadarCountToMove}
                   onChange={(e) => setSevadarCountToMove(Number(e.target.value))}
-                  className="w-full h-2 bg-slate-950 rounded-lg appearance-none cursor-pointer accent-amber-500"
+                  className="w-full h-2 bg-temple-100 rounded-lg appearance-none cursor-pointer accent-amber-500"
                 />
               </div>
 
@@ -888,7 +888,7 @@ export const YatraNetCommandCenter: React.FC = () => {
                 type="button"
                 disabled={isRedeploying}
                 onClick={handleExecuteRedeployment}
-                className="w-full min-h-[48px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-amber-600 hover:from-indigo-500 hover:to-amber-500 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+                className="w-full min-h-[48px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-amber-600 hover:from-indigo-500 hover:to-amber-500 text-temple-900 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
               >
                 {isRedeploying ? (
                   <>

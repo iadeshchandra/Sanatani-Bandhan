@@ -83,7 +83,7 @@ export const HelpSupport: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     'Admin Dashboard Walkthrough': (
        <div className="space-y-4 text-slate-600">
          <p>{t('surfaces.help.watchThisComprehensive5MinuteVideo')}</p>
-         <div className="aspect-video bg-slate-900 rounded-xl flex items-center justify-center text-slate-400">
+         <div className="aspect-video bg-white rounded-xl flex items-center justify-center text-temple-500">
            <div className="flex flex-col items-center gap-2">
              <PlayCircle className="w-12 h-12 opacity-50" />
              <span className="text-sm font-medium">{t('surfaces.help.videoPlayerPlaceholder')}</span>
@@ -94,7 +94,7 @@ export const HelpSupport: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     'Setting up the Puja Calendar': (
        <div className="space-y-4 text-slate-600">
          <p>{t('surfaces.help.learnHowToConfigureYourPuja')}</p>
-         <div className="aspect-video bg-slate-900 rounded-xl flex items-center justify-center text-slate-400">
+         <div className="aspect-video bg-white rounded-xl flex items-center justify-center text-temple-500">
            <div className="flex flex-col items-center gap-2">
              <PlayCircle className="w-12 h-12 opacity-50" />
              <span className="text-sm font-medium">{t('surfaces.help.videoPlayerPlaceholder')}</span>
@@ -105,7 +105,7 @@ export const HelpSupport: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     'Mastering the Treasury Ledger': (
        <div className="space-y-4 text-slate-600">
          <p>{t('surfaces.help.aDeepDiveIntoTheDouble')}</p>
-         <div className="aspect-video bg-slate-900 rounded-xl flex items-center justify-center text-slate-400">
+         <div className="aspect-video bg-white rounded-xl flex items-center justify-center text-temple-500">
            <div className="flex flex-col items-center gap-2">
              <PlayCircle className="w-12 h-12 opacity-50" />
              <span className="text-sm font-medium">{t('surfaces.help.videoPlayerPlaceholder')}</span>
@@ -206,14 +206,14 @@ export const HelpSupport: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-slate-50 w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden flex flex-col h-[90vh]">
         {/* Header */}
-        <div className="p-6 md:p-8 bg-slate-900 text-white relative overflow-hidden shrink-0">
+        <div className="p-6 md:p-8 bg-white text-temple-900 relative overflow-hidden shrink-0">
           <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-saffron-500 rounded-full blur-3xl opacity-20"></div>
           
           <div className="relative z-10 flex justify-between items-start mb-6">
             <div className="flex items-center gap-3">
               {activeView !== 'home' && (
                 <button onClick={handleBack} className="p-2 -ml-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors">
-                  <ArrowLeft className="w-5 h-5 text-white" />
+                  <ArrowLeft className="w-5 h-5 text-temple-900" />
                 </button>
               )}
               <div>
@@ -221,24 +221,24 @@ export const HelpSupport: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                   {activeView === 'home' ? 'Help & Support Center' : selectedTitle}
                 </h2>
                 {activeView === 'home' && (
-                  <p className="text-slate-400 font-medium text-base">{t('surfaces.help.howCanWeHelpYouToday')}</p>
+                  <p className="text-temple-500 font-medium text-base">{t('surfaces.help.howCanWeHelpYouToday')}</p>
                 )}
               </div>
             </div>
             <button onClick={onClose} className="p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors">
-              <X className="w-5 h-5 text-white" />
+              <X className="w-5 h-5 text-temple-900" />
             </button>
           </div>
 
           {activeView === 'home' && (
             <div className="relative z-10 max-w-2xl">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-temple-500" />
               <input 
                 type="text" 
                 placeholder={t('surfaces.help.searchForArticlesGuidesOrFeatures')} 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-saffron-500 focus:bg-white/20 transition-all font-medium text-base backdrop-blur-md"
+                className="w-full pl-12 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-temple-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-saffron-500 focus:bg-white/20 transition-all font-medium text-base backdrop-blur-md"
               />
             </div>
           )}
@@ -259,14 +259,14 @@ export const HelpSupport: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                       {cat.icon}
                     </div>
                     <h3 className="text-lg font-bold text-slate-900 mb-2">{cat.title}</h3>
-                    <p className="text-slate-500 font-medium text-sm leading-relaxed">{cat.description}</p>
+                    <p className="text-temple-500 font-medium text-sm leading-relaxed">{cat.description}</p>
                   </button>
                 ))}
               </div>
 
               <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 mb-8">
                 <h3 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-slate-400" />
+                  <FileText className="w-5 h-5 text-temple-500" />
                   Popular Articles
                 </h3>
                 <div className="space-y-3">
@@ -277,7 +277,7 @@ export const HelpSupport: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                       className="w-full flex items-center justify-between p-4 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100 group text-left"
                     >
                       <span className="font-medium text-slate-700 group-hover:text-saffron-500 transition-colors">{article}</span>
-                      <ChevronRight className="w-5 h-5 text-slate-400 group-hover:text-saffron-500 transition-colors" />
+                      <ChevronRight className="w-5 h-5 text-temple-500 group-hover:text-saffron-500 transition-colors" />
                     </button>
                   ))}
                 </div>
@@ -300,7 +300,7 @@ export const HelpSupport: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                         className="w-full flex items-center justify-between p-4 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100 group text-left"
                       >
                         <span className="font-medium text-slate-700 group-hover:text-saffron-500 transition-colors">{article}</span>
-                        <ChevronRight className="w-5 h-5 text-slate-400 group-hover:text-saffron-500 transition-colors" />
+                        <ChevronRight className="w-5 h-5 text-temple-500 group-hover:text-saffron-500 transition-colors" />
                       </button>
                     ))}
                   </div>

@@ -305,28 +305,28 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
   return (
     <div className="space-y-8 fade-in pb-12">
       {toast && createPortal(
-        <div className={`fixed top-6 left-1/2 transform -translate-x-1/2 z-[10000] px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 animate-in slide-in-from-top-4 ${toast.type === 'error' ? 'bg-red-900' : toast.type === 'offline' ? 'bg-saffron-900' : 'bg-temple-900'} text-white`}>
-           <div className={`p-2 rounded-full shrink-0 ${toast.type === 'error' ? 'bg-red-500/20 text-red-400' : toast.type === 'offline' ? 'bg-saffron-500/20 text-saffron-400' : 'bg-emerald-500/20 text-emerald-400'}`}>
+        <div className={`fixed top-6 left-1/2 transform -translate-x-1/2 z-[10000] px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 animate-in slide-in-from-top-4 ${toast.type === 'error' ? 'bg-red-900' : toast.type === 'offline' ? 'bg-saffron-900' : 'bg-cta'} text-white`}>
+           <div className={`p-2 rounded-full shrink-0 ${toast.type === 'error' ? 'bg-red-500/20 text-red-300' : toast.type === 'offline' ? 'bg-saffron-500/20 text-saffron-300' : 'bg-white/20 text-white'}`}>
              {toast.type === 'error' ? <AlertTriangle size={20}/> : <CheckCircle2 size={20}/>}
            </div>
            <div>
-             <p className={`text-xs font-black uppercase tracking-widest mb-0.5 ${toast.type === 'error' ? 'text-red-400' : toast.type === 'offline' ? 'text-saffron-400' : 'text-emerald-400'}`}>{toast.type === 'error' ? t('surfaces.vivahDesk.toastError') : toast.type === 'offline' ? t('surfaces.vivahDesk.toastOffline') : t('surfaces.vivahDesk.toastSuccess')}</p>
+             <p className={`text-xs font-black uppercase tracking-widest mb-0.5 ${toast.type === 'error' ? 'text-red-300' : toast.type === 'offline' ? 'text-saffron-300' : 'text-white/85'}`}>{toast.type === 'error' ? t('surfaces.vivahDesk.toastError') : toast.type === 'offline' ? t('surfaces.vivahDesk.toastOffline') : t('surfaces.vivahDesk.toastSuccess')}</p>
              <p className="text-sm font-bold">{toast.message}</p>
            </div>
         </div>, document.body
       )}
 
       {/* Hero Header */}
-      <div className="bg-gradient-to-br from-temple-900 via-temple-800 to-rose-950 p-8 sm:p-12 rounded-3xl shadow-2xl relative overflow-hidden text-white min-h-[200px] flex flex-col justify-center">
+      <div className="bg-gradient-to-br from-sanctum-ivory via-white to-sanctum-sandal p-8 sm:p-12 rounded-3xl shadow-2xl relative overflow-hidden text-temple-900 border border-amber-200 min-h-[200px] flex flex-col justify-center">
         <div className="absolute -right-20 -top-20 opacity-5 pointer-events-none transform rotate-12">
-           <Heart size={400} className="text-rose-400"/>
+           <Heart size={400} className="text-rose-600"/>
         </div>
         <div className="relative z-10 max-w-2xl">
-          <span className="text-[10px] font-black uppercase tracking-widest bg-rose-500/20 text-rose-200 px-3 py-1 rounded-full border border-rose-400/30 mb-4 inline-block">
+          <span className="text-[10px] font-black uppercase tracking-widest bg-rose-100 text-rose-700 px-3 py-1 rounded-full border border-rose-200 mb-4 inline-block">
             {t('surfaces.vivahDesk.badgeMatrimony')}
           </span>
           <h2 className="text-3xl sm:text-4xl font-black mb-3 tracking-tight leading-tight">{t('surfaces.vivahDesk.heroTitle')}</h2>
-          <p className="text-sm font-medium text-temple-300 leading-relaxed max-w-xl">
+          <p className="text-sm font-medium text-temple-600 leading-relaxed max-w-xl">
             {t('surfaces.vivahDesk.heroBody')}
           </p>
         </div>
@@ -416,7 +416,7 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                     {profileForm.photoUrl ? (
                       <img src={profileForm.photoUrl || undefined} alt="Avatar" className="w-20 h-20 rounded-2xl object-cover shadow-sm border border-temple-200" />
                     ) : (
-                      <div className="w-20 h-20 bg-temple-100 rounded-2xl border border-temple-200 border-dashed flex items-center justify-center text-temple-400">
+                      <div className="w-20 h-20 bg-temple-100 rounded-2xl border border-temple-200 border-dashed flex items-center justify-center text-temple-500">
                         <ImageIcon size={24}/>
                       </div>
                     )}
@@ -441,7 +441,7 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
               </div>
             </div>
 
-            <button type="submit" disabled={submitting} className="w-full py-5 bg-temple-900 hover:bg-black text-white rounded-2xl text-sm font-black uppercase tracking-widest shadow-xl transition-all flex justify-center items-center gap-2">
+            <button type="submit" disabled={submitting} className="w-full py-5 bg-cta hover:bg-cta-hover text-white rounded-2xl text-sm font-black uppercase tracking-widest shadow-xl transition-all flex justify-center items-center gap-2">
               {submitting ? <Loader2 size={18} className="animate-spin"/> : <CheckCircle2 size={18}/>} {t('surfaces.vivahDesk.saveProfile')}
             </button>
           </form>
@@ -459,7 +459,7 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                   <p className="text-xs font-medium text-saffron-700 mt-1">{t('surfaces.vivahDesk.actionRequiredBody')}</p>
                 </div>
               </div>
-              <button onClick={() => setActiveTab('MY_PROFILE')} className="px-6 py-3 bg-saffron-600 hover:bg-saffron-700 transition-colors text-white text-xs font-black uppercase tracking-widest rounded-xl shadow-md shrink-0 w-full sm:w-auto">
+              <button onClick={() => setActiveTab('MY_PROFILE')} className="px-6 py-3 bg-saffron-600 hover:bg-saffron-700 transition-colors text-temple-900 text-xs font-black uppercase tracking-widest rounded-xl shadow-md shrink-0 w-full sm:w-auto">
                 {t('surfaces.vivahDesk.setUpProfile')}
               </button>
             </div>
@@ -504,8 +504,8 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                     
                     {/* Privacy Badge overlay */}
                     {!isConnected && (
-                      <div className="absolute top-3 right-3 z-20 bg-temple-900/80 backdrop-blur-md px-3 py-1.5 rounded-lg text-[9px] font-black text-white flex items-center gap-1.5 shadow-xl">
-                        <EyeOff size={12} className="text-rose-400"/> {t('surfaces.vivahDesk.privacyMasked')}
+                      <div className="absolute top-3 right-3 z-20 bg-white/80 backdrop-blur-md px-3 py-1.5 rounded-lg text-[9px] font-black text-temple-900 flex items-center gap-1.5 shadow-xl">
+                        <EyeOff size={12} className="text-rose-600"/> {t('surfaces.vivahDesk.privacyMasked')}
                       </div>
                     )}
                     
@@ -518,7 +518,7 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-temple-50 to-temple-200">
-                          <UserCircle size={64} className="text-temple-300"/>
+                          <UserCircle size={64} className="text-temple-600"/>
                         </div>
                       )}
                       {isConnected && (
@@ -550,12 +550,12 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                           </div>
                         )}
                         <div className="flex items-center gap-2.5 text-sm text-temple-700">
-                          <Briefcase size={16} className="text-temple-400 shrink-0"/> 
-                          <span className={isConnected ? 'font-bold' : 'font-medium text-temple-400 italic'}>{maskedProfession}</span>
+                          <Briefcase size={16} className="text-temple-500 shrink-0"/> 
+                          <span className={isConnected ? 'font-bold' : 'font-medium text-temple-500 italic'}>{maskedProfession}</span>
                         </div>
                         <div className="flex items-center gap-2.5 text-sm text-temple-700">
-                          <MapPin size={16} className="text-temple-400 shrink-0"/> 
-                          <span className={isConnected ? 'font-bold' : 'font-medium text-temple-400 italic'}>{maskedLocation}</span>
+                          <MapPin size={16} className="text-temple-500 shrink-0"/> 
+                          <span className={isConnected ? 'font-bold' : 'font-medium text-temple-500 italic'}>{maskedLocation}</span>
                         </div>
                       </div>
                       
@@ -565,7 +565,7 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                         className={`w-full py-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all border flex items-center justify-center gap-2 
                           ${status === 'PENDING' ? 'bg-temple-100 text-temple-500 border-temple-200 cursor-not-allowed' 
                           : status === 'ACCEPTED' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
-                          : 'bg-temple-900 hover:bg-black text-white border-temple-800 shadow-md hover:shadow-xl hover:-translate-y-0.5'}`}
+                          : 'bg-cta hover:bg-cta-hover text-white border-transparent shadow-md hover:shadow-xl hover:-translate-y-0.5'}`}
                       >
                         {status === 'PENDING' ? <Clock size={16}/> : status === 'ACCEPTED' ? <MessageCircle size={16}/> : <UserPlus size={16}/>}
                         {status === 'PENDING' ? t('surfaces.vivahDesk.requestPending') : status === 'ACCEPTED' ? t('surfaces.vivahDesk.chatAvailable') : t('surfaces.vivahDesk.connect')}
@@ -612,7 +612,7 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                         {targetProfile.photoUrl && status === 'ACCEPTED' ? (
                           <img src={targetProfile.photoUrl || undefined} className="w-full h-full object-cover"/>
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center bg-temple-200"><UserCircle size={32} className="text-temple-400"/></div>
+                          <div className="w-full h-full flex items-center justify-center bg-temple-200"><UserCircle size={32} className="text-temple-500"/></div>
                         )}
                       </div>
                       <div>
@@ -635,7 +635,7 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                         </>
                       )}
                       {status === 'ACCEPTED' && (
-                         <button onClick={() => setActiveChatProfile(targetProfile)} className="w-full sm:w-auto py-3 px-6 bg-temple-900 hover:bg-black text-white text-xs font-black uppercase tracking-widest rounded-xl transition-colors flex items-center justify-center gap-2">
+                         <button onClick={() => setActiveChatProfile(targetProfile)} className="w-full sm:w-auto py-3 px-6 bg-cta hover:bg-cta-hover text-white text-xs font-black uppercase tracking-widest rounded-xl transition-colors flex items-center justify-center gap-2">
                            <MessageCircle size={16}/> {t('surfaces.vivahDesk.message')}
                          </button>
                       )}
@@ -671,15 +671,15 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-temple-50 to-temple-200">
-                        <UserCircle size={80} className="text-temple-300"/>
+                        <UserCircle size={80} className="text-temple-600"/>
                       </div>
                     )}
                     <button onClick={() => setSelectedProfile(null)} className="absolute top-4 right-4 bg-white/50 hover:bg-white/90 backdrop-blur-md p-2 rounded-full text-temple-900 transition-all shadow-sm min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label={t('surfaces.vivahDesk.closeLabel')}>
                       <X size={20}/>
                     </button>
                     {!isConnected && (
-                      <div className="absolute top-4 left-4 bg-temple-900/90 backdrop-blur-md px-3 py-1.5 rounded-lg text-[9px] font-black text-white flex items-center gap-1.5 shadow-xl">
-                        <EyeOff size={14} className="text-rose-400"/> {t('surfaces.vivahDesk.privacyMasked')}
+                      <div className="absolute top-4 left-4 bg-white backdrop-blur-md px-3 py-1.5 rounded-lg text-[9px] font-black text-temple-900 flex items-center gap-1.5 shadow-xl">
+                        <EyeOff size={14} className="text-rose-600"/> {t('surfaces.vivahDesk.privacyMasked')}
                       </div>
                     )}
                   </div>
@@ -693,7 +693,7 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
 
                     <div className="space-y-4 mb-8 bg-temple-50 p-5 rounded-2xl border border-temple-100">
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-temple-500 font-bold flex items-center gap-2"><Star size={16} className="text-rose-400"/> {t('surfaces.vivahDesk.gotraWord')}</span>
+                        <span className="text-temple-500 font-bold flex items-center gap-2"><Star size={16} className="text-rose-600"/> {t('surfaces.vivahDesk.gotraWord')}</span>
                         <span className="font-black text-temple-900">{selectedProfile.gotra}</span>
                       </div>
                       <div className="flex items-center justify-between text-sm">
@@ -701,21 +701,21 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                         <span className={`font-black ${selectedProfile.dosha !== 'None' ? 'text-rose-700' : 'text-temple-900'}`}>{selectedProfile.dosha || 'None'}</span>
                       </div>
                       <div className="flex items-center justify-between text-sm border-t border-temple-200 pt-4">
-                        <span className="text-temple-500 font-bold flex items-center gap-2"><Briefcase size={16} className="text-temple-400"/> {t('surfaces.vivahDesk.professionWord')}</span>
-                        <span className={isConnected ? 'font-bold text-temple-900' : 'font-medium text-temple-400 italic'}>{maskedProfession}</span>
+                        <span className="text-temple-500 font-bold flex items-center gap-2"><Briefcase size={16} className="text-temple-500"/> {t('surfaces.vivahDesk.professionWord')}</span>
+                        <span className={isConnected ? 'font-bold text-temple-900' : 'font-medium text-temple-500 italic'}>{maskedProfession}</span>
                       </div>
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-temple-500 font-bold flex items-center gap-2"><ImageIcon size={16} className="text-temple-400"/> {t('surfaces.vivahDesk.educationWord')}</span>
-                        <span className={isConnected ? 'font-bold text-temple-900' : 'font-medium text-temple-400 italic'}>{maskedEducation}</span>
+                        <span className="text-temple-500 font-bold flex items-center gap-2"><ImageIcon size={16} className="text-temple-500"/> {t('surfaces.vivahDesk.educationWord')}</span>
+                        <span className={isConnected ? 'font-bold text-temple-900' : 'font-medium text-temple-500 italic'}>{maskedEducation}</span>
                       </div>
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-temple-500 font-bold flex items-center gap-2"><MapPin size={16} className="text-temple-400"/> {t('surfaces.vivahDesk.locationWord')}</span>
-                        <span className={isConnected ? 'font-bold text-temple-900' : 'font-medium text-temple-400 italic'}>{maskedLocation}</span>
+                        <span className="text-temple-500 font-bold flex items-center gap-2"><MapPin size={16} className="text-temple-500"/> {t('surfaces.vivahDesk.locationWord')}</span>
+                        <span className={isConnected ? 'font-bold text-temple-900' : 'font-medium text-temple-500 italic'}>{maskedLocation}</span>
                       </div>
                     </div>
 
                     <div className="mb-8">
-                      <h4 className="text-[10px] font-black uppercase tracking-widest text-temple-400 mb-2">{t('surfaces.vivahDesk.aboutPreferences')}</h4>
+                      <h4 className="text-[10px] font-black uppercase tracking-widest text-temple-500 mb-2">{t('surfaces.vivahDesk.aboutPreferences')}</h4>
                       <p className="text-sm text-temple-700 font-medium leading-relaxed bg-white border border-temple-100 p-4 rounded-xl shadow-sm italic">
                         "{selectedProfile.bio || t('surfaces.vivahDesk.noBio')}"
                       </p>
@@ -730,7 +730,7 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                       className={`w-full py-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all border flex items-center justify-center gap-2 
                         ${status === 'PENDING' ? 'bg-temple-100 text-temple-500 border-temple-200 cursor-not-allowed' 
                         : status === 'ACCEPTED' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
-                        : 'bg-temple-900 hover:bg-black text-white border-temple-800 shadow-md hover:shadow-xl hover:-translate-y-0.5'}`}
+                        : 'bg-cta hover:bg-cta-hover text-white border-transparent shadow-md hover:shadow-xl hover:-translate-y-0.5'}`}
                     >
                       {status === 'PENDING' ? <Clock size={16}/> : status === 'ACCEPTED' ? <MessageCircle size={16}/> : <UserPlus size={16}/>}
                       {status === 'PENDING' ? t('surfaces.vivahDesk.requestPending') : status === 'ACCEPTED' ? t('surfaces.vivahDesk.sendMessage') : t('surfaces.vivahDesk.connect')}

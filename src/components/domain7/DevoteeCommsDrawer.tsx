@@ -380,23 +380,23 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200">
       {/* Drawer Container */}
-      <div className="w-full max-w-md sm:max-w-lg bg-stone-900 border-l border-amber-500/30 text-stone-100 h-full flex flex-col shadow-2xl overflow-hidden animate-in slide-in-from-right duration-300 font-sans">
+      <div className="w-full max-w-md sm:max-w-lg bg-white border-l border-amber-500/30 text-temple-900 h-full flex flex-col shadow-2xl overflow-hidden animate-in slide-in-from-right duration-300 font-sans">
         {/* Drawer Header */}
         <div className="bg-gradient-to-r from-amber-950 via-stone-900 to-amber-950 px-5 py-4 border-b border-amber-500/30 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-serif text-xl font-bold shadow-md shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-700 font-serif text-xl font-bold shadow-md shrink-0">
               ॐ
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-black text-amber-100 truncate">
+                <h3 className="text-base font-black text-temple-900 truncate">
                   Devotee Comms & Intercom
                 </h3>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30 shrink-0">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 font-bold border border-emerald-500/30 shrink-0">
                   Live Link
                 </span>
               </div>
-              <p className="text-xs text-amber-200/70 truncate">
+              <p className="text-xs text-amber-800/70 truncate">
                 {activeWorkspace?.name || 'Sanatan Bandhan Command'}
               </p>
             </div>
@@ -405,7 +405,7 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-stone-400 hover:text-white hover:bg-stone-800 transition-colors cursor-pointer shrink-0"
+            className="p-2 rounded-xl text-temple-500 hover:text-temple-900 hover:bg-temple-100 transition-colors cursor-pointer shrink-0"
             title="Close Drawer"
           >
             <X className="w-5 h-5" />
@@ -413,29 +413,29 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
         </div>
 
         {/* Devotee Profile & Telemetry Card */}
-        <div className="p-4 bg-stone-950 border-b border-stone-800 shrink-0 space-y-3">
+        <div className="p-4 bg-temple-100 border-b border-temple-200 shrink-0 space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-600 to-amber-800 text-stone-950 font-black text-base flex items-center justify-center border border-amber-300 shadow-md shrink-0">
                 {devoteeName.charAt(0) || 'ॐ'}
               </div>
               <div className="min-w-0">
-                <h4 className="text-sm font-black text-amber-100 truncate flex items-center gap-1.5">
+                <h4 className="text-sm font-black text-temple-900 truncate flex items-center gap-1.5">
                   <span>{devoteeName}</span>
                   {visit.verified && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                   )}
                 </h4>
-                <div className="flex items-center gap-2 text-xs text-stone-400 mt-0.5">
+                <div className="flex items-center gap-2 text-xs text-temple-500 mt-0.5">
                   <a
                     href={`tel:${devoteePhone}`}
-                    className="text-amber-300 hover:text-amber-200 flex items-center gap-1 font-semibold"
+                    className="text-amber-700 hover:text-amber-800 flex items-center gap-1 font-semibold"
                   >
                     <Phone className="w-3 h-3" />
                     <span>{devoteePhone}</span>
                   </a>
                   <span>•</span>
-                  <span className="text-emerald-400 font-medium">{visit.darshanType}</span>
+                  <span className="text-emerald-600 font-medium">{visit.darshanType}</span>
                 </div>
               </div>
             </div>
@@ -445,7 +445,7 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
                 href={`https://wa.me/${devoteePhone.replace(/[^0-9]/g, '')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold flex items-center gap-1 transition-colors"
+                className="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-700 border border-emerald-500/40 text-[11px] font-bold flex items-center gap-1 transition-colors"
                 title="Open WhatsApp"
               >
                 <Share2 className="w-3 h-3" />
@@ -456,26 +456,26 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
 
           {/* Dharmic Lineage & Telemetry Grid */}
           <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
-            <div className="p-2 rounded-xl bg-stone-900 border border-stone-800">
-              <span className="text-stone-400 text-[10px] uppercase font-bold block">Sacred Gotra</span>
-              <span className="font-bold text-amber-200 truncate block">
+            <div className="p-2 rounded-xl bg-white border border-temple-200">
+              <span className="text-temple-500 text-[10px] uppercase font-bold block">Sacred Gotra</span>
+              <span className="font-bold text-amber-800 truncate block">
                 {devoteeGotra} Gotra
               </span>
             </div>
 
-            <div className="p-2 rounded-xl bg-stone-900 border border-stone-800">
-              <span className="text-stone-400 text-[10px] uppercase font-bold block">Last Seen GPS</span>
-              <span className="font-mono text-emerald-400 text-[10px] truncate block">
+            <div className="p-2 rounded-xl bg-white border border-temple-200">
+              <span className="text-temple-500 text-[10px] uppercase font-bold block">Last Seen GPS</span>
+              <span className="font-mono text-emerald-600 text-[10px] truncate block">
                 {visit.latitude.toFixed(5)}, {visit.longitude.toFixed(5)}
               </span>
             </div>
 
-            <div className="col-span-2 p-2 rounded-xl bg-stone-900/60 border border-stone-800 flex items-center justify-between text-[10px] text-stone-300">
+            <div className="col-span-2 p-2 rounded-xl bg-white/60 border border-temple-200 flex items-center justify-between text-[10px] text-temple-600">
               <div className="flex items-center gap-1.5 truncate">
-                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                 <span className="truncate">{devoteeLocation}</span>
               </div>
-              <div className="flex items-center gap-1 text-stone-400 shrink-0">
+              <div className="flex items-center gap-1 text-temple-500 shrink-0">
                 <Clock className="w-3 h-3" />
                 <span>
                   {new Date(visit.timestamp).toLocaleTimeString(appLocale(), {
@@ -489,14 +489,14 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
         </div>
 
         {/* Mode Switcher Tabs */}
-        <div className="px-4 pt-3 flex gap-2 border-b border-stone-800 shrink-0 bg-stone-900">
+        <div className="px-4 pt-3 flex gap-2 border-b border-temple-200 shrink-0 bg-white">
           <button
             type="button"
             onClick={() => setActiveMode('CHAT')}
             className={`pb-2.5 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 cursor-pointer ${
               activeMode === 'CHAT'
-                ? 'border-amber-400 text-amber-300'
-                : 'border-transparent text-stone-400 hover:text-stone-200'
+                ? 'border-amber-400 text-amber-700'
+                : 'border-transparent text-temple-500 hover:text-temple-700'
             }`}
           >
             <MessageSquare className="w-3.5 h-3.5" />
@@ -508,11 +508,11 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
             onClick={() => setActiveMode('INTERCOM')}
             className={`pb-2.5 px-3 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 cursor-pointer ${
               activeMode === 'INTERCOM'
-                ? 'border-amber-400 text-amber-300'
-                : 'border-transparent text-stone-400 hover:text-stone-200'
+                ? 'border-amber-400 text-amber-700'
+                : 'border-transparent text-temple-500 hover:text-temple-700'
             }`}
           >
-            <Radio className="w-3.5 h-3.5 text-amber-400" />
+            <Radio className="w-3.5 h-3.5 text-amber-700" />
             <span>Secure Intercom Link</span>
             {isIntercomActive && (
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
@@ -529,7 +529,7 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
                 type="button"
                 onClick={handleDispatchSOS}
                 disabled={isDispatchingSOS}
-                className="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold text-xs shadow-md shadow-red-900/40 flex items-center justify-center gap-1.5 transition-all active:scale-98 cursor-pointer disabled:opacity-50"
+                className="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-temple-900 font-bold text-xs shadow-md shadow-red-900/40 flex items-center justify-center gap-1.5 transition-all active:scale-98 cursor-pointer disabled:opacity-50"
               >
                 <AlertTriangle className="w-4 h-4 animate-pulse" />
                 <span>🚨 Dispatch SOS Check-In</span>
@@ -538,7 +538,7 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
               <button
                 type="button"
                 onClick={handleToggleIntercom}
-                className="py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="py-2 px-3 rounded-xl bg-white hover:bg-temple-50 text-amber-700 border border-amber-500/30 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                 title="Launch Live Audio Intercom"
               >
                 <Radio className="w-4 h-4" />
@@ -547,7 +547,7 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
             </div>
 
             {/* Scrolling Messages Feed */}
-            <div className="flex-1 bg-stone-950 rounded-2xl border border-stone-800 p-3 overflow-y-auto space-y-2.5 custom-scrollbar text-xs">
+            <div className="flex-1 bg-temple-100 rounded-2xl border border-temple-200 p-3 overflow-y-auto space-y-2.5 custom-scrollbar text-xs">
               {chatMessages.map((msg) => {
                 const isMe = msg.senderId === currentUser?.id || msg.senderId === 'admin';
                 return (
@@ -574,7 +574,7 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
                           className={`p-2.5 rounded-2xl font-medium shadow-xs ${
                             isMe
                               ? 'bg-amber-600 text-stone-950 rounded-br-xs font-semibold'
-                              : 'bg-stone-900 border border-stone-800 text-stone-200 rounded-bl-xs'
+                              : 'bg-white border border-temple-200 text-temple-700 rounded-bl-xs'
                           }`}
                         >
                           {msg.text}
@@ -595,7 +595,7 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
 
             {/* Presets Carousel */}
             <div className="space-y-1">
-              <span className="text-[10px] uppercase font-bold text-stone-400 tracking-wider block">
+              <span className="text-[10px] uppercase font-bold text-temple-500 tracking-wider block">
                 Quick Temple Dispatch Presets
               </span>
               <div className="flex gap-1.5 overflow-x-auto no-scrollbar py-1">
@@ -604,7 +604,7 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
                     key={idx}
                     type="button"
                     onClick={() => handleSendMessage(preset)}
-                    className="px-2.5 py-1 rounded-lg bg-stone-950 hover:bg-stone-800 border border-stone-800 hover:border-amber-500/40 text-[11px] text-stone-300 hover:text-amber-200 whitespace-nowrap transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-temple-100 hover:bg-temple-100 border border-temple-200 hover:border-amber-500/40 text-[11px] text-temple-600 hover:text-amber-800 whitespace-nowrap transition-colors cursor-pointer"
                   >
                     {preset}
                   </button>
@@ -620,7 +620,7 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
                 value={messageText}
                 onChange={(e) => setMessageText(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
-                className="flex-1 bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2.5 text-xs text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
+                className="flex-1 bg-temple-100 border border-temple-200 rounded-xl px-3.5 py-2.5 text-xs text-temple-900 placeholder-stone-400 focus:outline-none focus:border-amber-500 transition-colors"
               />
               <button
                 type="button"
@@ -639,23 +639,23 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
         {activeMode === 'INTERCOM' && (
           <div className="flex-1 flex flex-col overflow-hidden p-4 space-y-4">
             {/* Terminal Status Panel */}
-            <div className="p-4 rounded-2xl bg-stone-950 border border-amber-500/40 shadow-inner space-y-3">
-              <div className="flex items-center justify-between border-b border-stone-800 pb-2">
+            <div className="p-4 rounded-2xl bg-temple-100 border border-amber-500/40 shadow-inner space-y-3">
+              <div className="flex items-center justify-between border-b border-temple-200 pb-2">
                 <div className="flex items-center gap-2">
                   <Radio
                     className={`w-4 h-4 ${
-                      isIntercomActive ? 'text-emerald-400 animate-pulse' : 'text-stone-500'
+                      isIntercomActive ? 'text-emerald-600 animate-pulse' : 'text-stone-500'
                     }`}
                   />
-                  <span className="text-xs font-black text-amber-200 tracking-wider uppercase">
+                  <span className="text-xs font-black text-amber-800 tracking-wider uppercase">
                     CH-108 Sanctum Mesh 433.92 MHz
                   </span>
                 </div>
                 <span
                   className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
                     isIntercomActive
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                      : 'bg-stone-800 text-stone-400'
+                      ? 'bg-emerald-500/20 text-emerald-700 border border-emerald-500/40'
+                      : 'bg-temple-100 text-temple-500'
                   }`}
                 >
                   {isIntercomActive ? 'RF CARRIER LOCKED' : 'STANDBY'}
@@ -663,7 +663,7 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
               </div>
 
               {/* Audio Waveform Simulation */}
-              <div className="h-16 bg-stone-900 rounded-xl border border-stone-800 flex items-center justify-center gap-1.5 px-4 overflow-hidden relative">
+              <div className="h-16 bg-white rounded-xl border border-temple-200 flex items-center justify-center gap-1.5 px-4 overflow-hidden relative">
                 {isIntercomActive ? (
                   Array.from({ length: 24 }).map((_, i) => (
                     <div
@@ -699,22 +699,22 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
                   disabled={!isIntercomActive}
                   className={`w-28 h-28 rounded-full border-4 flex flex-col items-center justify-center gap-1 shadow-2xl transition-all cursor-pointer select-none ${
                     !isIntercomActive
-                      ? 'bg-stone-900 border-stone-800 text-stone-600 opacity-60 cursor-not-allowed'
+                      ? 'bg-white border-temple-200 text-stone-600 opacity-60 cursor-not-allowed'
                       : isPushToTalkActive
                       ? 'bg-gradient-to-br from-amber-500 to-amber-700 border-amber-200 text-stone-950 scale-105 shadow-amber-500/40 ring-4 ring-amber-400/40'
-                      : 'bg-stone-950 hover:bg-stone-800 border-amber-500/60 text-amber-300 hover:border-amber-400'
+                      : 'bg-temple-100 hover:bg-temple-100 border-amber-500/60 text-amber-700 hover:border-amber-400'
                   }`}
                 >
                   <Mic
                     className={`w-7 h-7 ${
-                      isPushToTalkActive ? 'text-stone-950 animate-bounce' : 'text-amber-400'
+                      isPushToTalkActive ? 'text-stone-950 animate-bounce' : 'text-amber-700'
                     }`}
                   />
                   <span className="text-[10px] font-black uppercase tracking-wider">
                     {isPushToTalkActive ? 'TRANSMITTING' : 'HOLD TO TALK'}
                   </span>
                 </button>
-                <span className="text-[10px] text-stone-400 font-medium">
+                <span className="text-[10px] text-temple-500 font-medium">
                   {isIntercomActive
                     ? 'Press & hold button to broadcast live two-way audio'
                     : 'Activate intercom bridge to speak'}
@@ -729,7 +729,7 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
                 onClick={handleToggleIntercom}
                 className={`flex-1 py-2.5 px-4 rounded-xl font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   isIntercomActive
-                    ? 'bg-red-900/40 hover:bg-red-900/60 text-red-300 border border-red-700/50'
+                    ? 'bg-red-900/40 hover:bg-red-900/60 text-red-600 border border-red-700/50'
                     : 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 shadow-amber-500/20'
                 }`}
               >
@@ -744,7 +744,7 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
                   showToast(isAudioMuted ? 'Intercom unmuted' : 'Intercom muted', 'info');
                 }}
                 disabled={!isIntercomActive}
-                className="p-2.5 rounded-xl bg-stone-950 border border-stone-800 hover:border-amber-500/40 text-stone-300 hover:text-amber-200 transition-colors disabled:opacity-40 cursor-pointer"
+                className="p-2.5 rounded-xl bg-temple-100 border border-temple-200 hover:border-amber-500/40 text-temple-600 hover:text-amber-800 transition-colors disabled:opacity-40 cursor-pointer"
                 title={isAudioMuted ? 'Unmute Audio' : 'Mute Audio'}
               >
                 {isAudioMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
@@ -752,13 +752,13 @@ export const DevoteeCommsDrawer: React.FC<DevoteeCommsDrawerProps> = ({
             </div>
 
             {/* Terminal Activity Log */}
-            <div className="flex-1 bg-stone-950 rounded-2xl border border-stone-800 p-3 overflow-y-auto space-y-1.5 custom-scrollbar font-mono text-[10px] text-stone-400">
-              <span className="text-[9px] uppercase tracking-wider text-amber-500 font-bold block pb-1 border-b border-stone-800">
+            <div className="flex-1 bg-temple-100 rounded-2xl border border-temple-200 p-3 overflow-y-auto space-y-1.5 custom-scrollbar font-mono text-[10px] text-temple-500">
+              <span className="text-[9px] uppercase tracking-wider text-amber-500 font-bold block pb-1 border-b border-temple-200">
                 Encrypted Dispatch Activity
               </span>
               {intercomLogs.map((log, i) => (
                 <div key={i} className="leading-relaxed">
-                  <span className="text-emerald-400">&gt;</span> {log}
+                  <span className="text-emerald-600">&gt;</span> {log}
                 </div>
               ))}
             </div>

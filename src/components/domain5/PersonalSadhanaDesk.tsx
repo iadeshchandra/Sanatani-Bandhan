@@ -298,8 +298,8 @@ export default function PersonalSadhanaDesk() {
   return (
     <div className="h-full flex flex-col bg-stone-50/50 relative">
       {toast && (
-        <div className={`fixed top-6 left-1/2 transform -translate-x-1/2 z-[10000] px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 animate-in slide-in-from-top-4 ${toast.type === 'error' ? 'bg-red-900' : 'bg-stone-900'} text-white`}>
-          <CheckCircle2 size={20} className={toast.type === 'error' ? 'text-red-400' : 'text-green-400'}/>
+        <div className={`fixed top-6 left-1/2 transform -translate-x-1/2 z-[10000] px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 animate-in slide-in-from-top-4 ${toast.type === 'error' ? 'bg-red-900' : 'bg-cta'} text-white`}>
+          <CheckCircle2 size={20} className={toast.type === 'error' ? 'text-red-300' : 'text-white'}/>
           <p className="text-sm font-bold">{toast.msg}</p>
         </div>
       )}
@@ -386,7 +386,7 @@ export default function PersonalSadhanaDesk() {
                       <label htmlFor="public" className="text-xs font-bold text-stone-600 cursor-pointer">Share to Community Feed</label>
                     </div>
 
-                    <button type="submit" disabled={submitting} className="w-full py-4 mt-2 bg-stone-900 hover:bg-black text-white rounded-xl text-sm font-black uppercase tracking-widest shadow-xl hover:shadow-2xl transition-all flex justify-center items-center gap-2 disabled:opacity-50">
+                    <button type="submit" disabled={submitting} className="w-full py-4 mt-2 bg-cta hover:bg-cta-hover text-white rounded-xl text-sm font-black uppercase tracking-widest shadow-xl hover:shadow-2xl transition-all flex justify-center items-center gap-2 disabled:opacity-50">
                       {submitting ? <div className="animate-spin w-5 h-5 border-2 border-white border-t-transparent rounded-full"></div> : <><CheckCircle2 size={18}/> Save to My Journal</>}
                     </button>
                   </form>

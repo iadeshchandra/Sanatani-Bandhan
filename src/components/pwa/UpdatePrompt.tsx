@@ -146,14 +146,14 @@ export function UpdatePrompt() {
         aria-modal="true"
         aria-labelledby="sb-update-critical-title"
       >
-        <div className="w-full max-w-sm rounded-3xl bg-stone-950 border border-amber-500/40 p-6 shadow-2xl text-center">
+        <div className="w-full max-w-sm rounded-3xl bg-temple-100 border border-amber-500/40 p-6 shadow-2xl text-center">
           <div className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-amber-500/15 flex items-center justify-center text-3xl">
             🪔
           </div>
-          <h2 id="sb-update-critical-title" className="text-lg font-extrabold text-amber-100 mb-2">
+          <h2 id="sb-update-critical-title" className="text-lg font-extrabold text-temple-900 mb-2">
             {t.criticalTitle}
           </h2>
-          <p className="text-sm text-stone-300 mb-5 leading-relaxed">{criticalBodyText(manifest, t.criticalBody)}</p>
+          <p className="text-sm text-temple-600 mb-5 leading-relaxed">{criticalBodyText(manifest, t.criticalBody)}</p>
           <button
             type="button"
             onClick={applyUpdate}
@@ -173,13 +173,13 @@ export function UpdatePrompt() {
   // ── Normal: calm dismissable banner ────────────────────────────────────
   return (
     <div className="fixed bottom-4 left-4 right-4 z-50 max-w-md mx-auto" role="status" aria-live="polite">
-      <div className="bg-stone-950 border border-amber-500/30 rounded-2xl p-4 shadow-2xl flex items-center gap-3">
+      <div className="bg-temple-100 border border-amber-500/30 rounded-2xl p-4 shadow-2xl flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center shrink-0 text-xl">
           🪔
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-extrabold text-amber-100 leading-tight">{t.title}</p>
-          <p className="text-xs text-stone-400 leading-snug mt-0.5">{t.body}</p>
+          <p className="text-sm font-extrabold text-temple-900 leading-tight">{t.title}</p>
+          <p className="text-xs text-temple-500 leading-snug mt-0.5">{t.body}</p>
         </div>
         <button
           type="button"
@@ -193,7 +193,7 @@ export function UpdatePrompt() {
           type="button"
           onClick={onLater}
           aria-label={t.later}
-          className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-stone-500 hover:text-stone-300 shrink-0 text-lg leading-none"
+          className="p-2.5 min-w-[44px] min-h-[44px] rounded-xl text-stone-500 hover:text-temple-600 shrink-0 text-lg leading-none"
         >
           ✕
         </button>

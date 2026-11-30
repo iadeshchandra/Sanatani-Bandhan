@@ -60,13 +60,13 @@ export const MyInvitesCard: React.FC = () => {
                     {orgTypeLabel(inv.orgType)} · invited as <span className="font-black text-amber-700">{inv.role}</span> by {inv.invitedByName || 'a Trustee'}
                   </p>
                   {inv.message && <p className="text-xs text-stone-600 mt-1.5 bg-stone-50 rounded-lg p-2">“{inv.message}”</p>}
-                  <p className="text-[10px] text-stone-400 mt-1.5 flex items-center gap-1">
+                  <p className="text-[10px] text-temple-500 mt-1.5 flex items-center gap-1">
                     <Clock size={10} /> Expires {new Date(inv.expiresAt).toLocaleDateString(appLocale())}
                   </p>
                 </div>
               </div>
               {expired ? (
-                <p className="text-xs font-bold text-stone-400 mt-3">This invitation has expired.</p>
+                <p className="text-xs font-bold text-temple-500 mt-3">This invitation has expired.</p>
               ) : (
                 <div className="flex gap-2 mt-3">
                   <button
@@ -104,7 +104,7 @@ export const OrgDiscoveryCard: React.FC = () => {
         <Building2 className="w-40 h-40" />
       </div>
       <h3 className="text-sm font-black text-temple-900 uppercase tracking-widest mb-2 flex items-center gap-2">
-        <Building2 className="w-4 h-4 text-temple-400" /> Organisations
+        <Building2 className="w-4 h-4 text-temple-500" /> Organisations
       </h3>
       <p className="text-sm text-temple-600 mb-4 leading-relaxed relative z-10">
         Discover mandirs, sanghas, ashrams, gurukuls and trusts. Follow their pages,
@@ -118,7 +118,7 @@ export const OrgDiscoveryCard: React.FC = () => {
       )}
       <button
         onClick={() => navigate('/orgs')}
-        className="relative z-10 w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 bg-temple-900 hover:bg-temple-800 text-white rounded-xl text-sm font-bold transition-colors min-h-[44px]"
+        className="relative z-10 w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 bg-white hover:bg-temple-100 text-temple-900 rounded-xl text-sm font-bold transition-colors min-h-[44px]"
       >
         <Search size={16} /> Find Organisations
       </button>

@@ -145,7 +145,7 @@ export const BOMSimulationDesk: React.FC = () => {
               <Zap className="w-3 h-3 fill-amber-500" />
               <span>Real-Time Warehouse Depletion Engine</span>
             </span>
-            <span className="text-xs text-slate-500 font-mono">
+            <span className="text-xs text-temple-500 font-mono">
               Terminal: BHANDAR-MEGA-BOM-01 &bull; Mode: High-Volume Industrial
             </span>
           </div>
@@ -154,7 +154,7 @@ export const BOMSimulationDesk: React.FC = () => {
             <UtensilsCrossed className="w-8 h-8 text-amber-600" />
             <span>Live BOM Deduction & Kinetic Dispatch Terminal</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-temple-500 mt-1">
             Real-time interactive Bill of Materials (BOM) simulator calculating mass ingredient draw, portion unit economics, and safety buffers.
           </p>
         </div>
@@ -166,7 +166,7 @@ export const BOMSimulationDesk: React.FC = () => {
               onClick={handleResetSimulation}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors cursor-pointer shadow-xs"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-slate-500" />
+              <RefreshCw className="w-3.5 h-3.5 text-temple-500" />
               <span>Reset Warehouse Stock</span>
             </button>
           )}
@@ -179,7 +179,7 @@ export const BOMSimulationDesk: React.FC = () => {
         <div className="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col justify-between">
           <div className="space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-temple-500 flex items-center gap-1.5">
                 <ChefHat className="w-4 h-4 text-amber-600" />
                 Production Batch Parameters
               </span>
@@ -190,7 +190,7 @@ export const BOMSimulationDesk: React.FC = () => {
 
             {/* Recipe Selection */}
             <div>
-              <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
+              <label className="text-[11px] font-bold text-temple-500 uppercase tracking-wider block mb-1">
                 Sacred Recipe / Prasadam BOM
               </label>
               <select
@@ -214,7 +214,7 @@ export const BOMSimulationDesk: React.FC = () => {
             {/* Target Portion Count with Slider & Input */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                <label className="text-[11px] font-bold text-temple-500 uppercase tracking-wider">
                   Target Devotee Portions
                 </label>
                 <span className="text-xs font-mono font-black text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-lg border border-amber-200">
@@ -233,7 +233,7 @@ export const BOMSimulationDesk: React.FC = () => {
                 className="w-full accent-amber-600 cursor-pointer h-2 bg-slate-200 rounded-lg"
               />
 
-              <div className="flex justify-between text-[10px] text-slate-400 font-mono mt-1">
+              <div className="flex justify-between text-[10px] text-temple-500 font-mono mt-1">
                 <span>1,000 (Small Aarti)</span>
                 <span>10,000 (Standard)</span>
                 <span>25,000 (Mahotsav)</span>
@@ -241,28 +241,28 @@ export const BOMSimulationDesk: React.FC = () => {
             </div>
 
             {/* Financial Telemetry Display */}
-            <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 text-slate-200 space-y-2">
-              <div className="flex items-center justify-between text-xs font-mono text-slate-400 pb-2 border-b border-slate-800">
+            <div className="p-4 rounded-2xl bg-white border border-temple-200 text-temple-700 space-y-2">
+              <div className="flex items-center justify-between text-xs font-mono text-temple-500 pb-2 border-b border-temple-200">
                 <span>UNIT COST TELEMETRY</span>
-                <span className="text-emerald-400 font-bold">₹14.25 / portion <span className="ml-1 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[9px] font-black uppercase tracking-wider">Example</span></span>
+                <span className="text-emerald-600 font-bold">₹14.25 / portion <span className="ml-1 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-700 text-[9px] font-black uppercase tracking-wider">Example</span></span>
               </div>
-              <p className="text-[10px] text-slate-500 leading-relaxed">
+              <p className="text-[10px] text-temple-500 leading-relaxed">
                 Illustrative example rate — this simulation models quantities, not your real ingredient prices, so the batch cost below is a worked example, not an estimate of your actual spend.
               </p>
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+                  <span className="text-[10px] uppercase font-bold text-temple-500 block tracking-wider">
                     Total Estimated Batch Cost
                   </span>
-                  <span className="text-xl sm:text-2xl font-black text-white font-mono">
+                  <span className="text-xl sm:text-2xl font-black text-temple-900 font-mono">
                     {inr(totalCost)}
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+                  <span className="text-[10px] uppercase font-bold text-temple-500 block tracking-wider">
                     Earmarked Fund
                   </span>
-                  <span className="text-xs font-bold text-amber-400">
+                  <span className="text-xs font-bold text-amber-700">
                     Annadanam Trust
                   </span>
                 </div>
@@ -282,7 +282,7 @@ export const BOMSimulationDesk: React.FC = () => {
                   : 'bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-amber-500/25'
               }`}
             >
-              <Zap className={`w-5 h-5 ${isSimulating ? 'animate-bounce text-white' : 'text-slate-950 fill-slate-950'}`} />
+              <Zap className={`w-5 h-5 ${isSimulating ? 'animate-bounce text-temple-900' : 'text-slate-950 fill-slate-950'}`} />
               <span>
                 {isSimulating
                   ? `Simulating Kitchen Draw (${simulationProgress}%)...`
@@ -293,21 +293,21 @@ export const BOMSimulationDesk: React.FC = () => {
         </div>
 
         {/* UI Section 4: Right Pane - Kinetic Depletion Ledger */}
-        <div className="lg:col-span-7 bg-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between text-slate-100 relative overflow-hidden">
+        <div className="lg:col-span-7 bg-temple-100 border border-temple-200 rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between text-temple-900 relative overflow-hidden">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-5">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-                <Database className="w-4 h-4 text-amber-400" />
+            <div className="flex items-center justify-between pb-3 border-b border-temple-200 mb-5">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
+                <Database className="w-4 h-4 text-amber-700" />
                 Live Warehouse Depletion Ledger
               </span>
-              <span className="text-xs font-mono text-slate-400 flex items-center gap-1">
+              <span className="text-xs font-mono text-temple-500 flex items-center gap-1">
                 {isSimulating ? (
-                  <span className="text-amber-400 font-bold animate-pulse flex items-center gap-1">
+                  <span className="text-amber-700 font-bold animate-pulse flex items-center gap-1">
                     <Sparkles className="w-3.5 h-3.5" />
                     Decanting Ingredients...
                   </span>
                 ) : simulationComplete ? (
-                  <span className="text-emerald-400 font-bold flex items-center gap-1">
+                  <span className="text-emerald-600 font-bold flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Batch Dispatched to Pakshala
                   </span>
@@ -342,38 +342,38 @@ export const BOMSimulationDesk: React.FC = () => {
                 return (
                   <div
                     key={ing.id}
-                    className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2.5 transition-all"
+                    className="p-4 rounded-2xl bg-white border border-temple-200 space-y-2.5 transition-all"
                   >
                     <div className="flex items-start justify-between">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h4 className="text-sm font-black text-white tracking-tight">
+                          <h4 className="text-sm font-black text-temple-900 tracking-tight">
                             {ing.name}
                           </h4>
                           {isUnderThreshold && (simulationComplete || isSimulating) && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold uppercase bg-rose-500/20 text-rose-400 border border-rose-500/40 flex items-center gap-1">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold uppercase bg-rose-500/20 text-rose-600 border border-rose-500/40 flex items-center gap-1">
                               <AlertTriangle className="w-3 h-3" />
                               LOW STOCK
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-slate-400 font-mono mt-0.5">
+                        <p className="text-[11px] text-temple-500 font-mono mt-0.5">
                           {ing.location}
                         </p>
                       </div>
 
                       <div className="text-right">
-                        <span className="text-xs font-mono font-bold text-slate-300">
+                        <span className="text-xs font-mono font-bold text-temple-600">
                           {currentVisualStock.toLocaleString('en-IN')} {ing.unit}
                         </span>
-                        <span className="text-[10px] font-mono text-slate-500 block">
+                        <span className="text-[10px] font-mono text-temple-500 block">
                           Safety: {ing.safetyThreshold} {ing.unit}
                         </span>
                       </div>
                     </div>
 
                     {/* Animated Progress Bar */}
-                    <div className="w-full h-3 rounded-full bg-slate-800 overflow-hidden relative shadow-inner">
+                    <div className="w-full h-3 rounded-full bg-temple-100 overflow-hidden relative shadow-inner">
                       <div
                         className={`h-full transition-all duration-300 rounded-full ${
                           isUnderThreshold && (simulationComplete || isSimulating)
@@ -387,11 +387,11 @@ export const BOMSimulationDesk: React.FC = () => {
                     </div>
 
                     {/* The Arithmetic Display: 1,500kg - 1,350kg = 150kg */}
-                    <div className="flex items-center justify-between text-xs font-mono pt-1 border-t border-slate-800/80">
-                      <span className="text-slate-400">
+                    <div className="flex items-center justify-between text-xs font-mono pt-1 border-t border-temple-200">
+                      <span className="text-temple-500">
                         {ing.startStock.toLocaleString('en-IN')}{ing.unit} &minus; {deductAmt.toLocaleString('en-IN')}{ing.unit}
                       </span>
-                      <span className={`font-black ${isUnderThreshold && (simulationComplete || isSimulating) ? 'text-rose-400' : 'text-emerald-400'}`}>
+                      <span className={`font-black ${isUnderThreshold && (simulationComplete || isSimulating) ? 'text-rose-600' : 'text-emerald-600'}`}>
                         = {endStock.toLocaleString('en-IN')} {ing.unit} remaining
                       </span>
                     </div>
@@ -402,12 +402,12 @@ export const BOMSimulationDesk: React.FC = () => {
           </div>
 
           {/* Bottom Telemetry Bar */}
-          <div className="mt-5 pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-slate-400">
+          <div className="mt-5 pt-4 border-t border-temple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-temple-500">
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <ShieldCheck className="w-4 h-4 text-emerald-600" />
               <span>Decantation Seal: APPROVED &bull; Batch Token: #BOM-2026-9810</span>
             </span>
-            <span className="text-slate-500">
+            <span className="text-temple-500">
               Auto-Sync: Central Mandir Godown
             </span>
           </div>

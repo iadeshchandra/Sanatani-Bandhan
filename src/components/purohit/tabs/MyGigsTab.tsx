@@ -66,7 +66,7 @@ export const MyGigsTab: React.FC = () => {
             type="button"
             onClick={() => setFilter(f)}
             className={`px-4 py-2 rounded-xl text-xs font-bold capitalize min-h-[44px] ${
-              filter === f ? 'bg-stone-900 text-white' : 'bg-white text-stone-600 border border-stone-200'
+              filter === f ? 'bg-white text-white' : 'bg-white text-stone-600 border border-stone-200'
             }`}
           >
             {f === 'done' ? t('purohit.gigs.filterDone') : f === 'active' ? t('purohit.gigs.filterActive') : t('purohit.gigs.filterAll')}
@@ -100,7 +100,7 @@ export const MyGigsTab: React.FC = () => {
                       {t('purohit.gigs.agreedDakshina')}: ₹{g.dakshinaAgreed.toLocaleString('en-IN')}
                     </p>
                   ) : (
-                    <p className="text-xs text-stone-400 mt-1">{t('purohit.gigs.dakshinaTBD')}</p>
+                    <p className="text-xs text-temple-500 mt-1">{t('purohit.gigs.dakshinaTBD')}</p>
                   )}
                 </div>
                 <GigStatusBadge status={g.status} />
@@ -143,7 +143,7 @@ export const MyGigsTab: React.FC = () => {
                         key={i}
                         type="button"
                         onClick={() => setRating(i)}
-                        className={`text-2xl ${i <= rating ? 'text-amber-500' : 'text-stone-300'}`}
+                        className={`text-2xl ${i <= rating ? 'text-amber-500' : 'text-temple-600'}`}
                         aria-label={`${i} ★`}
                       >
                         ★

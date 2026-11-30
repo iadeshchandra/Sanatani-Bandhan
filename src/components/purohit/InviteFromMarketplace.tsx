@@ -75,7 +75,7 @@ export const InviteFromMarketplace: React.FC = () => {
           type="button"
           onClick={search}
           disabled={searching}
-          className="px-4 py-2.5 rounded-xl bg-stone-900 text-white text-sm font-bold min-h-[44px] disabled:opacity-50"
+          className="px-4 py-2.5 rounded-xl bg-white text-temple-900 text-sm font-bold min-h-[44px] disabled:opacity-50"
         >
           {searching ? 'Searching…' : 'Search'}
         </button>

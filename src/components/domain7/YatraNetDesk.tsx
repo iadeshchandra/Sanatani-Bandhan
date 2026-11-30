@@ -97,7 +97,7 @@ const createTempleSanctumIcon = (name: string) => {
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-600 to-amber-800 border-2 border-amber-300 shadow-xl flex items-center justify-center text-white font-black text-base select-none">
           ॐ
         </div>
-        <div class="absolute -bottom-6 px-2 py-0.5 rounded-md bg-stone-950/90 text-amber-200 border border-amber-500/40 text-[10px] font-bold whitespace-nowrap shadow-md pointer-events-none">
+        <div class="absolute -bottom-6 px-2 py-0.5 rounded-md bg-temple-100 text-amber-800 border border-amber-500/40 text-[10px] font-bold whitespace-nowrap shadow-md pointer-events-none">
           ${name}
         </div>
       </div>
@@ -117,7 +117,7 @@ const createDevoteeMarkerIcon = (isSelf: boolean, isRecent: boolean = false) => 
         <div class="w-8 h-8 rounded-full ${
           isSelf
             ? 'bg-amber-500 border-2 border-amber-100 text-stone-950 shadow-amber-500/40'
-            : 'bg-stone-900 border-2 border-emerald-400 text-emerald-300 shadow-stone-950/60'
+            : 'bg-white border-2 border-emerald-400 text-emerald-700 shadow-stone-950/60'
         } shadow-lg flex items-center justify-center font-bold text-xs transition-transform transform group-hover:scale-115">
           ${isSelf ? '🙏' : '🚩'}
         </div>
@@ -559,9 +559,9 @@ export default function YatraNetDesk() {
   }, [visits, currentUser?.id]);
 
   return (
-    <div className="space-y-5 animate-in fade-in duration-300 pb-20 font-sans text-stone-100">
+    <div className="space-y-5 animate-in fade-in duration-300 pb-20 font-sans text-temple-900">
       {/* 1. Header & Desk Mode Controls */}
-      <div className="bg-temple-900/90 border border-temple-800 rounded-card p-5 shadow-card-sanctum flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white border border-amber-100 rounded-card p-5 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
             <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700 flex items-center justify-center text-slate-950 shadow-md font-serif font-black text-xl shrink-0 border border-amber-300/40">
@@ -569,15 +569,15 @@ export default function YatraNetDesk() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-black text-amber-100 tracking-wide">
+                <h1 className="text-xl sm:text-2xl font-black text-temple-900 tracking-wide">
                   {t('surfaces.yatraDesk.deskTitle')}
                 </h1>
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30 flex items-center gap-1">
-                  <Compass className="w-3 h-3 text-amber-400" />
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-700 font-bold border border-amber-500/30 flex items-center gap-1">
+                  <Compass className="w-3 h-3 text-amber-700" />
                   {t('surfaces.yatraDesk.liveGis')}
                 </span>
               </div>
-              <p className="text-xs text-stone-400 mt-0.5">
+              <p className="text-xs text-temple-500 mt-0.5">
                 {activeWorkspace?.name} • {activeWorkspace?.city || 'Bharat'} {t('surfaces.yatraDesk.telemetryLine')}
               </p>
             </div>
@@ -587,13 +587,13 @@ export default function YatraNetDesk() {
         {/* RBAC Mode Badge & Quick Action Pad */}
         <div className="flex items-center gap-2.5 flex-wrap">
           {isAdminOrSevadar ? (
-            <div className="px-3.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-2 shadow-xs">
-              <ShieldCheck className="w-4 h-4 text-amber-400" />
+            <div className="px-3.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-700 text-xs font-bold flex items-center gap-2 shadow-xs">
+              <ShieldCheck className="w-4 h-4 text-amber-700" />
               <span>{t('surfaces.yatraDesk.adminTelemetry')}</span>
             </div>
           ) : (
-            <div className="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-2 shadow-xs">
-              <Footprints className="w-4 h-4 text-emerald-400" />
+            <div className="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 text-xs font-bold flex items-center gap-2 shadow-xs">
+              <Footprints className="w-4 h-4 text-emerald-600" />
               <span>{t('surfaces.yatraDesk.personalMode')}</span>
             </div>
           )}
@@ -610,10 +610,10 @@ export default function YatraNetDesk() {
           <button
             type="button"
             onClick={() => setShowQRScannerModal(true)}
-            className="px-3.5 py-2 bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-700 hover:border-amber-500/40 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer min-h-[44px]"
+            className="px-3.5 py-2 bg-white hover:bg-temple-50 text-amber-800 border border-temple-200 hover:border-amber-500/40 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer min-h-[44px]"
             title={t('surfaces.yatraDesk.scanQrTitle')}
           >
-            <QrCode className="w-4 h-4 text-amber-400" />
+            <QrCode className="w-4 h-4 text-amber-700" />
             <span className="hidden sm:inline">{t('surfaces.yatraDesk.scanQr')}</span>
           </button>
         </div>
@@ -621,40 +621,40 @@ export default function YatraNetDesk() {
 
       {/* 2. Top Analytics Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-temple-900/90 border border-temple-800 rounded-card shadow-card-sanctum p-3.5 flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+        <div className="bg-white border border-amber-100 rounded-card shadow-card p-3.5 flex items-center gap-3">
+          <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-700 border border-amber-500/20">
             <Footprints className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-[10px] uppercase font-bold text-stone-400 tracking-wider block">
+            <span className="text-[10px] uppercase font-bold text-temple-500 tracking-wider block">
               {isAdminOrSevadar ? t('surfaces.yatraDesk.totalVisits') : t('surfaces.yatraDesk.mySacredVisits')}
             </span>
-            <span className="text-lg font-black text-amber-100">
+            <span className="text-lg font-black text-temple-900">
               {isAdminOrSevadar ? footfallStats.total : footfallStats.myVisitsCount}
             </span>
           </div>
         </div>
 
-        <div className="bg-temple-900/90 border border-temple-800 rounded-card shadow-card-sanctum p-3.5 flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+        <div className="bg-white border border-amber-100 rounded-card shadow-card p-3.5 flex items-center gap-3">
+          <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
             <Clock className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-[10px] uppercase font-bold text-stone-400 tracking-wider block">
+            <span className="text-[10px] uppercase font-bold text-temple-500 tracking-wider block">
               {t('surfaces.yatraDesk.todaysFootfall')}
             </span>
-            <span className="text-lg font-black text-emerald-300">
-              {footfallStats.today} <span className="text-xs font-normal text-stone-400">{t('surfaces.yatraDesk.checkIns')}</span>
+            <span className="text-lg font-black text-emerald-700">
+              {footfallStats.today} <span className="text-xs font-normal text-temple-500">{t('surfaces.yatraDesk.checkIns')}</span>
             </span>
           </div>
         </div>
 
-        <div className="bg-temple-900/90 border border-temple-800 rounded-card shadow-card-sanctum p-3.5 flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+        <div className="bg-white border border-amber-100 rounded-card shadow-card p-3.5 flex items-center gap-3">
+          <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-700 border border-indigo-500/20">
             <Users className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-[10px] uppercase font-bold text-stone-400 tracking-wider block">
+            <span className="text-[10px] uppercase font-bold text-temple-500 tracking-wider block">
               {t('surfaces.yatraDesk.uniquePilgrims')}
             </span>
             <span className="text-lg font-black text-indigo-200">
@@ -663,15 +663,15 @@ export default function YatraNetDesk() {
           </div>
         </div>
 
-        <div className="bg-temple-900/90 border border-temple-800 rounded-card shadow-card-sanctum p-3.5 flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+        <div className="bg-white border border-amber-100 rounded-card shadow-card p-3.5 flex items-center gap-3">
+          <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-700 border border-amber-500/20">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-[10px] uppercase font-bold text-stone-400 tracking-wider block">
+            <span className="text-[10px] uppercase font-bold text-temple-500 tracking-wider block">
               {t('surfaces.yatraDesk.gpsVerifiedPct')}
             </span>
-            <span className="text-lg font-black text-amber-300">
+            <span className="text-lg font-black text-amber-700">
               {footfallStats.verifiedPercent}%
             </span>
           </div>
@@ -682,15 +682,15 @@ export default function YatraNetDesk() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* MAP COLUMN (7 Cols on desktop) */}
         <div className="lg:col-span-7 space-y-3">
-          <div className="bg-temple-900/90 border border-temple-800 rounded-card p-3.5 shadow-card-sanctum relative overflow-hidden flex flex-col">
+          <div className="bg-white border border-amber-100 rounded-card p-3.5 shadow-card relative overflow-hidden flex flex-col">
             {/* Map Action Toolbar */}
             <div className="flex items-center justify-between gap-2 mb-3 px-1.5 flex-wrap">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-amber-200 flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-amber-400" />
+                <span className="text-xs font-bold text-amber-800 flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-amber-700" />
                   <span>{t('surfaces.yatraDesk.interactiveMap')}</span>
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded-md bg-stone-800 text-stone-300 border border-stone-700">
+                <span className="text-[10px] px-2 py-0.5 rounded-md bg-temple-100 text-temple-600 border border-temple-200">
                   {t('surfaces.yatraDesk.pinsPlotted').replace('{n}', String(visibleVisits.length))}
                 </span>
               </div>
@@ -699,10 +699,10 @@ export default function YatraNetDesk() {
                 <button
                   type="button"
                   onClick={() => setFlyTarget(templeCoords)}
-                  className="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer min-h-[44px]"
+                  className="px-2.5 py-1 rounded-lg bg-white hover:bg-temple-50 text-temple-700 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer min-h-[44px]"
                   title={t('surfaces.yatraDesk.recenterTitle')}
                 >
-                  <Building className="w-3.5 h-3.5 text-amber-400" />
+                  <Building className="w-3.5 h-3.5 text-amber-700" />
                   <span>{t('surfaces.yatraDesk.campus')}</span>
                 </button>
 
@@ -718,17 +718,17 @@ export default function YatraNetDesk() {
                       showToast(friendlyError(e, t, 'generic'), 'warning');
                     }
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer min-h-[44px]"
+                  className="px-2.5 py-1 rounded-lg bg-white hover:bg-temple-50 text-temple-700 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer min-h-[44px]"
                   title={t('surfaces.yatraDesk.locateTitle')}
                 >
-                  <LocateFixed className={`w-3.5 h-3.5 text-emerald-400 ${isLocating ? 'animate-spin' : ''}`} />
+                  <LocateFixed className={`w-3.5 h-3.5 text-emerald-600 ${isLocating ? 'animate-spin' : ''}`} />
                   <span>{t('surfaces.yatraDesk.myGps')}</span>
                 </button>
               </div>
             </div>
 
             {/* Map Container View */}
-            <div className="w-full h-[460px] sm:h-[540px] rounded-2xl overflow-hidden border border-stone-800 relative isolate z-0 shadow-inner">
+            <div className="w-full h-[460px] sm:h-[540px] rounded-2xl overflow-hidden border border-temple-200 relative isolate z-0 shadow-inner">
               <MapContainer
                 center={templeCoords}
                 zoom={15}
@@ -842,7 +842,7 @@ export default function YatraNetDesk() {
                           )}
 
                           <div className="pt-1.5 border-t border-stone-200 flex justify-between items-center">
-                            <span className="text-[9px] text-stone-400 font-mono">
+                            <span className="text-[9px] text-temple-500 font-mono">
                               {visit.latitude.toFixed(4)}, {visit.longitude.toFixed(4)}
                             </span>
                             <a
@@ -877,8 +877,8 @@ export default function YatraNetDesk() {
               </MapContainer>
 
               {/* Legend overlay */}
-              <div className="absolute bottom-3 left-3 bg-stone-950/90 border border-stone-800 p-2 rounded-xl text-[10px] text-stone-300 shadow-lg space-y-1 z-[400] backdrop-blur-md">
-                <div className="flex items-center gap-1.5 font-bold text-amber-400 uppercase tracking-wider mb-1">
+              <div className="absolute bottom-3 left-3 bg-temple-100 border border-temple-200 p-2 rounded-xl text-[10px] text-temple-600 shadow-lg space-y-1 z-[400] backdrop-blur-md">
+                <div className="flex items-center gap-1.5 font-bold text-amber-700 uppercase tracking-wider mb-1">
                   <span>{t('surfaces.yatraDesk.legend')}</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -891,7 +891,7 @@ export default function YatraNetDesk() {
                 </div>
                 {isAdminOrSevadar && (
                   <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-stone-900 border border-emerald-400"></span>
+                    <span className="w-3 h-3 rounded-full bg-white border border-emerald-400"></span>
                     <span>{t('surfaces.yatraDesk.devoteePilgrim')}</span>
                   </div>
                 )}
@@ -902,24 +902,24 @@ export default function YatraNetDesk() {
 
         {/* FEED & ROSTER COLUMN (5 Cols on desktop) */}
         <div className="lg:col-span-5 space-y-3">
-          <div className="bg-temple-900/90 border border-temple-800 rounded-card p-4 shadow-card-sanctum flex flex-col h-[520px] sm:h-[600px]">
+          <div className="bg-white border border-amber-100 rounded-card p-4 shadow-card flex flex-col h-[520px] sm:h-[600px]">
             {/* Header & Search */}
-            <div className="space-y-3 border-b border-stone-800 pb-3">
+            <div className="space-y-3 border-b border-temple-200 pb-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-amber-200 flex items-center gap-1.5">
-                  <Footprints className="w-4 h-4 text-amber-400" />
+                <h3 className="text-sm font-bold text-amber-800 flex items-center gap-1.5">
+                  <Footprints className="w-4 h-4 text-amber-700" />
                   <span>
                     {isAdminOrSevadar ? t('surfaces.yatraDesk.footfallFeed') : t('surfaces.yatraDesk.myJourney')}
                   </span>
                 </h3>
-                <span className="text-[10px] text-stone-400 font-semibold">
+                <span className="text-[10px] text-temple-500 font-semibold">
                   {t('surfaces.yatraDesk.recordsCount').replace('{n}', String(visibleVisits.length))}
                 </span>
               </div>
 
               {/* Search Bar */}
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-temple-500 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder={
@@ -929,7 +929,7 @@ export default function YatraNetDesk() {
                   }
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl pl-9 pr-3 py-2 text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl pl-9 pr-3 py-2 text-xs text-temple-700 placeholder-stone-400 focus:outline-none focus:border-amber-500 transition-colors"
                 />
               </div>
 
@@ -940,8 +940,8 @@ export default function YatraNetDesk() {
                   onClick={() => setFilterPeriod('all')}
                   className={`px-3 py-1 rounded-lg font-bold transition-colors cursor-pointer ${
                     filterPeriod === 'all'
-                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                      : 'bg-stone-950 text-stone-400 hover:text-stone-200 border border-stone-800'
+                      ? 'bg-amber-500/20 text-amber-700 border border-amber-500/40'
+                      : 'bg-temple-100 text-temple-500 hover:text-temple-700 border border-temple-200'
                   }`}
                 >
                   {t('surfaces.yatraDesk.allVisits')}
@@ -951,8 +951,8 @@ export default function YatraNetDesk() {
                   onClick={() => setFilterPeriod('today')}
                   className={`px-3 py-1 rounded-lg font-bold transition-colors cursor-pointer ${
                     filterPeriod === 'today'
-                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                      : 'bg-stone-950 text-stone-400 hover:text-stone-200 border border-stone-800'
+                      ? 'bg-amber-500/20 text-amber-700 border border-amber-500/40'
+                      : 'bg-temple-100 text-temple-500 hover:text-temple-700 border border-temple-200'
                   }`}
                 >
                   {t('surfaces.yatraDesk.todayWord')}
@@ -962,8 +962,8 @@ export default function YatraNetDesk() {
                   onClick={() => setFilterPeriod('verified')}
                   className={`px-3 py-1 rounded-lg font-bold transition-colors cursor-pointer ${
                     filterPeriod === 'verified'
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                      : 'bg-stone-950 text-stone-400 hover:text-stone-200 border border-stone-800'
+                      ? 'bg-emerald-500/20 text-emerald-700 border border-emerald-500/40'
+                      : 'bg-temple-100 text-temple-500 hover:text-temple-700 border border-temple-200'
                   }`}
                 >
                   {t('surfaces.yatraDesk.gpsVerified')}
@@ -998,8 +998,8 @@ export default function YatraNetDesk() {
                       }}
                       className={`p-3 rounded-2xl border transition-all cursor-pointer ${
                         isSelected
-                          ? 'bg-amber-950/40 border-amber-500/60 shadow-md ring-1 ring-amber-500/30'
-                          : 'bg-stone-950/80 hover:bg-stone-800/60 border-stone-800/90'
+                          ? 'bg-amber-50 border-amber-500/60 shadow-md ring-1 ring-amber-500/30'
+                          : 'bg-temple-50 hover:bg-temple-100/60 border-temple-200'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2 mb-1">
@@ -1008,21 +1008,21 @@ export default function YatraNetDesk() {
                             className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${
                               isSelf
                                 ? 'bg-amber-500 text-stone-950 shadow-xs'
-                                : 'bg-stone-800 text-amber-300 border border-stone-700'
+                                : 'bg-temple-100 text-amber-700 border border-temple-200'
                             }`}
                           >
                             {isSelf ? '🙏' : 'ॐ'}
                           </div>
                           <div className="min-w-0">
-                            <h4 className="text-xs font-bold text-amber-100 truncate flex items-center gap-1.5">
+                            <h4 className="text-xs font-bold text-temple-900 truncate flex items-center gap-1.5">
                               <span>{visit.devoteeName}</span>
                               {isSelf && (
-                                <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">
+                                <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-700 border border-amber-500/30 font-semibold">
                                   {t('surfaces.yatraDesk.youBadge')}
                                 </span>
                               )}
                             </h4>
-                            <p className="text-[10px] text-stone-400 truncate">
+                            <p className="text-[10px] text-temple-500 truncate">
                               {visit.locationName}
                             </p>
                           </div>
@@ -1036,15 +1036,15 @@ export default function YatraNetDesk() {
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-stone-800/80 text-[10px]">
-                        <span className="px-2 py-0.5 rounded-full bg-stone-900 border border-stone-800 text-stone-300 font-medium">
+                      <div className="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-temple-200 text-[10px]">
+                        <span className="px-2 py-0.5 rounded-full bg-white border border-temple-200 text-temple-600 font-medium">
                           {darshanLabel(visit.darshanType)}
                         </span>
 
                         <div className="flex items-center gap-2">
                           {visit.verified && (
-                            <span className="text-emerald-400 flex items-center gap-1 font-semibold">
-                              <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                            <span className="text-emerald-600 flex items-center gap-1 font-semibold">
+                              <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                               {t('surfaces.yatraDesk.gpsValid')}
                             </span>
                           )}
@@ -1056,10 +1056,10 @@ export default function YatraNetDesk() {
                                 e.stopPropagation();
                                 handleOpenCommsDrawer(visit);
                               }}
-                              className="px-2 py-0.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                              className="px-2 py-0.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-700 border border-amber-500/40 text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
                               title={t('surfaces.yatraDesk.intercomTitle')}
                             >
-                              <Radio className="w-3 h-3 text-amber-400" />
+                              <Radio className="w-3 h-3 text-amber-700" />
                               <span>{t('surfaces.yatraDesk.intercom')}</span>
                             </button>
                           )}
@@ -1071,7 +1071,7 @@ export default function YatraNetDesk() {
                               setSelectedVisit(visit);
                               setFlyTarget([visit.latitude, visit.longitude]);
                             }}
-                            className="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-0.5 cursor-pointer"
+                            className="text-amber-700 hover:text-amber-700 font-bold flex items-center gap-0.5 cursor-pointer"
                           >
                             <span>{t('surfaces.yatraDesk.mapWord')}</span>
                             <ChevronRight className="w-3 h-3" />
@@ -1090,18 +1090,18 @@ export default function YatraNetDesk() {
       {/* 4. Devotee Geo Check-In Modal */}
       {showCheckInModal && createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-card w-full max-w-lg shadow-card-sanctum overflow-hidden flex flex-col font-sans">
+          <div className="bg-white border border-amber-500/40 rounded-card w-full max-w-lg shadow-card overflow-hidden flex flex-col font-sans">
             {/* Modal Header */}
             <div className="bg-gradient-to-r from-amber-950 via-stone-900 to-amber-950 px-5 py-4 border-b border-amber-500/30 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-serif text-lg font-bold">
+                <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-700 font-serif text-lg font-bold">
                   ॐ
                 </div>
                 <div>
-                  <h3 className="text-sm sm:text-base font-bold text-amber-100">
+                  <h3 className="text-sm sm:text-base font-bold text-temple-900">
                     {t('surfaces.yatraDesk.checkInModalTitle')}
                   </h3>
-                  <p className="text-[11px] text-amber-200/70">
+                  <p className="text-[11px] text-amber-800/70">
                     {t('surfaces.yatraDesk.checkInModalSub').replace('{name}', activeWorkspace?.name || '')}
                   </p>
                 </div>
@@ -1110,7 +1110,7 @@ export default function YatraNetDesk() {
               <button
                 type="button"
                 onClick={() => setShowCheckInModal(false)}
-                className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-temple-500 hover:text-temple-900 hover:bg-temple-100 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1119,38 +1119,38 @@ export default function YatraNetDesk() {
             {/* Modal Body */}
             <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto custom-scrollbar">
               {/* GPS Status Box */}
-              <div className="p-3.5 rounded-2xl bg-stone-950 border border-stone-800 space-y-2">
+              <div className="p-3.5 rounded-2xl bg-temple-100 border border-temple-200 space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-stone-300 flex items-center gap-1.5">
-                    <LocateFixed className="w-4 h-4 text-emerald-400" />
+                  <span className="font-bold text-temple-600 flex items-center gap-1.5">
+                    <LocateFixed className="w-4 h-4 text-emerald-600" />
                     {t('surfaces.yatraDesk.gpsTelemetry')}
                   </span>
                   {currentGPS ? (
-                    <span className="text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
+                    <span className="text-[10px] text-emerald-600 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                       {t('surfaces.yatraDesk.acquired').replace('{m}', String(currentGPS.accuracy || 15))}
                     </span>
                   ) : (
-                    <span className="text-[10px] text-amber-400 font-semibold">
+                    <span className="text-[10px] text-amber-700 font-semibold">
                       {isLocating ? t('surfaces.yatraDesk.acquiringGps') : t('surfaces.yatraDesk.pendingLocation')}
                     </span>
                   )}
                 </div>
 
                 {currentGPS ? (
-                  <div className="text-[11px] font-mono text-stone-400 bg-stone-900/80 p-2 rounded-xl border border-stone-800">
+                  <div className="text-[11px] font-mono text-temple-500 bg-white p-2 rounded-xl border border-temple-200">
                     {t('surfaces.yatraDesk.latLngLine').replace('{lat}', currentGPS.lat.toFixed(6)).replace('{lng}', currentGPS.lng.toFixed(6))}
                   </div>
                 ) : (
                   <div className="flex items-center justify-between gap-2 pt-1">
-                    <p className="text-[11px] text-stone-400">
+                    <p className="text-[11px] text-temple-500">
                       {t('surfaces.yatraDesk.geolocationBlurb')}
                     </p>
                     <button
                       type="button"
                       onClick={captureGPSCoordinates}
                       disabled={isLocating}
-                      className="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 text-xs font-bold transition-colors shrink-0 cursor-pointer"
+                      className="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-700 hover:bg-amber-500/30 text-xs font-bold transition-colors shrink-0 cursor-pointer"
                     >
                       {isLocating ? t('surfaces.yatraDesk.locating') : t('surfaces.yatraDesk.retryGps')}
                     </button>
@@ -1159,26 +1159,26 @@ export default function YatraNetDesk() {
               </div>
 
               {/* Devotee Info Strip */}
-              <div className="text-xs text-stone-300 bg-stone-950/60 p-3 rounded-xl border border-stone-800/80 flex items-center justify-between">
+              <div className="text-xs text-temple-600 bg-temple-50 p-3 rounded-xl border border-temple-200 flex items-center justify-between">
                 <div>
-                  <span className="text-stone-400 block text-[10px] uppercase font-bold">{t('surfaces.yatraDesk.devoteePilgrim')}</span>
-                  <span className="font-bold text-amber-200">{currentUser?.name || 'Devotee'}</span>
+                  <span className="text-temple-500 block text-[10px] uppercase font-bold">{t('surfaces.yatraDesk.devoteePilgrim')}</span>
+                  <span className="font-bold text-amber-800">{currentUser?.name || 'Devotee'}</span>
                 </div>
                 <div className="text-right">
-                  <span className="text-stone-400 block text-[10px] uppercase font-bold">{t('surfaces.yatraDesk.roleLabel')}</span>
-                  <span className="font-semibold text-emerald-400">{currentUser?.role || 'Devotee'}</span>
+                  <span className="text-temple-500 block text-[10px] uppercase font-bold">{t('surfaces.yatraDesk.roleLabel')}</span>
+                  <span className="font-semibold text-emerald-600">{currentUser?.role || 'Devotee'}</span>
                 </div>
               </div>
 
               {/* Shrine / Campus Area */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-amber-300 uppercase tracking-wider block">
+                <label className="text-xs font-bold text-amber-700 uppercase tracking-wider block">
                   {t('surfaces.yatraDesk.shrineLabel')}
                 </label>
                 <select
                   value={checkInLocationName}
                   onChange={(e) => setCheckInLocationName(e.target.value)}
-                  className="w-full bg-stone-950 border border-stone-700 rounded-xl p-3 text-xs sm:text-sm text-stone-100 focus:outline-none focus:border-amber-500 font-medium"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl p-3 text-xs sm:text-sm text-temple-900 focus:outline-none focus:border-amber-500 font-medium"
                 >
                   <option value={`${activeWorkspace?.name || 'Mandir'} - Main Sanctum (Garbhagriha)`}>
                     {t('surfaces.yatraDesk.locMainSanctum')}
@@ -1206,7 +1206,7 @@ export default function YatraNetDesk() {
 
               {/* Darshan / Seva Type */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-amber-300 uppercase tracking-wider block">
+                <label className="text-xs font-bold text-amber-700 uppercase tracking-wider block">
                   {t('surfaces.yatraDesk.purposeLabel')}
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -1225,8 +1225,8 @@ export default function YatraNetDesk() {
                       onClick={() => setCheckInDarshanType(type)}
                       className={`p-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer text-center ${
                         checkInDarshanType === type
-                          ? 'bg-amber-500/20 border-amber-500 text-amber-200'
-                          : 'bg-stone-950 border-stone-800 text-stone-400 hover:text-stone-200'
+                          ? 'bg-amber-500/20 border-amber-500 text-amber-800'
+                          : 'bg-temple-100 border-temple-200 text-temple-500 hover:text-temple-700'
                       }`}
                     >
                       {darshanLabel(type)}
@@ -1237,24 +1237,24 @@ export default function YatraNetDesk() {
 
               {/* Sacred Notes */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-amber-300 uppercase tracking-wider block">
+                <label className="text-xs font-bold text-amber-700 uppercase tracking-wider block">
                   {t('surfaces.yatraDesk.notesLabel')}
                 </label>
                 <textarea
                   value={checkInNotes}
                   onChange={(e) => setCheckInNotes(e.target.value)}
                   placeholder={t('surfaces.yatraDesk.notesPlaceholder')}
-                  className="w-full bg-stone-950 border border-stone-700 rounded-xl p-3 text-xs sm:text-sm text-stone-100 focus:outline-none focus:border-amber-500 resize-none h-20 placeholder-stone-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl p-3 text-xs sm:text-sm text-temple-900 focus:outline-none focus:border-amber-500 resize-none h-20 placeholder-stone-400"
                 />
               </div>
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 border-t border-stone-800 bg-stone-950/80 flex items-center justify-end gap-3">
+            <div className="p-4 border-t border-temple-200 bg-temple-50 flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setShowCheckInModal(false)}
-                className="px-4 py-2 text-xs font-bold text-stone-400 hover:text-stone-200 cursor-pointer"
+                className="px-4 py-2 text-xs font-bold text-temple-500 hover:text-temple-700 cursor-pointer"
               >
                 {t('surfaces.yatraDesk.cancel')}
               </button>
@@ -1284,18 +1284,18 @@ export default function YatraNetDesk() {
       {/* 5. QR Code Check-In Scanner Modal */}
       {showQRScannerModal && createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in">
-          <div className="bg-stone-950 border border-amber-500/40 rounded-card w-full max-w-lg shadow-card-sanctum overflow-hidden flex flex-col font-sans">
+          <div className="bg-temple-100 border border-amber-500/40 rounded-card w-full max-w-lg shadow-card overflow-hidden flex flex-col font-sans">
             <div className="bg-gradient-to-r from-amber-950 to-stone-900 px-5 py-4 border-b border-amber-500/30 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <QrCode className="w-5 h-5 text-amber-400" />
-                <h3 className="text-sm sm:text-base font-bold text-amber-100">
+                <QrCode className="w-5 h-5 text-amber-700" />
+                <h3 className="text-sm sm:text-base font-bold text-temple-900">
                   {t('surfaces.yatraDesk.scanEntranceQr')}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowQRScannerModal(false)}
-                className="p-1.5 rounded-lg text-stone-400 hover:text-white transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-temple-500 hover:text-temple-900 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1322,8 +1322,8 @@ export default function YatraNetDesk() {
         className="fixed bottom-6 right-6 z-40 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 text-stone-950 font-black text-xs px-5 py-3.5 rounded-full shadow-2xl shadow-amber-500/40 flex items-center gap-2 hover:scale-105 active:scale-95 transition-all cursor-pointer border border-amber-300/50"
       >
         <span className="relative flex h-3 w-3">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-stone-950 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-3 w-3 bg-stone-950"></span>
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-temple-100 opacity-75"></span>
+          <span className="relative inline-flex rounded-full h-3 w-3 bg-temple-100"></span>
         </span>
         <MapPin className="w-4 h-4 text-stone-950" />
         <span>{t('surfaces.yatraDesk.checkInNow')}</span>

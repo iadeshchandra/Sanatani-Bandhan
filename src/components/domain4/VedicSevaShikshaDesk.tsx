@@ -139,20 +139,20 @@ const GurukulShishyaDeskInner: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-temple-900/90 border border-temple-800 p-6 rounded-3xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-amber-100 p-6 rounded-3xl shadow-xl">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-saffron-500/10 border border-saffron-500/30 text-saffron-400 text-[10px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-saffron-500/10 border border-saffron-500/30 text-saffron-700 text-[10px] font-bold uppercase tracking-wider">
               गुरुकुलम् • Veda Pathshala & Gurukul Census
             </span>
-            <span className="text-xs text-temple-400 font-mono">
+            <span className="text-xs text-temple-500 font-mono">
               {students.length} Residential Brahmacharis (Shishya)
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-100">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-900">
             Vedic Gurukul & Shastra Education Desk
           </h2>
-          <p className="text-xs text-temple-400 mt-0.5">
+          <p className="text-xs text-temple-500 mt-0.5">
             Oral tradition preservation, Veda Shakha Pathyakram (curriculum) tracking, and monthly Shishya Vidya Danam
           </p>
         </div>
@@ -170,10 +170,10 @@ const GurukulShishyaDeskInner: React.FC = () => {
       {/* Vidyarthi Grid — with a warm empty state (QUEUED #48: a fresh
           gurukul previously got a completely blank body here). */}
       {students.length === 0 ? (
-        <div className="bg-temple-900/90 border border-dashed border-temple-700 rounded-3xl p-10 text-center shadow-lg">
+        <div className="bg-white border border-dashed border-temple-200 rounded-3xl p-10 text-center shadow-lg">
           <GraduationCap className="w-10 h-10 text-saffron-500/70 mx-auto mb-3" />
-          <h3 className="text-base font-extrabold text-temple-100">No shishya enrolled yet</h3>
-          <p className="text-xs text-temple-400 mt-1 max-w-md mx-auto">
+          <h3 className="text-base font-extrabold text-temple-900">No shishya enrolled yet</h3>
+          <p className="text-xs text-temple-500 mt-1 max-w-md mx-auto">
             The registry is empty. When the first brahmachari joins the gurukul, enroll them
             here — their Veda Shakha, current Kanda, Acharya, Vidya Danam sponsorship and
             samskara journey will live on this page.
@@ -192,50 +192,50 @@ const GurukulShishyaDeskInner: React.FC = () => {
         {students.map((st, idx) => (
           <div
             key={`${st.id}-${idx}`}
-            className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between space-y-4"
+            className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg flex flex-col justify-between space-y-4"
           >
             <div>
-              <div className="flex items-start justify-between gap-2 pb-3 border-b border-temple-800">
+              <div className="flex items-start justify-between gap-2 pb-3 border-b border-temple-200">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-saffron-500/20 border border-saffron-500/30 flex items-center justify-center text-saffron-400 font-bold">
+                  <div className="w-9 h-9 rounded-xl bg-saffron-500/20 border border-saffron-500/30 flex items-center justify-center text-saffron-700 font-bold">
                     <GraduationCap className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="font-extrabold text-sm text-temple-100">{st.name}</h3>
-                    <p className="text-xs text-saffron-400 font-medium">{st.vedaShakha}</p>
+                    <h3 className="font-extrabold text-sm text-temple-900">{st.name}</h3>
+                    <p className="text-xs text-saffron-700 font-medium">{st.vedaShakha}</p>
                   </div>
                 </div>
 
-                <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700 font-mono text-[10px] font-bold">
                   Grade {st.recitationGrade}
                 </span>
               </div>
 
-              <div className="py-2 space-y-1.5 text-xs text-temple-300">
+              <div className="py-2 space-y-1.5 text-xs text-temple-600">
                 <p>
-                  <span className="text-temple-400">Pathyakram — Current Kanda / Sukta:</span>{' '}
-                  <span className="font-semibold text-temple-100">{st.currentKanda}</span>
+                  <span className="text-temple-500">Pathyakram — Current Kanda / Sukta:</span>{' '}
+                  <span className="font-semibold text-temple-900">{st.currentKanda}</span>
                 </p>
                 <p>
-                  <span className="text-temple-400">Guru (Acharya):</span>{' '}
-                  <span className="text-temple-200">{st.acharyaMentor}</span>
+                  <span className="text-temple-500">Guru (Acharya):</span>{' '}
+                  <span className="text-temple-700">{st.acharyaMentor}</span>
                 </p>
                 <p>
-                  <span className="text-temple-400">Enrolled Year:</span>{' '}
-                  <span className="font-mono text-temple-300">{st.entryYear}</span>
+                  <span className="text-temple-500">Enrolled Year:</span>{' '}
+                  <span className="font-mono text-temple-600">{st.entryYear}</span>
                 </p>
               </div>
 
-              <div className="p-3 rounded-xl bg-temple-950/60 border border-temple-800 text-xs">
+              <div className="p-3 rounded-xl bg-temple-50 border border-temple-200 text-xs">
                 {st.sponsorName ? (
                   <div>
-                    <p className="text-[10px] text-emerald-400 uppercase font-bold">Vidya Danam Sponsor</p>
-                    <p className="font-bold text-temple-100 mt-0.5">{st.sponsorName}</p>
+                    <p className="text-[10px] text-emerald-600 uppercase font-bold">Vidya Danam Sponsor</p>
+                    <p className="font-bold text-temple-900 mt-0.5">{st.sponsorName}</p>
                   </div>
                 ) : (
                   <div>
-                    <p className="text-[10px] text-saffron-400 uppercase font-bold">Needs Vidya Danam Patron</p>
-                    <p className="text-temple-300 text-[11px]">{inr(st.monthlySponsorshipCost)}/mo (Food & Books)</p>
+                    <p className="text-[10px] text-saffron-700 uppercase font-bold">Needs Vidya Danam Patron</p>
+                    <p className="text-temple-600 text-[11px]">{inr(st.monthlySponsorshipCost)}/mo (Food & Books)</p>
                   </div>
                 )}
               </div>
@@ -243,7 +243,7 @@ const GurukulShishyaDeskInner: React.FC = () => {
               {/* R-1: samskara journey per shishya (Upanayana & others) */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-[10px] text-temple-400 uppercase font-bold tracking-wide">Samskara journey</span>
+                  <span className="text-[10px] text-temple-500 uppercase font-bold tracking-wide">Samskara journey</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -251,7 +251,7 @@ const GurukulShishyaDeskInner: React.FC = () => {
                       setSamskaraName('Upanayana');
                       setSamskaraDate(new Date().toISOString().split('T')[0]);
                     }}
-                    className="text-amber-400 hover:text-amber-300 font-bold text-[10px] cursor-pointer"
+                    className="text-amber-700 hover:text-amber-700 font-bold text-[10px] cursor-pointer"
                   >
                     + Record samskara
                   </button>
@@ -259,14 +259,14 @@ const GurukulShishyaDeskInner: React.FC = () => {
               {(st.dateOfUpanayanam || st.samskaras.length > 0) && (
                 <div className="flex flex-wrap gap-1.5">
                   {st.dateOfUpanayanam && (
-                    <span className="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 text-[10px] font-bold">
                       🪔 Upanayana • {st.dateOfUpanayanam}
                     </span>
                   )}
                   {st.samskaras.map((sm: { name: string; date: string }, i: number) => (
                     <span
                       key={`${sm.name}-${sm.date}-${i}`}
-                      className="px-2 py-0.5 rounded-full bg-temple-800 border border-temple-700 text-temple-300 text-[10px] font-semibold"
+                      className="px-2 py-0.5 rounded-full bg-temple-100 border border-temple-200 text-temple-600 text-[10px] font-semibold"
                     >
                       {sm.name} • {sm.date}
                     </span>
@@ -294,13 +294,13 @@ const GurukulShishyaDeskInner: React.FC = () => {
       {/* Add Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-temple-950/80 backdrop-blur-md">
-          <div className="bg-temple-900 border border-temple-700 rounded-t-3xl sm:rounded-2xl max-w-md w-full flex flex-col overflow-hidden text-temple-100 shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
-            <div className="flex items-center justify-between pb-3 border-b border-temple-800 px-6 pt-5 shrink-0">
+          <div className="bg-white border border-temple-200 rounded-t-3xl sm:rounded-2xl max-w-md w-full flex flex-col overflow-hidden text-temple-900 shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+            <div className="flex items-center justify-between pb-3 border-b border-temple-200 px-6 pt-5 shrink-0">
               <div className="flex items-center gap-2 flex-wrap"><h3 className="font-bold text-sm">Enroll New Gurukul Shishya</h3><LocalOnlyBadge /></div>
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-temple-400 hover:text-temple-100 min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="text-temple-500 hover:text-temple-900 min-w-[44px] min-h-[44px] flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -309,23 +309,23 @@ const GurukulShishyaDeskInner: React.FC = () => {
             <form onSubmit={handleAddVidyarthi} className="flex flex-col min-h-0 grow text-xs">
               <div className="overflow-y-auto min-h-0 px-6 py-4 space-y-3">
               <div>
-                <label className="block text-temple-300 font-semibold mb-1">Shishya (Student) Full Name *</label>
+                <label className="block text-temple-600 font-semibold mb-1">Shishya (Student) Full Name *</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Shishya Shrirang Shastri"
-                  className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                 />
               </div>
 
               <div>
-                <label className="block text-temple-300 font-semibold mb-1">Veda Shakha</label>
+                <label className="block text-temple-600 font-semibold mb-1">Veda Shakha</label>
                 <select
                   value={vedaShakha}
                   onChange={(e) => setVedaShakha(e.target.value)}
-                  className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                 >
                   <option>Shukla Yajurveda (Madhyandina)</option>
                   <option>Krishna Yajurveda (Taittiriya)</option>
@@ -336,31 +336,31 @@ const GurukulShishyaDeskInner: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-temple-300 font-semibold mb-1">Pathyakram (Syllabus) / Kanda</label>
+                <label className="block text-temple-600 font-semibold mb-1">Pathyakram (Syllabus) / Kanda</label>
                 <input
                   type="text"
                   value={currentKanda}
                   onChange={(e) => setCurrentKanda(e.target.value)}
-                  className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                 />
               </div>
 
               <div>
-                <label className="block text-temple-300 font-semibold mb-1">Guru (Acharya)</label>
+                <label className="block text-temple-600 font-semibold mb-1">Guru (Acharya)</label>
                 <input
                   type="text"
                   value={acharyaMentor}
                   onChange={(e) => setAcharyaMentor(e.target.value)}
-                  className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                 />
               </div>
 
               </div>
-              <div className="flex items-center justify-end gap-3 border-t border-temple-800 shrink-0 px-6 py-4">
+              <div className="flex items-center justify-end gap-3 border-t border-temple-200 shrink-0 px-6 py-4">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-temple-800 text-temple-300 font-semibold"
+                  className="px-4 py-2 rounded-xl bg-temple-100 text-temple-600 font-semibold"
                 >
                   Cancel
                 </button>
@@ -379,13 +379,13 @@ const GurukulShishyaDeskInner: React.FC = () => {
       {/* R-1: Record Samskara modal */}
       {samskaraFor && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-temple-950/80 backdrop-blur-md">
-          <div className="bg-temple-900 border border-temple-700 rounded-t-3xl sm:rounded-2xl max-w-md w-full flex flex-col overflow-hidden text-temple-100 shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
-            <div className="flex items-center justify-between pb-3 border-b border-temple-800 px-6 pt-5 shrink-0">
+          <div className="bg-white border border-temple-200 rounded-t-3xl sm:rounded-2xl max-w-md w-full flex flex-col overflow-hidden text-temple-900 shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+            <div className="flex items-center justify-between pb-3 border-b border-temple-200 px-6 pt-5 shrink-0">
               <h3 className="font-bold text-sm">🪔 Record Samskara</h3>
               <button
                 type="button"
                 onClick={() => setSamskaraFor(null)}
-                className="text-temple-400 hover:text-temple-100 min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="text-temple-500 hover:text-temple-900 min-w-[44px] min-h-[44px] flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -393,11 +393,11 @@ const GurukulShishyaDeskInner: React.FC = () => {
             <form onSubmit={handleRecordSamskara} className="flex flex-col min-h-0 grow text-xs">
               <div className="overflow-y-auto min-h-0 px-6 py-4 space-y-3">
               <div>
-                <label className="block text-temple-300 font-semibold mb-1">Samskara *</label>
+                <label className="block text-temple-600 font-semibold mb-1">Samskara *</label>
                 <select
                   value={samskaraName}
                   onChange={(e) => setSamskaraName(e.target.value)}
-                  className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                 >
                   {SANSKARA_OPTIONS.map((sm) => (
                     <option key={sm} value={sm}>{sm}</option>
@@ -405,21 +405,21 @@ const GurukulShishyaDeskInner: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-temple-300 font-semibold mb-1">Date performed *</label>
+                <label className="block text-temple-600 font-semibold mb-1">Date performed *</label>
                 <input
                   type="date"
                   required
                   value={samskaraDate}
                   onChange={(e) => setSamskaraDate(e.target.value)}
-                  className="w-full bg-temple-800 border border-temple-700 rounded-xl px-3 py-2 text-temple-200"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-700"
                 />
               </div>
               </div>
-              <div className="flex items-center justify-end gap-3 border-t border-temple-800 shrink-0 px-6 py-4">
+              <div className="flex items-center justify-end gap-3 border-t border-temple-200 shrink-0 px-6 py-4">
                 <button
                   type="button"
                   onClick={() => setSamskaraFor(null)}
-                  className="px-4 py-2 rounded-xl bg-temple-800 text-temple-300 font-semibold"
+                  className="px-4 py-2 rounded-xl bg-temple-100 text-temple-600 font-semibold"
                 >
                   Cancel
                 </button>

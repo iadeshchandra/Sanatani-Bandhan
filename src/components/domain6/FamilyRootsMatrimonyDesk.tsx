@@ -932,48 +932,48 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
   // =========================================================================
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 flex flex-col font-sans selection:bg-amber-500 selection:text-stone-950 p-4 sm:p-6 lg:p-8 space-y-6">
+    <div className="min-h-screen bg-temple-100 text-temple-900 flex flex-col font-sans selection:bg-amber-500 selection:text-stone-950 p-4 sm:p-6 lg:p-8 space-y-6">
       
       {/* =====================================================================
           TOP INSTITUTIONAL HEADER & ECOSYSTEM BANNER
       ===================================================================== */}
-      <section className="bg-gradient-to-r from-stone-900 via-stone-900/90 to-amber-950/40 border border-amber-500/30 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+      <section className="bg-gradient-to-r from-sanctum-ivory via-white to-sanctum-sandal border border-amber-500/30 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div>
             <div className="flex items-center gap-2 mb-2 flex-wrap">
-              <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-700 text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                <Sparkles className="w-3.5 h-3.5 text-amber-700" />
                 Domain 6 • Dharmic Roots, Memorial & Sacred Union
               </span>
-              <span className="text-xs text-stone-400 font-mono">
+              <span className="text-xs text-temple-500 font-mono">
                 {activeWorkspace?.name || 'Sanatan Mandir Trust'} • Karta: {currentUserKarta.fullName} ({currentUserKarta.gotra} Gotra)
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-black text-amber-100 tracking-tight flex items-center gap-3">
+            <h1 className="text-2xl sm:text-3xl font-black text-temple-900 tracking-tight flex items-center gap-3">
               <span>{t('surfaces.familyRoots.familyRootsAncestralMemorialSacredVivah')}</span>
             </h1>
 
-            <p className="text-sm text-stone-300 mt-1 max-w-3xl leading-relaxed">
+            <p className="text-sm text-temple-600 mt-1 max-w-3xl leading-relaxed">
               Integrated generational Vanshavali tree mapping, automated Pitru Tarpana & Shradh tithi countdowns, and privacy-first Shastric Vivah matchmaking with rigorous Sagotra blocks & 36-Guna Ashtakoot Milan.
             </p>
           </div>
 
           {/* Quick Metrics Badge */}
-          <div className="flex items-center gap-3 bg-stone-950/80 p-3 rounded-2xl border border-stone-800 backdrop-blur-md shrink-0">
-            <div className="text-center px-3 border-r border-stone-800">
-              <span className="text-[10px] text-stone-400 uppercase font-black block">Generations</span>
-              <span className="text-lg font-black text-amber-300">{t('surfaces.familyRoots.3Generations')}</span>
+          <div className="flex items-center gap-3 bg-temple-50 p-3 rounded-2xl border border-temple-200 backdrop-blur-md shrink-0">
+            <div className="text-center px-3 border-r border-temple-200">
+              <span className="text-[10px] text-temple-500 uppercase font-black block">Generations</span>
+              <span className="text-lg font-black text-amber-700">{t('surfaces.familyRoots.3Generations')}</span>
             </div>
-            <div className="text-center px-3 border-r border-stone-800">
-              <span className="text-[10px] text-stone-400 uppercase font-black block">{t('surfaces.familyRoots.pitruRecords')}</span>
-              <span className="text-lg font-black text-sky-400">{pitruRecords.length} Souls</span>
+            <div className="text-center px-3 border-r border-temple-200">
+              <span className="text-[10px] text-temple-500 uppercase font-black block">{t('surfaces.familyRoots.pitruRecords')}</span>
+              <span className="text-lg font-black text-sky-700">{pitruRecords.length} Souls</span>
             </div>
             <div className="text-center px-3">
-              <span className="text-[10px] text-stone-400 uppercase font-black block">{t('surfaces.familyRoots.vivahMatches')}</span>
-              <span className="text-lg font-black text-rose-400">{vivahProfiles.length} Endorsed</span>
+              <span className="text-[10px] text-temple-500 uppercase font-black block">{t('surfaces.familyRoots.vivahMatches')}</span>
+              <span className="text-lg font-black text-rose-600">{vivahProfiles.length} Endorsed</span>
             </div>
           </div>
         </div>
@@ -986,13 +986,13 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
             className={`flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'VANSHAVALI'
                 ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 shadow-lg shadow-amber-500/30'
-                : 'bg-stone-900/80 text-stone-300 hover:text-white hover:bg-stone-800 border border-stone-800'
+                : 'bg-white text-temple-600 hover:text-temple-900 hover:bg-temple-100 border border-temple-200'
             }`}
           >
             <GitCommit className="w-4 h-4" />
             <span>{t('surfaces.familyRoots.1VanshavaliGenealogyGraph')}</span>
             <span className={`text-[10px] px-2 py-0.5 rounded-full font-black ${
-              activeTab === 'VANSHAVALI' ? 'bg-stone-950 text-amber-300' : 'bg-stone-800 text-stone-400'
+              activeTab === 'VANSHAVALI' ? 'bg-cta text-white' : 'bg-white text-temple-600 border border-temple-200'
             }`}>
               {familyMembers.length} Members
             </span>
@@ -1004,13 +1004,13 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
             className={`flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'PITRU_TARPANA'
                 ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 shadow-lg shadow-amber-500/30'
-                : 'bg-stone-900/80 text-stone-300 hover:text-white hover:bg-stone-800 border border-stone-800'
+                : 'bg-white text-temple-600 hover:text-temple-900 hover:bg-temple-100 border border-temple-200'
             }`}
           >
             <HeartHandshake className="w-4 h-4" />
             <span>{t('surfaces.familyRoots.2PitruTarpanaAncestralShradh')}</span>
             <span className={`text-[10px] px-2 py-0.5 rounded-full font-black ${
-              activeTab === 'PITRU_TARPANA' ? 'bg-stone-950 text-amber-300' : 'bg-stone-800 text-stone-400'
+              activeTab === 'PITRU_TARPANA' ? 'bg-cta text-white' : 'bg-white text-temple-600 border border-temple-200'
             }`}>
               {pitruRecords.filter(p => !p.pindaDaanBooked).length} Pending
             </span>
@@ -1021,14 +1021,14 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
             onClick={() => setActiveTab('VIVAH')}
             className={`flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'VIVAH'
-                ? 'bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-lg shadow-rose-600/30'
-                : 'bg-stone-900/80 text-stone-300 hover:text-white hover:bg-stone-800 border border-stone-800'
+                ? 'bg-cta text-white shadow-lg shadow-saffron-700/20'
+                : 'bg-white text-temple-600 hover:text-temple-900 hover:bg-temple-100 border border-temple-200'
             }`}
           >
             <Heart className="w-4 h-4 fill-current" />
             <span>{t('surfaces.familyRoots.3VivahSanataniMatrimonyMilan')}</span>
             <span className={`text-[10px] px-2 py-0.5 rounded-full font-black ${
-              activeTab === 'VIVAH' ? 'bg-stone-950 text-rose-300' : 'bg-stone-800 text-stone-400'
+              activeTab === 'VIVAH' ? 'bg-cta text-white' : 'bg-white text-temple-600 border border-temple-200'
             }`}>
               36 Guna Engine
             </span>
@@ -1042,13 +1042,13 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
       {activeTab === 'VANSHAVALI' && (
         <section className="space-y-6 animate-fadeIn">
           {/* Action Header */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-stone-900/80 p-4 rounded-3xl border border-stone-800">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-4 rounded-3xl border border-temple-200">
             <div>
-              <h2 className="text-lg font-black text-amber-100 flex items-center gap-2">
+              <h2 className="text-lg font-black text-temple-900 flex items-center gap-2">
                 <span>{t('surfaces.familyRoots.pavitraVanshavaliVriksha3TierSacred')}</span>
               </h2>
-              <p className="text-xs text-stone-400 mt-0.5">
-                Kula Gotra: <span className="font-bold text-amber-300">Bharadwaja</span>{' '}{t('surfaces.familyRoots.pravara')}{' '}<span className="text-stone-300">{t('surfaces.familyRoots.angirasaBarhaspatyaBharadwaja')}</span>{' '}{t('surfaces.familyRoots.kuladevata')}{' '}<span className="text-stone-300">{t('surfaces.familyRoots.sriKashiVishwanath')}</span>
+              <p className="text-xs text-temple-500 mt-0.5">
+                Kula Gotra: <span className="font-bold text-amber-700">Bharadwaja</span>{' '}{t('surfaces.familyRoots.pravara')}{' '}<span className="text-temple-600">{t('surfaces.familyRoots.angirasaBarhaspatyaBharadwaja')}</span>{' '}{t('surfaces.familyRoots.kuladevata')}{' '}<span className="text-temple-600">{t('surfaces.familyRoots.sriKashiVishwanath')}</span>
               </p>
             </div>
 
@@ -1065,7 +1065,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
           {/* Hierarchical Generation Tiers */}
           <div className="space-y-8">
             {[
-              { genNumber: 1, title: 'Generation 1: Elders & Grandparents (Pitamaha / Pitamahi)', color: 'border-amber-500/40 bg-amber-950/20' },
+              { genNumber: 1, title: 'Generation 1: Elders & Grandparents (Pitamaha / Pitamahi)', color: 'border-amber-500/40 bg-amber-50' },
               { genNumber: 2, title: 'Generation 2: Karta, Dharma Patni & Siblings', color: 'border-emerald-500/40 bg-emerald-950/20' },
               { genNumber: 3, title: 'Generation 3: Sons, Daughters & Next Generation (Putra / Putri)', color: 'border-sky-500/40 bg-sky-950/20' },
             ].map(tier => {
@@ -1074,15 +1074,15 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                 <div key={tier.genNumber} className="space-y-3">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                    <h3 className="text-sm font-black text-amber-200 uppercase tracking-wider">{tier.title}</h3>
+                    <h3 className="text-sm font-black text-amber-800 uppercase tracking-wider">{tier.title}</h3>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {tierMembers.map(member => (
                       <div
                         key={member.id}
-                        className={`bg-stone-900/90 rounded-3xl border p-5 shadow-xl transition-all relative flex flex-col justify-between ${
-                          member.isDeceased ? 'border-stone-800 bg-stone-900/60' : 'border-amber-500/30'
+                        className={`bg-white rounded-3xl border p-5 shadow-xl transition-all relative flex flex-col justify-between ${
+                          member.isDeceased ? 'border-temple-200 bg-white/60' : 'border-amber-500/30'
                         }`}
                       >
                         <div>
@@ -1091,62 +1091,62 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                             <div className="flex items-center gap-3">
                               <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-lg font-black shadow-md ${
                                 member.isDeceased
-                                  ? 'bg-stone-800 text-stone-400'
+                                  ? 'bg-temple-100 text-temple-500'
                                   : 'bg-gradient-to-br from-amber-500 to-amber-700 text-stone-950'
                               }`}>
                                 {member.gender === 'Female' ? '👩' : '👨'}
                               </div>
 
                               <div>
-                                <h4 className="text-base font-black text-white">{member.fullName}</h4>
-                                <span className="text-xs text-amber-400 font-bold block">{member.relationship}</span>
+                                <h4 className="text-base font-black text-temple-900">{member.fullName}</h4>
+                                <span className="text-xs text-amber-700 font-bold block">{member.relationship}</span>
                               </div>
                             </div>
 
                             {/* Mandir Verified Seal */}
                             {member.mandirVerified && (
-                              <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] font-black shrink-0" title={t('surfaces.familyRoots.vanshavaliVerifiedByKashiMandirTrust')}>
-                                <Award className="w-3 h-3 text-amber-400 fill-amber-400" />
+                              <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-[10px] font-black shrink-0" title={t('surfaces.familyRoots.vanshavaliVerifiedByKashiMandirTrust')}>
+                                <Award className="w-3 h-3 text-amber-700 fill-amber-400" />
                                 <span>Verified</span>
                               </div>
                             )}
                           </div>
 
                           {/* Shastric Metadata Badges */}
-                          <div className="space-y-1.5 text-xs bg-stone-950/70 p-3 rounded-2xl border border-stone-800/80 mb-3">
+                          <div className="space-y-1.5 text-xs bg-temple-50 p-3 rounded-2xl border border-temple-200 mb-3">
                             <div className="flex justify-between">
-                              <span className="text-stone-400">Gotra:</span>
-                              <span className="font-bold text-amber-200">{member.gotra}</span>
+                              <span className="text-temple-500">Gotra:</span>
+                              <span className="font-bold text-amber-800">{member.gotra}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-stone-400">Pravara:</span>
-                              <span className="text-stone-300 text-[11px] truncate max-w-[180px] text-right" title={member.pravara}>
+                              <span className="text-temple-500">Pravara:</span>
+                              <span className="text-temple-600 text-[11px] truncate max-w-[180px] text-right" title={member.pravara}>
                                 {member.pravara}
                               </span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-stone-400">Kuladevata:</span>
-                              <span className="text-stone-200 font-medium">{member.kuladevata}</span>
+                              <span className="text-temple-500">Kuladevata:</span>
+                              <span className="text-temple-700 font-medium">{member.kuladevata}</span>
                             </div>
                             {member.bloodGroup && (
                               <div className="flex justify-between">
-                                <span className="text-stone-400">{t('org.people.devoteeGrid.bloodGroup')}</span>
-                                <span className="font-mono text-emerald-400 font-bold">{member.bloodGroup}</span>
+                                <span className="text-temple-500">{t('org.people.devoteeGrid.bloodGroup')}</span>
+                                <span className="font-mono text-emerald-600 font-bold">{member.bloodGroup}</span>
                               </div>
                             )}
                           </div>
 
                           {member.notes && (
-                            <p className="text-[11px] text-stone-400 italic mb-3">"{member.notes}"</p>
+                            <p className="text-[11px] text-temple-500 italic mb-3">"{member.notes}"</p>
                           )}
                         </div>
 
                         {/* Card Bottom / Action */}
-                        <div className="pt-3 border-t border-stone-800 flex items-center justify-between gap-2">
+                        <div className="pt-3 border-t border-temple-200 flex items-center justify-between gap-2">
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                             member.isDeceased
-                              ? 'bg-stone-800 text-stone-400 border border-stone-700'
-                              : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30'
+                              ? 'bg-temple-100 text-temple-500 border border-temple-200'
+                              : 'bg-emerald-500/10 text-emerald-700 border border-emerald-500/30'
                           }`}>
                             {member.isDeceased ? 'Divangata (Departed)' : 'Ayushmat (Living)'}
                           </span>
@@ -1155,7 +1155,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleBridgeToPitruRegistry(member)}
-                              className="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                              className="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-700 border border-amber-500/40 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
                             >
                               <span>{t('surfaces.familyRoots.bridgeToPitruRegistry')}</span>
                               <ChevronRight className="w-3.5 h-3.5" />
@@ -1180,12 +1180,12 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
       {activeTab === 'PITRU_TARPANA' && (
         <section className="space-y-6 animate-fadeIn">
           {/* Header Controls */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-stone-900/80 p-4 rounded-3xl border border-stone-800">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-4 rounded-3xl border border-temple-200">
             <div>
-              <h2 className="text-lg font-black text-amber-100 flex items-center gap-2">
+              <h2 className="text-lg font-black text-temple-900 flex items-center gap-2">
                 <span>{t('surfaces.familyRoots.ancestralPitruTarpanaAnnualShradhRegister')}</span>
               </h2>
-              <p className="text-xs text-stone-400 mt-0.5">
+              <p className="text-xs text-temple-500 mt-0.5">
                 Calculate lunar shradh tithis, track Gaya/Kashi pinda daan memorials, and dispatch automated rituals to verified Vedic Acharyas.
               </p>
             </div>
@@ -1208,71 +1208,71 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
               return (
                 <div
                   key={record.id}
-                  className="bg-stone-900/90 rounded-3xl border border-stone-800 p-5 shadow-xl flex flex-col justify-between space-y-4 hover:border-amber-500/40 transition-colors"
+                  className="bg-white rounded-3xl border border-temple-200 p-5 shadow-xl flex flex-col justify-between space-y-4 hover:border-amber-500/40 transition-colors"
                 >
                   <div>
                     {/* Card Top */}
                     <div className="flex items-start justify-between gap-3 mb-2">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-2xl bg-stone-800 border border-stone-700 flex items-center justify-center text-xl shadow-md">
+                        <div className="w-12 h-12 rounded-2xl bg-temple-100 border border-temple-200 flex items-center justify-center text-xl shadow-md">
                           🕊️
                         </div>
                         <div>
-                          <h3 className="text-base font-black text-white">{record.ancestorName}</h3>
-                          <span className="text-xs text-amber-400 font-bold">{record.relationship}</span>
+                          <h3 className="text-base font-black text-temple-900">{record.ancestorName}</h3>
+                          <span className="text-xs text-amber-700 font-bold">{record.relationship}</span>
                         </div>
                       </div>
 
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-stone-800 text-stone-300 border border-stone-700">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-temple-100 text-temple-600 border border-temple-200">
                         {record.preferredTirtha}
                       </span>
                     </div>
 
                     {/* Active Countdown Badge */}
-                    <div className="my-3 p-3 rounded-2xl bg-amber-950/30 border border-amber-500/30 flex items-center justify-between">
+                    <div className="my-3 p-3 rounded-2xl bg-amber-50 border border-amber-500/30 flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] text-amber-400 uppercase font-black block">{t('surfaces.familyRoots.annualShradhTithi')}</span>
-                        <span className="text-xs font-bold text-amber-200">
+                        <span className="text-[10px] text-amber-700 uppercase font-black block">{t('surfaces.familyRoots.annualShradhTithi')}</span>
+                        <span className="text-xs font-bold text-amber-800">
                           {record.lunarMasa} {record.lunarPaksha} {record.lunarTithi}
                         </span>
                       </div>
                       <div className="text-right">
-                        <span className="text-xs font-black text-emerald-400 bg-emerald-950/60 px-2 py-1 rounded-lg border border-emerald-500/30 block">
+                        <span className="text-xs font-black text-emerald-600 bg-emerald-950/60 px-2 py-1 rounded-lg border border-emerald-500/30 block">
                           In {daysRemaining} Days
                         </span>
                       </div>
                     </div>
 
                     {/* Metadata Grid */}
-                    <div className="space-y-1.5 text-xs bg-stone-950 p-3 rounded-2xl border border-stone-800">
+                    <div className="space-y-1.5 text-xs bg-temple-100 p-3 rounded-2xl border border-temple-200">
                       <div className="flex justify-between">
-                        <span className="text-stone-400">{t('surfaces.familyRoots.dateOfDemise')}</span>
-                        <span className="font-mono text-stone-200">{record.deathGregorianDate}</span>
+                        <span className="text-temple-500">{t('surfaces.familyRoots.dateOfDemise')}</span>
+                        <span className="font-mono text-temple-700">{record.deathGregorianDate}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-400">{t('surfaces.familyRoots.gotraPravara')}</span>
-                        <span className="text-stone-300">{record.gotra}</span>
+                        <span className="text-temple-500">{t('surfaces.familyRoots.gotraPravara')}</span>
+                        <span className="text-temple-600">{record.gotra}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-stone-400">{t('surfaces.familyRoots.lastTarpanam')}</span>
-                        <span className="text-emerald-400 font-medium">{record.lastShradhPerformed || 'Last Pitru Paksha'}</span>
+                        <span className="text-temple-500">{t('surfaces.familyRoots.lastTarpanam')}</span>
+                        <span className="text-emerald-600 font-medium">{record.lastShradhPerformed || 'Last Pitru Paksha'}</span>
                       </div>
                     </div>
 
                     {record.notes && (
-                      <p className="text-[11px] text-stone-400 italic mt-2">"{record.notes}"</p>
+                      <p className="text-[11px] text-temple-500 italic mt-2">"{record.notes}"</p>
                     )}
                   </div>
 
                   {/* Actions */}
-                  <div className="pt-3 border-t border-stone-800 flex items-center justify-between gap-2">
+                  <div className="pt-3 border-t border-temple-200 flex items-center justify-between gap-2">
                     {record.pindaDaanBooked ? (
                       <div className="w-full py-2 px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between">
-                        <span className="text-xs text-emerald-300 font-bold flex items-center gap-1.5">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                        <span className="text-xs text-emerald-700 font-bold flex items-center gap-1.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                           <span>{t('surfaces.familyRoots.purohitAllocated')}</span>
                         </span>
-                        <span className="text-[10px] text-stone-400 font-mono">{t('surfaces.familyRoots.dakshinaLocked')}</span>
+                        <span className="text-[10px] text-temple-500 font-mono">{t('surfaces.familyRoots.dakshinaLocked')}</span>
                       </div>
                     ) : (
                       <button
@@ -1298,7 +1298,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
       {activeTab === 'VIVAH' && (
         <section className="space-y-6 animate-fadeIn">
           {/* Header & Controls */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-stone-900/80 p-4 rounded-3xl border border-stone-800">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-3xl border border-temple-200">
             <div className="flex flex-wrap items-center gap-3 flex-1">
               <div className="relative flex-1 min-w-[220px]">
                 <input
@@ -1306,7 +1306,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                   placeholder={t('surfaces.familyRoots.searchCandidateNameProfessionGotraCity')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl pl-4 pr-4 py-2 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl pl-4 pr-4 py-2 text-xs text-temple-800 placeholder-stone-400 focus:outline-none focus:border-amber-500 transition-colors"
                 />
               </div>
 
@@ -1314,7 +1314,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
               <select
                 value={selectedGenderFilter}
                 onChange={(e) => setSelectedGenderFilter(e.target.value as any)}
-                className="bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs text-stone-300 focus:outline-none focus:border-amber-500"
+                className="bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-600 focus:outline-none focus:border-amber-500"
               >
                 <option value="All">{t('surfaces.familyRoots.allGenders')}</option>
                 <option value="Female">{t('surfaces.familyRoots.bridesVadhu')}</option>
@@ -1325,7 +1325,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
               <select
                 value={selectedManglikFilter}
                 onChange={(e) => setSelectedManglikFilter(e.target.value as any)}
-                className="bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs text-stone-300 focus:outline-none focus:border-amber-500"
+                className="bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-600 focus:outline-none focus:border-amber-500"
               >
                 <option value="All">{t('surfaces.familyRoots.allManglikStatus')}</option>
                 <option value="Non-Manglik">Non-Manglik</option>
@@ -1334,9 +1334,9 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
             </div>
 
             {/* Current Karta Profile Indicator */}
-            <div className="bg-stone-950 px-3.5 py-2 rounded-2xl border border-stone-800 text-xs shrink-0 flex items-center gap-2">
-              <span className="text-stone-400">{t('surfaces.familyRoots.activeEvaluator')}</span>
-              <span className="font-black text-amber-300">{currentUserKarta.fullName}</span>
+            <div className="bg-temple-100 px-3.5 py-2 rounded-2xl border border-temple-200 text-xs shrink-0 flex items-center gap-2">
+              <span className="text-temple-500">{t('surfaces.familyRoots.activeEvaluator')}</span>
+              <span className="font-black text-amber-700">{currentUserKarta.fullName}</span>
               <span className="text-[10px] text-stone-500 font-mono">({currentUserKarta.gotra} Gotra)</span>
             </div>
           </div>
@@ -1348,15 +1348,15 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
               return (
                 <div
                   key={candidate.id}
-                  className={`bg-stone-900/90 rounded-3xl border p-5 shadow-2xl flex flex-col justify-between space-y-4 transition-all relative ${
+                  className={`bg-white rounded-3xl border p-5 shadow-2xl flex flex-col justify-between space-y-4 transition-all relative ${
                     isSagotra
-                      ? 'border-rose-600/50 bg-gradient-to-b from-stone-900 to-rose-950/20'
-                      : 'border-stone-800 hover:border-amber-500/40'
+                      ? 'border-rose-600/50 bg-gradient-to-b from-amber-50 to-white'
+                      : 'border-temple-200 hover:border-amber-500/40'
                   }`}
                 >
                   <div>
                     {/* Card Top: Photo with Shastric Privacy Mask */}
-                    <div className="relative w-full h-48 rounded-2xl overflow-hidden bg-stone-950 mb-4 border border-stone-800">
+                    <div className="relative w-full h-48 rounded-2xl overflow-hidden bg-temple-100 mb-4 border border-temple-200">
                       <img
                         src={candidate.photoUrl}
                         alt={candidate.candidateName}
@@ -1368,9 +1368,9 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                       {/* Privacy Shield Overlay if Locked */}
                       {!candidate.isPhotoUnlocked && (
                         <div className="absolute inset-0 bg-stone-950/70 backdrop-blur-md flex flex-col items-center justify-center p-4 text-center">
-                          <Lock className="w-6 h-6 text-amber-400 mb-1.5" />
-                          <span className="text-xs font-black text-white">{t('surfaces.familyRoots.shastricPrivacyShield')}</span>
-                          <p className="text-[10px] text-stone-300 mt-1 max-w-[220px]">
+                          <Lock className="w-6 h-6 text-amber-700 mb-1.5" />
+                          <span className="text-xs font-black text-temple-900">{t('surfaces.familyRoots.shastricPrivacyShield')}</span>
+                          <p className="text-[10px] text-temple-600 mt-1 max-w-[220px]">
                             Photo blurred for modesty & protection. Send Prastav to request family access.
                           </p>
                         </div>
@@ -1378,8 +1378,8 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
 
                       {/* Mandir Verified Seal Tag */}
                       {candidate.mandirVerified && (
-                        <div className="absolute top-3 left-3 bg-stone-950/80 backdrop-blur-md border border-amber-500/40 text-amber-300 px-2.5 py-1 rounded-full text-[10px] font-black flex items-center gap-1 shadow-lg">
-                          <Award className="w-3 h-3 text-amber-400 fill-amber-400" />
+                        <div className="absolute top-3 left-3 bg-temple-50 backdrop-blur-md border border-amber-500/40 text-amber-700 px-2.5 py-1 rounded-full text-[10px] font-black flex items-center gap-1 shadow-lg">
+                          <Award className="w-3 h-3 text-amber-700 fill-amber-400" />
                           <span>{t('surfaces.familyRoots.mandirEndorsed')}</span>
                         </div>
                       )}
@@ -1397,34 +1397,34 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                     <div>
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <h3 className="text-lg font-black text-white">{candidate.candidateName}</h3>
-                          <span className="text-xs text-amber-400 font-bold">
+                          <h3 className="text-lg font-black text-temple-900">{candidate.candidateName}</h3>
+                          <span className="text-xs text-amber-700 font-bold">
                             {candidate.age} yrs • {candidate.profession}
                           </span>
                         </div>
-                        <span className="text-xs font-mono text-stone-400">{candidate.city}</span>
+                        <span className="text-xs font-mono text-temple-500">{candidate.city}</span>
                       </div>
 
                       {/* Astrological Metrics Grid */}
-                      <div className="mt-3 grid grid-cols-2 gap-2 text-xs bg-stone-950 p-3 rounded-2xl border border-stone-800">
+                      <div className="mt-3 grid grid-cols-2 gap-2 text-xs bg-temple-100 p-3 rounded-2xl border border-temple-200">
                         <div>
                           <span className="text-[10px] text-stone-500 uppercase font-bold block">Gotra</span>
-                          <span className={`font-black ${isSagotra ? 'text-rose-400' : 'text-amber-200'}`}>
+                          <span className={`font-black ${isSagotra ? 'text-rose-600' : 'text-amber-800'}`}>
                             {candidate.gotra}
                           </span>
                         </div>
                         <div>
                           <span className="text-[10px] text-stone-500 uppercase font-bold block">Nakshatra</span>
-                          <span className="font-bold text-stone-200">{candidate.nakshatra}</span>
+                          <span className="font-bold text-temple-700">{candidate.nakshatra}</span>
                         </div>
                         <div>
                           <span className="text-[10px] text-stone-500 uppercase font-bold block">Rashi</span>
-                          <span className="font-bold text-stone-200">{candidate.rashi}</span>
+                          <span className="font-bold text-temple-700">{candidate.rashi}</span>
                         </div>
                         <div>
                           <span className="text-[10px] text-stone-500 uppercase font-bold block">Manglik</span>
                           <span className={`font-bold ${
-                            candidate.manglikStatus === 'Non-Manglik' ? 'text-emerald-400' : 'text-amber-400'
+                            candidate.manglikStatus === 'Non-Manglik' ? 'text-emerald-600' : 'text-amber-700'
                           }`}>
                             {candidate.manglikStatus}
                           </span>
@@ -1434,7 +1434,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                       {/* Contact Preview / Reveal */}
                       {candidate.isPhotoUnlocked && (
                         <div className="mt-2 p-2.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-[11px] text-emerald-200 space-y-0.5">
-                          <div className="font-bold text-emerald-300">{t('surfaces.familyRoots.guardianContactRevealed')}</div>
+                          <div className="font-bold text-emerald-700">{t('surfaces.familyRoots.guardianContactRevealed')}</div>
                           <div>{candidate.contactPerson} • {candidate.contactPhone}</div>
                         </div>
                       )}
@@ -1442,21 +1442,21 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="pt-3 border-t border-stone-800 space-y-2">
+                  <div className="pt-3 border-t border-temple-200 space-y-2">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => handleOpenKundaliMilan(candidate)}
-                        className="flex-1 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 font-black text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        className="flex-1 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 border border-amber-500/30 font-black text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
-                        <Compass className="w-3.5 h-3.5 text-amber-400" />
+                        <Compass className="w-3.5 h-3.5 text-amber-700" />
                         <span>{t('surfaces.familyRoots.checkCompatibility')}</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => handleOpenVanshavaliViewer(candidate)}
-                        className="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold transition-colors cursor-pointer"
+                        className="px-3 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-700 text-xs font-bold transition-colors cursor-pointer"
                         title={t('surfaces.familyRoots.viewCandidateFamilyVanshavali')}
                       >
                         <GitCommit className="w-3.5 h-3.5" />
@@ -1475,13 +1475,13 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                       </button>
                     ) : candidate.proposalStatus === 'Sent' ? (
                       <div className="flex items-center gap-2">
-                        <div className="flex-1 py-1.5 rounded-xl bg-stone-800 text-stone-400 text-xs font-bold text-center">
+                        <div className="flex-1 py-1.5 rounded-xl bg-temple-100 text-temple-500 text-xs font-bold text-center">
                           Prastav Dispatched ✓
                         </div>
                         <button
                           type="button"
                           onClick={() => handleSimulateAcceptProposal(candidate)}
-                          className="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[10px] font-bold cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-700 border border-amber-500/40 text-[10px] font-bold cursor-pointer"
                           title={t('surfaces.familyRoots.simulateCandidateFamilyAcceptingProposal')}
                         >
                           Simulate Accept
@@ -1494,8 +1494,8 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                         disabled={isSagotra}
                         className={`w-full py-2 rounded-xl text-xs font-black shadow-md flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                           isSagotra
-                            ? 'bg-stone-800 text-stone-500 cursor-not-allowed border border-stone-700'
-                            : 'bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white'
+                            ? 'bg-temple-100 text-temple-500 cursor-not-allowed border border-temple-200'
+                            : 'bg-cta hover:bg-cta-hover text-white'
                         }`}
                       >
                         <Heart className="w-3.5 h-3.5" />
@@ -1515,41 +1515,41 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
       ===================================================================== */}
       {isAddMemberModalOpen && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+          <div className="bg-white border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
             <button
               type="button"
               onClick={() => setIsAddMemberModalOpen(false)}
-              className="absolute top-5 right-5 text-stone-400 hover:text-white"
+              className="absolute top-5 right-5 text-temple-500 hover:text-temple-900"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded-full">
                 Vanshavali Expansion
               </span>
-              <h3 className="text-lg font-black text-white mt-1">{t('surfaces.familyRoots.addFamilyMemberToTree')}</h3>
+              <h3 className="text-lg font-black text-temple-900 mt-1">{t('surfaces.familyRoots.addFamilyMemberToTree')}</h3>
             </div>
 
             <form onSubmit={handleAddFamilyMember} className="space-y-3.5 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.familyRoots.fullName')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.familyRoots.fullName')}</label>
                   <input
                     type="text"
                     required
                     placeholder={t('surfaces.familyRoots.eGSomeshSharma')}
                     value={newMemberForm.fullName}
                     onChange={(e) => setNewMemberForm({ ...newMemberForm, fullName: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3.5 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Gender</label>
+                  <label className="text-temple-600 font-bold block mb-1">Gender</label>
                   <select
                     value={newMemberForm.gender}
                     onChange={(e) => setNewMemberForm({ ...newMemberForm, gender: e.target.value as any })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   >
                     <option value="Male">{t('surfaces.familyRoots.malePurusha')}</option>
                     <option value="Female">{t('surfaces.familyRoots.femaleStree')}</option>
@@ -1559,22 +1559,22 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('ritual.shradh.relationship')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('ritual.shradh.relationship')}</label>
                   <input
                     type="text"
                     required
                     placeholder={t('surfaces.familyRoots.eGPutraSonDadiJi')}
                     value={newMemberForm.relationship}
                     onChange={(e) => setNewMemberForm({ ...newMemberForm, relationship: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3.5 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.familyRoots.generationTier')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.familyRoots.generationTier')}</label>
                   <select
                     value={newMemberForm.generation}
                     onChange={(e) => setNewMemberForm({ ...newMemberForm, generation: Number(e.target.value) as any })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   >
                     <option value={1}>{t('surfaces.familyRoots.generation1EldersGrandparents')}</option>
                     <option value={2}>{t('surfaces.familyRoots.generation2KartaDharmaPatni')}</option>
@@ -1585,80 +1585,80 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Gotra</label>
+                  <label className="text-temple-600 font-bold block mb-1">Gotra</label>
                   <input
                     type="text"
                     required
                     value={newMemberForm.gotra}
                     onChange={(e) => setNewMemberForm({ ...newMemberForm, gotra: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3.5 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('org.people.devoteeGrid.pravaraRishis')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('org.people.devoteeGrid.pravaraRishis')}</label>
                   <input
                     type="text"
                     placeholder={t('surfaces.familyRoots.eGAngirasaBarhaspatyaBharadwaja')}
                     value={newMemberForm.pravara}
                     onChange={(e) => setNewMemberForm({ ...newMemberForm, pravara: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3.5 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Kuladevata</label>
+                  <label className="text-temple-600 font-bold block mb-1">Kuladevata</label>
                   <input
                     type="text"
                     value={newMemberForm.kuladevata}
                     onChange={(e) => setNewMemberForm({ ...newMemberForm, kuladevata: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3.5 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('org.people.devoteeGrid.bloodGroup2')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('org.people.devoteeGrid.bloodGroup2')}</label>
                   <input
                     type="text"
                     placeholder={t('surfaces.familyRoots.eGBOA')}
                     value={newMemberForm.bloodGroup}
                     onChange={(e) => setNewMemberForm({ ...newMemberForm, bloodGroup: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3.5 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               {/* Deceased Toggle */}
-              <div className="p-3 rounded-2xl bg-stone-950 border border-stone-800 space-y-2">
+              <div className="p-3 rounded-2xl bg-temple-100 border border-temple-200 space-y-2">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={newMemberForm.isDeceased}
                     onChange={(e) => setNewMemberForm({ ...newMemberForm, isDeceased: e.target.checked })}
-                    className="rounded border-stone-700 text-amber-500 focus:ring-amber-500"
+                    className="rounded border-temple-200 text-amber-500 focus:ring-amber-500"
                   />
-                  <span className="font-bold text-stone-200">{t('surfaces.familyRoots.markAsDepartedDivangata')}</span>
+                  <span className="font-bold text-temple-700">{t('surfaces.familyRoots.markAsDepartedDivangata')}</span>
                 </label>
 
                 {newMemberForm.isDeceased && (
                   <div className="grid grid-cols-2 gap-3 pt-2">
                     <div>
-                      <label className="text-stone-400 block mb-1 text-[11px]">{t('surfaces.familyRoots.gregorianDateOfDemise')}</label>
+                      <label className="text-temple-500 block mb-1 text-[11px]">{t('surfaces.familyRoots.gregorianDateOfDemise')}</label>
                       <input
                         type="date"
                         value={newMemberForm.deathDate}
                         onChange={(e) => setNewMemberForm({ ...newMemberForm, deathDate: e.target.value })}
-                        className="w-full bg-stone-900 border border-stone-800 rounded-xl px-2.5 py-1.5 text-white"
+                        className="w-full bg-white border border-temple-200 rounded-xl px-2.5 py-1.5 text-temple-900"
                       />
                     </div>
                     <div>
-                      <label className="text-stone-400 block mb-1 text-[11px]">{t('surfaces.familyRoots.lunarTithiOfDemise')}</label>
+                      <label className="text-temple-500 block mb-1 text-[11px]">{t('surfaces.familyRoots.lunarTithiOfDemise')}</label>
                       <input
                         type="text"
                         placeholder={t('surfaces.familyRoots.eGBhadrapadaKrishnaAshtami')}
                         value={newMemberForm.lunarTithiOfDeath}
                         onChange={(e) => setNewMemberForm({ ...newMemberForm, lunarTithiOfDeath: e.target.value })}
-                        className="w-full bg-stone-900 border border-stone-800 rounded-xl px-2.5 py-1.5 text-white"
+                        className="w-full bg-white border border-temple-200 rounded-xl px-2.5 py-1.5 text-temple-900"
                       />
                     </div>
                   </div>
@@ -1669,7 +1669,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAddMemberModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-600 font-bold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1690,55 +1690,55 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
       ===================================================================== */}
       {isAddPitruModalOpen && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+          <div className="bg-white border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
             <button
               type="button"
               onClick={() => setIsAddPitruModalOpen(false)}
-              className="absolute top-5 right-5 text-stone-400 hover:text-white"
+              className="absolute top-5 right-5 text-temple-500 hover:text-temple-900"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded-full">
                 Pitru Memorial Registry
               </span>
-              <h3 className="text-lg font-black text-white mt-1">{t('surfaces.familyRoots.registerDepartedAncestor')}</h3>
+              <h3 className="text-lg font-black text-temple-900 mt-1">{t('surfaces.familyRoots.registerDepartedAncestor')}</h3>
             </div>
 
             <form onSubmit={handleAddPitruRecord} className="space-y-3.5 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('ritual.shradh.ancestorName')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('ritual.shradh.ancestorName')}</label>
                   <input
                     type="text"
                     required
                     placeholder={t('surfaces.familyRoots.eGPtRamakantSharma')}
                     value={newPitruForm.ancestorName}
                     onChange={(e) => setNewPitruForm({ ...newPitruForm, ancestorName: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3.5 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('ritual.shradh.relationship')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('ritual.shradh.relationship')}</label>
                   <input
                     type="text"
                     required
                     placeholder={t('surfaces.familyRoots.eGDadaJiPaternalGrandfather')}
                     value={newPitruForm.relationship}
                     onChange={(e) => setNewPitruForm({ ...newPitruForm, relationship: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3.5 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.familyRoots.lunarMasa')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.familyRoots.lunarMasa')}</label>
                   <select
                     value={newPitruForm.lunarMasa}
                     onChange={(e) => setNewPitruForm({ ...newPitruForm, lunarMasa: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-2 py-2 text-white"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-2 py-2 text-temple-900"
                   >
                     {['Chaitra', 'Vaishakha', 'Jyeshtha', 'Ashadha', 'Shravana', 'Bhadrapada', 'Ashwin', 'Kartika', 'Margashirsha', 'Pausha', 'Magha', 'Phalguna'].map(m => (
                       <option key={m} value={m}>{m}</option>
@@ -1746,22 +1746,22 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Paksha</label>
+                  <label className="text-temple-600 font-bold block mb-1">Paksha</label>
                   <select
                     value={newPitruForm.lunarPaksha}
                     onChange={(e) => setNewPitruForm({ ...newPitruForm, lunarPaksha: e.target.value as any })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-2 py-2 text-white"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-2 py-2 text-temple-900"
                   >
                     <option value="Krishna">{t('surfaces.familyRoots.krishnaWaning')}</option>
                     <option value="Shukla">{t('surfaces.familyRoots.shuklaWaxing')}</option>
                   </select>
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Tithi</label>
+                  <label className="text-temple-600 font-bold block mb-1">Tithi</label>
                   <select
                     value={newPitruForm.lunarTithi}
                     onChange={(e) => setNewPitruForm({ ...newPitruForm, lunarTithi: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-2 py-2 text-white"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-2 py-2 text-temple-900"
                   >
                     {['Pratipada', 'Dwitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashti', 'Saptami', 'Ashtami', 'Navami', 'Dashami', 'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi', 'Amavasya'].map(t => (
                       <option key={t} value={t}>{t}</option>
@@ -1772,21 +1772,21 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.familyRoots.dateOfDemise2')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.familyRoots.dateOfDemise2')}</label>
                   <input
                     type="date"
                     required
                     value={newPitruForm.deathGregorianDate}
                     onChange={(e) => setNewPitruForm({ ...newPitruForm, deathGregorianDate: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-white"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3.5 py-2 text-temple-900"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.familyRoots.preferredTirthaKshetra')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.familyRoots.preferredTirthaKshetra')}</label>
                   <select
                     value={newPitruForm.preferredTirtha}
                     onChange={(e) => setNewPitruForm({ ...newPitruForm, preferredTirtha: e.target.value as any })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-900"
                   >
                     <option value="Gaya Kshetra">{t('surfaces.familyRoots.gayaKshetraPhalguRiver')}</option>
                     <option value="Kashi Manikarnika">{t('surfaces.familyRoots.kashiManikarnikaGanga')}</option>
@@ -1801,7 +1801,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAddPitruModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-600 font-bold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1822,28 +1822,28 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
       ===================================================================== */}
       {isKundaliModalOpen && selectedCandidateForMilan && activeMilanResult && (
         <div className="fixed inset-0 z-50 bg-stone-950/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/50 rounded-3xl max-w-2xl w-full p-6 space-y-5 shadow-2xl relative max-h-[92vh] overflow-y-auto custom-scrollbar">
+          <div className="bg-white border border-amber-500/50 rounded-3xl max-w-2xl w-full p-6 space-y-5 shadow-2xl relative max-h-[92vh] overflow-y-auto custom-scrollbar">
             <button
               type="button"
               onClick={() => setIsKundaliModalOpen(false)}
-              className="absolute top-5 right-5 text-stone-400 hover:text-white"
+              className="absolute top-5 right-5 text-temple-500 hover:text-temple-900"
             >
               <X className="w-5 h-5" />
             </button>
 
             {/* Header */}
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30">
                 Vedic Shastric Astrological Engine
               </span>
-              <h3 className="text-xl font-black text-white mt-1">
+              <h3 className="text-xl font-black text-temple-900 mt-1">
                 Ashtakoot Guna Milan (36 Points)
               </h3>
-              <p className="text-xs text-stone-300">
-                Comparing <span className="text-amber-300 font-bold">{currentUserKarta.fullName}</span> ({currentUserKarta.nakshatra}, {currentUserKarta.rashi}) with <span className="text-rose-300 font-bold">{selectedCandidateForMilan.candidateName}</span> ({selectedCandidateForMilan.nakshatra}, {selectedCandidateForMilan.rashi})
+              <p className="text-xs text-temple-600">
+                Comparing <span className="text-amber-700 font-bold">{currentUserKarta.fullName}</span> ({currentUserKarta.nakshatra}, {currentUserKarta.rashi}) with <span className="text-rose-600 font-bold">{selectedCandidateForMilan.candidateName}</span> ({selectedCandidateForMilan.nakshatra}, {selectedCandidateForMilan.rashi})
               </p>
               {/* H-3: honest disclaimer — simplified illustration, not a jyotishi's analysis */}
-              <p className="text-[11px] text-amber-300/90 mt-2 leading-relaxed border-t border-stone-700/60 pt-2">
+              <p className="text-[11px] text-amber-700/90 mt-2 leading-relaxed border-t border-temple-200/60 pt-2">
                 <strong>{t('devotee.vivah.disclaimerTitle')}</strong> this score is a simplified estimate for browsing and is
                 not a substitute for a qualified jyotishi's kundali analysis. Please consult your
                 family purohit before any marriage decision.
@@ -1855,7 +1855,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
               /* JY-FIX-B (JY-12): honest no-score state — a profile is
                  missing a recognisable nakshatra/rashi, so the desk
                  says so instead of inventing a number. */
-              <div className="p-5 rounded-2xl bg-amber-950/40 border border-amber-500/40 text-amber-200 space-y-2">
+              <div className="p-5 rounded-2xl bg-amber-50 border border-amber-500/40 text-amber-800 space-y-2">
                 <div className="flex items-center gap-2 font-black text-sm uppercase tracking-wider">
                   <AlertTriangle className="w-5 h-5" />
                   <span>{activeMilanResult.verdictTitle}</span>
@@ -1864,14 +1864,14 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
               </div>
             ) : activeMilanResult.isSagotraBlocked ? (
               <div className="p-5 rounded-2xl bg-rose-950/70 border-2 border-rose-600 text-rose-200 space-y-2 animate-shake">
-                <div className="flex items-center gap-2 text-rose-400 font-black text-sm uppercase tracking-wider">
+                <div className="flex items-center gap-2 text-rose-600 font-black text-sm uppercase tracking-wider">
                   <AlertTriangle className="w-5 h-5 text-rose-500" />
                   <span>{t('surfaces.familyRoots.sagotraHardBlockMarriageProhibited')}</span>
                 </div>
                 <p className="text-xs leading-relaxed">
                   {activeMilanResult.sagotraDetails}
                 </p>
-                <div className="text-[11px] text-rose-300/90 pt-2 border-t border-rose-800">
+                <div className="text-[11px] text-rose-600/90 pt-2 border-t border-rose-800">
                   Shastric Mandate: Apastamba Grihya Sutra prohibits union between persons who trace ancestry to the same Rishi pravara. This safeguard protects the genetic vigor and purity of the Dharmic kulam.
                 </div>
               </div>
@@ -1883,7 +1883,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                   : activeMilanResult.totalScore >= 25
                   ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200'
                   : activeMilanResult.totalScore >= 18
-                  ? 'bg-amber-950/40 border-amber-500/40 text-amber-200'
+                  ? 'bg-amber-50 border-amber-500/40 text-amber-800'
                   : 'bg-rose-950/40 border-rose-500/40 text-rose-200'
               }`}>
                 <div>
@@ -1892,7 +1892,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                   </span>
                   <div className="text-3xl font-black mt-0.5 flex items-baseline gap-1">
                     <span>{activeMilanResult.totalScore}</span>
-                    <span className="text-base text-stone-400">/ 36 Gunas</span>
+                    <span className="text-base text-temple-500">/ 36 Gunas</span>
                   </div>
                   <span className="text-xs font-bold block mt-1">
                     Verdict: {activeMilanResult.verdictTitle}
@@ -1906,20 +1906,20 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
             )}
 
             {/* Manglik Reconciliation Panel */}
-            <div className="bg-stone-950 p-4 rounded-2xl border border-stone-800 space-y-1.5 text-xs">
+            <div className="bg-temple-100 p-4 rounded-2xl border border-temple-200 space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-stone-300">{t('surfaces.familyRoots.manglikDoshaStatus')}</span>
+                <span className="font-bold text-temple-600">{t('surfaces.familyRoots.manglikDoshaStatus')}</span>
                 <span className={`font-black px-2 py-0.5 rounded-full text-[10px] uppercase ${
                   activeMilanResult.manglikMatch.status === 'Harmonious'
-                    ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-                    : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
+                    ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/30'
+                    : 'bg-amber-500/10 text-amber-700 border border-amber-500/30'
                 }`}>
                   {activeMilanResult.manglikMatch.status}
                 </span>
               </div>
-              <p className="text-stone-400 text-[11px]">{activeMilanResult.manglikMatch.description}</p>
+              <p className="text-temple-500 text-[11px]">{activeMilanResult.manglikMatch.description}</p>
               {activeMilanResult.manglikMatch.remedy && (
-                <div className="mt-2 p-2 rounded-xl bg-amber-950/30 border border-amber-500/30 text-amber-300 text-[11px]">
+                <div className="mt-2 p-2 rounded-xl bg-amber-50 border border-amber-500/30 text-amber-700 text-[11px]">
                   <span className="font-bold">{t('surfaces.familyRoots.remedialShanti')}{' '}</span>
                   {activeMilanResult.manglikMatch.remedy}
                 </div>
@@ -1929,7 +1929,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
             {/* 8 Kootas Detailed Breakdown */}
             {!activeMilanResult.isSagotraBlocked && !activeMilanResult.insufficientData && (
               <div className="space-y-2.5">
-                <span className="text-xs font-black text-amber-300 uppercase tracking-wider block">
+                <span className="text-xs font-black text-amber-700 uppercase tracking-wider block">
                   Eightfold Koota Breakdown (36 Gunas)
                 </span>
 
@@ -1937,14 +1937,14 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                   {Object.values(activeMilanResult.kootas).map((koota) => {
                     const pct = (koota.obtainedScore / koota.maxScore) * 100;
                     return (
-                      <div key={koota.name} className="bg-stone-950/80 p-3 rounded-2xl border border-stone-800/80 text-xs space-y-1.5">
+                      <div key={koota.name} className="bg-temple-50 p-3 rounded-2xl border border-temple-200 text-xs space-y-1.5">
                         <div className="flex justify-between items-center">
-                          <span className="font-black text-stone-200">{koota.name}</span>
-                          <span className="font-bold text-amber-300">
+                          <span className="font-black text-temple-700">{koota.name}</span>
+                          <span className="font-bold text-amber-700">
                             {koota.obtainedScore} / {koota.maxScore}
                           </span>
                         </div>
-                        <div className="w-full h-1.5 bg-stone-800 rounded-full overflow-hidden">
+                        <div className="w-full h-1.5 bg-temple-100 rounded-full overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
                               pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500'
@@ -1952,7 +1952,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                             style={{ width: `${pct}%` }}
                           ></div>
                         </div>
-                        <span className="text-[10px] text-stone-400 block">{koota.meaning}</span>
+                        <span className="text-[10px] text-temple-500 block">{koota.meaning}</span>
                       </div>
                     );
                   })}
@@ -1965,7 +1965,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsKundaliModalOpen(false)}
-                className="px-5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-700 text-xs font-bold cursor-pointer"
               >
                 Close
               </button>
@@ -1979,46 +1979,46 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
       ===================================================================== */}
       {isVanshavaliViewModalOpen && selectedCandidateForVanshavali && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative text-xs">
+          <div className="bg-white border border-amber-500/40 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative text-xs">
             <button
               type="button"
               onClick={() => setIsVanshavaliViewModalOpen(false)}
-              className="absolute top-5 right-5 text-stone-400 hover:text-white"
+              className="absolute top-5 right-5 text-temple-500 hover:text-temple-900"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded-full">
                 Sanatani Lineage Verification
               </span>
-              <h3 className="text-lg font-black text-white mt-1">
+              <h3 className="text-lg font-black text-temple-900 mt-1">
                 {selectedCandidateForVanshavali.candidateName}'s Family Roots
               </h3>
             </div>
 
-            <div className="bg-stone-950 p-4 rounded-2xl border border-stone-800 space-y-2">
+            <div className="bg-temple-100 p-4 rounded-2xl border border-temple-200 space-y-2">
               <div className="flex justify-between">
-                <span className="text-stone-400">{t('surfaces.familyRoots.paternalGotra')}</span>
-                <span className="font-black text-amber-200">{selectedCandidateForVanshavali.gotra}</span>
+                <span className="text-temple-500">{t('surfaces.familyRoots.paternalGotra')}</span>
+                <span className="font-black text-amber-800">{selectedCandidateForVanshavali.gotra}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-400">{t('surfaces.familyRoots.pravaraRishis')}</span>
-                <span className="text-stone-200">{selectedCandidateForVanshavali.pravara}</span>
+                <span className="text-temple-500">{t('surfaces.familyRoots.pravaraRishis')}</span>
+                <span className="text-temple-700">{selectedCandidateForVanshavali.pravara}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-400">Kuladevata:</span>
-                <span className="text-stone-200">{selectedCandidateForVanshavali.kuladevata}</span>
+                <span className="text-temple-500">Kuladevata:</span>
+                <span className="text-temple-700">{selectedCandidateForVanshavali.kuladevata}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-400">{t('surfaces.familyRoots.mandirVerification')}</span>
-                <span className="text-emerald-400 font-bold">{selectedCandidateForVanshavali.verificationBadge}</span>
+                <span className="text-temple-500">{t('surfaces.familyRoots.mandirVerification')}</span>
+                <span className="text-emerald-600 font-bold">{selectedCandidateForVanshavali.verificationBadge}</span>
               </div>
             </div>
 
             <div>
-              <span className="font-bold text-stone-300 block mb-1">{t('surfaces.familyRoots.aboutFamilyTraditions')}</span>
-              <p className="text-stone-300 bg-stone-950/50 p-3 rounded-xl border border-stone-800 leading-relaxed">
+              <span className="font-bold text-temple-600 block mb-1">{t('surfaces.familyRoots.aboutFamilyTraditions')}</span>
+              <p className="text-temple-600 bg-temple-50 p-3 rounded-xl border border-temple-200 leading-relaxed">
                 {selectedCandidateForVanshavali.aboutFamily}
               </p>
             </div>
@@ -2041,70 +2041,70 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
       ===================================================================== */}
       {isPurohitBookingModalOpen && selectedPitruForBooking && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative text-xs">
+          <div className="bg-white border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative text-xs">
             <button
               type="button"
               onClick={() => setIsPurohitBookingModalOpen(false)}
-              className="absolute top-5 right-5 text-stone-400 hover:text-white"
+              className="absolute top-5 right-5 text-temple-500 hover:text-temple-900"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded-full">
                 Purohit Marketplace Bridge
               </span>
-              <h3 className="text-lg font-black text-white mt-1">
+              <h3 className="text-lg font-black text-temple-900 mt-1">
                 Book Pinda Daan for {selectedPitruForBooking.ancestorName}
               </h3>
-              <p className="text-stone-400">
+              <p className="text-temple-500">
                 Tirtha: {selectedPitruForBooking.preferredTirtha} • Gotra: {selectedPitruForBooking.gotra}
               </p>
             </div>
 
             <form onSubmit={handleConfirmPurohitBooking} className="space-y-3">
               <div>
-                <label className="text-stone-300 font-bold block mb-1">{t('surfaces.familyRoots.ritualService')}</label>
+                <label className="text-temple-600 font-bold block mb-1">{t('surfaces.familyRoots.ritualService')}</label>
                 <input
                   type="text"
                   disabled
                   value={`Complete Pinda Daan, Tila Tarpanam & Shradh Path (${selectedPitruForBooking.lunarMasa} ${selectedPitruForBooking.lunarTithi})`}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-stone-300 font-medium"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-600 font-medium"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Dakshina, held safely ({wsCurrency.symbol})</label>
+                  <label className="text-temple-600 font-bold block mb-1">Dakshina, held safely ({wsCurrency.symbol})</label>
                   <input
                     type="number"
                     value={purohitBookingForm.dakshinaAmount}
                     onChange={(e) => setPurohitBookingForm({ ...purohitBookingForm, dakshinaAmount: Number(e.target.value) })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-amber-300 font-black"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-amber-700 font-black"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.familyRoots.executionDate')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.familyRoots.executionDate')}</label>
                   <input
                     type="date"
                     value={purohitBookingForm.bookingDate}
                     onChange={(e) => setPurohitBookingForm({ ...purohitBookingForm, bookingDate: e.target.value })}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-900"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-stone-300 font-bold block mb-1">{t('surfaces.familyRoots.sacredSankalpaNotes')}</label>
+                <label className="text-temple-600 font-bold block mb-1">{t('surfaces.familyRoots.sacredSankalpaNotes')}</label>
                 <textarea
                   rows={2}
                   value={purohitBookingForm.specialSankalp}
                   onChange={(e) => setPurohitBookingForm({ ...purohitBookingForm, specialSankalp: e.target.value })}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl p-3 text-white"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl p-3 text-temple-900"
                 />
               </div>
 
-              <div className="p-3 bg-stone-950 rounded-2xl border border-stone-800 text-[11px] text-stone-400">
+              <div className="p-3 bg-temple-100 rounded-2xl border border-temple-200 text-[11px] text-temple-500">
                 Dakshina is held safely in the Platform Vault. Released to the Acharya only after live ritual darshan confirmation or receipt validation.
               </div>
 
@@ -2112,7 +2112,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsPurohitBookingModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-stone-800 text-stone-300 font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-white border border-temple-200 text-temple-600 font-bold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -2133,48 +2133,48 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
       ===================================================================== */}
       {isPlanVivahModalOpen && selectedCandidateForVivahPlan && (
         <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-stone-900 border border-rose-500/50 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative text-xs">
+          <div className="bg-white border border-rose-500/50 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative text-xs">
             <button
               type="button"
               onClick={() => setIsPlanVivahModalOpen(false)}
-              className="absolute top-5 right-5 text-stone-400 hover:text-white"
+              className="absolute top-5 right-5 text-temple-500 hover:text-temple-900"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-black uppercase tracking-wider text-rose-600 bg-rose-500/10 px-2 py-0.5 rounded-full">
                 Sanatani Vivah Bandhan Bridge
               </span>
-              <h3 className="text-xl font-black text-white mt-1">
+              <h3 className="text-xl font-black text-temple-900 mt-1">
                 Plan Sacred Union
               </h3>
-              <p className="text-stone-300">
-                Match confirmed between <span className="text-amber-300 font-bold">{currentUserKarta.fullName}</span> and <span className="text-rose-300 font-bold">{selectedCandidateForVivahPlan.candidateName}</span>
+              <p className="text-temple-600">
+                Match confirmed between <span className="text-amber-700 font-bold">{currentUserKarta.fullName}</span> and <span className="text-rose-600 font-bold">{selectedCandidateForVivahPlan.candidateName}</span>
               </p>
             </div>
 
             <div className="space-y-3">
-              <div className="p-3 bg-stone-950 rounded-2xl border border-stone-800 space-y-2">
-                <span className="text-[10px] uppercase font-bold text-amber-400">{t('surfaces.familyRoots.step1ShubhVivahMuhurat')}</span>
-                <p className="text-stone-300">
+              <div className="p-3 bg-temple-100 rounded-2xl border border-temple-200 space-y-2">
+                <span className="text-[10px] uppercase font-bold text-amber-700">{t('surfaces.familyRoots.step1ShubhVivahMuhurat')}</span>
+                <p className="text-temple-600">
                   Calculate auspicious lagna and dates through the Vedic Panchang engine.
                 </p>
-                <div className="text-[11px] text-emerald-400 font-bold">
+                <div className="text-[11px] text-emerald-600 font-bold">
                   Recommended: Margashirsha Shukla Panchami (Vivah Panchami)
                 </div>
               </div>
 
-              <div className="p-3 bg-stone-950 rounded-2xl border border-stone-800 space-y-2">
-                <span className="text-[10px] uppercase font-bold text-amber-400">{t('surfaces.familyRoots.step2TempleKalyanaMandapam')}</span>
-                <p className="text-stone-300">
+              <div className="p-3 bg-temple-100 rounded-2xl border border-temple-200 space-y-2">
+                <span className="text-[10px] uppercase font-bold text-amber-700">{t('surfaces.familyRoots.step2TempleKalyanaMandapam')}</span>
+                <p className="text-temple-600">
                   Book sanctum hall at Kashi Mandir or Tirumala Kalyana Mandapam with Satvik Prasadam catering.
                 </p>
               </div>
 
-              <div className="p-3 bg-stone-950 rounded-2xl border border-stone-800 space-y-2">
-                <span className="text-[10px] uppercase font-bold text-amber-400">{t('surfaces.familyRoots.step3MukhyaPurohitAssignment')}</span>
-                <p className="text-stone-300">
+              <div className="p-3 bg-temple-100 rounded-2xl border border-temple-200 space-y-2">
+                <span className="text-[10px] uppercase font-bold text-amber-700">{t('surfaces.familyRoots.step3MukhyaPurohitAssignment')}</span>
+                <p className="text-temple-600">
                   Book Vedic Acharya for Saptapadi, Kanyadaan, and Laja Homa ceremonies.
                 </p>
               </div>
@@ -2184,7 +2184,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsPlanVivahModalOpen(false)}
-                className="px-4 py-2 rounded-xl bg-stone-800 text-stone-300 font-bold cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-white border border-temple-200 text-temple-600 font-bold cursor-pointer"
               >
                 Close
               </button>
@@ -2194,7 +2194,7 @@ export const FamilyRootsMatrimonyDesk: React.FC = () => {
                   setIsPlanVivahModalOpen(false);
                   showToast(t('surfaces.familyRoots.bridgedWeddingDetailsToPanchangMuhurat'), 'success');
                 }}
-                className="px-5 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-black shadow-lg cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-cta hover:bg-cta-hover text-white font-black shadow-lg cursor-pointer"
               >
                 Bridge to Vivah Desk
               </button>

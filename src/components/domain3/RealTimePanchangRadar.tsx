@@ -99,7 +99,7 @@ export const RealTimePanchangRadar: React.FC = () => {
               <Sun className="w-3 h-3 text-emerald-600 animate-spin" />
               <span>{t('surfaces.panchangDesk.realtimeBadge')}</span>
             </span>
-            <span className="text-xs text-slate-500 font-mono">
+            <span className="text-xs text-temple-500 font-mono">
               {t('surfaces.panchangDesk.coordsLine')}
             </span>
           </div>
@@ -108,7 +108,7 @@ export const RealTimePanchangRadar: React.FC = () => {
             <Clock className="w-8 h-8 text-amber-600" />
             <span>{t('surfaces.panchangDesk.radarTitle')}</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-temple-500 mt-1">
             {t('surfaces.panchangDesk.radarSub')}
           </p>
         </div>
@@ -125,7 +125,7 @@ export const RealTimePanchangRadar: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-slate-200">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-temple-500 flex items-center gap-1.5">
               <Compass className="w-4 h-4 text-amber-600" />
               {t('surfaces.panchangDesk.partitionTitle')}
             </span>
@@ -157,7 +157,7 @@ export const RealTimePanchangRadar: React.FC = () => {
                         <span className="text-sm font-black text-slate-900">
                           {t(muh.name)}
                         </span>
-                        <span className="text-xs font-serif text-slate-500">
+                        <span className="text-xs font-serif text-temple-500">
                           ({muh.sanskritName})
                         </span>
                         {isActive && (
@@ -168,7 +168,7 @@ export const RealTimePanchangRadar: React.FC = () => {
                       </div>
 
                       <div className="text-xs font-mono text-slate-600 flex items-center gap-2">
-                        <Clock className="w-3.5 h-3.5 text-slate-400" />
+                        <Clock className="w-3.5 h-3.5 text-temple-500" />
                         <span>{muh.timings}</span>
                       </div>
                     </div>
@@ -202,40 +202,40 @@ export const RealTimePanchangRadar: React.FC = () => {
         </div>
 
         {/* UI Section 3: Shastric Gatekeeper Terminal */}
-        <div className="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between text-slate-100 relative overflow-hidden">
+        <div className="lg:col-span-5 bg-white border border-temple-200 rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between text-temple-900 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-amber-400" />
+            <div className="flex items-center justify-between pb-3 border-b border-temple-200 mb-4">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4 text-amber-700" />
                 {t('surfaces.panchangDesk.gatekeeperTitle')}
               </span>
-              <span className="text-xs font-mono text-slate-400">
+              <span className="text-xs font-mono text-temple-500">
                 {t('surfaces.panchangDesk.ruleEngineActive')}
               </span>
             </div>
 
             {/* Selected Muhurat Detail Card */}
-            <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3 mb-4">
+            <div className="p-4 rounded-2xl bg-temple-50 border border-temple-200 space-y-3 mb-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-black text-white">
+                  <h3 className="text-lg font-black text-temple-900">
                     {t(selectedMuhurat.name)}
                   </h3>
-                  <p className="text-xs text-amber-300 font-mono">
+                  <p className="text-xs text-amber-700 font-mono">
                     {selectedMuhurat.timings}
                   </p>
                 </div>
 
                 <div className="text-right">
                   {selectedMuhurat.type === 'AUSPICIOUS' ? (
-                    <span className="px-2.5 py-1 rounded-lg text-xs font-bold font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center gap-1">
+                    <span className="px-2.5 py-1 rounded-lg text-xs font-bold font-mono bg-emerald-500/20 text-emerald-600 border border-emerald-500/40 flex items-center gap-1">
                       <Unlock className="w-3 h-3" />
                       {t('surfaces.panchangDesk.unrestricted')}
                     </span>
                   ) : (
-                    <span className="px-2.5 py-1 rounded-lg text-xs font-bold font-mono bg-rose-500/20 text-rose-400 border border-rose-500/40 flex items-center gap-1">
+                    <span className="px-2.5 py-1 rounded-lg text-xs font-bold font-mono bg-rose-500/20 text-rose-600 border border-rose-500/40 flex items-center gap-1">
                       <Lock className="w-3 h-3" />
                       {t('surfaces.panchangDesk.lockedWord')}
                     </span>
@@ -243,7 +243,7 @@ export const RealTimePanchangRadar: React.FC = () => {
                 </div>
               </div>
 
-              <p className="text-xs text-slate-300 font-serif leading-relaxed">
+              <p className="text-xs text-temple-600 font-serif leading-relaxed">
                 {t(selectedMuhurat.description)}
               </p>
             </div>
@@ -251,15 +251,15 @@ export const RealTimePanchangRadar: React.FC = () => {
             {/* Permitted Rituals List */}
             <div className="space-y-3">
               <div>
-                <span className="text-[11px] font-mono font-extrabold uppercase text-emerald-400 flex items-center gap-1 mb-1.5">
-                  <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-[11px] font-mono font-extrabold uppercase text-emerald-600 flex items-center gap-1 mb-1.5">
+                  <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
                   {t('surfaces.panchangDesk.permittedTitle')}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedMuhurat.allowedRituals.map((r) => (
                     <span
                       key={r}
-                      className="px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs font-semibold"
+                      className="px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/30 text-emerald-700 text-xs font-semibold"
                     >
                       ✓ {t(r)}
                     </span>
@@ -269,15 +269,15 @@ export const RealTimePanchangRadar: React.FC = () => {
 
               {/* Prohibited Rituals List */}
               <div className="pt-2">
-                <span className="text-[11px] font-mono font-extrabold uppercase text-rose-400 flex items-center gap-1 mb-1.5">
-                  <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
+                <span className="text-[11px] font-mono font-extrabold uppercase text-rose-600 flex items-center gap-1 mb-1.5">
+                  <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
                   {t('surfaces.panchangDesk.prohibitedTitle')}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedMuhurat.prohibitedRituals.map((r) => (
                     <span
                       key={r}
-                      className="px-2.5 py-1 rounded-lg bg-rose-950/80 border border-rose-500/30 text-rose-300 text-xs font-semibold"
+                      className="px-2.5 py-1 rounded-lg bg-rose-950/80 border border-rose-500/30 text-rose-600 text-xs font-semibold"
                     >
                       &times; {t(r)}
                     </span>
@@ -288,8 +288,8 @@ export const RealTimePanchangRadar: React.FC = () => {
           </div>
 
           {/* Shastric Guidance Banner */}
-          <div className="mt-5 p-3 rounded-xl bg-slate-950/90 border border-amber-500/30 text-amber-200/90 text-xs flex items-center gap-2">
-            <Flame className="w-4 h-4 text-amber-400 shrink-0" />
+          <div className="mt-5 p-3 rounded-xl bg-temple-100 border border-amber-500/30 text-amber-800/90 text-xs flex items-center gap-2">
+            <Flame className="w-4 h-4 text-amber-700 shrink-0" />
             <span>
               <strong>{t('surfaces.panchangDesk.shastraRuleStrong')}</strong> {t('surfaces.panchangDesk.shastraRuleBody')}
             </span>

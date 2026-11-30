@@ -187,7 +187,7 @@ export const AuditLogDesk: React.FC = () => {
     if (verifyState.kind === 'idle') return null;
     if (verifyState.kind === 'verifying') {
       return (
-        <div className="flex items-center gap-2 rounded-2xl border border-temple-700 bg-temple-900/90 px-4 py-3 text-xs text-temple-300">
+        <div className="flex items-center gap-2 rounded-2xl border border-temple-200 bg-white px-4 py-3 text-xs text-temple-600">
           <Loader2 className="w-4 h-4 animate-spin" />
           {t('org.audit.desk.verifying')}
         </div>
@@ -196,7 +196,7 @@ export const AuditLogDesk: React.FC = () => {
     const { result, truncated } = verifyState;
     if (result.ok) {
       return (
-        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-300">
+        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-700">
           <div className="flex items-start gap-2">
             <BadgeCheck className="w-4 h-4 shrink-0 mt-0.5" />
             <span>
@@ -216,7 +216,7 @@ export const AuditLogDesk: React.FC = () => {
       );
     }
     return (
-      <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
+      <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-600">
         <div className="flex items-start gap-2">
           <TriangleAlert className="w-4 h-4 shrink-0 mt-0.5" />
           <span>
@@ -236,20 +236,20 @@ export const AuditLogDesk: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-temple-900/90 border border-temple-800 p-6 rounded-3xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-amber-100 p-6 rounded-3xl shadow-xl">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 text-[10px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-600 text-[10px] font-bold uppercase tracking-wider">
               {t('org.audit.desk.badge')}
             </span>
-            <span className="text-xs text-temple-400 font-mono">
+            <span className="text-xs text-temple-500 font-mono">
               {activeWorkspace.name}
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-100">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-900">
             {t('org.audit.desk.title')}
           </h2>
-          <p className="text-xs text-temple-400 mt-0.5">
+          <p className="text-xs text-temple-500 mt-0.5">
             {t('org.audit.desk.subtitle')}
           </p>
         </div>
@@ -258,7 +258,7 @@ export const AuditLogDesk: React.FC = () => {
           <button
             type="button"
             onClick={() => void handleVerify()}
-            className="min-h-[44px] px-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="min-h-[44px] px-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-700 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>{t('org.audit.desk.verifyButton')}</span>
@@ -266,7 +266,7 @@ export const AuditLogDesk: React.FC = () => {
           <button
             type="button"
             onClick={handleExportCSV}
-            className="min-h-[44px] px-3.5 rounded-xl bg-temple-800 hover:bg-temple-750 border border-temple-700 text-temple-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="min-h-[44px] px-3.5 rounded-xl bg-temple-100 hover:bg-temple-750 border border-temple-200 text-temple-600 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{t('org.audit.desk.exportButton')}</span>
@@ -277,14 +277,14 @@ export const AuditLogDesk: React.FC = () => {
       {verifyBanner()}
 
       {/* Security Health Check Widget */}
-      <div className="bg-temple-900/90 border border-temple-800 rounded-3xl p-6 shadow-xl">
+      <div className="bg-white border border-amber-100 rounded-3xl p-6 shadow-xl">
         <div className="flex items-center gap-3 mb-4">
           <div className="p-2 bg-rose-500/10 rounded-xl border border-rose-500/20">
-            <ShieldAlert className="w-5 h-5 text-rose-400" />
+            <ShieldAlert className="w-5 h-5 text-rose-600" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-temple-100">{t('org.audit.desk.healthTitle')}</h3>
-            <p className="text-xs text-temple-400">{t('org.audit.desk.healthSubtitle')}</p>
+            <h3 className="text-lg font-bold text-temple-900">{t('org.audit.desk.healthTitle')}</h3>
+            <p className="text-xs text-temple-500">{t('org.audit.desk.healthSubtitle')}</p>
           </div>
         </div>
 
@@ -297,18 +297,18 @@ export const AuditLogDesk: React.FC = () => {
 
             return (
               <>
-                <div className="bg-temple-950/50 border border-temple-800 rounded-2xl p-4">
+                <div className="bg-temple-50 border border-temple-200 rounded-2xl p-4">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold text-temple-300">{t('org.audit.desk.privilegedAccounts')}</span>
-                    <span className="text-xs font-mono bg-temple-800 text-temple-300 px-2 py-0.5 rounded-lg">{elevatedUsers.length}</span>
+                    <span className="text-xs font-semibold text-temple-600">{t('org.audit.desk.privilegedAccounts')}</span>
+                    <span className="text-xs font-mono bg-temple-100 text-temple-600 px-2 py-0.5 rounded-lg">{elevatedUsers.length}</span>
                   </div>
                   <p className="text-[10px] text-temple-500">{t('org.audit.desk.privilegedHint')}</p>
                 </div>
 
                 <div className="bg-rose-950/20 border border-rose-900/30 rounded-2xl p-4">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold text-rose-400">{t('org.audit.desk.suspiciousAccess')}</span>
-                    <span className={`text-xs font-mono px-2 py-0.5 rounded-lg ${suspiciousUsers.length > 0 ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/20 text-emerald-400'}`}>
+                    <span className="text-xs font-semibold text-rose-600">{t('org.audit.desk.suspiciousAccess')}</span>
+                    <span className={`text-xs font-mono px-2 py-0.5 rounded-lg ${suspiciousUsers.length > 0 ? 'bg-rose-500/20 text-rose-600' : 'bg-emerald-500/20 text-emerald-600'}`}>
                       {suspiciousUsers.length} {t('org.audit.desk.flags')}
                     </span>
                   </div>
@@ -317,12 +317,12 @@ export const AuditLogDesk: React.FC = () => {
                   {suspiciousUsers.length > 0 && (
                     <div className="mt-3 space-y-2">
                       {suspiciousUsers.map(u => (
-                        <div key={u.id} className="flex items-center justify-between bg-temple-900/50 p-2 rounded-xl border border-rose-500/10">
+                        <div key={u.id} className="flex items-center justify-between bg-white/50 p-2 rounded-xl border border-rose-500/10">
                           <div>
-                            <p className="text-xs font-bold text-temple-200">{u.fullName || u.name || 'Unknown'}</p>
-                            <p className="text-[10px] text-rose-400 font-mono uppercase">{u.role}</p>
+                            <p className="text-xs font-bold text-temple-700">{u.fullName || u.name || 'Unknown'}</p>
+                            <p className="text-[10px] text-rose-600 font-mono uppercase">{u.role}</p>
                           </div>
-                          <button className="min-h-[44px] text-[10px] bg-temple-800 hover:bg-temple-700 text-temple-300 px-2 py-1 rounded border border-temple-700 transition-colors">
+                          <button className="min-h-[44px] text-[10px] bg-temple-100 hover:bg-temple-700 text-temple-600 px-2 py-1 rounded border border-temple-200 transition-colors">
                             {t('org.audit.desk.review')}
                           </button>
                         </div>
@@ -337,21 +337,21 @@ export const AuditLogDesk: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="bg-temple-900/90 border border-temple-800 p-4 rounded-2xl flex flex-col lg:flex-row lg:items-center gap-3">
+      <div className="bg-white border border-amber-100 p-4 rounded-2xl flex flex-col lg:flex-row lg:items-center gap-3">
         <div className="relative w-full lg:w-72">
-          <Search className="w-3.5 h-3.5 text-temple-400 absolute left-3 top-3.5" />
+          <Search className="w-3.5 h-3.5 text-temple-500 absolute left-3 top-3.5" />
           <input
             type="text"
             placeholder={t('org.audit.desk.searchPlaceholder')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full min-h-[44px] bg-temple-800 border border-temple-700 rounded-xl pl-9 pr-3 py-2 text-xs text-temple-200 placeholder-temple-400 focus:outline-none focus:border-saffron-500"
+            className="w-full min-h-[44px] bg-temple-100 border border-temple-200 rounded-xl pl-9 pr-3 py-2 text-xs text-temple-700 placeholder-temple-400 focus:outline-none focus:border-saffron-500"
           />
         </div>
         <select
           value={actorFilter}
           onChange={(e) => setActorFilter(e.target.value)}
-          className="min-h-[44px] bg-temple-800 border border-temple-700 rounded-xl px-3 text-xs text-temple-200 focus:outline-none focus:border-saffron-500"
+          className="min-h-[44px] bg-temple-100 border border-temple-200 rounded-xl px-3 text-xs text-temple-700 focus:outline-none focus:border-saffron-500"
           aria-label={t('org.audit.desk.filterActor')}
         >
           <option value="">{t('org.audit.desk.allActors')}</option>
@@ -362,7 +362,7 @@ export const AuditLogDesk: React.FC = () => {
         <select
           value={actionFilter}
           onChange={(e) => setActionFilter(e.target.value)}
-          className="min-h-[44px] bg-temple-800 border border-temple-700 rounded-xl px-3 text-xs text-temple-200 focus:outline-none focus:border-saffron-500"
+          className="min-h-[44px] bg-temple-100 border border-temple-200 rounded-xl px-3 text-xs text-temple-700 focus:outline-none focus:border-saffron-500"
           aria-label={t('org.audit.desk.filterAction')}
         >
           <option value="">{t('org.audit.desk.allActions')}</option>
@@ -375,7 +375,7 @@ export const AuditLogDesk: React.FC = () => {
             type="date"
             value={fromDate}
             onChange={(e) => setFromDate(e.target.value)}
-            className="min-h-[44px] bg-temple-800 border border-temple-700 rounded-xl px-3 text-xs text-temple-200 focus:outline-none focus:border-saffron-500"
+            className="min-h-[44px] bg-temple-100 border border-temple-200 rounded-xl px-3 text-xs text-temple-700 focus:outline-none focus:border-saffron-500"
             aria-label={t('org.audit.desk.filterFrom')}
           />
           <span className="text-temple-500 text-xs">→</span>
@@ -383,17 +383,17 @@ export const AuditLogDesk: React.FC = () => {
             type="date"
             value={toDate}
             onChange={(e) => setToDate(e.target.value)}
-            className="min-h-[44px] bg-temple-800 border border-temple-700 rounded-xl px-3 text-xs text-temple-200 focus:outline-none focus:border-saffron-500"
+            className="min-h-[44px] bg-temple-100 border border-temple-200 rounded-xl px-3 text-xs text-temple-700 focus:outline-none focus:border-saffron-500"
             aria-label={t('org.audit.desk.filterTo')}
           />
         </div>
       </div>
 
       {/* Stream table */}
-      <div className="bg-temple-900/90 border border-temple-800 rounded-3xl p-6 shadow-xl overflow-hidden">
+      <div className="bg-white border border-amber-100 rounded-3xl p-6 shadow-xl overflow-hidden">
         <div className="overflow-x-auto custom-scrollbar">
           <table className="w-full text-left text-xs">
-            <thead className="text-[10px] text-temple-400 uppercase bg-temple-950/60 font-semibold border-b border-temple-800">
+            <thead className="text-[10px] text-temple-500 uppercase bg-temple-50 font-semibold border-b border-temple-200">
               <tr>
                 <th className="p-3">{t('org.audit.desk.colTime')}</th>
                 <th className="p-3">{t('org.audit.desk.colActor')}</th>
@@ -402,18 +402,18 @@ export const AuditLogDesk: React.FC = () => {
                 <th className="p-3">{t('org.audit.desk.colHash')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-temple-800">
+            <tbody className="divide-y divide-temple-200">
               {filtered.map((log) => (
-                <tr key={log.id} className="hover:bg-temple-800/40 transition-colors">
-                  <td className="p-3 font-mono text-temple-300 text-[11px] whitespace-nowrap">
+                <tr key={log.id} className="hover:bg-temple-100/40 transition-colors">
+                  <td className="p-3 font-mono text-temple-600 text-[11px] whitespace-nowrap">
                     {formatWhen(log.createdAt)}
                   </td>
                   <td className="p-3">
-                    <p className="font-bold text-temple-100">{log.actorName}</p>
-                    <p className="text-[10px] text-saffron-400 font-mono uppercase">{log.actorRole}</p>
+                    <p className="font-bold text-temple-900">{log.actorName}</p>
+                    <p className="text-[10px] text-saffron-700 font-mono uppercase">{log.actorRole}</p>
                   </td>
                   <td className="p-3">
-                    <span className="px-2 py-0.5 rounded bg-temple-800 text-temple-200 font-mono text-[10px]">
+                    <span className="px-2 py-0.5 rounded bg-temple-100 text-temple-700 font-mono text-[10px]">
                       {log.action}
                     </span>
                     <p className="text-[10px] text-temple-500 mt-1">
@@ -421,10 +421,10 @@ export const AuditLogDesk: React.FC = () => {
                       {log.entityLabel ? ` · ${log.entityLabel}` : ''}
                     </p>
                   </td>
-                  <td className="p-3 text-temple-200 max-w-[340px]">
+                  <td className="p-3 text-temple-700 max-w-[340px]">
                     {renderAuditSummary(log, t, inr)}
                   </td>
-                  <td className="p-3 font-mono text-[10px] text-temple-400 whitespace-nowrap">
+                  <td className="p-3 font-mono text-[10px] text-temple-500 whitespace-nowrap">
                     #{log.hash.slice(0, 10)}
                   </td>
                 </tr>
@@ -435,23 +435,23 @@ export const AuditLogDesk: React.FC = () => {
         {loadState === 'loading' && (
           <div className="text-center py-10">
             <Loader2 className="w-6 h-6 text-temple-500 mx-auto mb-3 animate-spin" />
-            <p className="text-xs text-temple-400">{t('org.audit.history.loading')}</p>
+            <p className="text-xs text-temple-500">{t('org.audit.history.loading')}</p>
           </div>
         )}
         {loadState === 'error' && (
           <div className="text-center py-10">
             <ShieldAlert className="w-8 h-8 text-amber-500 mx-auto mb-3" />
-            <p className="text-sm font-bold text-temple-200">{t('org.audit.desk.unavailableTitle')}</p>
-            <p className="text-xs text-temple-400 mt-1 max-w-md mx-auto">{t('org.audit.desk.unavailableBody')}</p>
+            <p className="text-sm font-bold text-temple-700">{t('org.audit.desk.unavailableTitle')}</p>
+            <p className="text-xs text-temple-500 mt-1 max-w-md mx-auto">{t('org.audit.desk.unavailableBody')}</p>
           </div>
         )}
         {loadState === 'ready' && filtered.length === 0 && (
           <div className="text-center py-10">
             <Activity className="w-8 h-8 text-temple-600 mx-auto mb-3" />
-            <p className="text-sm font-bold text-temple-200">
+            <p className="text-sm font-bold text-temple-700">
               {events.length === 0 ? t('org.audit.desk.emptyTitle') : t('org.audit.desk.noMatchTitle')}
             </p>
-            <p className="text-xs text-temple-400 mt-1 max-w-md mx-auto">
+            <p className="text-xs text-temple-500 mt-1 max-w-md mx-auto">
               {events.length === 0 ? t('org.audit.desk.emptyBody') : t('org.audit.desk.noMatchBody')}
             </p>
           </div>

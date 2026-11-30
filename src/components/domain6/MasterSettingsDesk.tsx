@@ -723,7 +723,7 @@ export const MasterSettingsDesk: React.FC = () => {
 
                   {isAdmin && (
                     <div className="flex justify-end pt-4">
-                      <button type="submit" disabled={saving} className="w-full sm:w-auto bg-stone-900 hover:bg-black text-white font-black py-4 px-8 rounded-xl text-xs uppercase tracking-widest flex justify-center items-center gap-2 shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 disabled:opacity-50 disabled:transform-none">
+                      <button type="submit" disabled={saving} className="w-full sm:w-auto bg-cta hover:bg-cta-hover text-white font-black py-4 px-8 rounded-xl text-xs uppercase tracking-widest flex justify-center items-center gap-2 shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 disabled:opacity-50 disabled:transform-none">
                         {saving ? <Loader2 size={16} className="animate-spin"/> : <Save size={16}/>} {localSafeTranslate('btn_save_settings', 'SAVE SETTINGS')}
                       </button>
                     </div>

@@ -402,36 +402,36 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
   return (
     <div className="space-y-6 fade-in pb-12 relative w-full flex flex-col min-h-[90vh]">
       {toast && createPortal(
-        <div className={`fixed top-6 left-1/2 transform -translate-x-1/2 z-[10000] px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 animate-in slide-in-from-top-4 ${toast.type === 'error' ? 'bg-red-900' : 'bg-temple-900'} text-white`}>
-           <div className={`p-2 rounded-full shrink-0 ${toast.type === 'error' ? 'bg-red-500/20 text-red-400' : 'bg-emerald-500/20 text-emerald-400'}`}>
+        <div className={`fixed top-6 left-1/2 transform -translate-x-1/2 z-[10000] px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 animate-in slide-in-from-top-4 ${toast.type === 'error' ? 'bg-red-900' : 'bg-white'} text-white`}>
+           <div className={`p-2 rounded-full shrink-0 ${toast.type === 'error' ? 'bg-red-500/20 text-red-600' : 'bg-emerald-500/20 text-emerald-600'}`}>
              {toast.type === 'error' ? <AlertTriangle size={20}/> : <CheckCircle2 size={20}/>}
            </div>
            <div>
-             <p className={`text-xs font-black uppercase tracking-widest mb-0.5 ${toast.type === 'error' ? 'text-red-400' : 'text-emerald-400'}`}>{toast.type === 'error' ? safeTranslate('error', 'Error') : safeTranslate('success', 'Success')}</p>
+             <p className={`text-xs font-black uppercase tracking-widest mb-0.5 ${toast.type === 'error' ? 'text-red-600' : 'text-emerald-600'}`}>{toast.type === 'error' ? safeTranslate('error', 'Error') : safeTranslate('success', 'Success')}</p>
              <p className="text-sm font-bold">{toast.message}</p>
            </div>
         </div>, document.body
       )}
 
       {/* HEADER HERO SECTION */}
-      <div className="bg-gradient-to-br from-temple-900 via-temple-800 to-saffron-950 p-8 sm:p-12 rounded-3xl shadow-2xl relative overflow-hidden ring-1 ring-black/10 text-white flex flex-col justify-center min-h-[250px]">
+      <div className="bg-gradient-to-br from-sanctum-ivory via-white to-sanctum-sandal p-8 sm:p-12 rounded-3xl shadow-2xl relative overflow-hidden ring-1 ring-black/10 text-temple-900 flex flex-col justify-center min-h-[250px]">
         <div className="absolute top-0 right-0 -mt-16 -mr-16 opacity-10 pointer-events-none transform rotate-12">
-           <Sparkles size={350} className="text-saffron-300"/>
+           <Sparkles size={350} className="text-saffron-700"/>
         </div>
 
         <div className="relative z-10 max-w-3xl">
-          <span className="text-[10px] font-black uppercase tracking-widest bg-saffron-500/20 text-saffron-200 px-3 py-1 rounded-full border border-saffron-400/30 shadow-inner mb-4 inline-block">
+          <span className="text-[10px] font-black uppercase tracking-widest bg-saffron-500/20 text-saffron-800 px-3 py-1 rounded-full border border-saffron-400/30 shadow-inner mb-4 inline-block">
             Verified Scholar Network
           </span>
           <h2 className="text-3xl sm:text-4xl font-black mb-3 tracking-tight leading-tight">
             Find the Perfect Vedic Scholar for your Rituals
           </h2>
-          <p className="text-sm font-medium text-temple-300 mb-8 max-w-xl leading-relaxed">
+          <p className="text-sm font-medium text-temple-600 mb-8 max-w-xl leading-relaxed">
             Hire verified experts with transparent ratings, {safeTranslate('purohit_hero_trust', 'upfront Dakshina held in trust', 'বিশ্বাসে রাখা অগ্রিম দক্ষিণা', 'विश्वास में रखी अग्रिम दक्षिणा')} and guaranteed Sanatani authenticity.
           </p>
 
           <div className="relative w-full max-w-2xl flex items-center bg-white rounded-2xl p-1 shadow-2xl">
-            <Search size={20} className="absolute left-5 text-temple-400" />
+            <Search size={20} className="absolute left-5 text-temple-500" />
             <input 
               type="text" 
               placeholder="What service are you looking for? (e.g. Vastu Shanti)"
@@ -439,7 +439,7 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
               onChange={e => setSearchTerm(e.target.value)} 
               className="w-full pl-14 pr-4 py-4 bg-transparent text-sm font-bold text-temple-900 outline-none"
             />
-            <button className="bg-saffron-600 hover:bg-saffron-700 text-white px-6 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-md hidden sm:block shrink-0">
+            <button className="bg-saffron-600 hover:bg-saffron-700 text-temple-900 px-6 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-md hidden sm:block shrink-0">
               Search
             </button>
           </div>
@@ -467,7 +467,7 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
         
         {activeTab === 'GIGS' && (
           <div className="flex w-full md:w-auto items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
-            <Filter size={18} className="text-temple-400 mx-2 shrink-0"/>
+            <Filter size={18} className="text-temple-500 mx-2 shrink-0"/>
             <select 
               value={selectedCategory} 
               onChange={e => setSelectedCategory(e.target.value)}
@@ -532,7 +532,7 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
                         <div className="flex items-center gap-1 text-saffron-500 font-black text-sm">
                           <Star size={14} className="fill-current"/> {gig.ratingAvg || '5.0'}
                         </div>
-                        <span className="text-[9px] text-temple-400 font-bold">({gig.totalReviewsCount || 0} Reviews)</span>
+                        <span className="text-[9px] text-temple-500 font-bold">({gig.totalReviewsCount || 0} Reviews)</span>
                       </div>
                     </div>
 
@@ -545,9 +545,9 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
                     </div>
 
                     <div className="mt-auto border-t border-temple-100 pt-4 flex justify-between items-center bg-white">
-                      <Heart size={18} className="text-temple-300 hover:text-red-500 transition-colors"/>
+                      <Heart size={18} className="text-temple-600 hover:text-red-500 transition-colors"/>
                       <div className="text-right">
-                        <p className="text-[9px] font-black text-temple-400 uppercase tracking-widest mb-0.5">{safeTranslate('purohit_dakshina_held', 'Dakshina Held in Trust', 'সুরক্ষিত দক্ষিণা', 'सुरक्षित दक्षिणा')}</p>
+                        <p className="text-[9px] font-black text-temple-500 uppercase tracking-widest mb-0.5">{safeTranslate('purohit_dakshina_held', 'Dakshina Held in Trust', 'সুরক্ষিত দক্ষিণা', 'सुरक्षित दक्षिणा')}</p>
                         <p className="text-xl font-black text-temple-900 tracking-tight">{curSymbol}{gig.dakshinaFee}</p>
                       </div>
                     </div>
@@ -558,7 +558,7 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
               <div className="col-span-full py-20 text-center bg-white rounded-3xl border border-dashed border-temple-300 shadow-sm">
                 <Search size={48} className="mx-auto mb-4 opacity-20 text-temple-600"/>
                 <p className="text-xl font-black text-temple-800 mb-1">No services found.</p>
-                <p className="text-xs font-bold text-temple-400 uppercase tracking-widest">Try adjusting your search criteria.</p>
+                <p className="text-xs font-bold text-temple-500 uppercase tracking-widest">Try adjusting your search criteria.</p>
               </div>
             )}
           </div>
@@ -586,7 +586,7 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
                       <span className={`text-[9px] font-black uppercase px-2.5 py-1 rounded-md border shadow-sm ${con.status === 'COMPLETED' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : con.status === 'CONFIRMED' ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-temple-100 text-temple-600 border-temple-200'}`}>
                         {con.status}
                       </span>
-                      <span className="text-[9px] font-mono font-bold text-temple-400 tracking-widest bg-temple-50 px-2 py-0.5 rounded border border-temple-100">ID: {con.contractId}</span>
+                      <span className="text-[9px] font-mono font-bold text-temple-500 tracking-widest bg-temple-50 px-2 py-0.5 rounded border border-temple-100">ID: {con.contractId}</span>
                     </div>
 
                     <div>
@@ -596,18 +596,18 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
 
                     <div className="flex flex-wrap gap-4 pt-2">
                       <div className="flex items-center gap-1.5 text-xs text-temple-500 font-medium bg-temple-50 px-2 py-1 rounded border border-temple-100">
-                        <CalendarClock size={14} className="text-temple-400"/>
+                        <CalendarClock size={14} className="text-temple-500"/>
                         {con.yajamanaDetails?.ceremonyDate} @ {con.yajamanaDetails?.ceremonyTime}
                       </div>
                       <div className="flex items-center gap-1.5 text-xs text-temple-500 font-medium bg-temple-50 px-2 py-1 rounded border border-temple-100">
-                        <Banknote size={14} className="text-temple-400"/>
+                        <Banknote size={14} className="text-temple-500"/>
                         {safeTranslate('purohit_held_label', 'Held:', 'সুরক্ষিত:', 'सुरक्षित:')} {curSymbol}{con.paidDakshina}
                       </div>
                     </div>
                   </div>
                   <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-4 border-t sm:border-t-0 sm:border-l border-temple-100 pt-4 sm:pt-0 sm:pl-6 shrink-0">
                     <div className="text-left sm:text-right">
-                      <p className="text-[9px] font-black text-temple-400 uppercase tracking-widest mb-0.5">Dakshina Fee</p>
+                      <p className="text-[9px] font-black text-temple-500 uppercase tracking-widest mb-0.5">Dakshina Fee</p>
                       <p className="text-2xl font-black text-temple-900 tracking-tight">{curSymbol}{con.expectedDakshina || con.agreedFee}</p>
                     </div>
                     {con.purohitId === session.uid && con.status !== 'COMPLETED' && (
@@ -620,7 +620,7 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
               ))
             ) : (
               <div className="text-center py-20 bg-white rounded-3xl border border-dashed border-temple-300 shadow-sm">
-                <ScrollText size={48} className="mx-auto mb-4 opacity-20 text-temple-400"/>
+                <ScrollText size={48} className="mx-auto mb-4 opacity-20 text-temple-500"/>
                 <p className="text-xl font-black text-temple-800 mb-1">No active orders found.</p>
               </div>
             )}
@@ -654,7 +654,7 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
                         <p className="text-xs text-temple-500 mt-0.5 line-clamp-1 font-medium">{chat.lastMessage || 'No messages yet'}</p>
                       </div>
                     </div>
-                    <ChevronRight className="text-temple-300 group-hover:text-saffron-500 transition-colors"/>
+                    <ChevronRight className="text-temple-600 group-hover:text-saffron-500 transition-colors"/>
                   </div>
                 );
               })
@@ -720,7 +720,7 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
                       <textarea required value={gigForm.description} onChange={e => setGigForm({...gigForm, description: e.target.value})} rows={3} className="w-full bg-temple-50 border border-temple-200 rounded-xl px-4 py-3 text-sm font-bold text-temple-900 outline-none focus:border-saffron-500" placeholder="Describe the ritual process, what materials you bring, etc."></textarea>
                     </div>
                  </div>
-                 <button type="submit" disabled={submitting} className="px-8 py-4 bg-temple-900 hover:bg-black text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2">
+                 <button type="submit" disabled={submitting} className="px-8 py-4 bg-cta hover:bg-cta-hover text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2">
                    {submitting ? <Loader2 size={16} className="animate-spin"/> : <CheckCircle2 size={16}/>} Publish Service Listing
                  </button>
                </form>
@@ -778,8 +778,8 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
                      
                      <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm font-black">
                         <div className="flex items-center gap-2 text-temple-700"><UserCheck size={18} className="text-saffron-500"/> {selectedGig.purohitName} {selectedGig.verifiedBadge && <ShieldCheck size={16} className="text-blue-500"/>}</div>
-                        <div className="flex items-center gap-2 text-saffron-500"><Star size={18} className="fill-current"/> {selectedGig.ratingAvg} <span className="text-temple-400 font-bold">({selectedGig.totalReviewsCount})</span></div>
-                        <div className="flex items-center gap-2 text-temple-700"><BookOpen size={18} className="text-temple-400"/> Language: {selectedGig.language}</div>
+                        <div className="flex items-center gap-2 text-saffron-500"><Star size={18} className="fill-current"/> {selectedGig.ratingAvg} <span className="text-temple-500 font-bold">({selectedGig.totalReviewsCount})</span></div>
+                        <div className="flex items-center gap-2 text-temple-700"><BookOpen size={18} className="text-temple-500"/> Language: {selectedGig.language}</div>
                      </div>
                    </div>
 
@@ -798,7 +798,7 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
                      <p className="text-xs font-bold text-temple-600 mb-6 leading-relaxed">Includes complete ritual performance, personalized Sankalp, and basic Samagri checklist provision.</p>
                      <div className="space-y-3 mb-8">
                        <div className="flex items-center gap-3 text-xs font-black text-temple-700">
-                         <Clock size={16} className="text-temple-400"/> Approx. {selectedGig.durationHours} Hours Duration
+                         <Clock size={16} className="text-temple-500"/> Approx. {selectedGig.durationHours} Hours Duration
                        </div>
                        <div className="flex items-center gap-3 text-xs font-black text-temple-700">
                          <Check size={16} className="text-emerald-500"/> {safeTranslate('purohit_dakshina_safe', 'Dakshina Held Safely', 'দক্ষিণা নিরাপদে সংরক্ষিত', 'दक्षिणा सुरक्षित रखी गई')}
@@ -839,7 +839,7 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
                      </div>
                      <button 
                        onClick={() => setCheckoutStep('FORM')}
-                       className="w-full py-4 sm:py-5 bg-temple-900 hover:bg-black text-white rounded-xl sm:rounded-2xl text-xs sm:text-sm font-black uppercase tracking-widest shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 flex justify-center items-center gap-2 mt-2"
+                       className="w-full py-4 sm:py-5 bg-cta hover:bg-cta-hover text-white rounded-xl sm:rounded-2xl text-xs sm:text-sm font-black uppercase tracking-widest shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 flex justify-center items-center gap-2 mt-2"
                      >
                        Continue to Booking <ChevronRight size={18}/>
                      </button>
@@ -868,7 +868,7 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
                     <div>
                       <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-1.5">Gotra</label>
                       <input type="text" value={bookingForm.gotra} onChange={e => setBookingForm({...bookingForm, gotra: e.target.value})} className="w-full bg-white border border-temple-200 rounded-xl px-4 py-3 text-sm font-bold text-temple-900 outline-none focus:border-blue-500 shadow-sm" placeholder="e.g. Kashyapa, Bharadwaja" />
-                      <p className="text-[10px] font-bold text-temple-400 mt-1.5">{safeTranslate('purohit_gotra_helper', 'Not sure? Ask Purohitji 🙏', 'জানেন না? পুরোহিতজিকে জিজ্ঞেস করুন 🙏', 'पता नहीं? पुरोहितजी से पूछें 🙏')}</p>
+                      <p className="text-[10px] font-bold text-temple-500 mt-1.5">{safeTranslate('purohit_gotra_helper', 'Not sure? Ask Purohitji 🙏', 'জানেন না? পুরোহিতজিকে জিজ্ঞেস করুন 🙏', 'पता नहीं? पुरोहितजी से पूछें 🙏')}</p>
                     </div>
                     <div className="sm:col-span-2">
                       <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-1.5">Location / Address</label>
@@ -899,17 +899,17 @@ export function PurohitMarketDesk({ isOnline = navigator.onLine }: { isOnline?: 
                   <div className="bg-white px-4 py-3 rounded-2xl border border-emerald-100 shadow-sm flex items-center gap-3 w-full sm:w-auto justify-center">
                      <div className="bg-emerald-100 p-1.5 rounded-full"><Shield size={16} className="text-emerald-600"/></div>
                      <div className="text-left">
-                       <p className="text-[9px] font-black text-temple-400 uppercase tracking-widest">{safeTranslate('purohit_badge_protected', 'Dakshina Protected', 'দক্ষিণা সুরক্ষিত', 'दक्षिणा सुरक्षित')}</p>
+                       <p className="text-[9px] font-black text-temple-500 uppercase tracking-widest">{safeTranslate('purohit_badge_protected', 'Dakshina Protected', 'দক্ষিণা সুরক্ষিত', 'दक्षिणा सुरक्षित')}</p>
                        <p className="text-xs font-black text-temple-800 uppercase tracking-widest">{safeTranslate('purohit_badge_treasury', 'Recorded in Treasury', 'কোষে লিপিবদ্ধ', 'कोष में दर्ज')}</p>
                      </div>
                   </div>
                 </div>
 
                 <div className="pt-4 shrink-0">
-                  <button type="submit" disabled={submitting} className="w-full py-5 bg-temple-900 hover:bg-black text-white rounded-2xl text-sm font-black uppercase tracking-widest shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 flex justify-center items-center gap-2 disabled:opacity-50 disabled:transform-none border border-temple-800">
+                  <button type="submit" disabled={submitting} className="w-full py-5 bg-cta hover:bg-cta-hover text-white rounded-2xl text-sm font-black uppercase tracking-widest shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 flex justify-center items-center gap-2 disabled:opacity-50 disabled:transform-none border border-temple-200">
                     {submitting ? <Loader2 size={20} className="animate-spin mx-auto"/> : <CheckCircle2 size={20}/>} {submitting ? 'PROCESSING...' : safeTranslate('purohit_confirm_booking', 'Confirm Booking & Hold Dakshina', 'বুকিং নিশ্চিত করুন ও দক্ষিণা সুরক্ষিত করুন', 'बुकिंग पक्की करें और दक्षिणा सुरक्षित करें')}
                   </button>
-                  <p className="text-center text-[10px] font-bold text-temple-400 mt-4 uppercase tracking-widest">By confirming, you agree to the Sanatani Bandhan service terms.</p>
+                  <p className="text-center text-[10px] font-bold text-temple-500 mt-4 uppercase tracking-widest">By confirming, you agree to the Sanatani Bandhan service terms.</p>
                 </div>
               </form>
             )}

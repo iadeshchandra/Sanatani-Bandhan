@@ -54,20 +54,20 @@ export const SanghaMobilizationSurface: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-temple-900/90 border border-temple-800 p-6 rounded-3xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-amber-100 p-6 rounded-3xl shadow-xl">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-saffron-500/10 border border-saffron-500/30 text-saffron-400 text-[10px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-saffron-500/10 border border-saffron-500/30 text-saffron-700 text-[10px] font-bold uppercase tracking-wider">
               संघ • Sangha &amp; Shakha Mobilization
             </span>
-            <span className="text-xs text-temple-400 font-mono">
+            <span className="text-xs text-temple-500 font-mono">
               {members.length} members on the roll
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-100">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-temple-900">
             Sangha &amp; Shakha Mobilization
           </h2>
-          <p className="text-xs text-temple-400 mt-0.5">
+          <p className="text-xs text-temple-500 mt-0.5">
             {activeWorkspace?.name || 'Your sangha'} — organise members and sevadars into shakhas,
             and mobilise them for seva, satsang and mahotsav duty.
           </p>
@@ -83,8 +83,8 @@ export const SanghaMobilizationSurface: React.FC = () => {
       </div>
 
       {/* Honest scope note */}
-      <div className="rounded-2xl border border-temple-800 bg-temple-900/60 px-4 py-3 text-xs text-temple-300">
-        <span className="font-bold text-saffron-400">How mobilisation works in this build: </span>
+      <div className="rounded-2xl border border-temple-200 bg-white/60 px-4 py-3 text-xs text-temple-600">
+        <span className="font-bold text-saffron-700">How mobilisation works in this build: </span>
         shakha mobilisation runs on your live member directory and sevadar roster — the members
         below are your sangha&apos;s real roll, not sample data. Form shakha units from the
         directory, assign duty through the sevadar roster, and reach members through Sandesh
@@ -93,32 +93,32 @@ export const SanghaMobilizationSurface: React.FC = () => {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg">
-          <div className="flex items-center gap-2 text-temple-400 text-[10px] font-bold uppercase tracking-wide">
+        <div className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg">
+          <div className="flex items-center gap-2 text-temple-500 text-[10px] font-bold uppercase tracking-wide">
             <Users className="w-3.5 h-3.5" /> Members on roll
           </div>
-          <p className="text-2xl font-extrabold text-temple-100 mt-1">{members.length}</p>
+          <p className="text-2xl font-extrabold text-temple-900 mt-1">{members.length}</p>
         </div>
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg">
-          <div className="flex items-center gap-2 text-temple-400 text-[10px] font-bold uppercase tracking-wide">
+        <div className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg">
+          <div className="flex items-center gap-2 text-temple-500 text-[10px] font-bold uppercase tracking-wide">
             <UserCheck className="w-3.5 h-3.5" /> Sevadars &amp; volunteers
           </div>
-          <p className="text-2xl font-extrabold text-temple-100 mt-1">{sevadarCount}</p>
+          <p className="text-2xl font-extrabold text-temple-900 mt-1">{sevadarCount}</p>
         </div>
-        <div className="bg-temple-900/90 border border-temple-800 rounded-2xl p-5 shadow-lg">
-          <div className="flex items-center gap-2 text-temple-400 text-[10px] font-bold uppercase tracking-wide">
+        <div className="bg-white border border-amber-100 rounded-2xl p-5 shadow-lg">
+          <div className="flex items-center gap-2 text-temple-500 text-[10px] font-bold uppercase tracking-wide">
             <PhoneCall className="w-3.5 h-3.5" /> Reachable by phone
           </div>
-          <p className="text-2xl font-extrabold text-temple-100 mt-1">{reachableCount}</p>
+          <p className="text-2xl font-extrabold text-temple-900 mt-1">{reachableCount}</p>
         </div>
       </div>
 
       {/* Member roll */}
       {members.length === 0 ? (
-        <div className="bg-temple-900/90 border border-dashed border-temple-700 rounded-3xl p-10 text-center shadow-lg">
+        <div className="bg-white border border-dashed border-temple-200 rounded-3xl p-10 text-center shadow-lg">
           <Swords className="w-10 h-10 text-saffron-500/70 mx-auto mb-3" />
-          <h3 className="text-base font-extrabold text-temple-100">No members on the roll yet</h3>
-          <p className="text-xs text-temple-400 mt-1 max-w-md mx-auto">
+          <h3 className="text-base font-extrabold text-temple-900">No members on the roll yet</h3>
+          <p className="text-xs text-temple-500 mt-1 max-w-md mx-auto">
             A shakha is its people. Add your sangha&apos;s members to the directory — names,
             phones and roles — and they will appear here, ready to mobilise.
           </p>
@@ -132,26 +132,26 @@ export const SanghaMobilizationSurface: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="bg-temple-900/90 border border-temple-800 rounded-3xl p-5 shadow-lg">
+        <div className="bg-white border border-amber-100 rounded-3xl p-5 shadow-lg">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-extrabold text-temple-100">Member roll — ready to mobilise</h3>
+            <h3 className="text-sm font-extrabold text-temple-900">Member roll — ready to mobilise</h3>
             <button
               type="button"
               onClick={() => goModule('devotees')}
-              className="text-saffron-400 hover:text-saffron-300 font-bold text-xs inline-flex items-center gap-0.5 cursor-pointer"
+              className="text-saffron-700 hover:text-saffron-700 font-bold text-xs inline-flex items-center gap-0.5 cursor-pointer"
             >
               Full directory <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
-          <ul className="divide-y divide-temple-800">
+          <ul className="divide-y divide-temple-200">
             {members.slice(0, 12).map((m) => (
               <li key={m.id} className="py-2.5 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-temple-100 truncate">{m.name}</p>
-                  {m.role && <p className="text-[11px] text-temple-400">{m.role}</p>}
+                  <p className="text-sm font-semibold text-temple-900 truncate">{m.name}</p>
+                  {m.role && <p className="text-[11px] text-temple-500">{m.role}</p>}
                 </div>
                 {m.phone && m.phone !== 'N/A' && (
-                  <span className="text-[11px] font-mono text-temple-300 shrink-0">{m.phone}</span>
+                  <span className="text-[11px] font-mono text-temple-600 shrink-0">{m.phone}</span>
                 )}
               </li>
             ))}
@@ -169,32 +169,32 @@ export const SanghaMobilizationSurface: React.FC = () => {
         <button
           type="button"
           onClick={() => goModule('devotees')}
-          className="text-left bg-temple-900/90 border border-temple-800 hover:border-saffron-500/40 rounded-2xl p-5 shadow-lg transition-all cursor-pointer"
+          className="text-left bg-white border border-amber-100 hover:border-saffron-500/40 rounded-2xl p-5 shadow-lg transition-all cursor-pointer"
         >
-          <Users className="w-5 h-5 text-saffron-400 mb-2" />
-          <p className="text-sm font-bold text-temple-100">Member Directory</p>
-          <p className="text-[11px] text-temple-400 mt-0.5">The sangha roll — add, edit and organise members.</p>
+          <Users className="w-5 h-5 text-saffron-700 mb-2" />
+          <p className="text-sm font-bold text-temple-900">Member Directory</p>
+          <p className="text-[11px] text-temple-500 mt-0.5">The sangha roll — add, edit and organise members.</p>
         </button>
         {canMembership && (
           <button
             type="button"
             onClick={() => goModule('membership')}
-            className="text-left bg-temple-900/90 border border-temple-800 hover:border-saffron-500/40 rounded-2xl p-5 shadow-lg transition-all cursor-pointer"
+            className="text-left bg-white border border-amber-100 hover:border-saffron-500/40 rounded-2xl p-5 shadow-lg transition-all cursor-pointer"
           >
-            <MailOpen className="w-5 h-5 text-saffron-400 mb-2" />
-            <p className="text-sm font-bold text-temple-100">Invites &amp; Requests</p>
-            <p className="text-[11px] text-temple-400 mt-0.5">Grow the sangha — approve join requests and send invites.</p>
+            <MailOpen className="w-5 h-5 text-saffron-700 mb-2" />
+            <p className="text-sm font-bold text-temple-900">Invites &amp; Requests</p>
+            <p className="text-[11px] text-temple-500 mt-0.5">Grow the sangha — approve join requests and send invites.</p>
           </button>
         )}
         {canPolls && (
           <button
             type="button"
             onClick={() => goModule('panchayatPolls')}
-            className="text-left bg-temple-900/90 border border-temple-800 hover:border-saffron-500/40 rounded-2xl p-5 shadow-lg transition-all cursor-pointer"
+            className="text-left bg-white border border-amber-100 hover:border-saffron-500/40 rounded-2xl p-5 shadow-lg transition-all cursor-pointer"
           >
-            <Vote className="w-5 h-5 text-saffron-400 mb-2" />
-            <p className="text-sm font-bold text-temple-100">Panchayat Polls</p>
-            <p className="text-[11px] text-temple-400 mt-0.5">Collect the sangha&apos;s voice before a mobilisation call.</p>
+            <Vote className="w-5 h-5 text-saffron-700 mb-2" />
+            <p className="text-sm font-bold text-temple-900">Panchayat Polls</p>
+            <p className="text-[11px] text-temple-500 mt-0.5">Collect the sangha&apos;s voice before a mobilisation call.</p>
           </button>
         )}
       </div>

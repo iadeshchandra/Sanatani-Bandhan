@@ -301,12 +301,12 @@ export function PurohitDesk({ isOnline = navigator.onLine }: { isOnline?: boolea
   return (
     <div className="space-y-6 fade-in pb-12 relative w-full flex flex-col min-h-[90vh]">
       {toast && createPortal(
-        <div className={`fixed top-6 left-1/2 transform -translate-x-1/2 z-[10000] px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 animate-in slide-in-from-top-4 ${toast.type === 'error' ? 'bg-red-900' : 'bg-stone-900'} text-white`}>
-           <div className={`p-2 rounded-full shrink-0 ${toast.type === 'error' ? 'bg-red-500/20 text-red-400' : 'bg-green-500/20 text-green-400'}`}>
+        <div className={`fixed top-6 left-1/2 transform -translate-x-1/2 z-[10000] px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 animate-in slide-in-from-top-4 ${toast.type === 'error' ? 'bg-red-900' : 'bg-white'} text-white`}>
+           <div className={`p-2 rounded-full shrink-0 ${toast.type === 'error' ? 'bg-red-500/20 text-red-600' : 'bg-green-500/20 text-green-700'}`}>
              {toast.type === 'error' ? <AlertTriangle size={20}/> : <CheckCircle2 size={20}/>}
            </div>
            <div>
-             <p className={`text-xs font-black uppercase tracking-widest mb-0.5 ${toast.type === 'error' ? 'text-red-400' : 'text-green-400'}`}>{toast.type === 'error' ? safeTranslate('error', 'Error') : safeTranslate('success', 'Success')}</p>
+             <p className={`text-xs font-black uppercase tracking-widest mb-0.5 ${toast.type === 'error' ? 'text-red-600' : 'text-green-700'}`}>{toast.type === 'error' ? safeTranslate('error', 'Error') : safeTranslate('success', 'Success')}</p>
              <p className="text-sm font-bold">{toast.message}</p>
            </div>
         </div>, document.body
@@ -359,7 +359,7 @@ export function PurohitDesk({ isOnline = navigator.onLine }: { isOnline?: boolea
 
       {showGuide && (
         <div className="bg-saffron-50 border border-saffron-200 p-5 rounded-2xl shadow-inner relative animate-in slide-in-from-top-2">
-          <button onClick={() => setShowGuide(false)} className="absolute top-4 right-4 text-saffron-400 hover:text-saffron-700"><X size={18}/></button>
+          <button onClick={() => setShowGuide(false)} className="absolute top-4 right-4 text-saffron-700 hover:text-saffron-700"><X size={18}/></button>
           <h3 className="text-sm font-black text-saffron-900 flex items-center gap-2 mb-2 uppercase tracking-widest"><Lightbulb size={18} className="text-saffron-500"/> {safeTranslate('purohit_protocol', 'Scholar Protocol')}</h3>
           <p className="text-xs font-bold text-stone-700 leading-relaxed max-w-4xl">
             {safeTranslate('purohit_protocol_desc', 'Manage your spiritual practice efficiently. Anushthan: Track upcoming Pujas and generate personalized Sankalps. Yajaman: Maintain lineage records (Gotra, Nakshatra) for families. Samagri: Save item lists and dispatch them via WhatsApp. Mandali: Track your assistant priests.')}
@@ -551,7 +551,7 @@ export function PurohitDesk({ isOnline = navigator.onLine }: { isOnline?: boolea
                  <p className="text-xs text-stone-700 whitespace-pre-wrap line-clamp-6 font-bold leading-relaxed relative z-10">{sam.itemsText}</p>
                </div>
                <div className="flex gap-2 mt-auto">
-                 <button onClick={() => shareSamagriToWhatsApp(sam, null)} className="flex-1 bg-green-50 hover:bg-green-600 text-green-700 hover:text-white border border-green-200 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5">
+                 <button onClick={() => shareSamagriToWhatsApp(sam, null)} className="flex-1 bg-green-50 hover:bg-green-600 text-green-700 hover:text-temple-900 border border-green-200 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5">
                    <Share2 size={14}/> {safeTranslate('share_wa', 'Share via WA')}
                  </button>
                  {isManagerOrAdmin && <button onClick={() => handleDelete(sam.id, 'purohit_samagri', sam.title)} className="p-3 text-stone-600 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors border border-transparent hover:border-red-100"><Trash2 size={16}/></button>}
@@ -683,7 +683,7 @@ export function PurohitDesk({ isOnline = navigator.onLine }: { isOnline?: boolea
                       </div>
                     </div>
                   </div>
-                  <button type="submit" disabled={submitting} className="w-full py-4 bg-stone-900 hover:bg-black text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-xl transition-all hover:-translate-y-0.5 mt-4 flex justify-center items-center gap-2 disabled:opacity-50">
+                  <button type="submit" disabled={submitting} className="w-full py-4 bg-cta hover:bg-cta-hover text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-xl transition-all hover:-translate-y-0.5 mt-4 flex justify-center items-center gap-2 disabled:opacity-50">
                     {submitting ? <Loader2 size={16} className="animate-spin"/> : <CheckCircle2 size={16}/>} {safeTranslate('btn_save_yajaman', 'Save Yajaman Profile')}
                   </button>
                 </form>
@@ -738,7 +738,7 @@ export function PurohitDesk({ isOnline = navigator.onLine }: { isOnline?: boolea
                     <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-1.5">{safeTranslate('samagri_list', 'Samagri List (Items)')} *</label>
                     <textarea required rows={8} value={samagriForm.itemsText} onChange={e=>setSamagriForm({...samagriForm, itemsText: e.target.value})} className="w-full p-4 bg-stone-50 border border-stone-200 rounded-xl text-sm font-bold outline-none resize-none focus:bg-white focus:border-saffron-500 focus:ring-4 focus:ring-saffron-50 transition-all shadow-sm leading-relaxed" placeholder="1. Haldi 50g&#10;2. Kumkum 50g&#10;3. Ghee 1L..."/>
                   </div>
-                  <button type="submit" disabled={submitting} className="w-full py-4 bg-stone-900 hover:bg-black text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-xl transition-all hover:-translate-y-0.5 mt-4 flex justify-center items-center gap-2 disabled:opacity-50">
+                  <button type="submit" disabled={submitting} className="w-full py-4 bg-cta hover:bg-cta-hover text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-xl transition-all hover:-translate-y-0.5 mt-4 flex justify-center items-center gap-2 disabled:opacity-50">
                     {submitting ? <Loader2 size={16} className="animate-spin"/> : <CheckCircle2 size={16}/>} {safeTranslate('btn_save_template', 'Save Template')}
                   </button>
                 </form>
@@ -768,7 +768,7 @@ export function PurohitDesk({ isOnline = navigator.onLine }: { isOnline?: boolea
                     <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-1.5">{safeTranslate('full_address', 'Full Address')}</label>
                     <input type="text" value={purohitForm.address} onChange={e=>setPurohitForm({...purohitForm, address: e.target.value})} placeholder="Mandir Premises / Quarters" className="w-full p-4 bg-stone-50 border border-stone-200 rounded-xl text-sm font-bold outline-none focus:bg-white focus:border-saffron-500 focus:ring-4 focus:ring-saffron-50 transition-all shadow-sm" />
                   </div>
-                  <button type="submit" disabled={submitting} className="w-full py-4 bg-stone-900 hover:bg-black text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-xl transition-all hover:-translate-y-0.5 mt-4 flex justify-center items-center gap-2 disabled:opacity-50">
+                  <button type="submit" disabled={submitting} className="w-full py-4 bg-cta hover:bg-cta-hover text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-xl transition-all hover:-translate-y-0.5 mt-4 flex justify-center items-center gap-2 disabled:opacity-50">
                     {submitting ? <Loader2 size={16} className="animate-spin"/> : <CheckCircle2 size={16}/>} {safeTranslate('btn_save_purohit', 'Save Mandali Profile')}
                   </button>
                 </form>

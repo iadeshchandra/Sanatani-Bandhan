@@ -804,47 +804,47 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
   // =========================================================================
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 flex flex-col font-sans selection:bg-amber-500 selection:text-stone-950 p-4 sm:p-6 lg:p-8 space-y-6">
+    <div className="min-h-screen bg-temple-100 text-temple-900 flex flex-col font-sans selection:bg-amber-500 selection:text-stone-950 p-4 sm:p-6 lg:p-8 space-y-6">
       
       {/* =====================================================================
           BANNER & COMMAND CENTER HEADER
       ===================================================================== */}
-      <section className="bg-gradient-to-r from-stone-900 via-stone-900/95 to-amber-950/40 border border-amber-500/30 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+      <section className="bg-gradient-to-r from-sanctum-ivory via-white to-sanctum-sandal border border-amber-500/30 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div>
             <div className="flex items-center gap-2 mb-2 flex-wrap">
-              <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
-                <ChefHat className="w-3.5 h-3.5 text-amber-400" />
+              <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-700 text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                <ChefHat className="w-3.5 h-3.5 text-amber-700" />
                 Domain 4 • Supply Chain & Temple Bhandar Command
               </span>
-              <span className="text-xs text-stone-400 tnum">
-                Storefront: <span className="text-amber-200 font-bold">{activeWorkspace?.name || 'Sri Mandir Bhandar'}</span>
+              <span className="text-xs text-temple-500 tnum">
+                Storefront: <span className="text-amber-800 font-bold">{activeWorkspace?.name || 'Sri Mandir Bhandar'}</span>
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-black text-amber-100 tracking-tight flex items-center gap-3">
+            <h1 className="text-2xl sm:text-3xl font-black text-temple-900 tracking-tight flex items-center gap-3">
               <span>{t('surfaces.smartBhandar.smartBhandarRecipeBomAutoProcurement')}</span>
             </h1>
 
-            <p className="text-sm text-stone-300 mt-1 max-w-3xl leading-relaxed">
-              Enterprise inventory control with mathematical stock reservation (<code className="text-amber-300">{t('surfaces.smartBhandar.availablePhysicalCommitted')}</code>), automated WhatsApp purchase order dispatch, and 1-click GRN reconciliation with Central Treasury Ledger.
+            <p className="text-sm text-temple-600 mt-1 max-w-3xl leading-relaxed">
+              Enterprise inventory control with mathematical stock reservation (<code className="text-amber-700">{t('surfaces.smartBhandar.availablePhysicalCommitted')}</code>), automated WhatsApp purchase order dispatch, and 1-click GRN reconciliation with Central Treasury Ledger.
             </p>
           </div>
 
           {/* Quick Stat Pill Widget */}
-          <div className="flex flex-wrap items-center gap-3 bg-stone-950/80 p-3 rounded-2xl border border-stone-800 backdrop-blur-md shrink-0">
-            <div className="text-center px-3 border-r border-stone-800">
-              <span className="text-[10px] text-stone-400 uppercase font-black block">{t('surfaces.smartBhandar.inventoryValue')}</span>
-              <span className="text-base sm:text-lg font-black text-amber-300">
+          <div className="flex flex-wrap items-center gap-3 bg-temple-50 p-3 rounded-2xl border border-temple-200 backdrop-blur-md shrink-0">
+            <div className="text-center px-3 border-r border-temple-200">
+              <span className="text-[10px] text-temple-500 uppercase font-black block">{t('surfaces.smartBhandar.inventoryValue')}</span>
+              <span className="text-base sm:text-lg font-black text-amber-700">
                 {wsCurrency.symbol}{(inventorySummary.totalPhysicalValue / 100000).toFixed(2)} Lakh
               </span>
             </div>
 
-            <div className="text-center px-3 border-r border-stone-800">
-              <span className="text-[10px] text-stone-400 uppercase font-black block">{t('surfaces.smartBhandar.lowStockAlerts')}</span>
-              <span className={`text-base sm:text-lg font-black ${inventorySummary.lowStockCount > 0 ? 'text-rose-400 animate-pulse' : 'text-emerald-400'}`}>
+            <div className="text-center px-3 border-r border-temple-200">
+              <span className="text-[10px] text-temple-500 uppercase font-black block">{t('surfaces.smartBhandar.lowStockAlerts')}</span>
+              <span className={`text-base sm:text-lg font-black ${inventorySummary.lowStockCount > 0 ? 'text-rose-600 animate-pulse' : 'text-emerald-600'}`}>
                 {inventorySummary.lowStockCount} Items
               </span>
             </div>
@@ -868,7 +868,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
             className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'INVENTORY'
                 ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 shadow-lg shadow-amber-500/30'
-                : 'bg-stone-900/80 text-stone-300 hover:text-white hover:bg-stone-800 border border-stone-800'
+                : 'bg-white text-temple-600 hover:text-temple-900 hover:bg-temple-100 border border-temple-200'
             }`}
           >
             <Boxes className="w-4 h-4" />
@@ -886,12 +886,12 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
             className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'RECIPE_BOM'
                 ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 shadow-lg shadow-amber-500/30'
-                : 'bg-stone-900/80 text-stone-300 hover:text-white hover:bg-stone-800 border border-stone-800'
+                : 'bg-white text-temple-600 hover:text-temple-900 hover:bg-temple-100 border border-temple-200'
             }`}
           >
             <Scroll className="w-4 h-4" />
             <span>{t('surfaces.smartBhandar.tab2RecipeBomBillOf')}</span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full font-black bg-stone-950 text-amber-300">
+            <span className="text-[10px] px-2 py-0.5 rounded-full font-black bg-temple-100 text-amber-700">
               {recipes.length} Standard Recipes
             </span>
           </button>
@@ -902,12 +902,12 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
             className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'VENDOR_PO'
                 ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 shadow-lg shadow-amber-500/30'
-                : 'bg-stone-900/80 text-stone-300 hover:text-white hover:bg-stone-800 border border-stone-800'
+                : 'bg-white text-temple-600 hover:text-temple-900 hover:bg-temple-100 border border-temple-200'
             }`}
           >
             <ShoppingCart className="w-4 h-4" />
             <span>{t('surfaces.smartBhandar.tab3VendorPoDispatchWhatsapp')}</span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full font-black bg-stone-950 text-amber-300">
+            <span className="text-[10px] px-2 py-0.5 rounded-full font-black bg-temple-100 text-amber-700">
               {purchaseOrders.length} POs
             </span>
           </button>
@@ -918,12 +918,12 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
             className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'GRN_TREASURY'
                 ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 shadow-lg shadow-amber-500/30'
-                : 'bg-stone-900/80 text-stone-300 hover:text-white hover:bg-stone-800 border border-stone-800'
+                : 'bg-white text-temple-600 hover:text-temple-900 hover:bg-temple-100 border border-temple-200'
             }`}
           >
             <Receipt className="w-4 h-4" />
             <span>{t('surfaces.smartBhandar.tab4GrnGoodsReceiptTreasury')}</span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            <span className="text-[10px] px-2 py-0.5 rounded-full font-black bg-emerald-500/20 text-emerald-700 border border-emerald-500/30">
               Double-Entry Auto
             </span>
           </button>
@@ -936,17 +936,17 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
       {activeTab === 'INVENTORY' && (
         <section className="space-y-6 animate-fadeIn">
           {/* Mathematical Rule Banner */}
-          <div className="bg-stone-900/80 border border-amber-500/20 rounded-2xl p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="bg-white border border-amber-500/20 rounded-2xl p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-700 shrink-0">
                 <Info className="w-5 h-5" />
               </div>
               <div className="text-xs">
-                <span className="font-bold text-amber-300 block">
+                <span className="font-bold text-amber-700 block">
                   Bhandar Shastric Guardrail: Dual-Tier Stock Computation
                 </span>
-                <p className="text-stone-300">
-                  <strong className="text-white">{t('surfaces.smartBhandar.availableStock')}</strong> = Physical Stock (Vault Floor) - Committed Stock (Reserved for upcoming Yagnas, Pujas & Annadanam).
+                <p className="text-temple-600">
+                  <strong className="text-temple-900">{t('surfaces.smartBhandar.availableStock')}</strong> = Physical Stock (Vault Floor) - Committed Stock (Reserved for upcoming Yagnas, Pujas & Annadanam).
                   When Available Stock drops below the Reorder Threshold, instant auto-draft PO actions are activated.
                 </p>
               </div>
@@ -958,8 +958,8 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                 onClick={() => setOnlyLowStock(!onlyLowStock)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer border ${
                   onlyLowStock
-                    ? 'bg-rose-500/20 border-rose-500 text-rose-300'
-                    : 'bg-stone-950 border-stone-800 text-stone-400 hover:text-white'
+                    ? 'bg-rose-500/20 border-rose-500 text-rose-600'
+                    : 'bg-temple-100 border-temple-200 text-temple-500 hover:text-temple-900'
                 }`}
               >
                 {onlyLowStock ? 'Showing Critical Items Only' : 'Filter Critical Low Stock'}
@@ -968,23 +968,23 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
           </div>
 
           {/* Search & Category Filter Toolbar */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-stone-900/90 p-4 rounded-3xl border border-stone-800">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-3xl border border-temple-200">
             <div className="flex flex-wrap items-center gap-3 flex-1">
               <div className="relative flex-1 min-w-[240px]">
-                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-temple-500" />
                 <input
                   type="text"
                   placeholder={t('surfaces.smartBhandar.searchItemSanskritNameStorageVault')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl pl-9 pr-4 py-2 text-xs text-temple-800 placeholder-stone-400 focus:outline-none focus:border-amber-500 transition-colors"
                 />
               </div>
 
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-xs text-stone-300 focus:outline-none focus:border-amber-500 cursor-pointer"
+                className="bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-xs text-temple-600 focus:outline-none focus:border-amber-500 cursor-pointer"
               >
                 <option value="ALL">{t('surfaces.smartBhandar.allBhandarCategories')}</option>
                 <option value="Dairy & Ghee">{t('surfaces.smartBhandar.dairyGhee')}</option>
@@ -1009,11 +1009,11 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
           </div>
 
           {/* Master Inventory Data Grid */}
-          <div className="bg-stone-900/90 rounded-3xl border border-stone-800 shadow-2xl p-6">
+          <div className="bg-white rounded-3xl border border-temple-200 shadow-2xl p-6">
             <div className="overflow-x-auto custom-scrollbar">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-stone-950 border-b border-stone-800 text-stone-400 uppercase font-black tracking-wider text-[10px]">
+                  <tr className="bg-temple-100 border-b border-temple-200 text-temple-500 uppercase font-black tracking-wider text-[10px]">
                     <th className="py-3 px-4">{t('surfaces.smartBhandar.itemSanskritSpec')}</th>
                     <th className="py-3 px-4">Category</th>
                     <th className="py-3 px-4 text-center">Unit</th>
@@ -1026,7 +1026,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                     <th className="py-3 px-4 text-center">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-800/60">
+                <tbody className="divide-y divide-temple-200/60">
                   {filteredItems.map((item) => {
                     const available = item.physicalStock - item.committedStock;
                     const isDeficit = available < 0;
@@ -1039,15 +1039,15 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                           isDeficit
                             ? 'bg-rose-950/20 hover:bg-rose-950/30'
                             : isLow
-                            ? 'bg-amber-950/20 hover:bg-amber-950/30'
-                            : 'hover:bg-stone-800/40'
+                            ? 'bg-amber-50 hover:bg-amber-50'
+                            : 'hover:bg-temple-100/40'
                         }`}
                       >
                         {/* Name & Sanskrit */}
                         <td className="py-3.5 px-4">
-                          <div className="font-bold text-white text-sm">{item.name}</div>
+                          <div className="font-bold text-temple-900 text-sm">{item.name}</div>
                           {item.sanskritName && (
-                            <span className="text-[11px] text-amber-300 font-serif block">
+                            <span className="text-[11px] text-amber-700 font-serif block">
                               {item.sanskritName}
                             </span>
                           )}
@@ -1058,57 +1058,57 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
 
                         {/* Category */}
                         <td className="py-3.5 px-4">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-800 text-stone-300 border border-stone-700">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-temple-100 text-temple-600 border border-temple-200">
                             {item.category}
                           </span>
                         </td>
 
                         {/* Unit */}
-                        <td className="py-3.5 px-4 text-center tnum text-stone-300">
+                        <td className="py-3.5 px-4 text-center tnum text-temple-600">
                           {item.unit}
                         </td>
 
                         {/* Physical Stock */}
-                        <td className="py-3.5 px-4 text-right tnum font-bold text-stone-200">
+                        <td className="py-3.5 px-4 text-right tnum font-bold text-temple-700">
                           {item.physicalStock.toLocaleString('en-IN')}
                         </td>
 
                         {/* Committed Stock */}
-                        <td className="py-3.5 px-4 text-right tnum text-amber-400 font-bold">
+                        <td className="py-3.5 px-4 text-right tnum text-amber-700 font-bold">
                           {item.committedStock.toLocaleString('en-IN')}
                         </td>
 
                         {/* Available Stock */}
                         <td className="py-3.5 px-4 text-right tnum font-black text-sm">
-                          <span className={isDeficit ? 'text-rose-400' : isLow ? 'text-amber-300' : 'text-emerald-400'}>
+                          <span className={isDeficit ? 'text-rose-600' : isLow ? 'text-amber-700' : 'text-emerald-600'}>
                             {available.toLocaleString('en-IN')}
                           </span>
                         </td>
 
                         {/* Reorder Threshold */}
-                        <td className="py-3.5 px-4 text-right tnum text-stone-400">
+                        <td className="py-3.5 px-4 text-right tnum text-temple-500">
                           {item.reorderThreshold}
                         </td>
 
                         {/* Unit Cost */}
-                        <td className="py-3.5 px-4 text-right text-stone-300">
+                        <td className="py-3.5 px-4 text-right text-temple-600">
                           <Money value={inr(item.unitCost)} />
                         </td>
 
                         {/* Status Flag */}
                         <td className="py-3.5 px-4 text-center">
                           {isDeficit ? (
-                            <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-black inline-flex items-center gap-1">
+                            <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-600 border border-rose-500/40 text-[10px] font-black inline-flex items-center gap-1">
                               <AlertTriangle className="w-3 h-3" />
                               DEFICIT
                             </span>
                           ) : isLow ? (
-                            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black inline-flex items-center gap-1">
+                            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 border border-amber-500/40 text-[10px] font-black inline-flex items-center gap-1">
                               <TrendingDown className="w-3 h-3" />
                               LOW STOCK
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-black inline-flex items-center gap-1">
+                            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 border border-emerald-500/40 text-[10px] font-black inline-flex items-center gap-1">
                               <CheckCircle2 className="w-3 h-3" />
                               OPTIMAL
                             </span>
@@ -1137,7 +1137,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                                 setAdjustAmount(0);
                                 setAdjustType('ADD');
                               }}
-                              className="px-2 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold text-[10px] transition-colors cursor-pointer"
+                              className="px-2 py-1 rounded-lg bg-white hover:bg-temple-50 text-temple-600 font-bold text-[10px] transition-colors cursor-pointer"
                               title={t('surfaces.smartBhandar.stockInwardOutwardAdjustment')}
                             >
                               Adjust
@@ -1160,13 +1160,13 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
       {activeTab === 'RECIPE_BOM' && (
         <section className="space-y-6 animate-fadeIn">
           {/* Header & Description */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-stone-900/80 p-5 rounded-3xl border border-stone-800">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-temple-200">
             <div>
-              <h3 className="text-base font-black text-white flex items-center gap-2">
-                <Scroll className="w-4 h-4 text-amber-400" />
+              <h3 className="text-base font-black text-temple-900 flex items-center gap-2">
+                <Scroll className="w-4 h-4 text-amber-700" />
                 <span>{t('surfaces.smartBhandar.recipeBillOfMaterialsBomStandard')}</span>
               </h3>
-              <p className="text-xs text-stone-400 mt-1">
+              <p className="text-xs text-temple-500 mt-1">
                 Configure standardized ingredient requirements for Yagnas, Rudrabhishekam, and Annadanam. Calculate exact batch requirements and commit stock in real time.
               </p>
             </div>
@@ -1186,30 +1186,30 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
             {recipes.map((recipe) => (
               <div
                 key={recipe.id}
-                className="bg-stone-900/90 rounded-3xl border border-stone-800 p-6 shadow-xl flex flex-col justify-between space-y-4 hover:border-amber-500/40 transition-colors"
+                className="bg-white rounded-3xl border border-temple-200 p-6 shadow-xl flex flex-col justify-between space-y-4 hover:border-amber-500/40 transition-colors"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/10 text-amber-700 border border-amber-500/30">
                       {recipe.type.replace('_', ' ')}
                     </span>
-                    <span className="text-[11px] text-stone-400 tnum font-bold">
+                    <span className="text-[11px] text-temple-500 tnum font-bold">
                       Base: {recipe.baseUnitLabel}
                     </span>
                   </div>
 
-                  <h4 className="text-base font-black text-white leading-snug">{recipe.name}</h4>
-                  <p className="text-xs text-stone-400 mt-1 line-clamp-2 leading-relaxed">
+                  <h4 className="text-base font-black text-temple-900 leading-snug">{recipe.name}</h4>
+                  <p className="text-xs text-temple-500 mt-1 line-clamp-2 leading-relaxed">
                     {recipe.description}
                   </p>
 
                   {/* Ingredient Ingredients List */}
-                  <div className="mt-4 pt-3 border-t border-stone-800 space-y-2">
+                  <div className="mt-4 pt-3 border-t border-temple-200 space-y-2">
                     <span className="text-[10px] text-stone-500 uppercase font-black tracking-wider block">
                       Required Ingredients ({recipe.ingredients.length} Items):
                     </span>
 
-                    <div className="space-y-1.5 bg-stone-950 p-3 rounded-2xl border border-stone-800/80">
+                    <div className="space-y-1.5 bg-temple-100 p-3 rounded-2xl border border-temple-200">
                       {recipe.ingredients.map((ing, idx) => {
                         const invItem = items.find((i) => i.id === ing.itemId);
                         const available = invItem ? invItem.physicalStock - invItem.committedStock : 0;
@@ -1217,9 +1217,9 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
 
                         return (
                           <div key={idx} className="flex items-center justify-between text-xs">
-                            <span className="text-stone-300 truncate max-w-[170px]">{ing.itemName}</span>
+                            <span className="text-temple-600 truncate max-w-[170px]">{ing.itemName}</span>
                             <div className="flex items-center gap-2">
-                              <span className="tnum text-amber-300 font-bold">
+                              <span className="tnum text-amber-700 font-bold">
                                 {ing.quantityPerUnit} {ing.unit}
                               </span>
                               <span
@@ -1237,7 +1237,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                 </div>
 
                 {/* Card Actions */}
-                <div className="pt-3 border-t border-stone-800 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-temple-200 flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => {
@@ -1262,13 +1262,13 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
       {activeTab === 'VENDOR_PO' && (
         <section className="space-y-6 animate-fadeIn">
           {/* Header & Controls */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-stone-900/80 p-4 rounded-3xl border border-stone-800">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-3xl border border-temple-200">
             <div>
-              <h3 className="text-base font-black text-white flex items-center gap-2">
-                <ShoppingCart className="w-4 h-4 text-amber-400" />
+              <h3 className="text-base font-black text-temple-900 flex items-center gap-2">
+                <ShoppingCart className="w-4 h-4 text-amber-700" />
                 <span>{t('surfaces.smartBhandar.vendorPurchaseOrderPoManagementDispatch')}</span>
               </h3>
-              <p className="text-xs text-stone-400 mt-0.5">
+              <p className="text-xs text-temple-500 mt-0.5">
                 Generate procurement orders for trusted temple vendors and dispatch immediately via official WhatsApp strings.
               </p>
             </div>
@@ -1284,11 +1284,11 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
           </div>
 
           {/* Purchase Orders Table */}
-          <div className="bg-stone-900/90 rounded-3xl border border-stone-800 shadow-2xl p-6">
+          <div className="bg-white rounded-3xl border border-temple-200 shadow-2xl p-6">
             <div className="overflow-x-auto custom-scrollbar">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-stone-950 border-b border-stone-800 text-stone-400 uppercase font-black tracking-wider text-[10px]">
+                  <tr className="bg-temple-100 border-b border-temple-200 text-temple-500 uppercase font-black tracking-wider text-[10px]">
                     <th className="py-3 px-4">{t('surfaces.smartBhandar.poNumberDate')}</th>
                     <th className="py-3 px-4">{t('surfaces.smartBhandar.vendorPhone')}</th>
                     <th className="py-3 px-4">{t('surfaces.smartBhandar.lineItems')}</th>
@@ -1298,30 +1298,30 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                     <th className="py-3 px-4 text-center">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-800/60">
+                <tbody className="divide-y divide-temple-200/60">
                   {purchaseOrders.map((po) => {
                     const isFulfilled = po.status === 'FULFILLED';
                     const isDispatched = po.status === 'DISPATCHED';
 
                     return (
-                      <tr key={po.id} className="hover:bg-stone-800/40 transition-colors">
+                      <tr key={po.id} className="hover:bg-temple-100/40 transition-colors">
                         {/* PO No */}
                         <td className="py-3.5 px-4">
-                          <div className="font-mono font-bold text-white text-sm">{po.poNumber}</div>
-                          <span className="text-[10px] text-stone-400 tnum">{po.date}</span>
+                          <div className="font-mono font-bold text-temple-900 text-sm">{po.poNumber}</div>
+                          <span className="text-[10px] text-temple-500 tnum">{po.date}</span>
                         </td>
 
                         {/* Vendor */}
                         <td className="py-3.5 px-4">
-                          <div className="font-bold text-amber-200">{po.vendorName}</div>
-                          <span className="text-[11px] text-stone-400 font-mono">+{po.vendorPhone}</span>
+                          <div className="font-bold text-amber-800">{po.vendorName}</div>
+                          <span className="text-[11px] text-temple-500 font-mono">+{po.vendorPhone}</span>
                         </td>
 
                         {/* Items */}
                         <td className="py-3.5 px-4">
                           <div className="space-y-0.5">
                             {po.items.map((it, idx) => (
-                              <div key={idx} className="text-[11px] text-stone-300">
+                              <div key={idx} className="text-[11px] text-temple-600">
                                 • {it.itemName} ({it.quantity} {it.unit})
                               </div>
                             ))}
@@ -1329,27 +1329,27 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                         </td>
 
                         {/* Total Amount */}
-                        <td className="py-3.5 px-4 text-right font-black text-amber-300 text-sm">
+                        <td className="py-3.5 px-4 text-right font-black text-amber-700 text-sm">
                           <Money value={inr(po.totalAmount)} />
                         </td>
 
                         {/* Expected Delivery */}
-                        <td className="py-3.5 px-4 text-stone-300 tnum">
+                        <td className="py-3.5 px-4 text-temple-600 tnum">
                           {po.expectedDeliveryDate}
                         </td>
 
                         {/* Status */}
                         <td className="py-3.5 px-4 text-center">
                           {isFulfilled ? (
-                            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-black">
+                            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 border border-emerald-500/40 text-[10px] font-black">
                               FULFILLED
                             </span>
                           ) : isDispatched ? (
-                            <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black">
+                            <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-700 border border-amber-500/40 text-[10px] font-black">
                               DISPATCHED
                             </span>
                           ) : (
-                            <span className="px-2.5 py-0.5 rounded-full bg-stone-800 text-stone-300 border border-stone-700 text-[10px] font-black">
+                            <span className="px-2.5 py-0.5 rounded-full bg-temple-100 text-temple-600 border border-temple-200 text-[10px] font-black">
                               DRAFT
                             </span>
                           )}
@@ -1385,7 +1385,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                             )}
 
                             {isFulfilled && (
-                              <span className="text-[10px] text-emerald-400 font-bold flex items-center gap-1">
+                              <span className="text-[10px] text-emerald-600 font-bold flex items-center gap-1">
                                 <CheckCircle2 className="w-3.5 h-3.5" />
                                 Stock Inwarded
                               </span>
@@ -1408,28 +1408,28 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
       {activeTab === 'GRN_TREASURY' && (
         <section className="space-y-6 animate-fadeIn">
           {/* Double Entry Notice */}
-          <div className="bg-stone-900/80 border border-emerald-500/30 rounded-2xl p-4 flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+          <div className="bg-white border border-emerald-500/30 rounded-2xl p-4 flex items-start gap-3">
+            <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             <div className="space-y-1 text-xs">
-              <span className="font-bold text-emerald-300">
+              <span className="font-bold text-emerald-700">
                 Automated Double-Entry Synchronization Protocol:
               </span>
-              <p className="text-stone-300 leading-relaxed">
+              <p className="text-temple-600 leading-relaxed">
                 When a Goods Receipt Note (GRN) is accepted, the system simultaneously updates two operational databases in real time:
                 (1) <strong>{t('surfaces.smartBhandar.physicalStockBalance')}</strong> in the Bhandar Vault is incremented by the verified quantity, and
-                (2) An <strong>{t('surfaces.smartBhandar.expenseLedgerEntry')}</strong>{' '}{t('surfaces.smartBhandar.isAutomaticallyPostedToTheCentral')}<code className="text-amber-300">{t('surfaces.smartBhandar.bhandarRationProcurement')}</code>), eliminating manual accountant reconciliation.
+                (2) An <strong>{t('surfaces.smartBhandar.expenseLedgerEntry')}</strong>{' '}{t('surfaces.smartBhandar.isAutomaticallyPostedToTheCentral')}<code className="text-amber-700">{t('surfaces.smartBhandar.bhandarRationProcurement')}</code>), eliminating manual accountant reconciliation.
               </p>
             </div>
           </div>
 
           {/* GRN Register Table */}
-          <div className="bg-stone-900/90 rounded-3xl border border-stone-800 shadow-2xl p-6">
+          <div className="bg-white rounded-3xl border border-temple-200 shadow-2xl p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-black text-white flex items-center gap-2">
-                <Receipt className="w-4 h-4 text-emerald-400" />
+              <h3 className="text-base font-black text-temple-900 flex items-center gap-2">
+                <Receipt className="w-4 h-4 text-emerald-600" />
                 <span>{t('surfaces.smartBhandar.historicalGrnTreasuryInwardRegister')}</span>
               </h3>
-              <span className="text-xs text-stone-400 tnum">
+              <span className="text-xs text-temple-500 tnum">
                 {grns.length} Verified Inwards
               </span>
             </div>
@@ -1437,7 +1437,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
             <div className="overflow-x-auto custom-scrollbar">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-stone-950 border-b border-stone-800 text-stone-400 uppercase font-black tracking-wider text-[10px]">
+                  <tr className="bg-temple-100 border-b border-temple-200 text-temple-500 uppercase font-black tracking-wider text-[10px]">
                     <th className="py-3 px-4">{t('surfaces.smartBhandar.grnPoRef')}</th>
                     <th className="py-3 px-4">{t('surfaces.smartBhandar.receiptDate')}</th>
                     <th className="py-3 px-4">{t('surfaces.smartBhandar.vendorChallan')}</th>
@@ -1448,39 +1448,39 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                     <th className="py-3 px-4 text-center">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-800/60">
+                <tbody className="divide-y divide-temple-200/60">
                   {grns.map((grn) => (
-                    <tr key={grn.id} className="hover:bg-stone-800/40 transition-colors">
+                    <tr key={grn.id} className="hover:bg-temple-100/40 transition-colors">
                       {/* GRN & PO */}
                       <td className="py-3.5 px-4">
-                        <div className="font-mono font-bold text-white text-sm">{grn.grnNumber}</div>
-                        <span className="text-[10px] text-amber-300 font-mono">Ref: {grn.poNumber}</span>
+                        <div className="font-mono font-bold text-temple-900 text-sm">{grn.grnNumber}</div>
+                        <span className="text-[10px] text-amber-700 font-mono">Ref: {grn.poNumber}</span>
                       </td>
 
                       {/* Date */}
-                      <td className="py-3.5 px-4 tnum text-stone-300">
+                      <td className="py-3.5 px-4 tnum text-temple-600">
                         {grn.receivedDate}
                       </td>
 
                       {/* Vendor & Challan */}
                       <td className="py-3.5 px-4">
-                        <div className="font-bold text-white">{grn.vendorName}</div>
-                        <span className="text-[10px] text-stone-400 font-mono">Inv/Challan: {grn.invoiceChallanNo}</span>
+                        <div className="font-bold text-temple-900">{grn.vendorName}</div>
+                        <span className="text-[10px] text-temple-500 font-mono">Inv/Challan: {grn.invoiceChallanNo}</span>
                       </td>
 
                       {/* Inspected By */}
-                      <td className="py-3.5 px-4 text-stone-300 font-medium">
+                      <td className="py-3.5 px-4 text-temple-600 font-medium">
                         {grn.inspectedBy}
                       </td>
 
                       {/* Value */}
-                      <td className="py-3.5 px-4 text-right font-black text-amber-300 text-sm">
+                      <td className="py-3.5 px-4 text-right font-black text-amber-700 text-sm">
                         <Money value={inr(grn.totalAmount)} />
                       </td>
 
                       {/* Quality */}
                       <td className="py-3.5 px-4 text-center">
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-black inline-flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 border border-emerald-500/40 text-[10px] font-black inline-flex items-center gap-1">
                           <Check className="w-3 h-3" />
                           {grn.inspectionStatus}
                         </span>
@@ -1490,7 +1490,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                       <td className="py-3.5 px-4 text-center">
                         {grn.treasuryPosted ? (
                           <div className="inline-flex flex-col items-center">
-                            <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-bold border border-emerald-500/20">
+                            <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 text-[10px] font-bold border border-emerald-500/20">
                               POSTED TO TREASURY
                             </span>
                             <span className="text-[9px] text-stone-500 font-mono mt-0.5">
@@ -1507,7 +1507,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                         <button
                           type="button"
                           onClick={() => setViewingGRNVoucher(grn)}
-                          className="px-2.5 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold transition-colors cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-temple-50 text-temple-700 text-xs font-bold transition-colors cursor-pointer"
                         >
                           View Voucher
                         </button>
@@ -1526,23 +1526,23 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
       ===================================================================== */}
       {isAcceptGRNModalOpen && selectedPOForGRN && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-xl w-full shadow-2xl animate-scaleUp max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+          <div className="bg-white border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-xl w-full shadow-2xl animate-scaleUp max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
             <div className="flex items-start justify-between px-6 sm:px-8 pt-5 sm:pt-8 shrink-0">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
+                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
                   Goods Receipt Note (GRN) Inward
                 </span>
-                <h3 className="text-lg font-black text-white mt-1">
+                <h3 className="text-lg font-black text-temple-900 mt-1">
                   Inward Supplies for {selectedPOForGRN.poNumber}
                 </h3>
-                <span className="text-xs text-stone-400 tnum">
-                  Vendor: <strong className="text-amber-200">{selectedPOForGRN.vendorName}</strong>
+                <span className="text-xs text-temple-500 tnum">
+                  Vendor: <strong className="text-amber-800">{selectedPOForGRN.vendorName}</strong>
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsAcceptGRNModalOpen(false)}
-                className="text-stone-400 hover:text-white p-1"
+                className="text-temple-500 hover:text-temple-900 p-1"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1550,26 +1550,26 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
 
             <form onSubmit={handleExecuteAcceptGRN} className="flex flex-col min-h-0 grow text-xs">
               <div className="overflow-y-auto min-h-0 px-6 sm:px-8 py-4 space-y-4">
-              <div className="bg-stone-950 p-4 rounded-2xl border border-stone-800 space-y-2">
-                <span className="text-[10px] text-stone-400 uppercase font-black block">
+              <div className="bg-temple-100 p-4 rounded-2xl border border-temple-200 space-y-2">
+                <span className="text-[10px] text-temple-500 uppercase font-black block">
                   Items to Inward:
                 </span>
                 {selectedPOForGRN.items.map((it, idx) => (
                   <div key={idx} className="flex justify-between items-center text-xs">
-                    <span className="text-white font-medium">{it.itemName}</span>
-                    <span className="tnum text-amber-300 font-bold">
+                    <span className="text-temple-900 font-medium">{it.itemName}</span>
+                    <span className="tnum text-amber-700 font-bold">
                       {it.quantity} {it.unit} (<Money value={inr(it.totalCost)} />)
                     </span>
                   </div>
                 ))}
-                <div className="pt-2 border-t border-stone-800 flex justify-between font-bold text-white text-sm">
+                <div className="pt-2 border-t border-temple-200 flex justify-between font-bold text-temple-900 text-sm">
                   <span>{t('surfaces.smartBhandar.totalInwardValue')}</span>
-                  <span className="text-emerald-400">{inr(selectedPOForGRN.totalAmount)}</span>
+                  <span className="text-emerald-600">{inr(selectedPOForGRN.totalAmount)}</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-stone-300 font-bold block mb-1">
+                <label className="text-temple-600 font-bold block mb-1">
                   Vendor Invoice / Delivery Challan Number *
                 </label>
                 <input
@@ -1577,32 +1577,32 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                   name="challanNo"
                   defaultValue={`CH-${new Date().getFullYear()}-${Date.now().toString().slice(-4)}`}
                   required
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white tnum focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 tnum focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="text-stone-300 font-bold block mb-1">
+                <label className="text-temple-600 font-bold block mb-1">
                   Quality Inspection & Remarks
                 </label>
                 <textarea
                   name="remarks"
                   defaultValue="Pure and unadulterated shastric goods verified. Moisture and aroma optimal."
                   rows={2}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
-              <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl text-stone-300 text-[11px] leading-relaxed">
+              <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl text-temple-600 text-[11px] leading-relaxed">
                 ⚡ <strong>{t('surfaces.smartBhandar.treasuryHandoff')}</strong>{' '}{t('surfaces.smartBhandar.clickingAcceptGrnWillAutomaticallyUpdate')}{' '}<em>{t('surfaces.smartBhandar.bhandarRationProcurement')}</em>.
               </div>
 
               </div>
-              <div className="flex items-center justify-end gap-3 border-t border-stone-800 shrink-0 px-6 sm:px-8 py-4">
+              <div className="flex items-center justify-end gap-3 border-t border-temple-200 shrink-0 px-6 sm:px-8 py-4">
                 <button
                   type="button"
                   onClick={() => setIsAcceptGRNModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-600 font-bold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1624,20 +1624,20 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
       ===================================================================== */}
       {selectedBOMForScaling && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-xl w-full shadow-2xl animate-scaleUp max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+          <div className="bg-white border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-xl w-full shadow-2xl animate-scaleUp max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
             <div className="flex items-start justify-between px-6 sm:px-8 pt-5 sm:pt-8 shrink-0">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30">
+                <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30">
                   Recipe BOM Scaling & Stock Reservation
                 </span>
-                <h3 className="text-lg font-black text-white mt-1">
+                <h3 className="text-lg font-black text-temple-900 mt-1">
                   {selectedBOMForScaling.name}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedBOMForScaling(null)}
-                className="text-stone-400 hover:text-white p-1"
+                className="text-temple-500 hover:text-temple-900 p-1"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1645,7 +1645,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
 
             <div className="space-y-4 text-xs overflow-y-auto min-h-0 grow px-6 sm:px-8 py-4">
               <div>
-                <label className="text-stone-300 font-bold block mb-1">
+                <label className="text-temple-600 font-bold block mb-1">
                   Target Event Multiplier / Batches
                 </label>
                 <div className="flex items-center gap-2">
@@ -1654,17 +1654,17 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                     min={1}
                     value={scaleMultiplier}
                     onChange={(e) => setScaleMultiplier(Math.max(1, Number(e.target.value) || 1))}
-                    className="flex-1 bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white tnum text-base font-bold focus:outline-none focus:border-amber-500"
+                    className="flex-1 bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-900 tnum text-base font-bold focus:outline-none focus:border-amber-500"
                   />
-                  <span className="text-stone-400 font-bold">
+                  <span className="text-temple-500 font-bold">
                     = {scaleMultiplier * selectedBOMForScaling.baseBatchSize} Units ({selectedBOMForScaling.baseUnitLabel})
                   </span>
                 </div>
               </div>
 
               {/* Scaled Requirements Table */}
-              <div className="bg-stone-950 p-4 rounded-2xl border border-stone-800 space-y-2">
-                <span className="text-[10px] text-stone-400 uppercase font-black block">
+              <div className="bg-temple-100 p-4 rounded-2xl border border-temple-200 space-y-2">
+                <span className="text-[10px] text-temple-500 uppercase font-black block">
                   Scaled Ingredient Calculation & Stock Verification:
                 </span>
 
@@ -1680,24 +1680,24 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                         key={idx}
                         className={`p-2.5 rounded-xl border flex items-center justify-between ${
                           isAvailable
-                            ? 'bg-stone-900 border-stone-800'
+                            ? 'bg-white border-temple-200'
                             : 'bg-rose-950/20 border-rose-500/40'
                         }`}
                       >
                         <div>
-                          <span className="text-white font-bold block">{ing.itemName}</span>
-                          <span className="text-[10px] text-stone-400 tnum">
+                          <span className="text-temple-900 font-bold block">{ing.itemName}</span>
+                          <span className="text-[10px] text-temple-500 tnum">
                             Available: {available.toFixed(1)} {ing.unit} | Needed: {totalNeeded.toFixed(1)} {ing.unit}
                           </span>
                         </div>
 
                         <div className="text-right">
-                          <span className="tnum font-black text-amber-300 block">
+                          <span className="tnum font-black text-amber-700 block">
                             {totalNeeded.toFixed(1)} {ing.unit}
                           </span>
                           <span
                             className={`text-[9px] font-bold ${
-                              isAvailable ? 'text-emerald-400' : 'text-rose-400'
+                              isAvailable ? 'text-emerald-600' : 'text-rose-600'
                             }`}
                           >
                             {isAvailable ? '✓ In Stock' : '⚠️ Shortage'}
@@ -1709,11 +1709,11 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-stone-800">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-temple-200">
                 <button
                   type="button"
                   onClick={() => setSelectedBOMForScaling(null)}
-                  className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-600 font-bold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1736,17 +1736,17 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
       ===================================================================== */}
       {adjustItem && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-md w-full shadow-2xl animate-scaleUp max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+          <div className="bg-white border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-md w-full shadow-2xl animate-scaleUp max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
             <div className="flex items-start justify-between px-6 sm:px-8 pt-5 sm:pt-8 shrink-0">
               <div>
-                <span className="text-[10px] font-black uppercase text-amber-400">{t('surfaces.smartBhandar.stockAdjustment')}</span>
-                <h3 className="text-base font-black text-white mt-0.5">{adjustItem.name}</h3>
-                <span className="text-xs text-stone-400 tnum">Current Physical: {adjustItem.physicalStock} {adjustItem.unit}</span>
+                <span className="text-[10px] font-black uppercase text-amber-700">{t('surfaces.smartBhandar.stockAdjustment')}</span>
+                <h3 className="text-base font-black text-temple-900 mt-0.5">{adjustItem.name}</h3>
+                <span className="text-xs text-temple-500 tnum">Current Physical: {adjustItem.physicalStock} {adjustItem.unit}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setAdjustItem(null)}
-                className="text-stone-400 hover:text-white"
+                className="text-temple-500 hover:text-temple-900"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1758,7 +1758,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                   type="button"
                   onClick={() => setAdjustType('ADD')}
                   className={`flex-1 py-2 rounded-xl font-bold cursor-pointer transition-colors ${
-                    adjustType === 'ADD' ? 'bg-emerald-600 text-white' : 'bg-stone-800 text-stone-400'
+                    adjustType === 'ADD' ? 'bg-emerald-600 text-white' : 'bg-temple-100 text-temple-500'
                   }`}
                 >
                   + Inward (Restock)
@@ -1767,7 +1767,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                   type="button"
                   onClick={() => setAdjustType('SUBTRACT')}
                   className={`flex-1 py-2 rounded-xl font-bold cursor-pointer transition-colors ${
-                    adjustType === 'SUBTRACT' ? 'bg-rose-600 text-white' : 'bg-stone-800 text-stone-400'
+                    adjustType === 'SUBTRACT' ? 'bg-rose-600 text-white' : 'bg-temple-100 text-temple-500'
                   }`}
                 >
                   - Outward (Damaged/Used)
@@ -1775,7 +1775,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
               </div>
 
               <div>
-                <label className="text-stone-300 font-bold block mb-1">Quantity ({adjustItem.unit})</label>
+                <label className="text-temple-600 font-bold block mb-1">Quantity ({adjustItem.unit})</label>
                 <input
                   type="number"
                   min={0.1}
@@ -1783,7 +1783,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                   value={adjustAmount || ''}
                   onChange={(e) => setAdjustAmount(Number(e.target.value))}
                   placeholder={`Amount in ${adjustItem.unit}`}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white tnum focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 tnum focus:outline-none focus:border-amber-500"
                 />
               </div>
 
@@ -1791,7 +1791,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                 <button
                   type="button"
                   onClick={() => setAdjustItem(null)}
-                  className="px-3 py-1.5 rounded-xl bg-stone-800 text-stone-300 font-bold"
+                  className="px-3 py-1.5 rounded-xl bg-temple-100 text-temple-600 font-bold"
                 >
                   Cancel
                 </button>
@@ -1813,16 +1813,16 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
       ===================================================================== */}
       {isAddItemModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-lg w-full shadow-2xl animate-scaleUp max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+          <div className="bg-white border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-lg w-full shadow-2xl animate-scaleUp max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
             <div className="flex items-start justify-between px-6 sm:px-8 pt-5 sm:pt-8 shrink-0">
               <div>
-                <span className="text-[10px] font-black uppercase text-amber-400">{t('surfaces.smartBhandar.inventoryCatalog')}</span>
-                <h3 className="text-lg font-black text-white mt-0.5">{t('surfaces.smartBhandar.registerNewBhandarItem')}</h3>
+                <span className="text-[10px] font-black uppercase text-amber-700">{t('surfaces.smartBhandar.inventoryCatalog')}</span>
+                <h3 className="text-lg font-black text-temple-900 mt-0.5">{t('surfaces.smartBhandar.registerNewBhandarItem')}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsAddItemModalOpen(false)}
-                className="text-stone-400 hover:text-white"
+                className="text-temple-500 hover:text-temple-900"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1865,32 +1865,32 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
               <div className="overflow-y-auto min-h-0 px-6 sm:px-8 py-4 space-y-3.5">
               <div className="grid grid-cols-2 gap-3">
                 <div className="col-span-2 sm:col-span-1">
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.itemName')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.itemName')}</label>
                   <input
                     type="text"
                     name="name"
                     required
                     placeholder={t('surfaces.smartBhandar.eGKashmiriKesarSaffron')}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div className="col-span-2 sm:col-span-1">
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.sanskritShastricName')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.sanskritShastricName')}</label>
                   <input
                     type="text"
                     name="sanskrit"
                     placeholder={t('surfaces.smartBhandar.eGKumkuma')}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.category')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.category')}</label>
                   <select
                     name="category"
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   >
                     <option value="Puja Samagri">{t('surfaces.smartBhandar.pujaSamagri')}</option>
                     <option value="Annadanam Ration">{t('surfaces.smartBhandar.annadanamRation')}</option>
@@ -1901,10 +1901,10 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                   </select>
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.measurementUnit')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.measurementUnit')}</label>
                   <select
                     name="unit"
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   >
                     <option value="kg">kg</option>
                     <option value="L">L</option>
@@ -1918,50 +1918,50 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.physicalStock')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.physicalStock')}</label>
                   <input
                     type="number"
                     name="physicalStock"
                     defaultValue={10}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white tnum focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 tnum focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.reorderLevel')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.reorderLevel')}</label>
                   <input
                     type="number"
                     name="reorder"
                     defaultValue={15}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white tnum focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 tnum focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">Rate / Unit ({wsCurrency.symbol})</label>
+                  <label className="text-temple-600 font-bold block mb-1">Rate / Unit ({wsCurrency.symbol})</label>
                   <input
                     type="number"
                     name="unitCost"
                     defaultValue={250}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white tnum focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 tnum focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.storageRoomVault')}</label>
+                <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.storageRoomVault')}</label>
                 <input
                   type="text"
                   name="location"
                   placeholder={t('surfaces.smartBhandar.eGVault3FragrantHerbs')}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               </div>
-              <div className="flex items-center justify-end gap-3 border-t border-stone-800 shrink-0 px-6 sm:px-8 py-4">
+              <div className="flex items-center justify-end gap-3 border-t border-temple-200 shrink-0 px-6 sm:px-8 py-4">
                 <button
                   type="button"
                   onClick={() => setIsAddItemModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-600 font-bold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1982,59 +1982,59 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
       ===================================================================== */}
       {viewingGRNVoucher && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-xl w-full shadow-2xl animate-scaleUp max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
-            <div className="flex items-start justify-between border-b border-stone-800 pb-3 px-6 sm:px-8 pt-5 sm:pt-8 shrink-0">
+          <div className="bg-white border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-xl w-full shadow-2xl animate-scaleUp max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+            <div className="flex items-start justify-between border-b border-temple-200 pb-3 px-6 sm:px-8 pt-5 sm:pt-8 shrink-0">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
+                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
                   Official Goods Receipt Voucher
                 </span>
-                <h3 className="text-lg font-black text-white mt-1">
+                <h3 className="text-lg font-black text-temple-900 mt-1">
                   {viewingGRNVoucher.grnNumber}
                 </h3>
-                <span className="text-xs text-stone-400 font-mono">
+                <span className="text-xs text-temple-500 font-mono">
                   Linked PO: {viewingGRNVoucher.poNumber} | Date: {viewingGRNVoucher.receivedDate}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setViewingGRNVoucher(null)}
-                className="text-stone-400 hover:text-white p-1"
+                className="text-temple-500 hover:text-temple-900 p-1"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-3 text-xs bg-stone-950 p-4 rounded-2xl border border-stone-800 overflow-y-auto min-h-0 grow">
+            <div className="space-y-3 text-xs bg-temple-100 p-4 rounded-2xl border border-temple-200 overflow-y-auto min-h-0 grow">
               <div className="flex justify-between">
-                <span className="text-stone-400">Vendor:</span>
-                <span className="text-white font-bold">{viewingGRNVoucher.vendorName}</span>
+                <span className="text-temple-500">Vendor:</span>
+                <span className="text-temple-900 font-bold">{viewingGRNVoucher.vendorName}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-400">{t('surfaces.smartBhandar.challanInvoice')}</span>
-                <span className="text-amber-300 font-mono">{viewingGRNVoucher.invoiceChallanNo}</span>
+                <span className="text-temple-500">{t('surfaces.smartBhandar.challanInvoice')}</span>
+                <span className="text-amber-700 font-mono">{viewingGRNVoucher.invoiceChallanNo}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-400">{t('surfaces.smartBhandar.inspectingOfficer')}</span>
-                <span className="text-stone-200">{viewingGRNVoucher.inspectedBy}</span>
+                <span className="text-temple-500">{t('surfaces.smartBhandar.inspectingOfficer')}</span>
+                <span className="text-temple-700">{viewingGRNVoucher.inspectedBy}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-400">{t('surfaces.smartBhandar.treasuryEntryRef')}</span>
-                <span className="text-emerald-400 font-mono font-bold">{viewingGRNVoucher.treasuryTxRef}</span>
+                <span className="text-temple-500">{t('surfaces.smartBhandar.treasuryEntryRef')}</span>
+                <span className="text-emerald-600 font-mono font-bold">{viewingGRNVoucher.treasuryTxRef}</span>
               </div>
 
-              <div className="pt-2 border-t border-stone-800 space-y-1.5">
-                <span className="text-[10px] text-stone-400 uppercase font-black block">{t('surfaces.smartBhandar.inwardLineItems')}</span>
+              <div className="pt-2 border-t border-temple-200 space-y-1.5">
+                <span className="text-[10px] text-temple-500 uppercase font-black block">{t('surfaces.smartBhandar.inwardLineItems')}</span>
                 {viewingGRNVoucher.items.map((it, idx) => (
                   <div key={idx} className="flex justify-between text-xs">
-                    <span className="text-stone-300">{it.itemName} ({it.receivedQty} {it.unit})</span>
-                    <span className="text-amber-300 font-bold"><Money value={inr(it.subtotal)} /></span>
+                    <span className="text-temple-600">{it.itemName} ({it.receivedQty} {it.unit})</span>
+                    <span className="text-amber-700 font-bold"><Money value={inr(it.subtotal)} /></span>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-2 border-t border-stone-800 flex justify-between font-bold text-white text-sm">
+              <div className="pt-2 border-t border-temple-200 flex justify-between font-bold text-temple-900 text-sm">
                 <span>{t('surfaces.smartBhandar.totalSettledInward')}</span>
-                <span className="text-emerald-400">{inr(viewingGRNVoucher.totalAmount)}</span>
+                <span className="text-emerald-600">{inr(viewingGRNVoucher.totalAmount)}</span>
               </div>
             </div>
 
@@ -2042,7 +2042,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-600 font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <Printer className="w-4 h-4" />
                 <span>{t('org.people.federation.printVoucher')}</span>
@@ -2065,16 +2065,16 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
       ===================================================================== */}
       {isNewPOModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-lg w-full shadow-2xl animate-scaleUp max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+          <div className="bg-white border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-lg w-full shadow-2xl animate-scaleUp max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
             <div className="flex items-start justify-between px-6 sm:px-8 pt-5 sm:pt-8 shrink-0">
               <div>
-                <span className="text-[10px] font-black uppercase text-amber-400">{t('surfaces.smartBhandar.procurementDesk')}</span>
-                <h3 className="text-lg font-black text-white mt-0.5">{t('surfaces.smartBhandar.draftPurchaseOrder')}</h3>
+                <span className="text-[10px] font-black uppercase text-amber-700">{t('surfaces.smartBhandar.procurementDesk')}</span>
+                <h3 className="text-lg font-black text-temple-900 mt-0.5">{t('surfaces.smartBhandar.draftPurchaseOrder')}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewPOModalOpen(false)}
-                className="text-stone-400 hover:text-white"
+                className="text-temple-500 hover:text-temple-900"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2124,10 +2124,10 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
             >
               <div className="overflow-y-auto min-h-0 px-6 sm:px-8 py-4 space-y-3.5">
               <div>
-                <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.selectPreferredVendor')}</label>
+                <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.selectPreferredVendor')}</label>
                 <select
                   name="vendorId"
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                 >
                   {vendors.map((v) => (
                     <option key={v.id} value={v.id}>
@@ -2139,10 +2139,10 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.selectBhandarItem')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.selectBhandarItem')}</label>
                   <select
                     name="itemId"
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   >
                     {items.map((i) => (
                       <option key={i.id} value={i.id}>
@@ -2152,34 +2152,34 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                   </select>
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.quantityToOrder')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.quantityToOrder')}</label>
                   <input
                     type="number"
                     name="qty"
                     min={1}
                     defaultValue={10}
                     required
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white tnum focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 tnum focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.specialDeliveryNotes')}</label>
+                <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.specialDeliveryNotes')}</label>
                 <textarea
                   name="notes"
                   placeholder={t('surfaces.smartBhandar.eGPleaseSupplyFreshBatches')}
                   rows={2}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               </div>
-              <div className="flex items-center justify-end gap-3 border-t border-stone-800 shrink-0 px-6 sm:px-8 py-4">
+              <div className="flex items-center justify-end gap-3 border-t border-temple-200 shrink-0 px-6 sm:px-8 py-4">
                 <button
                   type="button"
                   onClick={() => setIsNewPOModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-600 font-bold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -2200,16 +2200,16 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
       ===================================================================== */}
       {isAddRecipeModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-stone-900 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-lg w-full shadow-2xl animate-scaleUp max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+          <div className="bg-white border border-amber-500/40 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden max-w-lg w-full shadow-2xl animate-scaleUp max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
             <div className="flex items-start justify-between px-6 sm:px-8 pt-5 sm:pt-8 shrink-0">
               <div>
-                <span className="text-[10px] font-black uppercase text-amber-400">{t('surfaces.smartBhandar.recipeEngineering')}</span>
-                <h3 className="text-lg font-black text-white mt-0.5">{t('surfaces.smartBhandar.configureShastricRecipeBom')}</h3>
+                <span className="text-[10px] font-black uppercase text-amber-700">{t('surfaces.smartBhandar.recipeEngineering')}</span>
+                <h3 className="text-lg font-black text-temple-900 mt-0.5">{t('surfaces.smartBhandar.configureShastricRecipeBom')}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsAddRecipeModalOpen(false)}
-                className="text-stone-400 hover:text-white"
+                className="text-temple-500 hover:text-temple-900"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2247,22 +2247,22 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
             >
               <div className="overflow-y-auto min-h-0 px-6 sm:px-8 py-4 space-y-3.5">
               <div>
-                <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.recipeRitualTitle')}</label>
+                <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.recipeRitualTitle')}</label>
                 <input
                   type="text"
                   name="name"
                   required
                   placeholder={t('surfaces.smartBhandar.eGSatyanarayanVratKathaPrasad')}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.type')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.type')}</label>
                   <select
                     name="type"
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                   >
                     <option value="PUJA_SAMAGRI">{t('surfaces.smartBhandar.pujaSamagri')}</option>
                     <option value="ANNADANAM_MEALS">{t('surfaces.smartBhandar.annadanamMeals')}</option>
@@ -2270,43 +2270,43 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
                   </select>
                 </div>
                 <div>
-                  <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.baseBatchSize')}</label>
+                  <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.baseBatchSize')}</label>
                   <input
                     type="number"
                     name="baseBatchSize"
                     defaultValue={1}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white tnum focus:outline-none focus:border-amber-500"
+                    className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 tnum focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.baseUnitLabel')}</label>
+                <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.baseUnitLabel')}</label>
                 <input
                   type="text"
                   name="baseUnitLabel"
                   required
                   defaultValue="1 Pooja Sankalp"
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="text-stone-300 font-bold block mb-1">{t('surfaces.smartBhandar.descriptionShastricInstructions')}</label>
+                <label className="text-temple-600 font-bold block mb-1">{t('surfaces.smartBhandar.descriptionShastricInstructions')}</label>
                 <textarea
                   name="description"
                   placeholder={t('surfaces.smartBhandar.detailsOnPreparationRequiredOfferingVessels')}
                   rows={2}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-temple-100 border border-temple-200 rounded-xl px-3 py-2 text-temple-800 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               </div>
-              <div className="flex items-center justify-end gap-3 border-t border-stone-800 shrink-0 px-6 sm:px-8 py-4">
+              <div className="flex items-center justify-end gap-3 border-t border-temple-200 shrink-0 px-6 sm:px-8 py-4">
                 <button
                   type="button"
                   onClick={() => setIsAddRecipeModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-600 font-bold cursor-pointer"
                 >
                   Cancel
                 </button>

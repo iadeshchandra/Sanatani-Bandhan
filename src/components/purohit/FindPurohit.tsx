@@ -95,7 +95,7 @@ export const FindPurohit: React.FC = () => {
           <button
             type="button"
             onClick={search}
-            className="px-4 py-2.5 rounded-xl bg-stone-900 text-white text-sm font-bold min-h-[44px]"
+            className="px-4 py-2.5 rounded-xl bg-white text-temple-900 text-sm font-bold min-h-[44px]"
           >
             Search
           </button>
@@ -139,7 +139,7 @@ export const FindPurohit: React.FC = () => {
                         ` · ₹${(p.dakshinaRangeMin || 0).toLocaleString('en-IN')}–₹${(p.dakshinaRangeMax || 0).toLocaleString('en-IN')}`}
                     </p>
                   </div>
-                  <span className="text-stone-400 text-lg shrink-0">{isOpen ? '▾' : '▸'}</span>
+                  <span className="text-temple-500 text-lg shrink-0">{isOpen ? '▾' : '▸'}</span>
                 </div>
               </button>
               {isOpen && (
@@ -152,11 +152,11 @@ export const FindPurohit: React.FC = () => {
                     Languages: {(p.languages || []).join(', ') || '—'}
                   </p>
                   <div>
-                    <p className="text-[11px] font-black uppercase tracking-wide text-stone-400 mb-1.5">
+                    <p className="text-[11px] font-black uppercase tracking-wide text-temple-500 mb-1.5">
                       Organisation endorsements ({(endorsements[p.id] || []).length})
                     </p>
                     {(endorsements[p.id] || []).length === 0 ? (
-                      <p className="text-[11px] text-stone-400">No endorsements yet.</p>
+                      <p className="text-[11px] text-temple-500">No endorsements yet.</p>
                     ) : (
                       (endorsements[p.id] || []).map((e: any) => (
                         <div key={e.id} className="text-xs bg-stone-50 border border-stone-200 rounded-lg p-2.5 mb-1.5">

@@ -69,23 +69,23 @@ function UsageMeter({
   const pct = cap > 0 ? Math.min(100, Math.round((value / cap) * 100)) : 0;
   const hot = cap > 0 && pct >= 80;
   return (
-    <div className="rounded-2xl border border-temple-800 bg-temple-900 p-5">
+    <div className="rounded-2xl border border-temple-200 bg-white p-5">
       <div className="flex items-baseline justify-between gap-3">
-        <p className="text-[10px] font-black uppercase tracking-widest text-temple-400">
+        <p className="text-[10px] font-black uppercase tracking-widest text-temple-500">
           {label}
         </p>
         {partial && (
-          <span className="text-[9px] font-bold text-temple-500 bg-temple-800 px-1.5 py-0.5 rounded">
+          <span className="text-[9px] font-bold text-temple-500 bg-temple-100 px-1.5 py-0.5 rounded">
             {partialText}
           </span>
         )}
       </div>
-      <p className="mt-2 text-2xl font-black text-white">
+      <p className="mt-2 text-2xl font-black text-temple-900">
         {value.toLocaleString('en-IN')}
-        <span className="ml-2 text-xs font-bold text-temple-400">{capText}</span>
+        <span className="ml-2 text-xs font-bold text-temple-500">{capText}</span>
       </p>
       {cap > 0 && (
-        <div className="mt-3 h-2 rounded-full bg-temple-800 overflow-hidden">
+        <div className="mt-3 h-2 rounded-full bg-temple-100 overflow-hidden">
           <div
             className={`h-full rounded-full ${hot ? 'bg-amber-500' : 'bg-emerald-500'}`}
             style={{ width: `${Math.max(2, pct)}%` }}
@@ -130,18 +130,18 @@ export const AppStoreDesk: React.FC = () => {
       : `${t('suites.seva.appstore.plan.ofCap').replace('{cap}', cap.toLocaleString('en-IN'))}`;
 
   return (
-    <div className="flex flex-col h-full bg-temple-950 text-temple-200">
+    <div className="flex flex-col h-full bg-temple-100 text-temple-700">
       {/* Header */}
-      <div className="shrink-0 border-b border-temple-800 bg-temple-900/50">
+      <div className="shrink-0 border-b border-temple-200 bg-white/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[10px] font-black uppercase tracking-widest mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 text-[10px] font-black uppercase tracking-widest mb-4">
             <Sparkles size={12} /> {t('suites.seva.appstore.header.badge')}
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight flex items-center gap-3">
+          <h1 className="text-3xl sm:text-4xl font-black text-temple-900 tracking-tight flex items-center gap-3">
             <Blocks className="w-8 h-8 text-indigo-500" />
             {t('suites.seva.appstore.header.title')}
           </h1>
-          <p className="text-sm text-temple-400 mt-2 font-medium max-w-2xl leading-relaxed">
+          <p className="text-sm text-temple-500 mt-2 font-medium max-w-2xl leading-relaxed">
             {t('suites.seva.appstore.header.subtitle')}
           </p>
         </div>
@@ -149,7 +149,7 @@ export const AppStoreDesk: React.FC = () => {
 
       <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-10">
         {isDemo && (
-          <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm leading-relaxed text-amber-200">
+          <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm leading-relaxed text-amber-800">
             {t('suites.seva.appstore.plan.demoNote')}
           </div>
         )}
@@ -157,17 +157,17 @@ export const AppStoreDesk: React.FC = () => {
         {/* Current plan + usage */}
         <section aria-label={t('suites.seva.appstore.plan.currentPlan')}>
           <div className="flex items-center gap-3 mb-5">
-            <h2 className="text-lg font-black text-white">
+            <h2 className="text-lg font-black text-temple-900">
               {t('suites.seva.appstore.plan.currentPlan')}
             </h2>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-black">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-700 text-xs font-black">
               <Crown className="w-3.5 h-3.5" aria-hidden="true" />
               {currentCfg.name}
             </span>
-            <div className="h-px bg-temple-800 flex-1"></div>
+            <div className="h-px bg-temple-100 flex-1"></div>
           </div>
 
-          <h3 className="text-xs font-black uppercase tracking-widest text-temple-400 mb-3">
+          <h3 className="text-xs font-black uppercase tracking-widest text-temple-500 mb-3">
             {t('suites.seva.appstore.plan.usageTitle')}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -203,10 +203,10 @@ export const AppStoreDesk: React.FC = () => {
         {/* Plan comparison */}
         <section aria-label={t('suites.seva.appstore.plan.compareTitle')}>
           <div className="flex items-center gap-3 mb-6">
-            <h2 className="text-lg font-black text-white">
+            <h2 className="text-lg font-black text-temple-900">
               {t('suites.seva.appstore.plan.compareTitle')}
             </h2>
-            <div className="h-px bg-temple-800 flex-1"></div>
+            <div className="h-px bg-temple-100 flex-1"></div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {TIER_ORDER.map((tier) => {
@@ -221,21 +221,21 @@ export const AppStoreDesk: React.FC = () => {
                   className={`relative rounded-2xl border p-6 flex flex-col ${
                     isCurrent
                       ? 'border-indigo-500/50 bg-indigo-500/5'
-                      : 'border-temple-800 bg-temple-900'
+                      : 'border-temple-200 bg-white'
                   }`}
                 >
                   {isCurrent && (
-                    <span className="absolute top-4 right-4 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 text-[9px] font-black uppercase tracking-widest">
+                    <span className="absolute top-4 right-4 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/40 text-indigo-700 text-[9px] font-black uppercase tracking-widest">
                       <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
                       {t('suites.seva.appstore.plan.currentBadge')}
                     </span>
                   )}
-                  <h3 className="font-black text-white text-lg">{cfg.name}</h3>
-                  <p className="text-xs text-temple-400 mt-1 leading-relaxed">{cfg.tagline}</p>
-                  <p className="mt-4 text-3xl font-black text-white">
+                  <h3 className="font-black text-temple-900 text-lg">{cfg.name}</h3>
+                  <p className="text-xs text-temple-500 mt-1 leading-relaxed">{cfg.tagline}</p>
+                  <p className="mt-4 text-3xl font-black text-temple-900">
                     {price.symbol}
                     {price.monthly.toLocaleString('en-IN')}
-                    <span className="text-xs font-bold text-temple-400">
+                    <span className="text-xs font-bold text-temple-500">
                       {' '}
                       / {t('suites.seva.appstore.plan.perMonth')}
                     </span>
@@ -246,8 +246,8 @@ export const AppStoreDesk: React.FC = () => {
                   </p>
                   <ul className="mt-5 space-y-2 flex-1">
                     {cfg.highlightedPerks.slice(0, 4).map((perk) => (
-                      <li key={perk} className="flex items-start gap-2 text-xs text-temple-300 leading-relaxed">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                      <li key={perk} className="flex items-start gap-2 text-xs text-temple-600 leading-relaxed">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
                         {perk}
                       </li>
                     ))}
@@ -270,14 +270,14 @@ export const AppStoreDesk: React.FC = () => {
           {/* The one true add-on: Purohit / Jyotishi Pro */}
           <div className="mt-5 rounded-2xl border border-saffron-500/30 bg-gradient-to-r from-saffron-500/10 via-temple-900 to-temple-900 p-6 flex flex-col md:flex-row md:items-center gap-5">
             <div className="flex-1">
-              <h3 className="font-black text-white">{PLAN_PRICING.PUROHIT_PRO.name}</h3>
-              <p className="text-xs text-temple-400 mt-1 leading-relaxed max-w-xl">
+              <h3 className="font-black text-temple-900">{PLAN_PRICING.PUROHIT_PRO.name}</h3>
+              <p className="text-xs text-temple-500 mt-1 leading-relaxed max-w-xl">
                 {PLAN_PRICING.PUROHIT_PRO.tagline}
               </p>
-              <p className="mt-3 text-2xl font-black text-white">
+              <p className="mt-3 text-2xl font-black text-temple-900">
                 {regionalPrice(PLAN_PRICING.PUROHIT_PRO, currency).symbol}
                 {regionalPrice(PLAN_PRICING.PUROHIT_PRO, currency).monthly.toLocaleString('en-IN')}
-                <span className="text-xs font-bold text-temple-400">
+                <span className="text-xs font-bold text-temple-500">
                   {' '}
                   / {t('suites.seva.appstore.plan.perMonth')}
                 </span>

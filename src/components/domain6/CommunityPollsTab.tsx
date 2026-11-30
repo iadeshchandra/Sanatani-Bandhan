@@ -1307,12 +1307,12 @@ export const CommunityPollsTab: React.FC = () => {
 
       {/* GLOBAL CUSTOM TOAST ENGINE */}
       {toast && createPortal(
-        <div className={`fixed top-6 left-1/2 transform -translate-x-1/2 z-[10000] px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 animate-in slide-in-from-top-4 ${toast.type === 'error' ? 'bg-red-900' : 'bg-stone-900'} text-white`}>
-           <div className={`p-2 rounded-full shrink-0 ${toast.type === 'offline' ? 'bg-saffron-500/20 text-saffron-500' : toast.type === 'error' ? 'bg-red-500/20 text-red-400' : 'bg-green-500/20 text-green-400'}`}>
+        <div className={`fixed top-6 left-1/2 transform -translate-x-1/2 z-[10000] px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 animate-in slide-in-from-top-4 ${toast.type === 'error' ? 'bg-red-900' : 'bg-white'} text-white`}>
+           <div className={`p-2 rounded-full shrink-0 ${toast.type === 'offline' ? 'bg-saffron-500/20 text-saffron-500' : toast.type === 'error' ? 'bg-red-500/20 text-red-600' : 'bg-green-500/20 text-green-700'}`}>
              {toast.type === 'offline' ? <WifiOff size={20}/> : toast.type === 'error' ? <AlertTriangle size={20}/> : <CheckCircle2 size={20}/>}
            </div>
            <div>
-             <p className={`text-xs font-black uppercase tracking-widest mb-0.5 ${toast.type === 'offline' ? 'text-saffron-400' : toast.type === 'error' ? 'text-red-400' : 'text-green-400'}`}>
+             <p className={`text-xs font-black uppercase tracking-widest mb-0.5 ${toast.type === 'offline' ? 'text-saffron-700' : toast.type === 'error' ? 'text-red-600' : 'text-green-700'}`}>
                {toast.type === 'offline' ? 'Offline Cache' : toast.type === 'error' ? 'Error' : 'Success'}
              </p>
              <p className="text-sm font-bold">{toast.message}</p>
@@ -1613,16 +1613,16 @@ export const CommunityPollsTab: React.FC = () => {
                       )}
                     </div>
                     <div className="mt-6 pt-5 border-t border-stone-100 flex flex-wrap items-center gap-2">
-                      <button onClick={() => handleOpenPoll(poll)} disabled={submitting} className="flex-1 sm:flex-none bg-stone-900 hover:bg-black disabled:opacity-40 text-white px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm min-h-[44px]">
+                      <button onClick={() => handleOpenPoll(poll)} disabled={submitting} className="flex-1 sm:flex-none bg-cta hover:bg-cta-hover disabled:opacity-40 text-white px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm min-h-[44px]">
                         <Play size={14}/> {t('surfaces.events.openPollBtn')}
                       </button>
-                      <button onClick={() => openEditPoll(poll)} className="flex-1 sm:flex-none bg-white hover:bg-stone-800 hover:text-white text-stone-700 border border-stone-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm min-h-[44px]">
+                      <button onClick={() => openEditPoll(poll)} className="flex-1 sm:flex-none bg-white hover:bg-temple-100 hover:text-temple-900 text-stone-700 border border-stone-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm min-h-[44px]">
                         <FileText size={14}/> {t('surfaces.events.editPoll')}
                       </button>
-                      <button onClick={() => { setTemplateSavePoll(poll); setTemplateForm({ name: poll.title || '', recurrence: pollRecurrence(poll.recurrence) }); }} className="flex-1 sm:flex-none bg-white hover:bg-stone-800 hover:text-white text-stone-700 border border-stone-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm min-h-[44px]">
+                      <button onClick={() => { setTemplateSavePoll(poll); setTemplateForm({ name: poll.title || '', recurrence: pollRecurrence(poll.recurrence) }); }} className="flex-1 sm:flex-none bg-white hover:bg-temple-100 hover:text-temple-900 text-stone-700 border border-stone-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm min-h-[44px]">
                         <Save size={14}/> {t('surfaces.events.saveAsTemplateBtn')}
                       </button>
-                      <button onClick={() => handleDeletePoll(poll)} className="bg-red-50 hover:bg-red-600 hover:text-white text-red-600 border border-red-200 p-2.5 rounded-xl transition-all flex justify-center items-center shadow-sm min-h-[44px]" title="Delete (no votes cast yet)">
+                      <button onClick={() => handleDeletePoll(poll)} className="bg-red-50 hover:bg-red-600 hover:text-temple-900 text-red-600 border border-red-200 p-2.5 rounded-xl transition-all flex justify-center items-center shadow-sm min-h-[44px]" title="Delete (no votes cast yet)">
                         <Trash2 size={16}/>
                       </button>
                     </div>
@@ -1649,7 +1649,7 @@ export const CommunityPollsTab: React.FC = () => {
                              <Timer size={12}/> {getCountdown(poll.expiresAt)}
                            </span>
                          ) : (
-                           <span className="text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border bg-stone-800 text-white border-stone-900 flex items-center gap-1.5 shadow-sm">
+                           <span className="text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border bg-temple-100 text-temple-900 border-stone-900 flex items-center gap-1.5 shadow-sm">
                              <Lock size={12}/> Concluded
                            </span>
                          )}
@@ -1710,7 +1710,7 @@ export const CommunityPollsTab: React.FC = () => {
                            <button
                              onClick={() => handleVoteText(poll.id)}
                              disabled={!(textDraft[poll.id] || '').trim()}
-                             className="w-full bg-stone-900 hover:bg-black disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest transition-all shadow-md"
+                             className="w-full bg-cta hover:bg-cta-hover disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest transition-all shadow-md"
                            >
                              {t('surfaces.events.castVote')}
                            </button>
@@ -1744,7 +1744,7 @@ export const CommunityPollsTab: React.FC = () => {
                                  className={`w-full text-left p-4 rounded-xl border-2 transition-all flex justify-between items-center ${picked ? 'border-saffron-500 bg-saffron-50/60' : 'border-stone-100 hover:border-saffron-300'}`}
                                >
                                  <span className="text-sm font-black text-stone-700">{opt.text}</span>
-                                 <span className={`w-5 h-5 rounded-md border-2 flex items-center justify-center ${picked ? 'bg-saffron-500 border-saffron-500 text-white' : 'border-stone-300'}`}>
+                                 <span className={`w-5 h-5 rounded-md border-2 flex items-center justify-center ${picked ? 'bg-saffron-500 border-saffron-500 text-temple-900' : 'border-stone-300'}`}>
                                    {picked && <CheckCircle2 size={13} />}
                                  </span>
                                </button>
@@ -1756,13 +1756,13 @@ export const CommunityPollsTab: React.FC = () => {
                                className="w-full text-left p-4 rounded-xl border-2 border-dashed border-stone-200 hover:border-stone-400 transition-all flex justify-between items-center min-h-[44px]"
                              >
                                <span className="text-sm font-black text-stone-500">{t('surfaces.events.abstainOption')}</span>
-                               <span className="text-[9px] font-black text-stone-400 uppercase tracking-widest">{t('surfaces.events.abstainStandAside')}</span>
+                               <span className="text-[9px] font-black text-temple-500 uppercase tracking-widest">{t('surfaces.events.abstainStandAside')}</span>
                              </button>
                            )}
                            <button
                              onClick={() => handleVoteMulti(poll.id)}
                              disabled={(multiPick[poll.id] || []).length === 0}
-                             className="w-full bg-stone-900 hover:bg-black disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest transition-all shadow-md"
+                             className="w-full bg-cta hover:bg-cta-hover disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest transition-all shadow-md"
                            >
                              {t('surfaces.events.castVote')}
                            </button>
@@ -1780,7 +1780,7 @@ export const CommunityPollsTab: React.FC = () => {
                                  className={`w-full text-left p-4 rounded-xl border-2 transition-all flex justify-between items-center min-h-[44px] ${rank >= 0 ? 'border-saffron-500 bg-saffron-50/60' : 'border-stone-100 hover:border-saffron-300'}`}
                                >
                                  <span className="text-sm font-black text-stone-700">{opt.text}</span>
-                                 <span className={`w-7 h-7 rounded-full border-2 flex items-center justify-center text-xs font-black shrink-0 ${rank >= 0 ? 'bg-saffron-500 border-saffron-500 text-white' : 'border-stone-300 text-stone-300'}`}>
+                                 <span className={`w-7 h-7 rounded-full border-2 flex items-center justify-center text-xs font-black shrink-0 ${rank >= 0 ? 'bg-saffron-500 border-saffron-500 text-temple-900' : 'border-stone-300 text-temple-600'}`}>
                                    {rank >= 0 ? rank + 1 : '·'}
                                  </span>
                                </button>
@@ -1803,13 +1803,13 @@ export const CommunityPollsTab: React.FC = () => {
                                className="w-full text-left p-4 rounded-xl border-2 border-dashed border-stone-200 hover:border-stone-400 transition-all flex justify-between items-center min-h-[44px]"
                              >
                                <span className="text-sm font-black text-stone-500">{t('surfaces.events.abstainOption')}</span>
-                               <span className="text-[9px] font-black text-stone-400 uppercase tracking-widest">{t('surfaces.events.abstainStandAside')}</span>
+                               <span className="text-[9px] font-black text-temple-500 uppercase tracking-widest">{t('surfaces.events.abstainStandAside')}</span>
                              </button>
                            )}
                            <button
                              onClick={() => handleVoteRanked(poll)}
                              disabled={(rankPick[poll.id] || []).length === 0}
-                             className="w-full bg-stone-900 hover:bg-black disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest transition-all shadow-md min-h-[44px]"
+                             className="w-full bg-cta hover:bg-cta-hover disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest transition-all shadow-md min-h-[44px]"
                            >
                              {t('surfaces.events.rankCast')}
                            </button>
@@ -1844,13 +1844,13 @@ export const CommunityPollsTab: React.FC = () => {
                                className="w-full text-left p-4 rounded-xl border-2 border-dashed border-stone-200 hover:border-stone-400 transition-all flex justify-between items-center min-h-[44px]"
                              >
                                <span className="text-sm font-black text-stone-500">{t('surfaces.events.abstainOption')}</span>
-                               <span className="text-[9px] font-black text-stone-400 uppercase tracking-widest">{t('surfaces.events.abstainStandAside')}</span>
+                               <span className="text-[9px] font-black text-temple-500 uppercase tracking-widest">{t('surfaces.events.abstainStandAside')}</span>
                              </button>
                            )}
                            <button
                              onClick={() => handleVotePoints(poll)}
                              disabled={pointsRemaining !== 0}
-                             className="w-full bg-stone-900 hover:bg-black disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest transition-all shadow-md min-h-[44px]"
+                             className="w-full bg-cta hover:bg-cta-hover disabled:opacity-40 text-white font-black py-3.5 rounded-xl text-[11px] uppercase tracking-widest transition-all shadow-md min-h-[44px]"
                            >
                              {t('surfaces.events.pointsCast')}
                            </button>
@@ -1881,7 +1881,7 @@ export const CommunityPollsTab: React.FC = () => {
                              className="w-full text-left p-4 rounded-xl border-2 border-dashed border-stone-200 hover:border-stone-400 hover:bg-stone-50/50 transition-all flex justify-between items-center min-h-[44px]"
                            >
                              <span className="text-sm font-black text-stone-500">{t('surfaces.events.abstainOption')}</span>
-                             <span className="text-[9px] font-black text-stone-400 uppercase tracking-widest">{t('surfaces.events.abstainStandAside')}</span>
+                             <span className="text-[9px] font-black text-temple-500 uppercase tracking-widest">{t('surfaces.events.abstainStandAside')}</span>
                            </button>
                          )}
                          </>
@@ -1955,7 +1955,7 @@ export const CommunityPollsTab: React.FC = () => {
                                      <span className="flex items-center gap-2">
                                        <span className={`text-sm font-black ${isWinner ? 'text-green-900' : 'text-stone-800'}`}>{opt.text}</span>
                                        {isMyFirst && (
-                                         <span className="bg-saffron-500 text-white text-[9px] font-black px-2 py-0.5 rounded-md uppercase tracking-widest shadow-sm">Your Vote</span>
+                                         <span className="bg-saffron-500 text-temple-900 text-[9px] font-black px-2 py-0.5 rounded-md uppercase tracking-widest shadow-sm">Your Vote</span>
                                        )}
                                        {isWinner && (
                                          <span className="bg-green-600 text-white text-[9px] font-black px-2 py-0.5 rounded-md uppercase tracking-widest shadow-sm flex items-center gap-1"><Award size={12}/> Winner</span>
@@ -2011,7 +2011,7 @@ export const CommunityPollsTab: React.FC = () => {
                                    {opt.text}
                                  </span>
                                  {isMyChoice && (
-                                   <span className="bg-saffron-500 text-white text-[9px] font-black px-2 py-0.5 rounded-md uppercase tracking-widest shadow-sm">Your Vote</span>
+                                   <span className="bg-saffron-500 text-temple-900 text-[9px] font-black px-2 py-0.5 rounded-md uppercase tracking-widest shadow-sm">Your Vote</span>
                                  )}
                                  {isWinner && (
                                    <span className="bg-green-600 text-white text-[9px] font-black px-2 py-0.5 rounded-md uppercase tracking-widest shadow-sm flex items-center gap-1"><Award size={12}/> Winner</span>
@@ -2037,7 +2037,7 @@ export const CommunityPollsTab: React.FC = () => {
                            <span className="flex items-center gap-2">
                              <span className="text-sm font-black text-stone-600">{t('surfaces.events.abstainOption')}</span>
                              {myAbstain && (
-                               <span className="bg-saffron-500 text-white text-[9px] font-black px-2 py-0.5 rounded-md uppercase tracking-widest shadow-sm">Your Vote</span>
+                               <span className="bg-saffron-500 text-temple-900 text-[9px] font-black px-2 py-0.5 rounded-md uppercase tracking-widest shadow-sm">Your Vote</span>
                              )}
                            </span>
                            <span className="text-right">
@@ -2095,7 +2095,7 @@ export const CommunityPollsTab: React.FC = () => {
                              <CheckCircle2 size={14}/> {t('surfaces.events.eventCreatedFromSlot')}
                            </span>
                          ) : (
-                           <button onClick={() => handleCreateEventFromPoll(poll)} disabled={submitting} className="shrink-0 bg-stone-900 hover:bg-black disabled:opacity-40 text-white px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm min-h-[44px]">
+                           <button onClick={() => handleCreateEventFromPoll(poll)} disabled={submitting} className="shrink-0 bg-cta hover:bg-cta-hover disabled:opacity-40 text-white px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm min-h-[44px]">
                              <CalendarDays size={14}/> {t('surfaces.events.createEventFromSlot')}
                            </button>
                          )
@@ -2158,12 +2158,12 @@ export const CommunityPollsTab: React.FC = () => {
 
                        {isManagerOrAdmin && (
                          <>
-                           <button onClick={() => openAudit(poll)} className="flex-1 sm:flex-none bg-peacock-100/50 hover:bg-peacock-700 hover:text-white text-peacock-700 border border-peacock-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md" title="View the ballot audit">
+                           <button onClick={() => openAudit(poll)} className="flex-1 sm:flex-none bg-peacock-100/50 hover:bg-peacock-700 hover:text-temple-900 text-peacock-700 border border-peacock-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md" title="View the ballot audit">
                              <ListChecks size={14}/> Audit
                            </button>
 
                            {poll.status === 'ACTIVE' && pollIsEditable(poll, Date.now()) && (
-                             <button onClick={() => openEditPoll(poll)} className="flex-1 sm:flex-none bg-white hover:bg-stone-800 hover:text-white text-stone-700 border border-stone-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md" title="Edit — allowed only before the first vote">
+                             <button onClick={() => openEditPoll(poll)} className="flex-1 sm:flex-none bg-white hover:bg-temple-100 hover:text-temple-900 text-stone-700 border border-stone-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md" title="Edit — allowed only before the first vote">
                                <FileText size={14}/> {t('surfaces.events.editPoll')}
                              </button>
                            )}
@@ -2171,15 +2171,15 @@ export const CommunityPollsTab: React.FC = () => {
                              <>
                                {phase === 'open' && (
                                  <>
-                                   <button onClick={() => handleSendReminder(poll)} className="flex-1 sm:flex-none bg-saffron-50 hover:bg-saffron-600 hover:text-white text-saffron-600 border border-saffron-200 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md" title="Remind members who have not voted — their own app checks their ballot privately">
+                                   <button onClick={() => handleSendReminder(poll)} className="flex-1 sm:flex-none bg-saffron-50 hover:bg-saffron-600 hover:text-temple-900 text-saffron-600 border border-saffron-200 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md" title="Remind members who have not voted — their own app checks their ballot privately">
                                      <BellRing size={14}/> Remind
                                    </button>
-                                   <button onClick={() => setWaPollId(waPollId === poll.id ? null : poll.id)} aria-expanded={waPollId === poll.id} className="flex-1 sm:flex-none bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 border border-emerald-200 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md" title={t('surfaces.events.pollWaTitle')}>
+                                   <button onClick={() => setWaPollId(waPollId === poll.id ? null : poll.id)} aria-expanded={waPollId === poll.id} className="flex-1 sm:flex-none bg-emerald-50 hover:bg-emerald-600 hover:text-temple-900 text-emerald-700 border border-emerald-200 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md" title={t('surfaces.events.pollWaTitle')}>
                                      <MessageSquare size={14}/> {t('surfaces.events.pollWaBtn')}
                                    </button>
                                  </>
                                )}
-                               <button onClick={() => { setConcludeData({ id: poll.id, title: poll.title, note: '' }); setShowConcludeModal(true); }} className="flex-1 sm:flex-none bg-stone-100 hover:bg-stone-800 hover:text-white text-stone-600 border border-stone-200 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md">
+                               <button onClick={() => { setConcludeData({ id: poll.id, title: poll.title, note: '' }); setShowConcludeModal(true); }} className="flex-1 sm:flex-none bg-stone-100 hover:bg-temple-100 hover:text-temple-900 text-stone-600 border border-stone-200 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md">
                                  <Lock size={14}/> Conclude
                                </button>
                              </>
@@ -2187,16 +2187,16 @@ export const CommunityPollsTab: React.FC = () => {
                            {/* P2b: save this poll's shape as a template,
                                and re-run it when it carries a
                                recurrence mark. */}
-                           <button onClick={() => { setTemplateSavePoll(poll); setTemplateForm({ name: poll.title || '', recurrence: pollRecurrence(poll.recurrence) }); }} className="flex-1 sm:flex-none bg-white hover:bg-stone-800 hover:text-white text-stone-700 border border-stone-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md" title={t('surfaces.events.saveAsTemplateBtn')}>
+                           <button onClick={() => { setTemplateSavePoll(poll); setTemplateForm({ name: poll.title || '', recurrence: pollRecurrence(poll.recurrence) }); }} className="flex-1 sm:flex-none bg-white hover:bg-temple-100 hover:text-temple-900 text-stone-700 border border-stone-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md" title={t('surfaces.events.saveAsTemplateBtn')}>
                              <Save size={14}/> {t('surfaces.events.saveAsTemplateBtn')}
                            </button>
                            {pollRecurrence(poll.recurrence) !== 'none' && (
-                             <button onClick={() => handleRerunPoll(poll)} className="flex-1 sm:flex-none bg-white hover:bg-stone-800 hover:text-white text-stone-700 border border-stone-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md" title={t('surfaces.events.rerunNote')}>
+                             <button onClick={() => handleRerunPoll(poll)} className="flex-1 sm:flex-none bg-white hover:bg-temple-100 hover:text-temple-900 text-stone-700 border border-stone-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm hover:shadow-md" title={t('surfaces.events.rerunNote')}>
                                <Repeat size={14}/> {t('surfaces.events.rerunBtn')}
                              </button>
                            )}
                            {pollTotalVotes(poll) === 0 && (
-                             <button onClick={() => handleDeletePoll(poll)} className="bg-red-50 hover:bg-red-600 hover:text-white text-red-600 border border-red-200 p-2.5 rounded-xl transition-all flex justify-center items-center shadow-sm hover:shadow-md" title="Delete (no votes cast yet)">
+                             <button onClick={() => handleDeletePoll(poll)} className="bg-red-50 hover:bg-red-600 hover:text-temple-900 text-red-600 border border-red-200 p-2.5 rounded-xl transition-all flex justify-center items-center shadow-sm hover:shadow-md" title="Delete (no votes cast yet)">
                                <Trash2 size={16}/>
                              </button>
                            )}
@@ -2238,7 +2238,7 @@ export const CommunityPollsTab: React.FC = () => {
                          </button>
                          <button
                            onClick={() => void copyWaMessage(poll)}
-                           className="flex-1 sm:flex-none bg-white hover:bg-stone-800 hover:text-white text-stone-700 border border-stone-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm min-h-[44px]"
+                           className="flex-1 sm:flex-none bg-white hover:bg-temple-100 hover:text-temple-900 text-stone-700 border border-stone-300 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm min-h-[44px]"
                          >
                            <FileText size={14}/> {waCopied ? '✓' : 'Copy'}
                          </button>
@@ -2301,15 +2301,15 @@ export const CommunityPollsTab: React.FC = () => {
                                <Repeat size={10}/> {tpl.recurrence === 'monthly' ? t('surfaces.events.recurrenceMonthlyOpt') : tpl.recurrence === 'quarterly' ? t('surfaces.events.recurrenceQuarterlyOpt') : t('surfaces.events.recurrenceYearlyOpt')}
                              </span>
                            )}
-                           <button type="button" onClick={() => handleUseTemplate(tpl, false)} className="shrink-0 bg-stone-900 hover:bg-black text-white px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest min-h-[36px]">
+                           <button type="button" onClick={() => handleUseTemplate(tpl, false)} className="shrink-0 bg-cta hover:bg-cta-hover text-white px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest min-h-[36px]">
                              {t('surfaces.events.templateUseBtn')}
                            </button>
                            {tpl.recurrence !== 'none' && (
-                             <button type="button" onClick={() => handleUseTemplate(tpl, true)} className="shrink-0 bg-white hover:bg-stone-800 hover:text-white text-stone-700 border border-stone-300 px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest min-h-[36px]" title={t('surfaces.events.rerunNote')}>
+                             <button type="button" onClick={() => handleUseTemplate(tpl, true)} className="shrink-0 bg-white hover:bg-temple-100 hover:text-temple-900 text-stone-700 border border-stone-300 px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest min-h-[36px]" title={t('surfaces.events.rerunNote')}>
                                {t('surfaces.events.rerunBtn')}
                              </button>
                            )}
-                           <button type="button" onClick={() => handleDeleteTemplate(tpl)} className="shrink-0 p-2 text-red-400 hover:text-red-600 bg-red-50 hover:bg-red-100 rounded-lg border border-red-100 min-h-[36px]" title={t('surfaces.events.templateDeleteBtn')}>
+                           <button type="button" onClick={() => handleDeleteTemplate(tpl)} className="shrink-0 p-2 text-red-600 hover:text-red-600 bg-red-50 hover:bg-red-100 rounded-lg border border-red-100 min-h-[36px]" title={t('surfaces.events.templateDeleteBtn')}>
                              <Trash2 size={13}/>
                            </button>
                          </div>
@@ -2540,7 +2540,7 @@ export const CommunityPollsTab: React.FC = () => {
                            className="flex-1 min-w-0 p-3.5 bg-white border border-stone-200 rounded-xl text-sm font-bold focus:border-saffron-500 outline-none shadow-sm"
                          />
                          {index >= 2 && (
-                           <button type="button" onClick={() => setSlotDrafts(prev => prev.filter((_, i) => i !== index))} className="p-3.5 text-red-400 hover:text-red-600 bg-red-50 hover:bg-red-100 rounded-xl transition-colors shrink-0 shadow-sm border border-red-100">
+                           <button type="button" onClick={() => setSlotDrafts(prev => prev.filter((_, i) => i !== index))} className="p-3.5 text-red-600 hover:text-red-600 bg-red-50 hover:bg-red-100 rounded-xl transition-colors shrink-0 shadow-sm border border-red-100">
                              <Trash2 size={16}/>
                            </button>
                          )}
@@ -2569,7 +2569,7 @@ export const CommunityPollsTab: React.FC = () => {
                            placeholder={`Option ${index + 1}`}
                          />
                          {index >= 2 && (
-                           <button type="button" onClick={() => handleRemoveOption(index)} className="p-3.5 text-red-400 hover:text-red-600 bg-red-50 hover:bg-red-100 rounded-xl transition-colors shrink-0 shadow-sm border border-red-100">
+                           <button type="button" onClick={() => handleRemoveOption(index)} className="p-3.5 text-red-600 hover:text-red-600 bg-red-50 hover:bg-red-100 rounded-xl transition-colors shrink-0 shadow-sm border border-red-100">
                              <Trash2 size={16}/>
                            </button>
                          )}
@@ -2585,7 +2585,7 @@ export const CommunityPollsTab: React.FC = () => {
                  )}
 
                  <div className="pt-4 mt-2 border-t border-stone-100 space-y-3">
-                   <button type="submit" disabled={submitting} className="w-full bg-stone-900 hover:bg-black text-white font-black py-4 rounded-2xl text-xs uppercase tracking-widest flex justify-center items-center gap-2 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-0.5 disabled:opacity-50 disabled:transform-none">
+                   <button type="submit" disabled={submitting} className="w-full bg-cta hover:bg-cta-hover text-white font-black py-4 rounded-2xl text-xs uppercase tracking-widest flex justify-center items-center gap-2 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-0.5 disabled:opacity-50 disabled:transform-none">
                      {submitting ? <Loader2 size={18} className="animate-spin" /> : <><CheckCircle2 size={18}/> LAUNCH POLL OFFICIALLY</>}
                    </button>
                    {/* P2b: the draft road — the same form, saved as
@@ -2692,7 +2692,7 @@ export const CommunityPollsTab: React.FC = () => {
                    </select>
                  </div>
                  <div className="pt-4 mt-2 border-t border-stone-100">
-                   <button type="submit" disabled={submitting} className="w-full bg-stone-900 hover:bg-black text-white font-black py-4 rounded-2xl text-xs uppercase tracking-widest flex justify-center items-center gap-2 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-0.5 disabled:opacity-50 disabled:transform-none">
+                   <button type="submit" disabled={submitting} className="w-full bg-cta hover:bg-cta-hover text-white font-black py-4 rounded-2xl text-xs uppercase tracking-widest flex justify-center items-center gap-2 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-0.5 disabled:opacity-50 disabled:transform-none">
                      {submitting ? <Loader2 size={18} className="animate-spin" /> : <><CheckCircle2 size={18}/> SAVE CHANGES</>}
                    </button>
                  </div>
@@ -2705,7 +2705,7 @@ export const CommunityPollsTab: React.FC = () => {
 
       {showConcludeModal && createPortal(
         <div className="fixed inset-0 bg-stone-900/80 backdrop-blur-sm z-[10000] flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 sm:p-8 animate-in zoom-in-95 ring-1 ring-white/20 border-t-4 border-stone-800 text-center sm:text-left">
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 sm:p-8 animate-in zoom-in-95 ring-1 ring-white/20 border-t-4 border-temple-200 text-center sm:text-left">
             <div className="flex justify-between items-center mb-6 border-b border-stone-100 pb-4">
               <h3 className="text-xl font-black text-stone-900 flex items-center gap-2 tracking-tight">
                  <Lock className="text-stone-700" size={24}/> Conclude Poll
@@ -2725,7 +2725,7 @@ export const CommunityPollsTab: React.FC = () => {
                </div>
                <div className="flex gap-3">
                  <button type="button" onClick={() => setShowConcludeModal(false)} className="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-700 font-black py-4 rounded-xl text-xs uppercase tracking-widest transition-colors shadow-sm">{t('actions.cancel') || 'Cancel'}</button>
-                 <button type="submit" disabled={submitting} className="flex-[2] font-black py-4 rounded-xl text-xs uppercase tracking-widest text-white shadow-md transition-all hover:-translate-y-0.5 bg-stone-900 hover:bg-black disabled:opacity-50 flex items-center justify-center gap-2">
+                 <button type="submit" disabled={submitting} className="flex-[2] font-black py-4 rounded-xl text-xs uppercase tracking-widest text-white shadow-md transition-all hover:-translate-y-0.5 bg-cta hover:bg-cta-hover disabled:opacity-50 flex items-center justify-center gap-2">
                    {submitting ? <Loader2 size={16} className="animate-spin"/> : <><Lock size={16}/> CONCLUDE & PUBLISH</>}
                  </button>
                </div>
@@ -2775,7 +2775,7 @@ export const CommunityPollsTab: React.FC = () => {
               </div>
               <div className="flex gap-3 pt-2">
                 <button type="button" onClick={() => setTemplateSavePoll(null)} className="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-700 font-black py-4 rounded-xl text-xs uppercase tracking-widest transition-colors shadow-sm min-h-[44px]">{t('actions.cancel') || 'Cancel'}</button>
-                <button type="button" onClick={handleSaveTemplate} disabled={submitting} className="flex-[2] font-black py-4 rounded-xl text-xs uppercase tracking-widest text-white shadow-md transition-all hover:-translate-y-0.5 bg-stone-900 hover:bg-black disabled:opacity-50 flex items-center justify-center gap-2 min-h-[44px]">
+                <button type="button" onClick={handleSaveTemplate} disabled={submitting} className="flex-[2] font-black py-4 rounded-xl text-xs uppercase tracking-widest text-white shadow-md transition-all hover:-translate-y-0.5 bg-cta hover:bg-cta-hover disabled:opacity-50 flex items-center justify-center gap-2 min-h-[44px]">
                   {submitting ? <Loader2 size={16} className="animate-spin"/> : <><Save size={16}/> {t('surfaces.events.saveAsTemplateBtn')}</>}
                 </button>
               </div>
@@ -2899,7 +2899,7 @@ export const CommunityPollsTab: React.FC = () => {
                                  return (
                                    <div key={uid} className="p-3 flex items-center justify-between hover:bg-stone-50 rounded-xl transition-colors group">
                                      <div className="flex items-center gap-3">
-                                       <div className="w-8 h-8 rounded-full bg-peacock-100/50 text-peacock-700 flex items-center justify-center text-xs font-black shrink-0 border border-peacock-300 group-hover:bg-peacock-700 group-hover:text-white transition-colors">
+                                       <div className="w-8 h-8 rounded-full bg-peacock-100/50 text-peacock-700 flex items-center justify-center text-xs font-black shrink-0 border border-peacock-300 group-hover:bg-peacock-700 group-hover:text-temple-900 transition-colors">
                                          {displayName.charAt(0).toUpperCase()}
                                        </div>
                                        <span className="text-sm font-bold text-stone-900">{displayName}</span>

@@ -721,23 +721,23 @@ export const PurohitPortalUnified: React.FC<{
   // RENDER DUAL-IDENTITY HEADER & SWITCHER
   // =========================================================================
   return (
-    <div className="min-h-screen bg-stone-900 text-stone-100 flex flex-col font-sans selection:bg-amber-500 selection:text-stone-950">
+    <div className="min-h-screen bg-white text-temple-900 flex flex-col font-sans selection:bg-amber-500 selection:text-stone-950">
       
       {/* Top Dual-Identity Switcher Banner */}
-      <section className="bg-gradient-to-r from-stone-950 via-amber-950/40 to-stone-950 border-b border-amber-900/50 sticky top-0 z-40 backdrop-blur-md shadow-2xl">
+      <section className="bg-gradient-to-r from-sanctum-ivory via-white to-sanctum-sandal border-b border-amber-200 sticky top-0 z-40 backdrop-blur-md shadow-2xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           
           {/* Identity Title & Verification Pill */}
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 via-amber-600 to-amber-800 p-0.5 shadow-lg shadow-amber-950/60 flex items-center justify-center">
-              <div className="w-full h-full bg-stone-950 rounded-[14px] flex items-center justify-center text-amber-400 font-black text-xl">
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 via-amber-600 to-amber-800 p-0.5 shadow-lg shadow-amber-500/20 flex items-center justify-center">
+              <div className="w-full h-full bg-temple-100 rounded-[14px] flex items-center justify-center text-amber-700 font-black text-xl">
                 {portalMode === 'PUROHIT_PRO' ? '🪔' : '🙏'}
               </div>
             </div>
 
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base sm:text-lg font-black text-amber-100 tracking-tight leading-none">
+                <h1 className="text-base sm:text-lg font-black text-temple-900 tracking-tight leading-none">
                   {portalMode === 'PUROHIT_PRO' ? 'Purohit Professional Workspace' : 'Personal Space'}
                 </h1>
                 
@@ -748,10 +748,10 @@ export const PurohitPortalUnified: React.FC<{
                       currentVerificationStage === 'VERIFIED_MASTER'
                         ? 'bg-amber-400 text-stone-950 shadow-md shadow-amber-500/30'
                         : currentVerificationStage === 'STAGE_2_TEMPLE_APPROVED'
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                        ? 'bg-emerald-500/20 text-emerald-700 border border-emerald-500/40'
                         : currentVerificationStage === 'STAGE_1_SUBMITTED'
-                        ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
-                        : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                        ? 'bg-sky-500/20 text-sky-700 border border-sky-500/40'
+                        : 'bg-rose-500/20 text-rose-600 border border-rose-500/40'
                     }`}
                   >
                     {currentVerificationStage === 'VERIFIED_MASTER' ? (
@@ -761,17 +761,17 @@ export const PurohitPortalUnified: React.FC<{
                       </>
                     ) : currentVerificationStage === 'STAGE_2_TEMPLE_APPROVED' ? (
                       <>
-                        <ShieldCheck className="w-3 h-3 text-emerald-400" />
+                        <ShieldCheck className="w-3 h-3 text-emerald-600" />
                         <span>{t('surfaces.purohitPortal.templeTierApproved')}</span>
                       </>
                     ) : currentVerificationStage === 'STAGE_1_SUBMITTED' ? (
                       <>
-                        <Clock className="w-3 h-3 text-sky-400" />
+                        <Clock className="w-3 h-3 text-sky-700" />
                         <span>{t('surfaces.purohitPortal.inReviewTier1')}</span>
                       </>
                     ) : (
                       <>
-                        <AlertTriangle className="w-3 h-3 text-rose-400" />
+                        <AlertTriangle className="w-3 h-3 text-rose-600" />
                         <span>{t('surfaces.purohitPortal.notVerified')}</span>
                       </>
                     )}
@@ -779,7 +779,7 @@ export const PurohitPortalUnified: React.FC<{
                 )}
               </div>
 
-              <p className="text-xs text-amber-400/80 font-medium mt-0.5">
+              <p className="text-xs text-amber-700/80 font-medium mt-0.5">
                 {currentUser?.name || 'Sanatani Member'} • {activeWorkspace?.name || 'Sanatan Ecosystem'}
               </p>
             </div>
@@ -789,14 +789,14 @@ export const PurohitPortalUnified: React.FC<{
           <div className="flex items-center gap-2">
             
             {/* Mode Toggle Button */}
-            <div className="bg-stone-900/90 p-1 rounded-2xl border border-stone-800 flex items-center shadow-inner">
+            <div className="bg-white p-1 rounded-2xl border border-temple-200 flex items-center shadow-inner">
               <button
                 type="button"
                 onClick={() => setPortalMode('DEVOTEE_SPACE')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                   portalMode === 'DEVOTEE_SPACE'
                     ? 'bg-amber-500 text-stone-950 shadow-md font-black'
-                    : 'text-stone-400 hover:text-stone-200'
+                    : 'text-temple-500 hover:text-temple-700'
                 }`}
               >
                 <span>{t('surfaces.purohitPortal.devoteeSpace')}</span>
@@ -808,7 +808,7 @@ export const PurohitPortalUnified: React.FC<{
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                   portalMode === 'PUROHIT_PRO'
                     ? 'bg-amber-500 text-stone-950 shadow-md font-black'
-                    : 'text-stone-400 hover:text-stone-200'
+                    : 'text-temple-500 hover:text-temple-700'
                 }`}
               >
                 <span>{t('surfaces.purohitPortal.purohitPro')}</span>
@@ -816,15 +816,15 @@ export const PurohitPortalUnified: React.FC<{
             </div>
 
             {/* Test Simulation Controls (For Easy Testing & Demonstration) */}
-            <div className="hidden lg:flex items-center gap-1.5 bg-stone-900/80 px-2.5 py-1 rounded-2xl border border-amber-500/20 text-[11px]">
-              <span className="text-stone-400 font-bold">{t('surfaces.purohitPortal.simulateStage')}</span>
+            <div className="hidden lg:flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-2xl border border-amber-500/20 text-[11px]">
+              <span className="text-temple-500 font-bold">{t('surfaces.purohitPortal.simulateStage')}</span>
               <button
                 type="button"
                 onClick={() => updateVerificationStage('NOT_APPLIED')}
                 className={`px-2 py-0.5 rounded-lg font-bold ${
                   currentVerificationStage === 'NOT_APPLIED'
                     ? 'bg-rose-500 text-white'
-                    : 'text-stone-400 hover:text-white'
+                    : 'text-temple-500 hover:text-temple-900'
                 }`}
               >
                 Unapplied
@@ -835,7 +835,7 @@ export const PurohitPortalUnified: React.FC<{
                 className={`px-2 py-0.5 rounded-lg font-bold ${
                   currentVerificationStage === 'STAGE_1_SUBMITTED'
                     ? 'bg-sky-500 text-stone-950'
-                    : 'text-stone-400 hover:text-white'
+                    : 'text-temple-500 hover:text-temple-900'
                 }`}
               >
                 Tier 1
@@ -846,7 +846,7 @@ export const PurohitPortalUnified: React.FC<{
                 className={`px-2 py-0.5 rounded-lg font-bold ${
                   currentVerificationStage === 'STAGE_2_TEMPLE_APPROVED'
                     ? 'bg-emerald-500 text-stone-950'
-                    : 'text-stone-400 hover:text-white'
+                    : 'text-temple-500 hover:text-temple-900'
                 }`}
               >
                 Tier 2
@@ -857,7 +857,7 @@ export const PurohitPortalUnified: React.FC<{
                 className={`px-2 py-0.5 rounded-lg font-bold ${
                   currentVerificationStage === 'VERIFIED_MASTER'
                     ? 'bg-amber-400 text-stone-950 font-black'
-                    : 'text-stone-400 hover:text-white'
+                    : 'text-temple-500 hover:text-temple-900'
                 }`}
               >
                 Master Gold
@@ -870,7 +870,7 @@ export const PurohitPortalUnified: React.FC<{
 
         {/* Pro Sub-Navigation (Visible when in PUROHIT_PRO mode) */}
         {portalMode === 'PUROHIT_PRO' && (
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-2 overflow-x-auto custom-scrollbar border-t border-stone-800/80 py-2">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-2 overflow-x-auto custom-scrollbar border-t border-temple-200 py-2">
             {[
               { id: 'OVERVIEW', label: 'Acharya Profile & Verification', icon: Award },
               { id: 'MARKETPLACE_GIGS', label: 'Sanatani Ritual Gigs', icon: Flame, badge: `${gigs.length} Open` },
@@ -887,15 +887,15 @@ export const PurohitPortalUnified: React.FC<{
                   onClick={() => setProTab(tab.id as PurohitProTab)}
                   className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-gradient-to-r from-amber-500/20 to-amber-600/10 text-amber-300 border border-amber-500/50 shadow-sm'
-                      : 'text-stone-400 hover:text-stone-200 hover:bg-stone-900 border border-transparent'
+                      ? 'bg-cta text-white border border-transparent shadow-md shadow-saffron-700/20'
+                      : 'text-temple-500 hover:text-temple-700 hover:bg-white border border-transparent'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-amber-400' : 'text-stone-500'}`} />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-temple-900' : 'text-stone-500'}`} />
                   <span>{tab.label}</span>
                   {tab.badge && (
                     <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-black uppercase ${
-                      isActive ? 'bg-amber-400 text-stone-950' : 'bg-stone-800 text-stone-400'
+                      isActive ? 'bg-white/25 text-white' : 'bg-temple-100 text-temple-500'
                     }`}>
                       {tab.badge}
                     </span>
@@ -935,16 +935,16 @@ export const PurohitPortalUnified: React.FC<{
               <div className="space-y-6">
                 
                 {/* Verification Stepper Card */}
-                <div className="bg-stone-950/80 border border-amber-500/30 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+                <div className="bg-temple-50 border border-amber-500/30 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                     <div>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">
                         Sanatani Bandhan National Parishad
                       </span>
-                      <h2 className="text-xl font-black text-white mt-1">
+                      <h2 className="text-xl font-black text-temple-900 mt-1">
                         Two-Tier Acharya Accreditation & Status Tracker
                       </h2>
-                      <p className="text-xs text-stone-400 mt-0.5">
+                      <p className="text-xs text-temple-500 mt-0.5">
                         High-security verification pipeline ensuring only authenticated Vedic scholars conduct sacred sanctum rituals and receive Dakshina held safely by the platform.
                       </p>
                     </div>
@@ -963,7 +963,7 @@ export const PurohitPortalUnified: React.FC<{
                         <button
                           type="button"
                           onClick={() => setIsApplyWizardOpen(true)}
-                          className="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-300 border border-stone-800 text-xs font-bold transition-colors cursor-pointer"
+                          className="px-3.5 py-2 rounded-xl bg-white hover:bg-temple-100 text-temple-600 border border-temple-200 text-xs font-bold transition-colors cursor-pointer"
                         >
                           Update Application Dossier
                         </button>
@@ -979,22 +979,22 @@ export const PurohitPortalUnified: React.FC<{
                       className={`p-4 rounded-2xl border transition-all ${
                         currentVerificationStage !== 'NOT_APPLIED'
                           ? 'bg-emerald-950/20 border-emerald-500/40 text-emerald-200'
-                          : 'bg-stone-900/60 border-stone-800 text-stone-400'
+                          : 'bg-white/60 border-temple-200 text-temple-500'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-xs font-black uppercase tracking-wider">{t('surfaces.purohitPortal.step1')}</span>
                         {currentVerificationStage !== 'NOT_APPLIED' ? (
-                          <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                          <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                         ) : (
                           <Clock className="w-5 h-5 text-stone-500" />
                         )}
                       </div>
-                      <h4 className="text-sm font-black text-white">{t('surfaces.purohitPortal.vedaShakhaApplication')}</h4>
-                      <p className="text-[11px] text-stone-400 mt-1">
+                      <h4 className="text-sm font-black text-temple-900">{t('surfaces.purohitPortal.vedaShakhaApplication')}</h4>
+                      <p className="text-[11px] text-temple-500 mt-1">
                         Credentials, Gurukul certification, gotra, and specialization submitted.
                       </p>
-                      <span className="inline-block mt-2 text-[10px] font-bold text-emerald-400">
+                      <span className="inline-block mt-2 text-[10px] font-bold text-emerald-600">
                         {currentVerificationStage !== 'NOT_APPLIED' ? '✓ Completed' : 'Pending Submission'}
                       </span>
                     </div>
@@ -1006,26 +1006,26 @@ export const PurohitPortalUnified: React.FC<{
                           ? 'bg-emerald-950/20 border-emerald-500/40 text-emerald-200'
                           : currentVerificationStage === 'STAGE_1_SUBMITTED'
                           ? 'bg-sky-950/30 border-sky-500/40 text-sky-200 animate-pulse'
-                          : 'bg-stone-900/60 border-stone-800 text-stone-400'
+                          : 'bg-white/60 border-temple-200 text-temple-500'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-xs font-black uppercase tracking-wider">{t('surfaces.purohitPortal.tier1Verification')}</span>
                         {currentVerificationStage === 'STAGE_2_TEMPLE_APPROVED' || currentVerificationStage === 'VERIFIED_MASTER' ? (
-                          <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                          <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                         ) : (
-                          <Clock className="w-5 h-5 text-sky-400" />
+                          <Clock className="w-5 h-5 text-sky-700" />
                         )}
                       </div>
-                      <h4 className="text-sm font-black text-white">{t('surfaces.purohitPortal.localMandirTrustAudit')}</h4>
-                      <p className="text-[11px] text-stone-400 mt-1">
+                      <h4 className="text-sm font-black text-temple-900">{t('surfaces.purohitPortal.localMandirTrustAudit')}</h4>
+                      <p className="text-[11px] text-temple-500 mt-1">
                         Temple Sevadars and Trustees inspect physical lineage and karmakanda practice.
                       </p>
                       <span className="inline-block mt-2 text-[10px] font-bold">
                         {currentVerificationStage === 'STAGE_2_TEMPLE_APPROVED' || currentVerificationStage === 'VERIFIED_MASTER' ? (
-                          <span className="text-emerald-400">{t('surfaces.purohitPortal.templeApproved')}</span>
+                          <span className="text-emerald-600">{t('surfaces.purohitPortal.templeApproved')}</span>
                         ) : currentVerificationStage === 'STAGE_1_SUBMITTED' ? (
-                          <span className="text-sky-300">{t('surfaces.purohitPortal.inReviewByMandirTrust')}</span>
+                          <span className="text-sky-700">{t('surfaces.purohitPortal.inReviewByMandirTrust')}</span>
                         ) : (
                           <span className="text-stone-500">{t('surfaces.purohitPortal.waitingForStep1')}</span>
                         )}
@@ -1036,29 +1036,29 @@ export const PurohitPortalUnified: React.FC<{
                     <div
                       className={`p-4 rounded-2xl border transition-all ${
                         currentVerificationStage === 'VERIFIED_MASTER'
-                          ? 'bg-amber-950/30 border-amber-500/50 text-amber-200 shadow-lg shadow-amber-950/40'
+                          ? 'bg-amber-50 border-amber-500/50 text-amber-800 shadow-lg shadow-amber-500/20'
                           : currentVerificationStage === 'STAGE_2_TEMPLE_APPROVED'
-                          ? 'bg-amber-950/20 border-amber-500/30 text-amber-300 animate-pulse'
-                          : 'bg-stone-900/60 border-stone-800 text-stone-400'
+                          ? 'bg-amber-50 border-amber-500/30 text-amber-700 animate-pulse'
+                          : 'bg-white/60 border-temple-200 text-temple-500'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-xs font-black uppercase tracking-wider">{t('surfaces.purohitPortal.tier2Master')}</span>
                         {currentVerificationStage === 'VERIFIED_MASTER' ? (
-                          <Award className="w-5 h-5 text-amber-400 fill-amber-400" />
+                          <Award className="w-5 h-5 text-amber-700 fill-amber-400" />
                         ) : (
                           <Lock className="w-5 h-5 text-stone-500" />
                         )}
                       </div>
-                      <h4 className="text-sm font-black text-white">{t('surfaces.purohitPortal.godModeMasterBadge')}</h4>
-                      <p className="text-[11px] text-stone-400 mt-1">
+                      <h4 className="text-sm font-black text-temple-900">{t('surfaces.purohitPortal.godModeMasterBadge')}</h4>
+                      <p className="text-[11px] text-temple-500 mt-1">
                         National Parishad accreditation unlocking the dakshina-protected ritual marketplace & long-term Kutir contracts.
                       </p>
                       <span className="inline-block mt-2 text-[10px] font-bold">
                         {currentVerificationStage === 'VERIFIED_MASTER' ? (
-                          <span className="text-amber-300 font-black">{t('surfaces.purohitPortal.masterGoldCertified')}</span>
+                          <span className="text-amber-700 font-black">{t('surfaces.purohitPortal.masterGoldCertified')}</span>
                         ) : currentVerificationStage === 'STAGE_2_TEMPLE_APPROVED' ? (
-                          <span className="text-amber-400">{t('surfaces.purohitPortal.readyForGodModeSignoff')}</span>
+                          <span className="text-amber-700">{t('surfaces.purohitPortal.readyForGodModeSignoff')}</span>
                         ) : (
                           <span className="text-stone-500">Locked</span>
                         )}
@@ -1072,57 +1072,57 @@ export const PurohitPortalUnified: React.FC<{
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   
                   {/* Left Column: Certified Identity Dossier */}
-                  <div className="bg-stone-950/80 border border-stone-800 rounded-3xl p-5 space-y-4">
+                  <div className="bg-temple-50 border border-temple-200 rounded-3xl p-5 space-y-4">
                     <div className="flex items-center gap-3">
                       <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-600 via-amber-500 to-amber-300 p-0.5 shadow-lg flex items-center justify-center">
-                        <div className="w-full h-full bg-stone-950 rounded-[14px] flex items-center justify-center text-amber-400 font-black text-2xl">
+                        <div className="w-full h-full bg-temple-100 rounded-[14px] flex items-center justify-center text-amber-700 font-black text-2xl">
                           🕉️
                         </div>
                       </div>
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <h3 className="text-base font-black text-white">
+                          <h3 className="text-base font-black text-temple-900">
                             Pt. Radheshyam Dwivedi
                           </h3>
                           {currentVerificationStage === 'VERIFIED_MASTER' && (
                             <span title={t('surfaces.purohitPortal.parishadGoldCertified')}>
-                              <Award className="w-4 h-4 text-amber-400 fill-amber-400" />
+                              <Award className="w-4 h-4 text-amber-700 fill-amber-400" />
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-amber-400 font-bold">{t('surfaces.purohitPortal.vedaVibhushanAcharya')}</p>
-                        <span className="inline-block text-[10px] text-stone-400 mt-0.5">
+                        <p className="text-xs text-amber-700 font-bold">{t('surfaces.purohitPortal.vedaVibhushanAcharya')}</p>
+                        <span className="inline-block text-[10px] text-temple-500 mt-0.5">
                           Shukla Yajurveda • Bharadwaja Gotra
                         </span>
                       </div>
                     </div>
 
                     <div className="space-y-2 text-xs">
-                      <div className="p-3 bg-temple-900/90 rounded-card border border-temple-800 space-y-1">
-                        <span className="text-[10px] text-stone-400 uppercase font-bold block">{t('surfaces.purohitPortal.accreditation')}</span>
-                        <p className="text-stone-200">{t('surfaces.purohitPortal.sampurnanandSanskritVishwavidyalayaKashi')}</p>
-                        <p className="text-[11px] text-emerald-400 font-mono">{t('surfaces.purohitPortal.regIdUpPv881204')}</p>
+                      <div className="p-3 bg-white rounded-card border border-temple-200 space-y-1">
+                        <span className="text-[10px] text-temple-500 uppercase font-bold block">{t('surfaces.purohitPortal.accreditation')}</span>
+                        <p className="text-temple-700">{t('surfaces.purohitPortal.sampurnanandSanskritVishwavidyalayaKashi')}</p>
+                        <p className="text-[11px] text-emerald-600 font-mono">{t('surfaces.purohitPortal.regIdUpPv881204')}</p>
                       </div>
 
                       <div className="grid grid-cols-2 gap-2">
-                        <div className="p-2.5 bg-stone-900/80 rounded-xl border border-stone-800">
-                          <span className="text-[10px] text-stone-400 uppercase font-bold block">Experience</span>
-                          <span className="font-black text-white">{t('surfaces.purohitPortal.24Years')}</span>
+                        <div className="p-2.5 bg-white rounded-xl border border-temple-200">
+                          <span className="text-[10px] text-temple-500 uppercase font-bold block">Experience</span>
+                          <span className="font-black text-temple-900">{t('surfaces.purohitPortal.24Years')}</span>
                         </div>
-                        <div className="p-2.5 bg-stone-900/80 rounded-xl border border-stone-800">
-                          <span className="text-[10px] text-stone-400 uppercase font-bold block">Rating</span>
-                          <span className="font-black text-amber-400 flex items-center gap-1">
-                            <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                        <div className="p-2.5 bg-white rounded-xl border border-temple-200">
+                          <span className="text-[10px] text-temple-500 uppercase font-bold block">Rating</span>
+                          <span className="font-black text-amber-700 flex items-center gap-1">
+                            <Star className="w-3 h-3 fill-amber-400 text-amber-700" />
                             4.98 (310+)
                           </span>
                         </div>
                       </div>
 
-                      <div className="p-3 bg-temple-900/90 rounded-card border border-temple-800 space-y-1">
-                        <span className="text-[10px] text-stone-400 uppercase font-bold block">{t('purohit.verification.specializations')}</span>
+                      <div className="p-3 bg-white rounded-card border border-temple-200 space-y-1">
+                        <span className="text-[10px] text-temple-500 uppercase font-bold block">{t('purohit.verification.specializations')}</span>
                         <div className="flex flex-wrap gap-1">
                           {['Maharudrabhishek', 'Vastu Shanti', 'Navagraha Havan', 'Vivah Samskara'].map((spec, i) => (
-                            <span key={i} className="px-2 py-0.5 rounded-lg bg-stone-950 text-amber-300 text-[10px] font-medium border border-stone-800">
+                            <span key={i} className="px-2 py-0.5 rounded-lg bg-temple-100 text-amber-700 text-[10px] font-medium border border-temple-200">
                               {spec}
                             </span>
                           ))}
@@ -1136,25 +1136,25 @@ export const PurohitPortalUnified: React.FC<{
                     
                     {/* Dakshina & Contract Highlights */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      <div className="bg-temple-900/90 p-4 rounded-card border border-temple-800 shadow-card-sanctum">
-                        <span className="text-[10px] text-stone-400 uppercase font-bold block">{t('surfaces.purohitPortal.dakshinaProtected')}</span>
-                        <div className="text-xl font-black text-amber-300 mt-1">
+                      <div className="bg-white p-4 rounded-card border border-temple-200 shadow-card">
+                        <span className="text-[10px] text-temple-500 uppercase font-bold block">{t('surfaces.purohitPortal.dakshinaProtected')}</span>
+                        <div className="text-xl font-black text-amber-700 mt-1">
                           {inr(dakshinaMetrics.locked)}
                         </div>
                         <p className="text-[10px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.heldSafelyInPlatformVault')}</p>
                       </div>
 
-                      <div className="bg-temple-900/90 p-4 rounded-card border border-temple-800 shadow-card-sanctum">
-                        <span className="text-[10px] text-stone-400 uppercase font-bold block">{t('surfaces.purohitPortal.activeSanctumContracts')}</span>
-                        <div className="text-xl font-black text-emerald-400 mt-1">
+                      <div className="bg-white p-4 rounded-card border border-temple-200 shadow-card">
+                        <span className="text-[10px] text-temple-500 uppercase font-bold block">{t('surfaces.purohitPortal.activeSanctumContracts')}</span>
+                        <div className="text-xl font-black text-emerald-600 mt-1">
                           {contracts.filter(c => c.status === 'ACTIVE').length} Long-Term
                         </div>
                         <p className="text-[10px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.withKutirAshramStay')}</p>
                       </div>
 
-                      <div className="bg-temple-900/90 p-4 rounded-card border border-temple-800 shadow-card-sanctum">
-                        <span className="text-[10px] text-stone-400 uppercase font-bold block">{t('surfaces.purohitPortal.totalDisbursedEarnings')}</span>
-                        <div className="text-xl font-black text-white mt-1">
+                      <div className="bg-white p-4 rounded-card border border-temple-200 shadow-card">
+                        <span className="text-[10px] text-temple-500 uppercase font-bold block">{t('surfaces.purohitPortal.totalDisbursedEarnings')}</span>
+                        <div className="text-xl font-black text-temple-900 mt-1">
                           {inr(dakshinaMetrics.released)}
                         </div>
                         <p className="text-[10px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.netDirectToBankSettlements')}</p>
@@ -1162,12 +1162,12 @@ export const PurohitPortalUnified: React.FC<{
                     </div>
 
                     {/* Notice & Welcome Banner */}
-                    <div className="p-5 rounded-3xl bg-gradient-to-r from-amber-950/30 via-stone-950 to-stone-950 border border-amber-500/20 space-y-3">
-                      <div className="flex items-center gap-2 text-amber-300 font-bold text-sm">
-                        <Sparkles className="w-4 h-4 text-amber-400" />
+                    <div className="p-5 rounded-3xl bg-white border border-amber-500/20 space-y-3">
+                      <div className="flex items-center gap-2 text-amber-700 font-bold text-sm">
+                        <Sparkles className="w-4 h-4 text-amber-700" />
                         <span>{t('surfaces.purohitPortal.vedicScholarMarketplaceDakshinaProtocol')}</span>
                       </div>
-                      <p className="text-xs text-stone-300 leading-relaxed">
+                      <p className="text-xs text-temple-600 leading-relaxed">
                         Sanatani Bandhan protects both Yajamanas and Acharyas. All Dakshina is held safely in the Platform Vault before the ritual commences and automatically disbursed upon completion with zero payment risk.
                       </p>
                       
@@ -1183,7 +1183,7 @@ export const PurohitPortalUnified: React.FC<{
                         <button
                           type="button"
                           onClick={() => setProTab('LONG_TERM_CONTRACTS')}
-                          className="px-3.5 py-1.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 border border-stone-800 font-bold text-xs flex items-center gap-1 transition-all cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-temple-100 text-amber-700 border border-temple-200 font-bold text-xs flex items-center gap-1 transition-all cursor-pointer"
                         >
                           <Building2 className="w-3.5 h-3.5" />
                           <span>{t('surfaces.purohitPortal.sanctumContractsKutir')}</span>
@@ -1205,20 +1205,20 @@ export const PurohitPortalUnified: React.FC<{
               <div className="space-y-6">
                 
                 {/* Marketplace Header */}
-                <div className="bg-temple-900/90 p-5 rounded-card border border-temple-800 shadow-card-sanctum flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="bg-white p-5 rounded-card border border-temple-200 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
-                    <h3 className="text-lg font-black text-amber-100 flex items-center gap-2">
-                      <Flame className="w-5 h-5 text-amber-400" />
+                    <h3 className="text-lg font-black text-temple-900 flex items-center gap-2">
+                      <Flame className="w-5 h-5 text-amber-700" />
                       <span>{t('surfaces.purohitPortal.sanataniRitualGigsDakshinaMarketplace')}</span>
                     </h3>
-                    <p className="text-xs text-stone-400 mt-0.5">
+                    <p className="text-xs text-temple-500 mt-0.5">
                       Devotees and Mandir Trusts post sacred ceremonies with 100% upfront Dakshina secured in the Platform Vault.
                     </p>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold flex items-center gap-1.5">
-                      <Lock className="w-3.5 h-3.5 text-amber-400" />
+                    <span className="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-bold flex items-center gap-1.5">
+                      <Lock className="w-3.5 h-3.5 text-amber-700" />
                       <span>{t('surfaces.purohitPortal.100DakshinaProtected')}</span>
                     </span>
                   </div>
@@ -1233,22 +1233,22 @@ export const PurohitPortalUnified: React.FC<{
                     return (
                       <div
                         key={gig.id}
-                        className="bg-stone-950/85 border border-stone-800 hover:border-amber-500/40 rounded-3xl p-5 shadow-xl transition-all flex flex-col justify-between group"
+                        className="bg-temple-100/85 border border-temple-200 hover:border-amber-500/40 rounded-3xl p-5 shadow-xl transition-all flex flex-col justify-between group"
                       >
                         <div className="space-y-3">
                           {/* Top Badges */}
                           <div className="flex items-center justify-between gap-2">
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-amber-500/20 text-amber-700 border border-amber-500/30">
                               {gig.category}
                             </span>
                             
                             <span
                               className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                                 isAssigned
-                                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                                  ? 'bg-emerald-500/20 text-emerald-700 border border-emerald-500/40'
                                   : isProposalSubmitted
-                                  ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
-                                  : 'bg-amber-500/10 text-amber-300 border border-amber-500/20'
+                                  ? 'bg-sky-500/20 text-sky-700 border border-sky-500/40'
+                                  : 'bg-amber-500/10 text-amber-700 border border-amber-500/20'
                               }`}
                             >
                               {isAssigned ? 'Assigned' : isProposalSubmitted ? 'Proposal Active' : 'Open for Bids'}
@@ -1257,57 +1257,57 @@ export const PurohitPortalUnified: React.FC<{
 
                           {/* Title & Host */}
                           <div>
-                            <h4 className="text-base font-black text-white group-hover:text-amber-200 transition-colors">
+                            <h4 className="text-base font-black text-temple-900 group-hover:text-amber-800 transition-colors">
                               {gig.title}
                             </h4>
-                            <p className="text-xs text-stone-400 mt-0.5">
-                              Host: <strong className="text-stone-200">{gig.hostName}</strong> ({gig.hostType})
+                            <p className="text-xs text-temple-500 mt-0.5">
+                              Host: <strong className="text-temple-700">{gig.hostName}</strong> ({gig.hostType})
                             </p>
                           </div>
 
                           {/* Location, Date, Time */}
-                          <div className="grid grid-cols-2 gap-2 text-xs text-stone-300 bg-stone-900/60 p-3 rounded-2xl border border-stone-800/80">
+                          <div className="grid grid-cols-2 gap-2 text-xs text-temple-600 bg-white/60 p-3 rounded-2xl border border-temple-200">
                             <div>
                               <span className="text-[10px] text-stone-500 uppercase font-bold block">Location</span>
-                              <span className="font-semibold text-stone-200">{gig.city}</span>
+                              <span className="font-semibold text-temple-700">{gig.city}</span>
                             </div>
                             <div>
                               <span className="text-[10px] text-stone-500 uppercase font-bold block">{t('surfaces.purohitPortal.ceremonyDate')}</span>
-                              <span className="font-semibold text-stone-200">{gig.date}</span>
+                              <span className="font-semibold text-temple-700">{gig.date}</span>
                             </div>
-                            <div className="col-span-2 pt-1 border-t border-stone-800/60 flex items-center justify-between text-[11px]">
-                              <span className="text-stone-400">Timings: {gig.timeSlot}</span>
-                              <span className="text-amber-400 font-bold">
+                            <div className="col-span-2 pt-1 border-t border-temple-200/60 flex items-center justify-between text-[11px]">
+                              <span className="text-temple-500">Timings: {gig.timeSlot}</span>
+                              <span className="text-amber-700 font-bold">
                                 {gig.samagriProvided ? '✓ Samagri Provided' : 'Priest to Bring Samagri'}
                               </span>
                             </div>
                           </div>
 
                           {/* Description */}
-                          <p className="text-xs text-stone-400 line-clamp-2">
+                          <p className="text-xs text-temple-500 line-clamp-2">
                             {gig.description}
                           </p>
 
                           {/* Sankalpa Note */}
-                          <div className="text-[11px] text-amber-300/90 italic bg-amber-950/20 p-2 rounded-xl border border-amber-900/30">
+                          <div className="text-[11px] text-amber-700/90 italic bg-amber-50 p-2 rounded-xl border border-amber-200">
                             Sankalpa: "{gig.sankalpIntention}"
                           </div>
                         </div>
 
                         {/* Footer Dakshina & Actions */}
-                        <div className="pt-4 mt-4 border-t border-stone-800 flex items-center justify-between gap-3">
+                        <div className="pt-4 mt-4 border-t border-temple-200 flex items-center justify-between gap-3">
                           <div>
                             <span className="text-[10px] text-stone-500 uppercase font-bold block">
                               Dakshina Locked Safely
                             </span>
-                            <span className="text-base font-black text-amber-300">
+                            <span className="text-base font-black text-amber-700">
                               {inr(gig.escrowDakshina)}
                             </span>
                           </div>
 
                           <div className="flex items-center gap-2">
                             {isAssigned ? (
-                              <span className="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold flex items-center gap-1">
+                              <span className="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-700 border border-emerald-500/30 text-xs font-bold flex items-center gap-1">
                                 <CheckCircle2 className="w-3.5 h-3.5" />
                                 <span>{t('surfaces.purohitPortal.youAreAssigned')}</span>
                               </span>
@@ -1316,7 +1316,7 @@ export const PurohitPortalUnified: React.FC<{
                                 <button
                                   type="button"
                                   onClick={() => handleOpenBidModal(gig)}
-                                  className="px-3 py-1.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-200 border border-stone-800 text-xs font-bold transition-colors cursor-pointer"
+                                  className="px-3 py-1.5 rounded-xl bg-white hover:bg-temple-100 text-temple-700 border border-temple-200 text-xs font-bold transition-colors cursor-pointer"
                                 >
                                   Submit Proposal
                                 </button>
@@ -1346,13 +1346,13 @@ export const PurohitPortalUnified: React.FC<{
             {proTab === 'LONG_TERM_CONTRACTS' && (
               <div className="space-y-6">
                 
-                <div className="bg-temple-900/90 p-5 rounded-card border border-temple-800 shadow-card-sanctum flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="bg-white p-5 rounded-card border border-temple-200 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
-                    <h3 className="text-lg font-black text-amber-100 flex items-center gap-2">
-                      <Building2 className="w-5 h-5 text-amber-400" />
+                    <h3 className="text-lg font-black text-temple-900 flex items-center gap-2">
+                      <Building2 className="w-5 h-5 text-amber-700" />
                       <span>{t('surfaces.purohitPortal.longTermTempleContractsAshramKutir')}</span>
                     </h3>
-                    <p className="text-xs text-stone-400 mt-0.5">
+                    <p className="text-xs text-temple-500 mt-0.5">
                       Official 3-month and 6-month resident priest appointments with monthly honorariums, dedicated Ashram Kutir stay, and aarti rotations.
                     </p>
                   </div>
@@ -1369,73 +1369,73 @@ export const PurohitPortalUnified: React.FC<{
                         key={contract.id}
                         className={`p-5 rounded-3xl border transition-all ${
                           isActive
-                            ? 'bg-stone-950/90 border-amber-500/40 shadow-xl'
-                            : 'bg-stone-950/60 border-stone-800'
+                            ? 'bg-temple-100 border-amber-500/40 shadow-xl'
+                            : 'bg-temple-50 border-temple-200'
                         }`}
                       >
                         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                           
                           <div className="space-y-2 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-amber-500/20 text-amber-700 border border-amber-500/30">
                                 {contract.durationMonths}-Month Residency
                               </span>
-                              <h4 className="text-base font-black text-white">
+                              <h4 className="text-base font-black text-temple-900">
                                 {contract.contractTitle}
                               </h4>
                               <span
                                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                                   isActive
-                                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                                    : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                                    ? 'bg-emerald-500/20 text-emerald-700 border border-emerald-500/40'
+                                    : 'bg-amber-500/20 text-amber-700 border border-amber-500/40'
                                 }`}
                               >
                                 {contract.status}
                               </span>
                             </div>
 
-                            <p className="text-xs text-amber-400 font-semibold">
+                            <p className="text-xs text-amber-700 font-semibold">
                               🏛️ {contract.templeName} • Sanctum: {contract.sanctumLocation}
                             </p>
 
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-stone-300">
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-temple-600">
                               <div>
                                 <span className="text-[10px] text-stone-500 uppercase font-bold block">{t('surfaces.purohitPortal.tenureDates')}</span>
-                                <span className="font-semibold text-stone-200">
+                                <span className="font-semibold text-temple-700">
                                   {contract.startDate} to {contract.endDate}
                                 </span>
                               </div>
                               <div>
                                 <span className="text-[10px] text-stone-500 uppercase font-bold block">{t('surfaces.purohitPortal.monthlyHonorarium')}</span>
-                                <span className="font-black text-amber-400">
+                                <span className="font-black text-amber-700">
                                   {inr(contract.monthlyHonorarium)} / mo
                                 </span>
                               </div>
                               <div>
                                 <span className="text-[10px] text-stone-500 uppercase font-bold block">{t('org.people.guestManager.ashramKutirStay')}</span>
-                                <span className="font-semibold text-emerald-300">
+                                <span className="font-semibold text-emerald-700">
                                   {contract.kutirRoomNo || 'Assigned on Arrival'}
                                 </span>
                               </div>
                               <div>
                                 <span className="text-[10px] text-stone-500 uppercase font-bold block">{t('surfaces.purohitPortal.leaveBalance')}</span>
-                                <span className="font-bold text-stone-200">
+                                <span className="font-bold text-temple-700">
                                   {remainingLeave} Days Available (of {contract.totalLeaveDays})
                                 </span>
                               </div>
                             </div>
 
-                            <div className="p-2.5 bg-stone-900/60 rounded-xl border border-stone-800 text-[11px] text-stone-400">
+                            <div className="p-2.5 bg-white/60 rounded-xl border border-temple-200 text-[11px] text-temple-500">
                               🕒 <strong>{t('surfaces.purohitPortal.mandirDutyShifts')}</strong> {contract.shiftsDescription} • {contract.foodAllowanceIncluded ? '✓ Satvik Prasadam & Bhog Included' : 'Self Arranged'}
                             </div>
                           </div>
 
                           {/* Action to Request Leave */}
-                          <div className="flex sm:items-center justify-end gap-2 pt-3 lg:pt-0 border-t lg:border-t-0 border-stone-800 shrink-0">
+                          <div className="flex sm:items-center justify-end gap-2 pt-3 lg:pt-0 border-t lg:border-t-0 border-temple-200 shrink-0">
                             <button
                               type="button"
                               onClick={() => setSelectedContractForLeave(contract)}
-                              className="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 border border-stone-800 text-xs font-bold transition-colors cursor-pointer"
+                              className="px-4 py-2 rounded-xl bg-white hover:bg-temple-100 text-amber-700 border border-temple-200 text-xs font-bold transition-colors cursor-pointer"
                             >
                               Request Seva Leave
                             </button>
@@ -1458,39 +1458,39 @@ export const PurohitPortalUnified: React.FC<{
                 
                 {/* Metric Summary Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="bg-temple-900/90 p-5 rounded-card border border-temple-800 shadow-card-sanctum">
-                    <span className="text-xs font-bold text-stone-400 uppercase tracking-wider block">
+                  <div className="bg-white p-5 rounded-card border border-temple-200 shadow-card">
+                    <span className="text-xs font-bold text-temple-500 uppercase tracking-wider block">
                       Dakshina Vault Held
                     </span>
-                    <div className="text-2xl font-black text-amber-400 mt-1">
+                    <div className="text-2xl font-black text-amber-700 mt-1">
                       {inr(dakshinaMetrics.locked)}
                     </div>
                     <p className="text-[11px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.secureFundsPendingCeremonyCompletion')}</p>
                   </div>
 
-                  <div className="bg-temple-900/90 p-5 rounded-card border border-temple-800 shadow-card-sanctum">
-                    <span className="text-xs font-bold text-stone-400 uppercase tracking-wider block">
+                  <div className="bg-white p-5 rounded-card border border-temple-200 shadow-card">
+                    <span className="text-xs font-bold text-temple-500 uppercase tracking-wider block">
                       Total Disbursed Net
                     </span>
-                    <div className="text-2xl font-black text-emerald-400 mt-1">
+                    <div className="text-2xl font-black text-emerald-600 mt-1">
                       {inr(dakshinaMetrics.released)}
                     </div>
                     <p className="text-[11px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.settledDirectlyToBankUpi')}</p>
                   </div>
 
-                  <div className="bg-temple-900/90 p-5 rounded-card border border-temple-800 shadow-card-sanctum">
-                    <span className="text-xs font-bold text-stone-400 uppercase tracking-wider block">
+                  <div className="bg-white p-5 rounded-card border border-temple-200 shadow-card">
+                    <span className="text-xs font-bold text-temple-500 uppercase tracking-wider block">
                       Platform Fee (Take Rate)
                     </span>
-                    <div className="text-2xl font-black text-stone-300 mt-1">
+                    <div className="text-2xl font-black text-temple-600 mt-1">
                       {inr(dakshinaMetrics.platformFees)}
                     </div>
                     <p className="text-[11px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.5TempleSoftwareInsuranceLevy')}</p>
                   </div>
 
-                  <div className="bg-temple-900/90 p-5 rounded-card border border-temple-800 shadow-card-sanctum flex flex-col justify-between">
+                  <div className="bg-white p-5 rounded-card border border-temple-200 shadow-card flex flex-col justify-between">
                     <div>
-                      <span className="text-xs font-bold text-stone-400 uppercase tracking-wider block">
+                      <span className="text-xs font-bold text-temple-500 uppercase tracking-wider block">
                         Instant Payout
                       </span>
                       <p className="text-[11px] text-stone-500 mt-0.5">{t('surfaces.purohitPortal.disburseLockedDakshinaToYourUpi')}</p>
@@ -1506,15 +1506,15 @@ export const PurohitPortalUnified: React.FC<{
                 </div>
 
                 {/* Ledger Transactions Table */}
-                <div className="bg-stone-950/80 rounded-3xl border border-stone-800 p-5 shadow-xl space-y-4">
-                  <h3 className="text-base font-black text-amber-100">
+                <div className="bg-temple-50 rounded-3xl border border-temple-200 p-5 shadow-xl space-y-4">
+                  <h3 className="text-base font-black text-temple-900">
                     Dakshina Transactions & Payout Ledger
                   </h3>
 
                   <div className="overflow-x-auto custom-scrollbar">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="border-b border-stone-800 text-stone-400 uppercase text-[10px] tracking-wider">
+                        <tr className="border-b border-temple-200 text-temple-500 uppercase text-[10px] tracking-wider">
                           <th className="py-3 px-3">{t('surfaces.purohitPortal.ritualGig')}</th>
                           <th className="py-3 px-3">{t('surfaces.purohitPortal.yajamanaMandir')}</th>
                           <th className="py-3 px-3">{t('surfaces.purohitPortal.grossDakshina')}</th>
@@ -1524,26 +1524,26 @@ export const PurohitPortalUnified: React.FC<{
                           <th className="py-3 px-3 text-right">{t('surfaces.purohitPortal.settlementReference')}</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-800/60">
+                      <tbody className="divide-y divide-temple-200/60">
                         {dakshinaTxs.map((tx) => (
-                          <tr key={tx.id} className="hover:bg-stone-900/50 transition-colors">
-                            <td className="py-3 px-3 font-bold text-white">{tx.title}</td>
-                            <td className="py-3 px-3 text-stone-300">{tx.payerName}</td>
-                            <td className="py-3 px-3 text-stone-200">{inr(tx.grossDakshina)}</td>
-                            <td className="py-3 px-3 text-stone-400 font-mono">-{inr(tx.platformTakeRate)}</td>
-                            <td className="py-3 px-3 font-black text-amber-400">{inr(tx.netHonorarium)}</td>
+                          <tr key={tx.id} className="hover:bg-white/50 transition-colors">
+                            <td className="py-3 px-3 font-bold text-temple-900">{tx.title}</td>
+                            <td className="py-3 px-3 text-temple-600">{tx.payerName}</td>
+                            <td className="py-3 px-3 text-temple-700">{inr(tx.grossDakshina)}</td>
+                            <td className="py-3 px-3 text-temple-500 font-mono">-{inr(tx.platformTakeRate)}</td>
+                            <td className="py-3 px-3 font-black text-amber-700">{inr(tx.netHonorarium)}</td>
                             <td className="py-3 px-3">
                               <span
                                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                                   tx.status === 'RELEASED_TO_UPI'
-                                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                                    : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                                    ? 'bg-emerald-500/20 text-emerald-700 border border-emerald-500/40'
+                                    : 'bg-amber-500/20 text-amber-700 border border-amber-500/40'
                                 }`}
                               >
                                 {tx.status === 'RELEASED_TO_UPI' ? 'Released to UPI' : 'Held in Dakshina Vault'}
                               </span>
                             </td>
-                            <td className="py-3 px-3 text-right font-mono text-stone-400">
+                            <td className="py-3 px-3 text-right font-mono text-temple-500">
                               {tx.payoutTxRef || 'Pending Release'}
                             </td>
                           </tr>
@@ -1562,16 +1562,16 @@ export const PurohitPortalUnified: React.FC<{
             {proTab === 'GOD_MODE_QUEUE' && (
               <div className="space-y-6">
                 
-                <div className="bg-stone-950/80 p-5 rounded-3xl border border-amber-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="bg-temple-50 p-5 rounded-3xl border border-amber-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/30">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/30">
                       SuperAdmin & App Owner God Mode
                     </span>
-                    <h3 className="text-lg font-black text-amber-100 mt-1 flex items-center gap-2">
-                      <ShieldCheck className="w-5 h-5 text-amber-400" />
+                    <h3 className="text-lg font-black text-temple-900 mt-1 flex items-center gap-2">
+                      <ShieldCheck className="w-5 h-5 text-amber-700" />
                       <span>{t('surfaces.purohitPortal.nationalParishadMasterVerificationQueue')}</span>
                     </h3>
-                    <p className="text-xs text-stone-400 mt-0.5">
+                    <p className="text-xs text-temple-500 mt-0.5">
                       Review credentials submitted by Acharyas across all mandir tenancies and issue final Master Gold Badges.
                     </p>
                   </div>
@@ -1581,13 +1581,13 @@ export const PurohitPortalUnified: React.FC<{
                   {applications.map((app) => (
                     <div
                       key={app.id}
-                      className="bg-stone-950/80 border border-stone-800 rounded-3xl p-5 shadow-xl space-y-4"
+                      className="bg-temple-50 border border-temple-200 rounded-3xl p-5 shadow-xl space-y-4"
                     >
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
-                            <h4 className="text-base font-black text-white">{app.name}</h4>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                            <h4 className="text-base font-black text-temple-900">{app.name}</h4>
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-500/20 text-amber-700 border border-amber-500/40">
                               {app.vedicBranch} Shakha
                             </span>
                             <span
@@ -1595,20 +1595,20 @@ export const PurohitPortalUnified: React.FC<{
                                 app.stage === 'VERIFIED_MASTER'
                                   ? 'bg-amber-400 text-stone-950 font-black'
                                   : app.stage === 'STAGE_2_TEMPLE_APPROVED'
-                                  ? 'bg-emerald-500/20 text-emerald-300'
-                                  : 'bg-sky-500/20 text-sky-300'
+                                  ? 'bg-emerald-500/20 text-emerald-700'
+                                  : 'bg-sky-500/20 text-sky-700'
                               }`}
                             >
                               {app.stage}
                             </span>
                           </div>
 
-                          <p className="text-xs text-amber-400 font-semibold">{app.vidwatTitle}</p>
-                          <p className="text-xs text-stone-400">
+                          <p className="text-xs text-amber-700 font-semibold">{app.vidwatTitle}</p>
+                          <p className="text-xs text-temple-500">
                             {app.vedicQualification} • {app.gurukulAffiliation} • {app.experienceYears} Years Exp
                           </p>
                           <p className="text-[11px] text-stone-500">
-                            Gotra: <strong>{app.gotra}</strong>{' '}{t('surfaces.purohitPortal.contact')}{' '}<strong>{app.phone}</strong>{' '}{t('surfaces.purohitPortal.certificateRef')}{' '}<strong className="font-mono text-stone-400">{app.certificateRef}</strong>
+                            Gotra: <strong>{app.gotra}</strong>{' '}{t('surfaces.purohitPortal.contact')}{' '}<strong>{app.phone}</strong>{' '}{t('surfaces.purohitPortal.certificateRef')}{' '}<strong className="font-mono text-temple-500">{app.certificateRef}</strong>
                           </p>
                         </div>
 
@@ -1635,8 +1635,8 @@ export const PurohitPortalUnified: React.FC<{
                           )}
 
                           {app.stage === 'VERIFIED_MASTER' && (
-                            <span className="px-3 py-1.5 rounded-xl bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-black flex items-center gap-1">
-                              <Award className="w-3.5 h-3.5 text-amber-400" />
+                            <span className="px-3 py-1.5 rounded-xl bg-amber-400/20 text-amber-700 border border-amber-400/40 text-xs font-black flex items-center gap-1">
+                              <Award className="w-3.5 h-3.5 text-amber-700" />
                               <span>{t('surfaces.purohitPortal.masterCertifiedAcharya')}</span>
                             </span>
                           )}
@@ -1659,20 +1659,20 @@ export const PurohitPortalUnified: React.FC<{
       ===================================================================== */}
       {isApplyWizardOpen && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn">
-          <div className="bg-stone-950 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl max-w-xl w-full flex flex-col overflow-hidden shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
-            <div className="flex items-start justify-between border-b border-stone-800 pb-3 px-6 pt-5 shrink-0">
+          <div className="bg-temple-100 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl max-w-xl w-full flex flex-col overflow-hidden shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+            <div className="flex items-start justify-between border-b border-temple-200 pb-3 px-6 pt-5 shrink-0">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/30">
+                <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/30">
                   National Parishad Accreditation
                 </span>
-                <h3 className="text-lg font-black text-amber-100 mt-1">
+                <h3 className="text-lg font-black text-temple-900 mt-1">
                   Purohit Onboarding & Vedic Accreditation
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsApplyWizardOpen(false)}
-                className="p-1 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-white"
+                className="p-1 rounded-xl bg-white hover:bg-temple-100 text-temple-500 hover:text-temple-900"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1682,34 +1682,34 @@ export const PurohitPortalUnified: React.FC<{
               <div className="overflow-y-auto min-h-0 px-6 py-4 space-y-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-400 font-bold block mb-1">{t('surfaces.purohitPortal.fullLegalVedicName')}</label>
+                  <label className="text-temple-500 font-bold block mb-1">{t('surfaces.purohitPortal.fullLegalVedicName')}</label>
                   <input
                     type="text"
                     required
                     value={wizardForm.name}
                     onChange={(e) => setWizardForm({ ...wizardForm, name: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-amber-500"
+                    className="w-full p-2.5 rounded-xl bg-white border border-temple-200 text-temple-700 focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-400 font-bold block mb-1">{t('surfaces.purohitPortal.phoneWhatsapp')}</label>
+                  <label className="text-temple-500 font-bold block mb-1">{t('surfaces.purohitPortal.phoneWhatsapp')}</label>
                   <input
                     type="tel"
                     required
                     value={wizardForm.phone}
                     onChange={(e) => setWizardForm({ ...wizardForm, phone: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-amber-500"
+                    className="w-full p-2.5 rounded-xl bg-white border border-temple-200 text-temple-700 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-400 font-bold block mb-1">{t('surfaces.purohitPortal.vedaShakha')}</label>
+                  <label className="text-temple-500 font-bold block mb-1">{t('surfaces.purohitPortal.vedaShakha')}</label>
                   <select
                     value={wizardForm.vedicBranch}
                     onChange={(e) => setWizardForm({ ...wizardForm, vedicBranch: e.target.value as any })}
-                    className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-amber-500"
+                    className="w-full p-2.5 rounded-xl bg-white border border-temple-200 text-temple-700 focus:outline-none focus:border-amber-500"
                   >
                     <option value="Rigveda">Rigveda</option>
                     <option value="Yajurveda">{t('surfaces.purohitPortal.yajurvedaShuklaKrishna')}</option>
@@ -1720,76 +1720,76 @@ export const PurohitPortalUnified: React.FC<{
                   </select>
                 </div>
                 <div>
-                  <label className="text-stone-400 font-bold block mb-1">Gotra</label>
+                  <label className="text-temple-500 font-bold block mb-1">Gotra</label>
                   <input
                     type="text"
                     value={wizardForm.gotra}
                     onChange={(e) => setWizardForm({ ...wizardForm, gotra: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-amber-500"
+                    className="w-full p-2.5 rounded-xl bg-white border border-temple-200 text-temple-700 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-stone-400 font-bold block mb-1">{t('surfaces.purohitPortal.gurukulUniversityAffiliation')}</label>
+                <label className="text-temple-500 font-bold block mb-1">{t('surfaces.purohitPortal.gurukulUniversityAffiliation')}</label>
                 <input
                   type="text"
                   value={wizardForm.gurukulAffiliation}
                   onChange={(e) => setWizardForm({ ...wizardForm, gurukulAffiliation: e.target.value })}
                   placeholder="Sampurnanand Sanskrit Vishwavidyalaya, Kashi"
-                  className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-amber-500"
+                  className="w-full p-2.5 rounded-xl bg-white border border-temple-200 text-temple-700 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="text-stone-400 font-bold block mb-1">{t('surfaces.purohitPortal.vedicQualificationsTitle')}</label>
+                <label className="text-temple-500 font-bold block mb-1">{t('surfaces.purohitPortal.vedicQualificationsTitle')}</label>
                 <input
                   type="text"
                   value={wizardForm.vedicQualification}
                   onChange={(e) => setWizardForm({ ...wizardForm, vedicQualification: e.target.value })}
                   placeholder={t('surfaces.purohitPortal.acharyaInShuklaYajurvedaKarmakanda')}
-                  className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-amber-500"
+                  className="w-full p-2.5 rounded-xl bg-white border border-temple-200 text-temple-700 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="text-stone-400 font-bold block mb-1">{t('surfaces.purohitPortal.ritualSpecializationsCommaSeparated')}</label>
+                <label className="text-temple-500 font-bold block mb-1">{t('surfaces.purohitPortal.ritualSpecializationsCommaSeparated')}</label>
                 <input
                   type="text"
                   value={wizardForm.specializations}
                   onChange={(e) => setWizardForm({ ...wizardForm, specializations: e.target.value })}
                   placeholder={t('surfaces.purohitPortal.maharudrabhishekVastuShantiNavagrahaHavanViv')}
-                  className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-amber-500"
+                  className="w-full p-2.5 rounded-xl bg-white border border-temple-200 text-temple-700 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-stone-400 font-bold block mb-1">{t('surfaces.purohitPortal.yearsOfKarmakandaPractice')}</label>
+                  <label className="text-temple-500 font-bold block mb-1">{t('surfaces.purohitPortal.yearsOfKarmakandaPractice')}</label>
                   <input
                     type="number"
                     value={wizardForm.experienceYears}
                     onChange={(e) => setWizardForm({ ...wizardForm, experienceYears: Number(e.target.value) })}
-                    className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-amber-500"
+                    className="w-full p-2.5 rounded-xl bg-white border border-temple-200 text-temple-700 focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="text-stone-400 font-bold block mb-1">{t('surfaces.purohitPortal.aadhaarOrParishadReg')}</label>
+                  <label className="text-temple-500 font-bold block mb-1">{t('surfaces.purohitPortal.aadhaarOrParishadReg')}</label>
                   <input
                     type="text"
                     value={wizardForm.aadhaarOrParishadId}
                     onChange={(e) => setWizardForm({ ...wizardForm, aadhaarOrParishadId: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-amber-500"
+                    className="w-full p-2.5 rounded-xl bg-white border border-temple-200 text-temple-700 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               </div>
-              <div className="border-t border-stone-800 flex items-center justify-end gap-2 shrink-0 px-6 py-4">
+              <div className="border-t border-temple-200 flex items-center justify-end gap-2 shrink-0 px-6 py-4">
                 <button
                   type="button"
                   onClick={() => setIsApplyWizardOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-400 font-bold"
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-temple-100 text-temple-500 font-bold"
                 >
                   Cancel
                 </button>
@@ -1810,50 +1810,50 @@ export const PurohitPortalUnified: React.FC<{
       ===================================================================== */}
       {selectedGigForBid && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn">
-          <div className="bg-stone-950 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl max-w-lg w-full flex flex-col overflow-hidden shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
-            <div className="flex items-start justify-between border-b border-stone-800 pb-3 px-6 pt-5 shrink-0">
+          <div className="bg-temple-100 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl max-w-lg w-full flex flex-col overflow-hidden shadow-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+            <div className="flex items-start justify-between border-b border-temple-200 pb-3 px-6 pt-5 shrink-0">
               <div>
-                <h3 className="text-base font-black text-white">{t('surfaces.purohitPortal.submitProposalForRitualGig')}</h3>
-                <p className="text-xs text-amber-400">{selectedGigForBid.title}</p>
+                <h3 className="text-base font-black text-temple-900">{t('surfaces.purohitPortal.submitProposalForRitualGig')}</h3>
+                <p className="text-xs text-amber-700">{selectedGigForBid.title}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedGigForBid(null)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-white"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white hover:bg-temple-100 text-temple-500 hover:text-temple-900"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs overflow-y-auto min-h-0 grow px-6 py-4">
-              <div className="p-3 bg-temple-900/90 rounded-card border border-temple-800 space-y-1">
+              <div className="p-3 bg-white rounded-card border border-temple-200 space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-stone-400">{t('surfaces.purohitPortal.hostDakshinaBudget')}</span>
-                  <span className="font-bold text-white">{inr(selectedGigForBid.escrowDakshina)}</span>
+                  <span className="text-temple-500">{t('surfaces.purohitPortal.hostDakshinaBudget')}</span>
+                  <span className="font-bold text-temple-900">{inr(selectedGigForBid.escrowDakshina)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-400">{t('ritual.pooja.dateSlot')}</span>
-                  <span className="font-semibold text-stone-300">{selectedGigForBid.date} ({selectedGigForBid.timeSlot})</span>
+                  <span className="text-temple-500">{t('ritual.pooja.dateSlot')}</span>
+                  <span className="font-semibold text-temple-600">{selectedGigForBid.date} ({selectedGigForBid.timeSlot})</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-stone-400 font-bold block mb-1">Your Proposed Dakshina ({wsCurrency.symbol})</label>
+                <label className="text-temple-500 font-bold block mb-1">Your Proposed Dakshina ({wsCurrency.symbol})</label>
                 <input
                   type="number"
                   value={bidDakshinaInput}
                   onChange={(e) => setBidDakshinaInput(Number(e.target.value))}
-                  className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-amber-500 font-bold"
+                  className="w-full p-2.5 rounded-xl bg-white border border-temple-200 text-temple-700 focus:outline-none focus:border-amber-500 font-bold"
                 />
               </div>
 
               <div>
-                <label className="text-stone-400 font-bold block mb-1">{t('surfaces.purohitPortal.acharyaNoteToYajamana')}</label>
+                <label className="text-temple-500 font-bold block mb-1">{t('surfaces.purohitPortal.acharyaNoteToYajamana')}</label>
                 <textarea
                   rows={3}
                   value={bidNoteInput}
                   onChange={(e) => setBidNoteInput(e.target.value)}
-                  className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-amber-500"
+                  className="w-full p-2.5 rounded-xl bg-white border border-temple-200 text-temple-700 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
@@ -1861,7 +1861,7 @@ export const PurohitPortalUnified: React.FC<{
                 <button
                   type="button"
                   onClick={() => setSelectedGigForBid(null)}
-                  className="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-400 font-bold"
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-temple-100 text-temple-500 font-bold"
                 >
                   Cancel
                 </button>
@@ -1884,51 +1884,51 @@ export const PurohitPortalUnified: React.FC<{
       ===================================================================== */}
       {selectedContractForLeave && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn">
-          <div className="bg-stone-950 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl max-w-md w-full flex flex-col overflow-hidden shadow-card-sanctum max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
-            <div className="flex items-start justify-between border-b border-stone-800 pb-3 px-6 pt-5 shrink-0">
+          <div className="bg-temple-100 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl max-w-md w-full flex flex-col overflow-hidden shadow-card max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+            <div className="flex items-start justify-between border-b border-temple-200 pb-3 px-6 pt-5 shrink-0">
               <div>
-                <h3 className="text-base font-black text-white">{t('surfaces.purohitPortal.applyForSevaLeave')}</h3>
-                <p className="text-xs text-amber-400">{selectedContractForLeave.contractTitle}</p>
+                <h3 className="text-base font-black text-temple-900">{t('surfaces.purohitPortal.applyForSevaLeave')}</h3>
+                <p className="text-xs text-amber-700">{selectedContractForLeave.contractTitle}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedContractForLeave(null)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-white"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white hover:bg-temple-100 text-temple-500 hover:text-temple-900"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs overflow-y-auto min-h-0 grow px-6 py-4">
-              <div className="p-3 bg-temple-900/90 rounded-card border border-temple-800 space-y-1">
+              <div className="p-3 bg-white rounded-card border border-temple-200 space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-stone-400">{t('surfaces.purohitPortal.availableLeaveBalance')}</span>
-                  <span className="font-bold text-emerald-400">
+                  <span className="text-temple-500">{t('surfaces.purohitPortal.availableLeaveBalance')}</span>
+                  <span className="font-bold text-emerald-600">
                     {selectedContractForLeave.totalLeaveDays - selectedContractForLeave.usedLeaveDays} Days
                   </span>
                 </div>
               </div>
 
               <div>
-                <label className="text-stone-400 font-bold block mb-1">{t('surfaces.purohitPortal.numberOfDays')}</label>
+                <label className="text-temple-500 font-bold block mb-1">{t('surfaces.purohitPortal.numberOfDays')}</label>
                 <input
                   type="number"
                   min={1}
                   max={selectedContractForLeave.totalLeaveDays - selectedContractForLeave.usedLeaveDays}
                   value={leaveDaysInput}
                   onChange={(e) => setLeaveDaysInput(Number(e.target.value))}
-                  className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-amber-500"
+                  className="w-full p-2.5 rounded-xl bg-white border border-temple-200 text-temple-700 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="text-stone-400 font-bold block mb-1">{t('surfaces.purohitPortal.reasonTirthYatraFamilyCeremony')}</label>
+                <label className="text-temple-500 font-bold block mb-1">{t('surfaces.purohitPortal.reasonTirthYatraFamilyCeremony')}</label>
                 <input
                   type="text"
                   value={leaveReasonInput}
                   onChange={(e) => setLeaveReasonInput(e.target.value)}
                   placeholder={t('surfaces.purohitPortal.eGGangaSnanPilgrimageOr')}
-                  className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-amber-500"
+                  className="w-full p-2.5 rounded-xl bg-white border border-temple-200 text-temple-700 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
@@ -1936,7 +1936,7 @@ export const PurohitPortalUnified: React.FC<{
                 <button
                   type="button"
                   onClick={() => setSelectedContractForLeave(null)}
-                  className="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-400 font-bold"
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-temple-100 text-temple-500 font-bold"
                 >
                   Cancel
                 </button>
@@ -1958,41 +1958,41 @@ export const PurohitPortalUnified: React.FC<{
       ===================================================================== */}
       {isPayoutModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn">
-          <div className="bg-stone-950 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl max-w-md w-full flex flex-col overflow-hidden shadow-card-sanctum max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
-            <div className="flex items-start justify-between border-b border-stone-800 pb-3 px-6 pt-5 shrink-0">
+          <div className="bg-temple-100 border border-amber-500/40 rounded-t-3xl sm:rounded-3xl max-w-md w-full flex flex-col overflow-hidden shadow-card max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+            <div className="flex items-start justify-between border-b border-temple-200 pb-3 px-6 pt-5 shrink-0">
               <div>
-                <h3 className="text-base font-black text-white">{t('surfaces.purohitPortal.disburseDakshina')}</h3>
-                <p className="text-xs text-stone-400">{t('surfaces.purohitPortal.withdrawAvailableDakshinaHonorariumToUpi')}</p>
+                <h3 className="text-base font-black text-temple-900">{t('surfaces.purohitPortal.disburseDakshina')}</h3>
+                <p className="text-xs text-temple-500">{t('surfaces.purohitPortal.withdrawAvailableDakshinaHonorariumToUpi')}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsPayoutModalOpen(false)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-white"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white hover:bg-temple-100 text-temple-500 hover:text-temple-900"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs overflow-y-auto min-h-0 grow px-6 py-4">
-              <div className="p-3 bg-temple-900/90 rounded-card border border-temple-800 space-y-1">
+              <div className="p-3 bg-white rounded-card border border-temple-200 space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-stone-400">{t('surfaces.purohitPortal.availableDakshina')}</span>
-                  <span className="font-bold text-amber-300">{inr(dakshinaMetrics.locked)}</span>
+                  <span className="text-temple-500">{t('surfaces.purohitPortal.availableDakshina')}</span>
+                  <span className="font-bold text-amber-700">{inr(dakshinaMetrics.locked)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-400">{t('surfaces.purohitPortal.instantImpsFee')}</span>
-                  <span className="font-bold text-emerald-400">{inr(0)} (Waived)</span>
+                  <span className="text-temple-500">{t('surfaces.purohitPortal.instantImpsFee')}</span>
+                  <span className="font-bold text-emerald-600">{inr(0)} (Waived)</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-stone-400 font-bold block mb-1">{t('surfaces.purohitPortal.yourUpiIdOrBankVpa')}</label>
+                <label className="text-temple-500 font-bold block mb-1">{t('surfaces.purohitPortal.yourUpiIdOrBankVpa')}</label>
                 <input
                   type="text"
                   value={payoutUpiId}
                   onChange={(e) => setPayoutUpiId(e.target.value)}
                   placeholder="acharya@okhdfcbank"
-                  className="w-full p-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-200 focus:outline-none focus:border-amber-500"
+                  className="w-full p-2.5 rounded-xl bg-white border border-temple-200 text-temple-700 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
@@ -2000,7 +2000,7 @@ export const PurohitPortalUnified: React.FC<{
                 <button
                   type="button"
                   onClick={() => setIsPayoutModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-400 font-bold"
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-temple-100 text-temple-500 font-bold"
                 >
                   Cancel
                 </button>

@@ -62,7 +62,7 @@ export const PrivacyPolicy: React.FC<{ onClose: () => void }> = ({ onClose }) =>
         </div>
 
         <div className="p-6 border-t border-slate-100 bg-slate-50 flex justify-end">
-          <button onClick={onClose} className="px-8 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold transition-all shadow-md">
+          <button onClick={onClose} className="px-8 py-3 bg-cta hover:bg-cta-hover text-white rounded-xl font-bold transition-all shadow-md">
             I Understand
           </button>
         </div>
