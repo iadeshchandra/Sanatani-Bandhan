@@ -717,3 +717,31 @@ geometry only — no behaviour, data or rules changes.
   the header block is now `text-temple-900/600` (its cards were already
   sanctum from Core). Flagged for later: the solo AppShell carries a
   third nav treatment (`bg-amber-500`) — outside this ship's scope.
+
+
+## Audit Batch 3 — The language pass (2026-12-01)
+
+- ESCROW -> DAKSHINA, complete: zero user-visible "escrow" remains
+  anywhere in the app (Latin or transliterated, any script). Visible
+  copy and Copilot vocabulary use the house dakshina words. Persisted
+  names were NOT renamed (localStorage keys, stored status enums such
+  as ESCROW_LOCKED, the escrowDakshina gig field, tx-escrow-* ids) —
+  display mappers localise them at render, so existing records and
+  bookings keep working untouched.
+- SOLO: the label helper now covers the full 10-language dictionary
+  (was en/bn/hi/sa only); the blanket "(English)" gloss append is
+  removed; 322 call sites converted onto dictionary keys; Solo money
+  renders through lib/money formatMoney.
+- DESK SWEEPS onto the dictionary: Panchang (172 leaves), Vivah (82),
+  YatraNet desk + command center (149), Tactical Radar (86), the
+  landing page (362-leaf bucket) and For Institutions (81). Four
+  overlays that broke the portal law were moved to body portals.
+- BN/HI ORG-LABEL RESIDUE: 350 -> 114 dictionary leaves whose hi/bn
+  still equal English; the remaining 114 are itemised as legitimate
+  identity (codes, brands, proper nouns, placeholders).
+- DICTIONARY: 7,905 leaves x 10 languages at full parity (was 6,714).
+  The old surfaces slice pin is replaced by a whole-dictionary census
+  test (languageCensusBatch3.test.ts) that fails if any leaf is
+  dropped anywhere; the surfaces pin itself moved 1536 -> 2447 as the
+  sanctioned consequence. The 7 draft languages' new leaves are
+  flagged for the standing native-speaker proofread queue.
