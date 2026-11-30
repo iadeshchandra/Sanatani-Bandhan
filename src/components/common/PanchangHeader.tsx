@@ -126,7 +126,7 @@ export const PanchangHeader: React.FC<PanchangHeaderProps> = ({
   title,
   children,
 }) => {
-  const { safeTranslate } = useLanguage();
+  const { t } = useLanguage();
   const strip = usePanchangStrip();
   const lite = useSanctumLite();
 
@@ -163,12 +163,12 @@ export const PanchangHeader: React.FC<PanchangHeaderProps> = ({
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             {strip.tithiName ? (
               <span className="font-display text-base font-semibold text-temple-800">
-                {safeTranslate('vibe.shubh', 'Shubh', 'শুভ', 'शुभ')} {strip.tithiName}
+                {t('vibe.shubh')} {strip.tithiName}
               </span>
             ) : null}
             {strip.abhijit ? (
               <span className="muhurat-chip inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold tnum">
-                {safeTranslate('vibe.shubhMuhurat', 'Shubh Muhurat', 'শুভ মুহূর্ত', 'शुभ मुहूर्त')}
+                {t('vibe.shubhMuhurat')}
                 {' · '}
                 {strip.abhijit}
               </span>
@@ -176,7 +176,7 @@ export const PanchangHeader: React.FC<PanchangHeaderProps> = ({
             {strip.tithiLine ? (
               <span className="text-[11px] font-medium text-temple-500">
                 {strip.tithiLine}
-                {strip.nakshatra ? ` • ${strip.nakshatra} Nakshatra` : ''}
+                {strip.nakshatra ? t('surfaces.panchangDesk.nakshatraSuffix').replace('{nakshatra}', strip.nakshatra) : ''}
               </span>
             ) : null}
           </div>

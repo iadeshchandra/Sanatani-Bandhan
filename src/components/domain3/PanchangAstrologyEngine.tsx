@@ -28,6 +28,7 @@ import { Button, DeskHero } from '../common/ui';
 import { useAuthWorkspace } from '../../context/AuthWorkspaceContext';
 import { useQuickGuide } from '../../context/QuickGuideContext';
 import { useToast } from '../../context/ToastContext';
+import { useLanguage } from '../../context/LanguageContext';
 import {
   calculateDailyPanchang,
   STANDARD_CITIES,
@@ -49,6 +50,7 @@ export interface SevaMuhuratOption {
 
 export const PanchangAstrologyEngine: React.FC = () => {
   const { activeWorkspace } = useAuthWorkspace();
+  const { t } = useLanguage();
   const { openGuide } = useQuickGuide();
   const { showToast } = useToast();
 
@@ -115,7 +117,7 @@ export const PanchangAstrologyEngine: React.FC = () => {
   // Jump to today
   const handleResetToToday = () => {
     setSelectedDateStr(new Date().toISOString().slice(0, 10));
-    showToast('Reset almanac to today', 'info', 'Current Ephemeris');
+    showToast(t('surfaces.panchangDesk.toastReset'), 'info', t('surfaces.panchangDesk.toastCurrentEphemeris'));
   };
 
   // --- Rahu-Kaal verification helpers -------------------------------------
@@ -184,21 +186,21 @@ export const PanchangAstrologyEngine: React.FC = () => {
         let rationale = '';
 
         if (selectedSeva === 'Vivah') {
-          chosenTime = '07:15 PM – 09:45 PM (Godhuli & Nishita)';
+          chosenTime = '07:15 PM – 09:45 PM' + t('surfaces.panchangDesk.godhuliSuffix');
           muhuratName = 'Godhuli / Rohini Amrit Muhurat';
-          rationale = 'Free from Rahu Kaal, Gulika & Bhadra. Strong Shukra & Jupiter trine.';
+          rationale = t('surfaces.panchangDesk.rationaleVivah');
         } else if (selectedSeva === 'Griha Pravesh') {
           chosenTime = `${candidatePanchang.brahmaMuhurat.split('–')[0]?.trim() || '04:45 AM'} – 06:15 AM`;
           muhuratName = 'Brahma Muhurat (Uttara Phalguni)';
-          rationale = 'Sthira Lagna alignment, completely precedes morning Rahu Kaal.';
+          rationale = t('surfaces.panchangDesk.rationaleGriha');
         } else if (selectedSeva === 'Rudrabhishek') {
           chosenTime = `${candidatePanchang.abhijitMuhurat || '11:45 AM – 12:35 PM'}`;
           muhuratName = 'Abhijit Muhurat (Vijaya)';
-          rationale = 'Universal 8th Muhurat nullifies malefic doshas. Strictly clears Rahu Kaal.';
+          rationale = t('surfaces.panchangDesk.rationaleRudra');
         } else {
           chosenTime = `${candidatePanchang.amritKaal || '02:30 PM – 04:00 PM'}`;
           muhuratName = 'Amrit Siddhi Yoga';
-          rationale = 'Sattvic planetary alignment free from Yamaganda and Rahu Kaal.';
+          rationale = t('surfaces.panchangDesk.rationaleDefault');
         }
 
         // REAL Rahu-Kaal verification: the badge is earned, not assumed.
@@ -215,8 +217,8 @@ export const PanchangAstrologyEngine: React.FC = () => {
           const newEnd = newStart + duration;
           const labelMatch = chosenTime.match(/\(([^)]+)\)/);
           const label = labelMatch ? ` (${labelMatch[1]})` : '';
-          finalTime = `${formatMinutes(newStart)} – ${formatMinutes(newEnd)}${label} (shifted post Rahu Kaal)`;
-          finalRationale += ` Window auto-shifted +15 min past the day's Rahu Kaal (${candidatePanchang.rahuKaal}).`;
+          finalTime = `${formatMinutes(newStart)} – ${formatMinutes(newEnd)}${label}` + t('surfaces.panchangDesk.shiftedSuffix');
+          finalRationale += t('surfaces.panchangDesk.rationaleShifted').replace('{rahu}', candidatePanchang.rahuKaal);
           isRahuSafe = true; // verified safe after the shift
         }
 
@@ -235,9 +237,9 @@ export const PanchangAstrologyEngine: React.FC = () => {
       setCalculatedMuhurats(results);
       setIsCalculatingMuhurat(false);
       showToast(
-        `Calculated 3 Rahu-free Shubh Muhurats for ${selectedSeva}`,
+        t('surfaces.panchangDesk.toastCalculated').replace('{seva}', selectedSeva),
         'success',
-        'Muhurat Ready'
+        t('surfaces.panchangDesk.toastMuhuratReady')
       );
     }, 600);
   };
@@ -253,41 +255,38 @@ export const PanchangAstrologyEngine: React.FC = () => {
           the H-4 honesty note rides as hero content, unchanged. */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6">
         <DeskHero
-          title="Panchang & Muhurat Astrology Engine"
-          subtitle={
-            <>
-              Geocoded to {activeCity?.name || activeWorkspace.name} ({activeLat.toFixed(2)}°N,{' '}
-              {activeLon.toFixed(2)}°E) • Local Sunrise:{' '}
-              <span className="text-amber-700 font-bold">{panchang.sunrise}</span>
-            </>
-          }
-          chips={<span className="muhurat-chip">Surya-Siddhanta Ephemeris</span>}
+          title={t('surfaces.panchangDesk.engineTitle')}
+          subtitle={t('surfaces.panchangDesk.geocodedLine')
+            .replace('{place}', activeCity?.name || activeWorkspace.name)
+            .replace('{lat}', activeLat.toFixed(2))
+            .replace('{lon}', activeLon.toFixed(2))
+            .replace('{sunrise}', panchang.sunrise)}
+          chips={<span className="muhurat-chip">{t('surfaces.panchangDesk.ephemerisChip')}</span>}
           actions={
             <>
               <Button
                 variant="secondary"
                 onClick={handleResetToToday}
-                title="Reset Ephemeris to Today"
+                title={t('surfaces.panchangDesk.resetTitle')}
                 icon={<RotateCcw className="w-3.5 h-3.5 text-amber-600" />}
               >
-                Today
+                {t('surfaces.panchangDesk.todayBtn')}
               </Button>
               <Button
                 variant="secondary"
                 onClick={() => openGuide('PANCHANG_ENGINE')}
-                title="Open Shastric & Statutory Operating Procedures for Vedic Panchang"
+                title={t('surfaces.panchangDesk.sopTitle')}
                 icon={<BookOpen className="w-4 h-4 text-amber-600" />}
               >
-                <span className="hidden sm:inline">💡 Quick Guide / SOP</span>
-                <span className="sm:hidden">SOP</span>
+                <span className="hidden sm:inline">{t('surfaces.panchangDesk.quickGuideSop')}</span>
+                <span className="sm:hidden">{t('surfaces.panchangDesk.sopShort')}</span>
               </Button>
             </>
           }
         >
           {/* H-4: honest approximation disclaimer — no ayanamsa correction */}
           <p className="text-[11px] text-amber-800 leading-relaxed border-l-2 border-amber-400 pl-2.5 mt-4 max-w-2xl">
-            <strong>Approximate:</strong> tithi/nakshatra are computed from mean lunar motion without
-            Lahiri ayanamsa correction. Please verify important muhurats with your purohit.
+            <strong>{t('surfaces.panchangDesk.approximateStrong')}</strong> {t('surfaces.panchangDesk.disclaimerTail')}
           </p>
         </DeskHero>
       </div>
@@ -301,7 +300,7 @@ export const PanchangAstrologyEngine: React.FC = () => {
           <div className="flex items-center gap-2">
             <span className="text-stone-500 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <CalendarIcon className="w-4 h-4 text-amber-700" />
-              Ephemeris Date:
+              {t('surfaces.panchangDesk.ephemerisDate')}
             </span>
             <input
               type="date"
@@ -315,7 +314,7 @@ export const PanchangAstrologyEngine: React.FC = () => {
           <div className="flex items-center gap-2">
             <span className="text-stone-500 font-bold uppercase tracking-wider flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-emerald-700" />
-              Sanctum Coordinates:
+              {t('surfaces.panchangDesk.sanctumCoords')}
             </span>
             <select
               value={selectedCityId}
@@ -332,11 +331,11 @@ export const PanchangAstrologyEngine: React.FC = () => {
 
           {/* Samvat Era Badges */}
           <div className="hidden lg:flex items-center gap-3 text-temple-500 font-mono text-[11px]">
-            <span>Vikram Samvat: <strong className="text-amber-700">{panchang.vikramSamvat}</strong></span>
+            <span>{t('surfaces.panchangDesk.vikramLabel')} <strong className="text-amber-700">{panchang.vikramSamvat}</strong></span>
             <span>•</span>
-            <span>Shaka Samvat: <strong className="text-temple-800">{panchang.sakaSamvat}</strong></span>
+            <span>{t('surfaces.panchangDesk.shakaLabel')} <strong className="text-temple-800">{panchang.sakaSamvat}</strong></span>
             <span>•</span>
-            <span>Masa: <strong className="text-peacock-700">{panchang.lunarMonth}</strong></span>
+            <span>{t('surfaces.panchangDesk.masaLabel')} <strong className="text-peacock-700">{panchang.lunarMonth}</strong></span>
           </div>
         </div>
       </section>
@@ -364,10 +363,10 @@ export const PanchangAstrologyEngine: React.FC = () => {
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-black uppercase tracking-wider text-amber-700 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-700" />
-              The Five Sacred Limbs (Pancha-Angani)
+              {t('surfaces.panchangDesk.fiveLimbsTitle')}
             </h2>
             <span className="text-[11px] text-stone-500 italic font-serif">
-              Surya-Siddhantic Udaya Tithi Formula
+              {t('surfaces.panchangDesk.udayaFormula')}
             </span>
           </div>
 
@@ -380,10 +379,10 @@ export const PanchangAstrologyEngine: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-[11px] font-black uppercase tracking-wider text-amber-700">
-                    1. Tithi (Lunar Day)
+                    {t('surfaces.panchangDesk.tithiCardLabel')}
                   </span>
                   <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
-                    {panchang.paksha} Paksha
+                    {t('surfaces.panchangDesk.pakshaSuffix').replace('{paksha}', panchang.paksha)}
                   </span>
                 </div>
                 <h3 className="text-base sm:text-lg font-black text-temple-900 leading-snug">
@@ -394,7 +393,7 @@ export const PanchangAstrologyEngine: React.FC = () => {
                 </p>
               </div>
               <div className="mt-3 pt-2.5 border-t border-stone-200 text-[11px] font-mono text-stone-500 flex justify-between">
-                <span>Active:</span>
+                <span>{t('surfaces.panchangDesk.activeLabel')}</span>
                 <span className="text-amber-700 font-bold">
                   {tithiTimings.startTime} – {tithiTimings.endTime}
                 </span>
@@ -408,17 +407,17 @@ export const PanchangAstrologyEngine: React.FC = () => {
               </div>
               <div>
                 <span className="text-[11px] font-black uppercase tracking-wider text-amber-700 block mb-1.5">
-                  2. Vaara (Solar Day)
+                  {t('surfaces.panchangDesk.vaaraCardLabel')}
                 </span>
                 <h3 className="text-base sm:text-lg font-black text-temple-900 leading-snug">
                   {panchang.vaara}
                 </h3>
                 <p className="text-xs text-stone-500 mt-1">
-                  Ruling Deity & Planet: {panchang.vaaraLord}
+                  {t('surfaces.panchangDesk.rulingDeity').replace('{lord}', panchang.vaaraLord)}
                 </p>
               </div>
               <div className="mt-3 pt-2.5 border-t border-stone-200 text-[11px] font-mono text-stone-500 flex justify-between">
-                <span>Day Length:</span>
+                <span>{t('surfaces.panchangDesk.dayLengthLabel')}</span>
                 <span className="text-stone-700 font-bold">{panchang.dayLength}</span>
               </div>
             </div>
@@ -430,17 +429,17 @@ export const PanchangAstrologyEngine: React.FC = () => {
               </div>
               <div>
                 <span className="text-[11px] font-black uppercase tracking-wider text-peacock-600 block mb-1.5">
-                  3. Nakshatra (Asterism)
+                  {t('surfaces.panchangDesk.nakshatraCardLabel')}
                 </span>
                 <h3 className="text-base sm:text-lg font-black text-temple-900 leading-snug">
                   {panchang.nakshatra}
                 </h3>
                 <p className="text-xs text-stone-500 mt-1">
-                  Lord: {panchang.nakshatraLord}
+                  {t('surfaces.panchangDesk.lordLine').replace('{lord}', panchang.nakshatraLord)}
                 </p>
               </div>
               <div className="mt-3 pt-2.5 border-t border-stone-200 text-[11px] font-mono text-stone-500 flex justify-between">
-                <span>Transition:</span>
+                <span>{t('surfaces.panchangDesk.transitionLabel')}</span>
                 <span className="text-peacock-700 font-bold">
                   {nakshatraTimings.startTime} – {nakshatraTimings.endTime}
                 </span>
@@ -454,18 +453,18 @@ export const PanchangAstrologyEngine: React.FC = () => {
               </div>
               <div>
                 <span className="text-[11px] font-black uppercase tracking-wider text-emerald-700 block mb-1.5">
-                  4. Yoga (Luni-Solar Angle)
+                  {t('surfaces.panchangDesk.yogaCardLabel')}
                 </span>
                 <h3 className="text-base sm:text-lg font-black text-temple-900 leading-snug">
-                  {panchang.yoga} Yoga
+                  {t('surfaces.panchangDesk.yogaNameSuffix').replace('{name}', panchang.yoga)}
                 </h3>
                 <p className="text-xs text-stone-500 mt-1">
-                  Favorable for Vedic sankalpa and sacred mantra diksha
+                  {t('surfaces.panchangDesk.yogaDesc')}
                 </p>
               </div>
               <div className="mt-3 pt-2.5 border-t border-stone-200 text-[11px] font-mono text-stone-500 flex justify-between">
-                <span>Influence:</span>
-                <span className="text-emerald-700 font-bold">Auspicious</span>
+                <span>{t('surfaces.panchangDesk.influenceLabel')}</span>
+                <span className="text-emerald-700 font-bold">{t('surfaces.panchangDesk.auspiciousWord')}</span>
               </div>
             </div>
 
@@ -476,18 +475,18 @@ export const PanchangAstrologyEngine: React.FC = () => {
               </div>
               <div>
                 <span className="text-[11px] font-black uppercase tracking-wider text-amber-700 block mb-1.5">
-                  5. Karana (Half-Tithi)
+                  {t('surfaces.panchangDesk.karanaCardLabel')}
                 </span>
                 <h3 className="text-base sm:text-lg font-black text-temple-900 leading-snug">
                   {panchang.karana}
                 </h3>
                 <p className="text-xs text-stone-500 mt-1">
-                  Mobile (Chara) karana auspicious for ceremonies
+                  {t('surfaces.panchangDesk.karanaDesc')}
                 </p>
               </div>
               <div className="mt-3 pt-2.5 border-t border-stone-200 text-[11px] font-mono text-stone-500 flex justify-between">
-                <span>Bhadra Free:</span>
-                <span className="text-emerald-700 font-bold">Yes (No Vishti)</span>
+                <span>{t('surfaces.panchangDesk.bhadraFreeLabel')}</span>
+                <span className="text-emerald-700 font-bold">{t('surfaces.panchangDesk.bhadraFreeValue')}</span>
               </div>
             </div>
           </div>
@@ -501,18 +500,18 @@ export const PanchangAstrologyEngine: React.FC = () => {
             <div>
               <h2 className="text-base sm:text-lg font-black text-temple-900 flex items-center gap-2">
                 <Clock className="w-5 h-5 text-amber-700" />
-                Chronological Planetary Timeline (Sunrise to Sunset)
+                {t('surfaces.panchangDesk.timelineTitle')}
               </h2>
               <p className="text-xs text-stone-500">
-                8 Astronomical Day-Segments (Ashta-Pahara). Malefic Kaals blocked in red/amber; auspicious Muhurats highlighted in gold/emerald.
+                {t('surfaces.panchangDesk.timelineSub')}
               </p>
             </div>
 
             {/* Solar Anchor */}
             <div className="flex items-center gap-3 bg-sanctum-sandal px-3.5 py-1.5 rounded-xl border border-brass-200 text-xs font-mono">
-              <span className="text-amber-700 font-bold">🌅 Sunrise: {panchang.sunrise}</span>
+              <span className="text-amber-700 font-bold">{t('surfaces.panchangDesk.sunriseChip').replace('{time}', panchang.sunrise)}</span>
               <span className="text-stone-300">|</span>
-              <span className="text-peacock-600 font-bold">🌇 Sunset: {panchang.sunset}</span>
+              <span className="text-peacock-600 font-bold">{t('surfaces.panchangDesk.sunsetChip').replace('{time}', panchang.sunset)}</span>
             </div>
           </div>
 
@@ -524,10 +523,10 @@ export const PanchangAstrologyEngine: React.FC = () => {
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-[11px] font-black uppercase tracking-wider text-rose-700 flex items-center gap-1">
                     <AlertTriangle className="w-3.5 h-3.5 text-rose-700" />
-                    Rahu Kaal (Strict Block)
+                    {t('surfaces.panchangDesk.rahuBlockLabel')}
                   </span>
                   <span className="px-1.5 py-0.2 rounded text-[10px] bg-rose-100 text-rose-700 font-bold">
-                    Inauspicious
+                    {t('surfaces.panchangDesk.inauspiciousWord')}
                   </span>
                 </div>
                 <p className="text-lg font-mono font-black text-temple-900 mt-1">
@@ -535,7 +534,7 @@ export const PanchangAstrologyEngine: React.FC = () => {
                 </p>
               </div>
               <p className="text-[11px] text-rose-700 mt-2">
-                Automated booking engine blocks high-tier rituals during this window.
+                {t('surfaces.panchangDesk.rahuBlockDesc')}
               </p>
             </div>
 
@@ -545,10 +544,10 @@ export const PanchangAstrologyEngine: React.FC = () => {
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-[11px] font-black uppercase tracking-wider text-amber-700 flex items-center gap-1">
                     <AlertTriangle className="w-3.5 h-3.5 text-amber-700" />
-                    Yamaganda Kaal
+                    {t('surfaces.panchangDesk.yamagandaLabel')}
                   </span>
                   <span className="px-1.5 py-0.2 rounded text-[10px] bg-amber-100 text-amber-800 font-bold">
-                    Caution
+                    {t('surfaces.panchangDesk.cautionWord')}
                   </span>
                 </div>
                 <p className="text-lg font-mono font-black text-temple-900 mt-1">
@@ -556,7 +555,7 @@ export const PanchangAstrologyEngine: React.FC = () => {
                 </p>
               </div>
               <p className="text-[11px] text-amber-700 mt-2">
-                Avoid contract agreements, initial investment, or departure.
+                {t('surfaces.panchangDesk.yamagandaDesc')}
               </p>
             </div>
 
@@ -566,10 +565,10 @@ export const PanchangAstrologyEngine: React.FC = () => {
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-[11px] font-black uppercase tracking-wider text-amber-700 flex items-center gap-1">
                     <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-                    Abhijit Muhurat
+                    {t('surfaces.panchangDesk.abhijitLabel')}
                   </span>
                   <span className="px-1.5 py-0.2 rounded text-[10px] bg-amber-200 text-amber-900 font-black">
-                    Most Auspicious
+                    {t('surfaces.panchangDesk.mostAuspicious')}
                   </span>
                 </div>
                 <p className="text-lg font-mono font-black text-amber-800 mt-1">
@@ -577,7 +576,7 @@ export const PanchangAstrologyEngine: React.FC = () => {
                 </p>
               </div>
               <p className="text-[11px] text-amber-700 mt-2">
-                Supreme midday window; cleanses doshas for Griha Pravesh & Pujas.
+                {t('surfaces.panchangDesk.abhijitCardDesc')}
               </p>
             </div>
 
@@ -587,10 +586,10 @@ export const PanchangAstrologyEngine: React.FC = () => {
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-[11px] font-black uppercase tracking-wider text-emerald-700 flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
-                    Brahma Muhurat
+                    {t('surfaces.panchangDesk.brahmaLabel')}
                   </span>
                   <span className="px-1.5 py-0.2 rounded text-[10px] bg-emerald-200 text-emerald-900 font-bold">
-                    Pre-Sunrise
+                    {t('surfaces.panchangDesk.preSunrise')}
                   </span>
                 </div>
                 <p className="text-lg font-mono font-black text-emerald-700 mt-1">
@@ -598,7 +597,7 @@ export const PanchangAstrologyEngine: React.FC = () => {
                 </p>
               </div>
               <p className="text-[11px] text-emerald-700 mt-2">
-                Ideal for Japa, Sandhyavandanam, and Dhyana before sunrise.
+                {t('surfaces.panchangDesk.brahmaCardDesc')}
               </p>
             </div>
           </div>
@@ -607,10 +606,10 @@ export const PanchangAstrologyEngine: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold text-stone-600 uppercase tracking-wider">
-                Daylight Octants (Pahara 1 to 8)
+                {t('surfaces.panchangDesk.octantsTitle')}
               </span>
               <span className="text-[11px] text-stone-500 font-mono">
-                Segment duration: ~{panchang.planetaryHours[0]?.durationMinutes || 90} mins each
+                {t('surfaces.panchangDesk.segmentDuration').replace('{mins}', String(panchang.planetaryHours[0]?.durationMinutes || 90))}
               </span>
             </div>
 
@@ -646,18 +645,18 @@ export const PanchangAstrologyEngine: React.FC = () => {
                         {hour.startTime}
                       </p>
                       <p className="text-[10px] font-mono text-stone-500">
-                        to {hour.endTime}
+                        {t('surfaces.panchangDesk.toTime').replace('{time}', hour.endTime)}
                       </p>
                     </div>
 
                     <div className="mt-1.5 pt-1 border-t border-stone-900/10 flex items-center justify-between text-[10px]">
-                      <span>Part {hour.index}/8</span>
+                      <span>{t('surfaces.panchangDesk.partShort').replace('{n}', String(hour.index))}</span>
                       {hour.type === 'Rahu' ? (
-                        <span className="text-rose-700 font-bold">BLOCKED</span>
+                        <span className="text-rose-700 font-bold">{t('surfaces.panchangDesk.blockedWord')}</span>
                       ) : hour.type === 'Yamaganda' || hour.type === 'Gulika' ? (
-                        <span className="text-amber-700 font-bold">AVOID</span>
+                        <span className="text-amber-700 font-bold">{t('surfaces.panchangDesk.avoidWord')}</span>
                       ) : (
-                        <span className="text-emerald-700 font-bold">SHUBH</span>
+                        <span className="text-emerald-700 font-bold">{t('surfaces.panchangDesk.shubhWord')}</span>
                       )}
                     </div>
                   </div>
@@ -676,14 +675,14 @@ export const PanchangAstrologyEngine: React.FC = () => {
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
                 <h2 className="text-base sm:text-lg font-black text-temple-900 tracking-tight">
-                  Find Shubh Muhurat for Seva
+                  {t('surfaces.panchangDesk.findMuhuratTitle')}
                 </h2>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-50 text-emerald-700 border border-emerald-300">
-                  Rahu-Kaal Protected
+                  {t('surfaces.panchangDesk.rahuProtected')}
                 </span>
               </div>
               <p className="text-xs text-stone-500 mt-0.5">
-                Automatically scans upcoming lunar transits, calculating 3 certified non-overlapping windows strictly shielded from Rahu Kaal and malefic doshas.
+                {t('surfaces.panchangDesk.findMuhuratSub')}
               </p>
             </div>
           </div>
@@ -692,19 +691,19 @@ export const PanchangAstrologyEngine: React.FC = () => {
           <div className="bg-sanctum-sandal/60 p-4 rounded-2xl border border-brass-200 flex flex-wrap items-center gap-3">
             <div className="flex-1 min-w-[240px]">
               <label className="text-[11px] font-bold text-stone-500 uppercase tracking-wider block mb-1">
-                Select Sacred Seva or Samskara:
+                {t('surfaces.panchangDesk.selectSevaLabel')}
               </label>
               <select
                 value={selectedSeva}
                 onChange={(e) => setSelectedSeva(e.target.value)}
                 className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-temple-900 font-bold text-sm focus:border-amber-500 focus:outline-none transition-colors cursor-pointer"
               >
-                <option value="Vivah">Vivah Samskara (Sacred Vedic Wedding)</option>
-                <option value="Griha Pravesh">Griha Pravesh (House Warming & Vastu Shanti)</option>
-                <option value="Rudrabhishek">Maha Rudrabhishek & Shiva Archana</option>
-                <option value="Upanayanam">Upanayanam (Sacred Thread Yajnopavita)</option>
-                <option value="Namakaranam">Namakaranam & Annaprashanam</option>
-                <option value="Navagraha Homa">Navagraha Shanti Havan</option>
+                <option value="Vivah">{t('surfaces.panchangDesk.optionVivah')}</option>
+                <option value="Griha Pravesh">{t('surfaces.panchangDesk.optionGriha')}</option>
+                <option value="Rudrabhishek">{t('surfaces.panchangDesk.optionRudra')}</option>
+                <option value="Upanayanam">{t('surfaces.panchangDesk.optionUpanayanam')}</option>
+                <option value="Namakaranam">{t('surfaces.panchangDesk.optionNamakaranam')}</option>
+                <option value="Navagraha Homa">{t('surfaces.panchangDesk.optionNavagraha')}</option>
               </select>
             </div>
 
@@ -718,12 +717,12 @@ export const PanchangAstrologyEngine: React.FC = () => {
                 {isCalculatingMuhurat ? (
                   <>
                     <RotateCcw className="w-4 h-4 animate-spin text-white" />
-                    <span>Evaluating Ephemeris...</span>
+                    <span>{t('surfaces.panchangDesk.evaluating')}</span>
                   </>
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4 text-white" />
-                    <span>Calculate Auspicious Windows</span>
+                    <span>{t('surfaces.panchangDesk.calculateWindows')}</span>
                   </>
                 )}
               </button>
@@ -736,10 +735,10 @@ export const PanchangAstrologyEngine: React.FC = () => {
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-amber-700 uppercase tracking-wider flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                  Recommended Shubh Windows for {selectedSeva} (No Rahu Kaal Overlap)
+                  {t('surfaces.panchangDesk.recommendedFor').replace('{seva}', selectedSeva)}
                 </span>
                 <span className="text-[11px] text-stone-500">
-                  Ready to book in Temple Puja Desk
+                  {t('surfaces.panchangDesk.readyToBook')}
                 </span>
               </div>
 
@@ -750,7 +749,7 @@ export const PanchangAstrologyEngine: React.FC = () => {
                     className="p-4 rounded-2xl bg-white border border-emerald-300 hover:border-amber-500 transition-all flex flex-col justify-between shadow-lg relative group overflow-hidden"
                   >
                     <div className="absolute top-0 right-0 px-2 py-0.5 rounded-bl-lg bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase tracking-wider border-l border-b border-emerald-200">
-                      Option #{idx + 1}
+                      {t('surfaces.panchangDesk.optionN').replace('{n}', String(idx + 1))}
                     </div>
 
                     <div>
@@ -766,13 +765,13 @@ export const PanchangAstrologyEngine: React.FC = () => {
 
                       <div className="mt-2.5 space-y-1 text-[11px]">
                         <p className="text-stone-600">
-                          <strong className="text-stone-500">Panchang:</strong> {rec.tithiNakshatra}
+                          <strong className="text-stone-500">{t('surfaces.panchangDesk.panchangLabel')}</strong> {rec.tithiNakshatra}
                         </p>
                         <p className="text-emerald-700">
-                          <strong className="text-stone-500">Validation:</strong> {rec.doshaFreeReason}
+                          <strong className="text-stone-500">{t('surfaces.panchangDesk.validationLabel')}</strong> {rec.doshaFreeReason}
                         </p>
                         <p className="text-rose-700 text-[10px] font-mono">
-                          (Day Rahu Kaal: {rec.rahuKaalOnDate} — Avoided)
+                          {t('surfaces.panchangDesk.dayRahuAvoided').replace('{rahu}', rec.rahuKaalOnDate)}
                         </p>
                       </div>
                     </div>
@@ -781,15 +780,15 @@ export const PanchangAstrologyEngine: React.FC = () => {
                       type="button"
                       onClick={() => {
                         showToast(
-                          `Reserved ${selectedSeva} on ${rec.recommendedDate} (${rec.recommendedTime}) in ritual schedule`,
+                          t('surfaces.panchangDesk.toastReserved').replace('{seva}', selectedSeva).replace('{date}', rec.recommendedDate).replace('{time}', rec.recommendedTime),
                           'success',
-                          'Booking Slot Locked'
+                          t('surfaces.panchangDesk.toastBookingLocked')
                         );
                       }}
                       className="mt-3.5 w-full min-h-[40px] py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white border border-transparent font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer group-hover:shadow-md"
                     >
                       <CalendarCheck className="w-3.5 h-3.5" />
-                      <span>Lock & Book This Muhurat</span>
+                      <span>{t('surfaces.panchangDesk.lockBook')}</span>
                     </button>
                   </div>
                 ))}

@@ -2,7 +2,7 @@
  * TASK: booking_help
  * =====================================================================
  * DATA SOURCE: static guidance for the Seva Pro marketplace
- * (src/lib/sevaPro/ — booking rails: wallet escrow / pay-now /
+ * (src/lib/sevaPro/ — booking rails: wallet-held dakshina / pay-now /
  * pay-after-task; /seva/journeys catalog of 12 life events).
  * OFFLINE STORY: guidance is bundled and works offline; booking itself
  * needs connectivity — the template is honest about the journey.
