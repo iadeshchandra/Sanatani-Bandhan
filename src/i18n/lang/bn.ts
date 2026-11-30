@@ -770,7 +770,7 @@ const dict: TranslationSchema =  {
         searchPlaceholder: "পূজা, কুষ্ঠি, হবন খুঁজুন…",
         step2: "ধাপ ২ — প্রমাণ জমা দিন ও বুক করুন",
         submitDispute: "বিরোধ জমা দিন",
-        escrowNote: "ওয়ালেট থেকে পেমেন্ট — এসক্রোতে রাখা",
+        dakshinaNote: "ওয়ালেট থেকে পেমেন্ট — দক্ষিণা নিরাপদে রাখা",
       },
     },
     devotee: {

@@ -770,7 +770,7 @@ const dict: TranslationSchema =  {
         searchPlaceholder: "Search puja, kundli, havan…",
         step2: "Step 2 — Submit proof & book",
         submitDispute: "Submit dispute",
-        escrowNote: "Paid from wallet — held in escrow",
+        dakshinaNote: "Paid from wallet — dakshina held safely",
       },
     },
     devotee: {

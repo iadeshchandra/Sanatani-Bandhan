@@ -539,7 +539,7 @@ export const ritual: RitualFragment = {
         gotraPravara: "গোত্র ও প্রবর:",
         lastTarpanam: "শেষ তর্পণম:",
         purohitAllocated: "পুরোহিত বরাদ্দ",
-        escrowLocked: "এসক্রো লক",
+        dakshinaLocked: "দক্ষিণা লক",
         bookPindaDaanShradhRitual: "পিণ্ড দান / শ্রাদ্ধ আচার বুক করুন",
         allGenders: "সব লিঙ্গ",
         bridesVadhu: "পাত্রী (বধূ)",

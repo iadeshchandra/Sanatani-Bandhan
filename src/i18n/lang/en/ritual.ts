@@ -539,7 +539,7 @@ export const ritual: RitualFragment = {
         gotraPravara: "Gotra & Pravara:",
         lastTarpanam: "Last Tarpanam:",
         purohitAllocated: "Purohit Allocated",
-        escrowLocked: "Escrow Locked",
+        dakshinaLocked: "Dakshina Locked",
         bookPindaDaanShradhRitual: "Book Pinda Daan / Shradh Ritual",
         allGenders: "All Genders",
         bridesVadhu: "Brides (Vadhu)",
