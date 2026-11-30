@@ -24,6 +24,7 @@ import {
   type AuditEvent,
   type ChainVerification,
 } from '../../lib/auditChain';
+import { todayLocalYmd } from '../../lib/localDate';
 import {
   fetchChainForVerification,
   fetchWorkspaceEvents,
@@ -160,7 +161,7 @@ export const AuditLogDesk: React.FC = () => {
       e.hash,
     ]);
     exportToCSV(
-      `Audit_Log_${activeWorkspace.type}_${new Date().toISOString().slice(0, 10)}.csv`,
+      `Audit_Log_${activeWorkspace.type}_${todayLocalYmd()}.csv`,
       headers,
       rows
     );

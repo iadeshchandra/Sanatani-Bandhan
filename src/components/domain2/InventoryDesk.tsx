@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { appLocale } from '../../lib/format';
+import { todayLocalYmd } from '../../lib/localDate';
 import { useInr, useWorkspaceCurrency } from '../../hooks/useWorkspaceInr';
 import { Package, Plus, Search, AlertTriangle, CheckCircle2, TrendingDown, X, Download, ScanBarcode } from 'lucide-react';
 import jsPDF from 'jspdf';
@@ -218,7 +219,7 @@ export const InventoryDesk: React.FC = () => {
             <span>{t('org.finance.assets.exportPdf')}</span>
           </button>
           <DataExportButton
-            filename={`inventory_stock_${new Date().toISOString().slice(0, 10)}.csv`}
+            filename={`inventory_stock_${todayLocalYmd()}.csv`}
             label="Export CSV"
             records={filteredInventory.map((item) => ({
               itemName: item.itemName,

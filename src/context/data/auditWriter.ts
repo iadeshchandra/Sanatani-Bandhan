@@ -23,8 +23,13 @@
  *     caller; an actorless report — no signed-in uid — is skipped,
  *     because rules bind actorUid to the caller and a forged actor
  *     is worse than an absence).
- *   - DEMO_ workspaces are skipped entirely (orgGlance law, same as
- *     the summary writer): demo records are ephemeral/local.
+ *   - DEMO_ workspaces are skipped by default (orgGlance law, same as
+ *     the summary writer): demo records are ephemeral/local and must
+ *     never enter the cloud stream. Batch 1.5: a recorder constructed
+ *     with `allowDemo` — backed ONLY by the device-local store in
+ *     auditStore.ts — records them into the demo's local trail
+ *     instead; the skip's purpose is preserved by routing, not by
+ *     discarding events that really happened.
  *
  * Ordering: mutations are serialised per workspace through a promise
  * queue, so seq order == commit order on this device. The chain head
@@ -81,6 +86,12 @@ export class AuditRecorder {
     input: AuditEventInput
   ) => { uid: string; name: string } | null = () => null;
 
+  /** Batch 1.5: when true, DEMO_ inputs are recorded (into whatever
+   *  store this recorder was constructed with — the app wires the
+   *  allowDemo recorder to the device-local store only). Default
+   *  false: the DEMO_ skip law above holds for every other recorder. */
+  private readonly allowDemo: boolean;
+
   /** Register (or clear, with null) the assisted-session provider. */
   setAssistedByProvider(
     provider:
@@ -96,8 +107,10 @@ export class AuditRecorder {
       now?: () => number;
       log?: (msg: string, err?: unknown) => void;
       makeId?: () => string;
+      allowDemo?: boolean;
     } = {}
   ) {
+    this.allowDemo = opts.allowDemo ?? false;
     this.now = opts.now ?? Date.now;
     this.log =
       opts.log ??
@@ -117,7 +130,7 @@ export class AuditRecorder {
    */
   record(input: AuditEventInput): void {
     const { workspaceId, actorUid } = input;
-    if (!workspaceId || isDemoWorkspace(workspaceId)) return;
+    if (!workspaceId || (isDemoWorkspace(workspaceId) && !this.allowDemo)) return;
     if (!actorUid) {
       this.log(
         `event skipped for ${workspaceId}: no actor uid (${input.action} on ${input.entityType}/${input.entityId})`
@@ -153,7 +166,7 @@ export class AuditRecorder {
   /** Prime a workspace's chain head (idempotent; record() also does
    *  this lazily). Never throws. */
   async prime(workspaceId: string): Promise<void> {
-    if (!workspaceId || isDemoWorkspace(workspaceId)) return;
+    if (!workspaceId || (isDemoWorkspace(workspaceId) && !this.allowDemo)) return;
     const chain = this.chainFor(workspaceId);
     chain.tail = chain.tail.then(async () => {
       try {

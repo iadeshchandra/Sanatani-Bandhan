@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Money } from '../common/Money';
+import { todayLocalYmd } from '../../lib/localDate';
 import {
   KeyRound,
   ShieldCheck,
@@ -1795,7 +1796,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
                 {pastSessions.length} Total Audits Recorded
               </span>
               <DataExportButton
-                filename={`hundi_audit_history_${new Date().toISOString().slice(0, 10)}.csv`}
+                filename={`hundi_audit_history_${todayLocalYmd()}.csv`}
                 label="Export History"
                 className="!bg-stone-800 !border-stone-700 !text-stone-200 hover:!text-amber-300"
                 records={pastSessions.map((s) => ({

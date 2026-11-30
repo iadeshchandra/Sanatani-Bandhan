@@ -1656,8 +1656,13 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // ignoreUndefinedProperties, so any undefined field value makes the SDK
   // reject the write outright. Callers may pass onError to surface the
   // failure honestly instead of celebrating a write that never landed.
-  const pushToFirestore = (colName: string, id: string, data: any, onError?: (err: any) => void) => {
-    setDoc(doc(db, colName, id), stripUndefinedDeep(data), { merge: true }).catch((err: any) => {
+  // Batch 1.5: callers may also pass onSuccess to report success only at
+  // settle (the settle-truth addTreasuryTransaction established) instead
+  // of synchronously, before the write lands.
+  const pushToFirestore = (colName: string, id: string, data: any, onError?: (err: any) => void, onSuccess?: () => void) => {
+    setDoc(doc(db, colName, id), stripUndefinedDeep(data), { merge: true }).then(() => {
+      onSuccess?.();
+    }).catch((err: any) => {
       console.warn(`[Firestore sync] ${colName} offline or restricted:`, err?.message || err);
       onError?.(err);
     });
@@ -2451,12 +2456,16 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       counts.devotees + counts.treasury + counts.gurukulStudents +
       counts.cows + counts.guests + counts.campaigns;
     if (counts.total === 0) return counts;
+    // Batch 1.5: a DEMO_ workspace's sample rows exist only on this device
+    // (their Firestore docs were never created) — skip the doomed deletes.
     allDevotees.filter(isSample).forEach((r) => {
+      if (isDemoWorkspace(workspaceId)) return;
       deleteDoc(doc(db, 'devotees', r.id)).catch((err: any) => {
         console.warn('[Firestore sync] clear sample devotee offline or restricted:', err?.message || err);
       });
     });
     allTreasury.filter(isSample).forEach((r) => {
+      if (isDemoWorkspace(workspaceId)) return;
       deleteDoc(doc(db, 'treasury', r.id)).catch((err: any) => {
         console.warn('[Firestore sync] clear sample treasury offline or restricted:', err?.message || err);
       });
@@ -2529,6 +2538,9 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (counts.total === 0) return counts;
     const deleteDocs = (collectionName: string, rows: any[]) => {
       rows.forEach((r) => {
+        // Batch 1.5: a DEMO_ workspace's practice rows exist only on this
+        // device — skip the Firestore deletes the demo rules would deny.
+        if (isDemoWorkspace(workspaceId)) return;
         deleteDoc(doc(db, collectionName, r.id)).catch((err: any) => {
           console.warn(`[Firestore sync] clear practice ${collectionName} offline or restricted:`, err?.message || err);
         });
@@ -2975,7 +2987,28 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // hash/salt ever leave the device.
     const persistableMember: Record<string, unknown> = { ...(newMember as any) };
     delete persistableMember.pin;
-    setDoc(doc(db, 'devotees', id), stripUndefinedDeep(persistableMember)).catch((err: any) => {
+    // Batch 1.5 (mirrors addTreasuryTransaction): in a DEMO_ workspace the
+    // local commit IS the durable write — demo rules deny this write by
+    // construction, so attempting it produced a success toast followed by
+    // a rollback + "Not Saved" error. Success is reported only at settle;
+    // demo settles instantly on the local commit. SECURITY (C-4): the
+    // auto-purge note is shown ONLY for demo sandboxes — real workspaces
+    // never expire records.
+    const demoLocal = isDemoWorkspace(newMember.workspaceId);
+    const reportEnrolled = () => {
+      showToast(
+        newMember.workspaceId.startsWith('DEMO_')
+          ? `${data.fullName} enrolled into ${activeWorkspace.name}. (Auto-purge scheduled in 24h)`
+          : `${data.fullName} enrolled into ${activeWorkspace.name}.`,
+        'success'
+      );
+    };
+    const write = demoLocal
+      ? Promise.resolve()
+      : setDoc(doc(db, 'devotees', id), stripUndefinedDeep(persistableMember));
+    write.then(() => {
+      reportEnrolled();
+    }).catch((err: any) => {
       console.warn('[Firestore sync] devotee write rejected — rolling back:', err?.message || err);
       setAllDevotees((prev) => prev.filter((d) => d.id !== id));
       // Audit stream: record the revert alongside the create below.
@@ -3001,15 +3034,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
 
     trackSignUp({ memberId: newMember.id, gotra: newMember.gotra || '', sevaTier: 'Devotee', workspaceType: activeWorkspace.type, workspaceId: activeWorkspace.id });
-    // SECURITY (C-4): the auto-purge note is shown ONLY for demo sandboxes —
-    // real workspaces never expire records.
-    const enrolledWs = data.workspaceId || activeWorkspace.id;
-    showToast(
-      enrolledWs.startsWith('DEMO_')
-        ? `${data.fullName} enrolled into ${activeWorkspace.name}. (Auto-purge scheduled in 24h)`
-        : `${data.fullName} enrolled into ${activeWorkspace.name}.`,
-      'success'
-    );
     return id;
   };
 
@@ -3022,9 +3046,17 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // snapshot silently reverted it. Plaintext `pin` never persists (C-7).
     const safeUpdates: Record<string, unknown> = { ...(updates as any) };
     delete safeUpdates.pin;
-    pushToFirestore('devotees', id, safeUpdates, () => {
-      showToast('Devotee update could NOT be saved — check the connection and retry.', 'error', 'Not Saved');
-    });
+    // Batch 1.5: a DEMO_ workspace settles on the local commit above (no
+    // Firestore attempt); a real workspace announces success only at settle.
+    if (isDemoWorkspace(oldDevotee?.workspaceId || currentWsId)) {
+      showToast('Devotee record updated', 'success');
+    } else {
+      pushToFirestore('devotees', id, safeUpdates, () => {
+        showToast('Devotee update could NOT be saved — check the connection and retry.', 'error', 'Not Saved');
+      }, () => {
+        showToast('Devotee record updated', 'success');
+      });
+    }
     // Audit stream: the edit, with a scalar before/after digest. The
     // plaintext `pin` is deliberately NOT among the digested fields.
     noteAudit({
@@ -3040,13 +3072,17 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         ['fullName', 'phone', 'email', 'gotra', 'sevaTier', 'activeStatus', 'role', 'totalDonated']
       ),
     });
-    showToast('Devotee record updated', 'success');
   };
 
   const deleteDevotee = (id: string) => {
     const departing = allDevotees.find((d) => d.id === id) || null;
     setAllDevotees((prev) => prev.filter((d) => d.id !== id));
-    deleteDoc(doc(db, 'devotees', id)).catch((err: any) => {
+    // Batch 1.5: a DEMO_ workspace's records live only on this device —
+    // skip the Firestore delete the demo rules would deny by construction.
+    const deleteWrite = isDemoWorkspace(departing?.workspaceId || currentWsId)
+      ? Promise.resolve()
+      : deleteDoc(doc(db, 'devotees', id));
+    deleteWrite.catch((err: any) => {
       console.warn('[Firestore sync] delete devotee offline or restricted:', err?.message || err);
     });
     // Audit stream: the removal — the record leaves the directory,
@@ -3430,12 +3466,16 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setAllTreasury((prev) =>
       prev.map((t) => (t.id === id ? { ...t, ...updates } : t))
     );
-    try {
-      // M-1: 'treasury' is the canonical collection (reads and writes).
-      // The legacy duplicate write to 'donations' was removed.
-      setDoc(doc(db, 'treasury', id), stripUndefinedDeep({ ...updates, updatedAt: serverTimestamp() }), { merge: true }).catch(console.warn);
-    } catch (e) {
-      console.warn('Update treasury transaction error:', e);
+    // Batch 1.5: in a DEMO_ workspace the local commit above is the durable
+    // write — skip the Firestore write the demo rules deny by construction.
+    if (!isDemoWorkspace(oldTx?.workspaceId || currentWsId)) {
+      try {
+        // M-1: 'treasury' is the canonical collection (reads and writes).
+        // The legacy duplicate write to 'donations' was removed.
+        setDoc(doc(db, 'treasury', id), stripUndefinedDeep({ ...updates, updatedAt: serverTimestamp() }), { merge: true }).catch(console.warn);
+      } catch (e) {
+        console.warn('Update treasury transaction error:', e);
+      }
     }
     // Summary maintenance. When the row is not in the loaded set
     // (beyond a windowed page) its workspace cannot be attributed —
@@ -3580,7 +3620,18 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // vanished on re-entry while its auto-posted dakshina voucher (which
     // goes through addTreasuryTransaction) survived. Same id, sanitized;
     // a rejection rolls the optimistic record back honestly.
-    setDoc(doc(db, 'puja_bookings', id), stripUndefinedDeep(newBooking)).catch((err: any) => {
+    // Batch 1.5 (mirrors addTreasuryTransaction): in a DEMO_ workspace the
+    // local commit IS the durable write — demo rules deny this write by
+    // construction, so attempting it produced a success toast followed by
+    // a rollback + "Not Saved" error. Success is reported only at settle;
+    // demo settles instantly on the local commit.
+    const demoLocal = isDemoWorkspace(newBooking.workspaceId);
+    const write = demoLocal
+      ? Promise.resolve()
+      : setDoc(doc(db, 'puja_bookings', id), stripUndefinedDeep(newBooking));
+    write.then(() => {
+      showToast(`Sankalp reserved for ${booking.devoteeName}. Slip generated.`, 'success', 'Pooja Confirmed');
+    }).catch((err: any) => {
       console.warn('[Firestore sync] pooja booking write rejected — rolling back:', err?.message || err);
       setAllPoojaBookings((prev) => prev.filter((b) => b.id !== id));
       // Audit stream: the revert, alongside the create below.
@@ -3623,7 +3674,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       taxReceiptIssued: false,
     });
 
-    showToast(`Sankalp reserved for ${booking.devoteeName}. Slip generated.`, 'success', 'Pooja Confirmed');
     return true;
   };
 
@@ -3633,9 +3683,17 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       prev.map((b, idx) => (b.id === id ? { ...b, status, ...additionalUpdates } : b))
     );
     // QUEUED #45: persist — previously local-only (reverted on re-entry).
-    pushToFirestore('puja_bookings', id, { status, ...(additionalUpdates || {}) }, () => {
-      showToast('Pooja status could NOT be saved — check the connection and retry.', 'error', 'Not Saved');
-    });
+    // Batch 1.5: a DEMO_ workspace settles on the local commit above (no
+    // Firestore attempt); a real workspace announces success only at settle.
+    if (isDemoWorkspace(oldBooking?.workspaceId || currentWsId)) {
+      showToast(`Pooja status updated to ${status}`, 'success');
+    } else {
+      pushToFirestore('puja_bookings', id, { status, ...(additionalUpdates || {}) }, () => {
+        showToast('Pooja status could NOT be saved — check the connection and retry.', 'error', 'Not Saved');
+      }, () => {
+        showToast(`Pooja status updated to ${status}`, 'success');
+      });
+    }
     // Audit stream: the status move, from → to on the digest.
     noteAudit({
       workspaceId: oldBooking?.workspaceId || currentWsId,
@@ -3651,7 +3709,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         ['status', 'priestAssigned', 'bookingDate', 'timeSlot']
       ),
     });
-    showToast(`Pooja status updated to ${status}`, 'success');
   };
 
   const updatePoojaLiveUrl = (id: string, url: string) => {
@@ -3660,9 +3717,17 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       prev.map((b) => (b.id === id ? { ...b, liveStreamUrl: url } : b))
     );
     // QUEUED #45: persist — previously local-only (reverted on re-entry).
-    pushToFirestore('puja_bookings', id, { liveStreamUrl: url }, () => {
-      showToast('Live stream link could NOT be saved — check the connection and retry.', 'error', 'Not Saved');
-    });
+    // Batch 1.5: a DEMO_ workspace settles on the local commit above (no
+    // Firestore attempt); a real workspace announces success only at settle.
+    if (isDemoWorkspace(oldBooking?.workspaceId || currentWsId)) {
+      showToast('🔴 Live stream link saved — devotees can now watch.', 'success');
+    } else {
+      pushToFirestore('puja_bookings', id, { liveStreamUrl: url }, () => {
+        showToast('Live stream link could NOT be saved — check the connection and retry.', 'error', 'Not Saved');
+      }, () => {
+        showToast('🔴 Live stream link saved — devotees can now watch.', 'success');
+      });
+    }
     // Audit stream: the live-link change.
     noteAudit({
       workspaceId: oldBooking?.workspaceId || currentWsId,
@@ -3672,7 +3737,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       entityLabel: oldBooking?.poojaName,
       summaryKey: 'org.audit.history.bookingUpdated',
     });
-    showToast('🔴 Live stream link saved — devotees can now watch.', 'success');
   };
 
   const addCow = (cow: Omit<GoshalaCowRecord, 'id'>): boolean => {
@@ -4028,8 +4092,15 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       ...demoTtlFields(wsId),
     };
     setAllResolutions((prev) => [newRes, ...prev]);
-    pushToFirestore('resolutions', id, newRes);
-    showToast(`Resolution ${res.resolutionNumber} saved to governance ledger`, 'success');
+    // Batch 1.5: a DEMO_ workspace settles on the local commit above (no
+    // Firestore attempt); a real workspace announces success only at settle.
+    if (isDemoWorkspace(wsId)) {
+      showToast(`Resolution ${res.resolutionNumber} saved to governance ledger`, 'success');
+    } else {
+      pushToFirestore('resolutions', id, newRes, undefined, () => {
+        showToast(`Resolution ${res.resolutionNumber} saved to governance ledger`, 'success');
+      });
+    }
     return true;
   };
 
@@ -4052,7 +4123,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         votesInFavor: tally.favor,
         votesAgainst: tally.against,
       };
-      pushToFirestore('resolutions', id, patch);
+      // Batch 1.5: a DEMO_ workspace's vote settles on the local commit.
+      if (!isDemoWorkspace(r.workspaceId)) pushToFirestore('resolutions', id, patch);
       return { ...r, ...patch };
     }));
   };
@@ -4079,7 +4151,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         details: c.details,
       };
       setAllResolutions((prev) => prev.map((x) => (x.id === r.id ? { ...x, ...patch } : x)));
-      pushToFirestore('resolutions', r.id, patch);
+      // Batch 1.5: DEMO_ conclusions settle on the local commit above.
+      if (!isDemoWorkspace(r.workspaceId)) pushToFirestore('resolutions', r.id, patch);
       noteAudit({
         action: 'resolution.concluded',
         entityType: 'resolution',

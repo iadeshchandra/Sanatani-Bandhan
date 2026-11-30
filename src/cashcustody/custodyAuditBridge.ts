@@ -25,8 +25,9 @@
  * Firebase user and DROPS actorless events; the typed counting-room
  * names (maker/checker/custodians) are preserved inside `details`,
  * never promoted to actor — a typed name is an attestation, not an
- * authenticated identity. DEMO_ workspaces are skipped by the recorder
- * itself. The recorder never throws and never blocks the mutation;
+ * authenticated identity. DEMO_ workspaces are routed by the recorder
+ * to the device-local audit trail (Batch 1.5), never the cloud stream.
+ * The recorder never throws and never blocks the mutation;
  * this bridge additionally swallows mapping errors so a custody action
  * can never fail because its mirror did.
  */

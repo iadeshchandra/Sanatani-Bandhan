@@ -24,6 +24,14 @@
  * back to an equality scan + client sort when the composite index
  * has not been built yet, so the desk degrades honestly instead of
  * erroring.
+ *
+ * Batch 1.5: DEMO_ workspaces never touch this Firestore path at
+ * all. Their reads are denied by the rules' design (oversight-role
+ * read; the anonymous demo user holds none) and their events belong
+ * to the device-local trail (./demoAuditStore.ts) — the recorder
+ * facade below routes DEMO_ reports there, and the fetch functions
+ * serve DEMO_ reads from there, so the desk shows the demo's real
+ * events instead of an unavailable-stream error.
  */
 
 import {
@@ -38,13 +46,19 @@ import {
   where,
 } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
-import type { AuditEvent } from '../../lib/auditChain';
+import type { AuditEvent, AuditEventInput } from '../../lib/auditChain';
 import { stripUndefinedDeep } from './firestoreDoc';
 import {
   AuditRecorder,
   type AuditChainHead,
   type AuditStore,
 } from './auditWriter';
+import {
+  demoAuditChainSlice,
+  demoAuditEntityEvents,
+  localAuditStore,
+  recentDemoAuditEvents,
+} from './demoAuditStore';
 
 const COLLECTION = 'auditEvents';
 
@@ -89,8 +103,40 @@ export const firestoreAuditStore: AuditStore = {
   },
 };
 
-/** The session-wide recorder singleton the commit points report to. */
-export const auditRecorder = new AuditRecorder(firestoreAuditStore);
+const firestoreAuditRecorder = new AuditRecorder(firestoreAuditStore);
+
+/** Batch 1.5: the demo recorder — allowDemo, backed ONLY by the
+ *  device-local store, so demo events are chained and kept on the
+ *  device and never reach Firestore. */
+const demoAuditRecorder = new AuditRecorder(localAuditStore, {
+  allowDemo: true,
+});
+
+/**
+ * The session-wide recorder singleton the commit points report to.
+ * Batch 1.5: a thin routing facade — DEMO_ reports go to the demo
+ * recorder (device-local trail); every other workspace keeps the
+ * Firestore recorder. Call sites use only record() and
+ * setAssistedByProvider(); the provider is forwarded to both
+ * recorders so assisted-mode stamping covers demo commits too.
+ */
+export const auditRecorder = {
+  record(input: AuditEventInput): void {
+    if (input.workspaceId && input.workspaceId.startsWith('DEMO_')) {
+      demoAuditRecorder.record(input);
+    } else {
+      firestoreAuditRecorder.record(input);
+    }
+  },
+  setAssistedByProvider(
+    provider:
+      | ((input: AuditEventInput) => { uid: string; name: string } | null)
+      | null
+  ): void {
+    firestoreAuditRecorder.setAssistedByProvider(provider);
+    demoAuditRecorder.setAssistedByProvider(provider);
+  },
+};
 
 function toEvent(docSnap: { id: string; data: () => unknown }): AuditEvent {
   return { ...(docSnap.data() as AuditEvent), id: docSnap.id };
@@ -110,6 +156,15 @@ export async function fetchEntityHistory(
   entityId: string,
   max = 100
 ): Promise<AuditEvent[]> {
+  // Batch 1.5: demo history lives in the device-local trail.
+  if (workspaceId.startsWith('DEMO_')) {
+    return demoAuditEntityEvents(
+      localAuditStore.listEvents(workspaceId),
+      entityType,
+      entityId,
+      max
+    );
+  }
   const snap = await getDocs(
     query(
       collection(db, COLLECTION),
@@ -133,6 +188,11 @@ export async function fetchWorkspaceEvents(
   workspaceId: string,
   max = 300
 ): Promise<AuditEvent[]> {
+  // Batch 1.5: the demo desk reads the device-local trail — the
+  // Firestore read is denied to the demo user by the rules' design.
+  if (workspaceId.startsWith('DEMO_')) {
+    return recentDemoAuditEvents(localAuditStore.listEvents(workspaceId), max);
+  }
   try {
     const snap = await getDocs(
       query(
@@ -171,6 +231,12 @@ export async function fetchChainForVerification(
   workspaceId: string,
   cap = VERIFY_CAP
 ): Promise<ChainFetch> {
+  // Batch 1.5: the demo chain verifies from the device-local trail —
+  // the events carry the same hash chain (auditChain math), so
+  // verification is as meaningful locally as in the cloud stream.
+  if (workspaceId.startsWith('DEMO_')) {
+    return demoAuditChainSlice(localAuditStore.listEvents(workspaceId), cap);
+  }
   let events: AuditEvent[] = [];
   try {
     const snap = await getDocs(

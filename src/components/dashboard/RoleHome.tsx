@@ -279,7 +279,7 @@ export const KpiGrid: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavi
   const { t } = useLanguage();
   const { activeWorkspace, checkPermission } = useAuthWorkspace();
   const { safeTranslate } = useLanguage();
-  const { devotees, treasury, poojaBookings, cows, gurukulStudents, collectionWindows, treasuryExactTotals } = useData();
+  const { devotees, treasury, poojaBookings, cows, gurukulStudents, collectionWindows, treasuryExactTotals, isDataLoading } = useData();
 
   const orgTypeKey = (activeWorkspace.type || 'Mandir').toLowerCase();
   const isGurukulLike = ['gurukul', 'vidyalaya', 'pathshala'].includes(orgTypeKey);
@@ -346,17 +346,26 @@ export const KpiGrid: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavi
         >
           <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.netTreasuryFund')}</span>
           <div className="flex items-end justify-between mt-1">
-            <span className="text-2xl font-bold text-temple-900">
-              <CountUp value={netBalance} format={(n) => `${activeWorkspace.currencySymbol} ${Math.round(n).toLocaleString('en-IN')}`} />
-            </span>
-            {treasuryIsPartial ? (
-              <span className="text-[10px] text-amber-700 font-bold bg-amber-50 px-1.5 py-0.5 rounded">
-                {safeTranslate('kpi_treasury_partial', 'Loaded window only', 'শুধু লোড করা অংশ', 'केवल लोड किया भाग')}
-              </span>
+            {isDataLoading ? (
+              // Batch 1.5: hold the figure (and its provenance pill) at a
+              // neutral placeholder until the initial payload resolves —
+              // a mid-hydration sum is not the ledger's figure.
+              <span className="inline-block h-7 w-24 rounded bg-temple-100 animate-pulse" aria-hidden />
             ) : (
-              <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">
-                {safeTranslate('kpi_treasury_full', 'Full ledger', 'সম্পূর্ণ খাতা', 'पूरा खाता')}
-              </span>
+              <>
+                <span className="text-2xl font-bold text-temple-900">
+                  <CountUp value={netBalance} format={(n) => `${activeWorkspace.currencySymbol} ${Math.round(n).toLocaleString('en-IN')}`} />
+                </span>
+                {treasuryIsPartial ? (
+                  <span className="text-[10px] text-amber-700 font-bold bg-amber-50 px-1.5 py-0.5 rounded">
+                    {safeTranslate('kpi_treasury_partial', 'Loaded window only', 'শুধু লোড করা অংশ', 'केवल लोड किया भाग')}
+                  </span>
+                ) : (
+                  <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">
+                    {safeTranslate('kpi_treasury_full', 'Full ledger', 'সম্পূর্ণ খাতা', 'पूरा खाता')}
+                  </span>
+                )}
+              </>
             )}
           </div>
         </div>
@@ -440,7 +449,7 @@ export const TrusteeDayBand: React.FC<{
 }> = ({ onNavigate, approvalsAwaiting, standbyCount }) => {
   const { t, safeTranslate } = useLanguage();
   const { activeWorkspace, checkPermission } = useAuthWorkspace();
-  const { treasury, poojaBookings, cows, gurukulStudents, collectionWindows, treasuryExactTotals } = useData();
+  const { treasury, poojaBookings, cows, gurukulStudents, collectionWindows, treasuryExactTotals, isDataLoading } = useData();
 
   const orgTypeKey = (activeWorkspace.type || 'Mandir').toLowerCase();
   const isGurukulLike = ['gurukul', 'vidyalaya', 'pathshala'].includes(orgTypeKey);
@@ -517,17 +526,25 @@ export const TrusteeDayBand: React.FC<{
         >
           <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.netTreasuryFund')}</span>
           <div className="flex items-end justify-between mt-1">
-            <span className="text-2xl font-black text-temple-900 tnum">
-              <CountUp value={netBalance} format={(n) => `${activeWorkspace.currencySymbol} ${Math.round(n).toLocaleString('en-IN')}`} />
-            </span>
-            {treasuryIsPartial ? (
-              <span className="text-[10px] text-amber-700 font-bold bg-amber-50 px-1.5 py-0.5 rounded">
-                {safeTranslate('kpi_treasury_partial', 'Loaded window only', 'শুধু লোড করা অংশ', 'केवल लोड किया भाग')}
-              </span>
+            {isDataLoading ? (
+              // Batch 1.5: same hydration gate as KpiGrid above — no
+              // figure (or provenance pill) until the payload resolves.
+              <span className="inline-block h-7 w-24 rounded bg-temple-100 animate-pulse" aria-hidden />
             ) : (
-              <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">
-                {safeTranslate('kpi_treasury_full', 'Full ledger', 'সম্পূর্ণ খাতা', 'पूरा खाता')}
-              </span>
+              <>
+                <span className="text-2xl font-black text-temple-900 tnum">
+                  <CountUp value={netBalance} format={(n) => `${activeWorkspace.currencySymbol} ${Math.round(n).toLocaleString('en-IN')}`} />
+                </span>
+                {treasuryIsPartial ? (
+                  <span className="text-[10px] text-amber-700 font-bold bg-amber-50 px-1.5 py-0.5 rounded">
+                    {safeTranslate('kpi_treasury_partial', 'Loaded window only', 'শুধু লোড করা অংশ', 'केवल लोड किया भाग')}
+                  </span>
+                ) : (
+                  <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">
+                    {safeTranslate('kpi_treasury_full', 'Full ledger', 'সম্পূর্ণ খাতা', 'पूरा खाता')}
+                  </span>
+                )}
+              </>
             )}
           </div>
         </div>

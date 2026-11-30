@@ -45,6 +45,7 @@ import { openPlanUpgrade } from '../../billing/PlanUpgradeFlow';
 import { useWorkspaceTaxonomy } from '../../hooks/useWorkspaceTaxonomy';
 import { SampleBadge } from '../common/SampleBadge';
 import { isSampleRecord } from '../../lib/sampleData';
+import { todayLocalYmd } from '../../lib/localDate';
 import { useData } from '../../context/DataContext';
 import { WindowedNotice } from '../common/WindowedNotice';
 import { RecordHistory } from '../audit/RecordHistory';
@@ -687,7 +688,7 @@ export const DevoteeGrid: React.FC = () => {
       d.totalDonated.toString(),
       d.pin,
     ]);
-    exportToCSV(`Devotee_Directory_${activeWorkspace.type}_${new Date().toISOString().slice(0, 10)}.csv`, headers, rows);
+    exportToCSV(`Devotee_Directory_${activeWorkspace.type}_${todayLocalYmd()}.csv`, headers, rows);
     showToast(t('org.people.devoteeGrid.directoryCsvExportedSuccessfully'), 'success');
   };
 

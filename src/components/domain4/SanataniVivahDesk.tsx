@@ -13,6 +13,18 @@ import { useLanguage } from '../../context/LanguageContext';
 import { friendlyError } from '../../lib/friendlyError';
 import { useNotifications } from '../../context/NotificationContext';
 import { usePlanGate } from '../../hooks/usePlanGate';
+import { isDemoWorkspaceId } from '../../lib/workspaceKind';
+import {
+  demoVivahConnectionId,
+  demoVivahConnectionMap,
+  demoVivahConnectionsKey,
+  demoVivahProfilesKey,
+  loadDemoVivahConnections,
+  loadDemoVivahProfiles,
+  seedDemoVivahProfiles,
+  upsertDemoVivahConnection,
+  upsertDemoVivahProfile,
+} from '../../lib/demoVivah';
 
 export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isOnline?: boolean }) {
   const { currentDevotee, activeWorkspace } = useAuthWorkspace();
@@ -88,6 +100,27 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
   useEffect(() => {
     if (!workspaceId) { setLoading(false); return; }
 
+    // Batch 1.5 (mirrors PersonalSadhanaDesk / lib/demoSadhana): in a
+    // DEMO_ workspace the communities read is denied by the rules' own
+    // design, so the desk runs on its device-local plane
+    // (lib/demoVivah) and never subscribes to Firestore.
+    if (isDemoWorkspaceId(workspaceId)) {
+      try {
+        const storedProfiles = loadDemoVivahProfiles(localStorage.getItem(demoVivahProfilesKey(workspaceId)));
+        setProfiles(storedProfiles);
+        localStorage.setItem(demoVivahProfilesKey(workspaceId), JSON.stringify(storedProfiles));
+        setConnections(demoVivahConnectionMap(
+          loadDemoVivahConnections(localStorage.getItem(demoVivahConnectionsKey(workspaceId))),
+          currentUser?.id
+        ));
+      } catch {
+        setProfiles(seedDemoVivahProfiles());
+      }
+      setLoadError(null);
+      setLoading(false);
+      return;
+    }
+
     // Load Profiles
     const profRef = collection(db, `communities/${workspaceId}/vivah_profiles`);
     const unsubProf = onSnapshot(profRef, snap => {
@@ -96,19 +129,8 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
         setProfiles(p);
         localStorage.setItem(`sb_vivah_profiles_${workspaceId}`, JSON.stringify(p));
       } else {
-        // Seed demo profiles
-        setProfiles([
-          {
-            uid: 'sys-demo-1', name: 'Aarushi Sharma', gender: 'FEMALE', dob: '1995-04-12', 
-            height: '5\'4"', gotra: 'Bharadwaj', dosha: 'None', profession: 'Software Engineer', 
-            location: 'Bangalore', bio: 'Looking for a compatible partner.', photoUrl: ''
-          },
-          {
-            uid: 'sys-demo-2', name: 'Vikram Singh', gender: 'MALE', dob: '1992-08-25', 
-            height: '5\'11"', gotra: 'Kashyap', dosha: 'Manglik', profession: 'Doctor', 
-            location: 'Delhi', bio: 'Family oriented.', photoUrl: ''
-          }
-        ]);
+        // Seed demo profiles (lib/demoVivah — one source for both planes)
+        setProfiles(seedDemoVivahProfiles());
       }
       setLoadError(null);
       setLoading(false);
@@ -146,6 +168,19 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
     
     setSubmitting(true);
     try {
+      // Batch 1.5: demo profiles live on the device-local plane — the
+      // local save IS the durable write, so the success toast is true.
+      if (workspaceId && isDemoWorkspaceId(workspaceId)) {
+        const mine = { uid: currentUser?.id || '', ...profileForm, updatedAt: Date.now() };
+        setProfiles((prev) => {
+          const next = upsertDemoVivahProfile(prev, mine);
+          try { localStorage.setItem(demoVivahProfilesKey(workspaceId), JSON.stringify(next)); } catch { /* in-memory copy still applies */ }
+          return next;
+        });
+        showToast('Profile updated successfully!', 'success');
+        setActiveTab('BROWSE');
+        return;
+      }
       const batch = writeBatch(db);
       const docRef = doc(db, `communities/${workspaceId}/vivah_profiles/${currentUser?.id}`);
       batch.set(docRef, {
@@ -168,6 +203,25 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
   const handleConnect = async (targetUid: string) => {
     if (!checkGate('devotees', 10)) return; // Requires standard plan to connect
     if (!myProfile) return showToast('Please create your profile first.', 'error');
+    // Batch 1.5: demo connections live on the device-local plane and
+    // work offline, exactly as the demo promises — no internet gate.
+    if (workspaceId && isDemoWorkspaceId(workspaceId)) {
+      const conn = {
+        id: demoVivahConnectionId(currentUser?.id || '', targetUid),
+        fromId: currentUser?.id || '',
+        toId: targetUid,
+        status: 'PENDING',
+        updatedAt: Date.now(),
+      };
+      const stored = upsertDemoVivahConnection(
+        loadDemoVivahConnections(localStorage.getItem(demoVivahConnectionsKey(workspaceId))),
+        conn
+      );
+      try { localStorage.setItem(demoVivahConnectionsKey(workspaceId), JSON.stringify(stored)); } catch { /* in-memory map below still applies */ }
+      setConnections(demoVivahConnectionMap(stored, currentUser?.id));
+      showToast('Connection request sent!', 'success');
+      return;
+    }
     if (!isOnline) return showToast('Connection requires internet access.', 'offline');
     
     try {
@@ -191,6 +245,18 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
   };
 
   const handleConnectionResponse = async (targetUid: string, action: 'ACCEPTED' | 'REJECTED') => {
+    // Batch 1.5: demo responses settle on the device-local plane.
+    if (workspaceId && isDemoWorkspaceId(workspaceId)) {
+      const stored = loadDemoVivahConnections(localStorage.getItem(demoVivahConnectionsKey(workspaceId)));
+      const existing = stored.find((c) => c.id === demoVivahConnectionId(currentUser?.id || '', targetUid));
+      if (existing) {
+        const next = upsertDemoVivahConnection(stored, { ...existing, status: action, updatedAt: Date.now() });
+        try { localStorage.setItem(demoVivahConnectionsKey(workspaceId), JSON.stringify(next)); } catch { /* in-memory map below still applies */ }
+        setConnections(demoVivahConnectionMap(next, currentUser?.id));
+      }
+      showToast(`Request ${action.toLowerCase()}!`, 'success');
+      return;
+    }
     try {
       const batch = writeBatch(db);
       const connId = [currentUser?.id, targetUid].sort().join('_');

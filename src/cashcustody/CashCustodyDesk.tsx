@@ -103,8 +103,10 @@ export const CashCustodyDesk: React.FC = () => {
    * user (rules bind actorUid to request.auth.uid; the Firebase uid
    * leads, exactly as DataContext / PublishedAccountsPanel resolve
    * it); the typed counting-room names stay inside the event details.
-   * The recorder skips DEMO_ workspaces and actorless events itself,
-   * and never throws — the counting room cannot break on its mirror. */
+   * The recorder skips actorless events itself; DEMO_ workspaces are
+   * routed to the device-local audit trail (Batch 1.5), never to the
+   * cloud stream. It never throws — the counting room cannot break
+   * on its mirror. */
   const actorUid =
     (firebaseUser as { uid?: string } | null)?.uid || currentUser?.id || '';
   const actorName = resolveActorName(

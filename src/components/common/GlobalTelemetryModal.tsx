@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Activity, X, Trash2, Download, Copy, Check, Filter } from 'lucide-react';
 import { subscribeTelemetry, clearTelemetryLogs } from '../../utils/gtm';
+import { todayLocalYmd } from '../../lib/localDate';
 import { TelemetryEventLog } from '../../types';
 import { useToast } from '../../context/ToastContext';
 
@@ -45,7 +46,7 @@ export const GlobalTelemetryModal: React.FC<GlobalTelemetryModalProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `GA4_DataLayer_Logs_${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `GA4_DataLayer_Logs_${todayLocalYmd()}.json`;
     a.click();
     showToast('Telemetry event log exported', 'success');
   };

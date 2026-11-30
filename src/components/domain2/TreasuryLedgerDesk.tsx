@@ -726,7 +726,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
     link.setAttribute('href', encodedUri);
     link.setAttribute(
       'download',
-      `Tally_Prime_Ledger_${activeWorkspace.name?.replace(/\s+/g, '_') || 'Trust'}_${new Date().toISOString().slice(0, 10)}.csv`
+      `Tally_Prime_Ledger_${activeWorkspace.name?.replace(/\s+/g, '_') || 'Trust'}_${todayLocalYmd()}.csv`
     );
     document.body.appendChild(link);
     link.click();
@@ -788,7 +788,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `Treasury_Ledger_Audited_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.setAttribute('download', `Treasury_Ledger_Audited_${todayLocalYmd()}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

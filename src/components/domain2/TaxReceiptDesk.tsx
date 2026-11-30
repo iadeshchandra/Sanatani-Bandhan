@@ -37,6 +37,7 @@ import { findReceiptGaps, findDuplicateReceipts, formatReceiptNumber } from '../
 import { downloadAuditPack } from '../../utils/auditPack';
 import { useLanguage } from '../../context/LanguageContext';
 import { friendlyError } from '../../lib/friendlyError';
+import { todayLocalYmd } from '../../lib/localDate';
 import { WindowedNotice } from '../common/WindowedNotice';
 
 export const TaxReceiptDesk: React.FC = () => {
@@ -367,7 +368,7 @@ export const TaxReceiptDesk: React.FC = () => {
         {/* Primary Bulk Generation Action */}
         <div className="flex flex-wrap items-center gap-3">
           <DataExportButton
-            filename={`80G_register_${new Date().toISOString().slice(0, 10)}.csv`}
+            filename={`80G_register_${todayLocalYmd()}.csv`}
             label="Export 80G Register"
             records={eligibleTransactions.map((tx) => ({
               receiptNumber: tx.taxReceiptNumber || tx.referenceNo || tx.id,
