@@ -31,6 +31,7 @@ export const core: CoreFragment = {
       syncing: "सिंक होत आहे",
       status: "स्थिती",
       back: "मागे",
+      confirmCannotUndoBody: "हे पूर्ववत करता येणार नाही.",
     },
     errors: {
       saveFailed: "हे जतन करता आले नाही. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.",
@@ -81,7 +82,7 @@ export const core: CoreFragment = {
       closeScanner: "स्कॅनर बंद करा",
       completeLocation: "कृपया स्थान / पत्ता निवड विभाग पूर्ण करा.",
       creatingAccount: "आपले खाते तयार केले जात आहे…",
-      enterAdminEmail: "कृपया प्रथम ओळख फील्डमध्ये आपला प्रशासक ईमेल पत्ता प्रविष्ट करा.",
+      enterAdminEmail: "कृपया प्रथम ओळख फील्डमध्ये आपला ईमेल पत्ता प्रविष्ट करा — आम्ही पासवर्ड रीसेट दुवा तिथेच पाठवू.",
       fillRequired: "कृपया सर्व आवश्यक फील्ड भरा.",
       googleExpired: "गुगल सत्र कालबाह्य — कृपया “गुगलने साइन अप” पुन्हा दाबा.",
       googleMismatch: "गुगल सत्र जुळत नाही — कृपया पुन्हा प्रयत्न करा.",
