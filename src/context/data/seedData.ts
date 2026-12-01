@@ -295,7 +295,7 @@ export const INITIAL_TREASURY: TreasuryTransaction[] = [
     is80GEligible: true,
     taxReceiptIssued: true,
     taxReceiptNumber: 'SB-80G-2026-0042',
-    auditVerified: true,
+    auditVerified: false,
   },
   {
     id: 'tx-02',
@@ -311,7 +311,7 @@ export const INITIAL_TREASURY: TreasuryTransaction[] = [
     is80GEligible: true,
     taxReceiptIssued: true,
     taxReceiptNumber: 'SB-80G-2026-0043',
-    auditVerified: true,
+    auditVerified: false,
   },
   {
     id: 'tx-03',
@@ -324,7 +324,7 @@ export const INITIAL_TREASURY: TreasuryTransaction[] = [
     vendorName: 'Kashi Desi Ghee & Grain Bhandar',
     paymentMode: 'Bank Transfer (NEFT)',
     purpose: 'Pure Desi Bilona Ghee, Basmati Rice & Moong Dal for Bhandara',
-    auditVerified: true,
+    auditVerified: false,
   },
   {
     id: 'tx-04',
@@ -341,7 +341,7 @@ export const INITIAL_TREASURY: TreasuryTransaction[] = [
     is80GEligible: true,
     taxReceiptIssued: true,
     taxReceiptNumber: 'SB-80G-2026-0044',
-    auditVerified: true,
+    auditVerified: false,
   },
   {
     id: 'tx-05',
@@ -354,7 +354,7 @@ export const INITIAL_TREASURY: TreasuryTransaction[] = [
     vendorName: 'Rigveda Parayana Acharyas (5 Pandits)',
     paymentMode: 'Cash / Voucher',
     purpose: 'Shravana Somwar Vedic Chant and Archana Sambhavana',
-    auditVerified: true,
+    auditVerified: false,
   },
   {
     id: 'tx-06',
@@ -370,7 +370,7 @@ export const INITIAL_TREASURY: TreasuryTransaction[] = [
     is80GEligible: true,
     taxReceiptIssued: true,
     taxReceiptNumber: 'SB-80G-2026-0045',
-    auditVerified: true,
+    auditVerified: false,
   }
 ];
 

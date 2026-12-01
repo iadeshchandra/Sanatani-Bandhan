@@ -10,7 +10,6 @@ import {
   Receipt,
   FileCheck,
   Printer,
-  RotateCcw,
   CheckCircle2,
   AlertTriangle,
   History,
@@ -173,7 +172,12 @@ export const HundiCountingAuditDesk: React.FC = () => {
 
   // Step 1: Vault Setup & Dual-Custody State
   const [selectedHundiId, setSelectedHundiId] = useState<string>('HUNDI-01');
-  const [leadSealNo, setLeadSealNo] = useState<string>(() => `SL-${Math.floor(100000 + Math.random() * 900000)}`);
+  // AUDIT BATCH 7: the lead seal serial is the number stamped on the
+  // PHYSICAL seal, typed in by the counters. It used to be randomly
+  // pre-generated here (and re-rollable via a dice button), which put
+  // an invented number on a signed custody attestation. It now starts
+  // empty and posting refuses until the real serial is entered.
+  const [leadSealNo, setLeadSealNo] = useState<string>('');
   const [isSealIntact, setIsSealIntact] = useState<boolean>(true);
   const [cctvRoom, setCctvRoom] = useState<string>('CCTV-VAULT-04 (High-Def Dual Cam)');
 
@@ -481,6 +485,19 @@ export const HundiCountingAuditDesk: React.FC = () => {
       }
     }
 
+    // AUDIT BATCH 7: the physical lead seal's own serial must be typed
+    // in before posting — the attestation below prints it as the seal
+    // that was on the box, so an empty (or invented) serial may never
+    // reach it.
+    if (leadSealNo.trim().length < 3) {
+      showToast(
+        'Enter the serial stamped on the physical lead seal before posting — it is typed from the seal itself, never generated.',
+        'error',
+        'Seal Serial Required'
+      );
+      return;
+    }
+
     // Compromised seal must be documented before the session can be posted
     if (!isSealIntact && auditNotes.trim().length < 20) {
       showToast(
@@ -587,7 +604,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
   const handleStartNewSession = () => {
     // Reset all states
     setCurrentStep('LOCKED');
-    setLeadSealNo(`SL-${Math.floor(100000 + Math.random() * 900000)}`);
+    setLeadSealNo('');
     setIsKey1Unlocked(false);
     setIsKey2Unlocked(false);
     setKey1Pin('');
@@ -636,6 +653,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
             </div>
             <div>
               <p><strong>{t('org.finance.hundiAudit.leadSealSerial')}</strong> {leadSealNo} (Physical Seal Intact)</p>
+              <p className="text-[10px] italic">Session record retained on this device; the counted total is posted to the Treasury Ledger.</p>
               <p><strong>{t('org.finance.hundiAudit.cctvAuditRoom')}</strong> {cctvRoom}</p>
               <p><strong>{t('org.finance.hundiAudit.treasuryRef')}</strong> {postedSession?.treasuryTxId || 'PENDING'}</p>
               <p><strong>{t('org.finance.hundiAudit.status')}</strong>{' '}{t('org.finance.hundiAudit.cosignedPostedToGeneralTreasury')}</p>
@@ -912,16 +930,9 @@ export const HundiCountingAuditDesk: React.FC = () => {
                         type="text"
                         value={leadSealNo}
                         onChange={(e) => setLeadSealNo(e.target.value)}
+                        placeholder="e.g. SL-482913 — as stamped on the seal"
                         className="w-full bg-white border border-temple-200 rounded-xl px-3 py-2 text-xs font-mono font-bold text-amber-700 focus:outline-none focus:border-amber-500"
                       />
-                      <button
-                        type="button"
-                        onClick={() => setLeadSealNo(`SL-${Math.floor(100000 + Math.random() * 900000)}`)}
-                        className="px-2 py-2 rounded-xl bg-white hover:bg-temple-50 text-temple-600 text-xs"
-                        title={t('org.finance.hundiAudit.generateRandomSealNo')}
-                      >
-                        <RotateCcw className="w-3.5 h-3.5" />
-                      </button>
                     </div>
                     <span className="text-[10px] text-stone-500">{t('org.finance.hundiAudit.verifiedAgainstBoxDispatchLedger')}</span>
                   </div>
@@ -1789,7 +1800,7 @@ export const HundiCountingAuditDesk: React.FC = () => {
               <div>
                 <h3 className="text-base font-black text-temple-900">{t('org.finance.hundiAudit.historicalHundiCountingAuditRecords')}</h3>
                 <p className="text-xs text-temple-500">
-                  Review previously locked and verified Hundi sessions, lead seal records, and reprint vouchers.
+                  Review previously locked and verified Hundi sessions, lead seal records, and reprint vouchers. Session records are kept on this device; the counted total itself is posted to the Treasury Ledger.
                 </p>
               </div>
 

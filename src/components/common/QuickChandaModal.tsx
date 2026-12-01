@@ -190,7 +190,7 @@ export const QuickChandaModal: React.FC<QuickChandaModalProps> = ({
       taxReceiptIssued: !!activeWorkspace?.trust80GRegistered,
       taxReceiptNumber: receiptSerialNo,
       devoteePan: pan.trim().toUpperCase() || undefined,
-      auditVerified: true,
+      auditVerified: false,
     };
 
     // Save via DataContext — the ledger of record (root `treasury`, the

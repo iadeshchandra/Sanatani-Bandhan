@@ -339,7 +339,7 @@ export const GurukulHome: React.FC<{ onNavigate: (id: string) => void }> = ({ on
                     <p className="text-[10px] text-stone-500 font-mono">{s.rollNo} · {s.courseLevel}</p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="text-sm font-black text-maroon-wine">{s.shlokaRecitationScore}<span className="text-[10px] font-bold text-stone-600">/100</span></p>
+                    <p className="text-sm font-black text-maroon-wine">{s.shlokaRecitationScore != null ? <>{s.shlokaRecitationScore}<span className="text-[10px] font-bold text-stone-600">/100</span></> : <span className="text-[10px] font-bold text-stone-600">Not recorded</span>}</p>
                     <p className="text-[9px] uppercase tracking-widest text-amber-700 font-bold flex items-center gap-1 justify-end">
                       <Sparkles className="w-2.5 h-2.5" /> Kanthastha
                     </p>

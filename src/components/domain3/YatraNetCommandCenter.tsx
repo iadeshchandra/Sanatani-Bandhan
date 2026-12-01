@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Compass,
   Radio,
@@ -130,44 +130,13 @@ const INITIAL_SECTORS: SectorZone[] = [
   },
 ];
 
-// Initial Active Emergency SOS Alerts
-const INITIAL_ALERTS: EmergencyAlert[] = [
-  {
-    id: 'sos-101',
-    sectorId: 'sec-garbhagriha',
-    sectorName: 'Inner Sanctum Garbhagriha Enclosure',
-    title: 'Garbhagriha Sanctum Threshold Overcrowding',
-    description: 'Pilgrim velocity dropped to 12/min. Devotees halting at silver railing for darshan.',
-    severity: 'CRITICAL_SOS',
-    status: 'ACTIVE',
-    timestamp: '12:41 PM',
-    reportedBy: 'CCTV AI Flow Tracker #04',
-  },
-  {
-    id: 'sos-102',
-    sectorId: 'sec-waiting-hall',
-    sectorName: 'Pilgrim Holding Hall (Ananda Mandapam)',
-    title: 'Medical Emergency: Dehydration & Dizziness',
-    description: 'Elderly pilgrim experiencing heat distress at Queue Row #7. Immediate ORS needed.',
-    severity: 'MEDICAL_HIGH',
-    status: 'ACTIVE',
-    timestamp: '12:44 PM',
-    reportedBy: 'Sevadar Ramesh K. (Radio CH-3)',
-  },
-  {
-    id: 'sos-103',
-    sectorId: 'sec-main-gate',
-    sectorName: 'Main Gopuram Gate (Purva Dwar)',
-    title: 'Footwear Token Dispenser Queue Surge',
-    description: 'Tourist bus influx of 180 devotees arrived simultaneously at north portico.',
-    severity: 'INFO',
-    status: 'RESOLVED',
-    timestamp: '12:20 PM',
-    reportedBy: 'Gate Supervisor Rajesh',
-    respondersAssigned: 4,
-    resolvedAt: '12:35 PM',
-  },
-];
+// AUDIT BATCH 7: this file used to seed INITIAL_ALERTS — a set of
+// invented emergencies (a sanctum overcrowding SOS, a "CCTV AI Flow
+// Tracker" report) shown as live incidents whenever the real alert
+// subscription was empty. Invented emergencies are never presented
+// as real: alerts now start empty, an empty live snapshot shows the
+// honest no-incidents state, and only alerts genuinely raised
+// through yatranetService (or broadcast from this session) appear.
 
 export const YatraNetCommandCenter: React.FC = () => {
   const { activeWorkspace, activeWorkspaceId, currentUser } = useAuthWorkspace();
@@ -176,10 +145,16 @@ export const YatraNetCommandCenter: React.FC = () => {
   const { showToast } = useToast();
   const { t } = useLanguage();
 
-  // Core State
+  // Core State. AUDIT BATCH 7: sectors are a hardcoded ILLUSTRATIVE
+  // layout (no sensor feed exists) and carry the permanent sample
+  // banner below; alerts are REAL (yatranetService) and start empty.
   const [sectors, setSectors] = useState<SectorZone[]>(INITIAL_SECTORS);
-  const [alerts, setAlerts] = useState<EmergencyAlert[]>(INITIAL_ALERTS);
+  const [alerts, setAlerts] = useState<EmergencyAlert[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  // Alerts genuinely broadcast from THIS session (real addAlert
+  // writes). A lagging/empty snapshot must not erase them — but
+  // nothing else may survive an empty snapshot.
+  const localBroadcastsRef = useRef<EmergencyAlert[]>([]);
 
   // Real-time Fetch: subscribe to alerts in Firestore
   useEffect(() => {
@@ -189,7 +164,7 @@ export const YatraNetCommandCenter: React.FC = () => {
       if (liveAlerts && liveAlerts.length > 0) {
         setAlerts(liveAlerts as EmergencyAlert[]);
       } else {
-        setAlerts(INITIAL_ALERTS);
+        setAlerts(localBroadcastsRef.current);
       }
       setLoading(false);
     });
@@ -315,7 +290,9 @@ export const YatraNetCommandCenter: React.FC = () => {
 
     try {
       const created = await addAlert(workspaceId, newAlertData);
-      setAlerts((prev) => [{ id: created.id, ...newAlertData } as EmergencyAlert, ...prev]);
+      const createdAlert = { id: created.id, ...newAlertData } as EmergencyAlert;
+      localBroadcastsRef.current = [createdAlert, ...localBroadcastsRef.current];
+      setAlerts((prev) => [createdAlert, ...prev]);
       showToast(t('surfaces.yatraCommand.ccToastSosMsg'), 'success', t('surfaces.yatraCommand.ccToastSosTitle'));
     } catch (err) {
       console.error('Error broadcasting SOS alert:', err);
@@ -368,21 +345,12 @@ export const YatraNetCommandCenter: React.FC = () => {
     }, 400);
   };
 
-  // Simulated Live Telemetry Pulse (Crowd flux fluctuation)
-  const handleTriggerTelemetryPulse = () => {
-    setSectors((prev) =>
-      prev.map((s) => {
-        // Random micro delta +/- 15 pilgrims
-        const delta = Math.floor(Math.random() * 31) - 15;
-        const newCap = Math.max(20, Math.min(s.maxCapacity, s.currentCapacity + delta));
-        return {
-          ...s,
-          currentCapacity: newCap,
-        };
-      })
-    );
-    showToast(t('surfaces.yatraCommand.ccToastPulseMsg'), 'info', t('surfaces.yatraCommand.ccToastPulseTitle'));
-  };
+  // AUDIT BATCH 7: the "Sync Radar" telemetry pulse is REMOVED. It
+  // jittered the sector counts with Math.random and toasted "IoT
+  // Turnstile & LiDAR telemetry refreshed" — random numbers dressed
+  // as a live sensor feed. No such feed exists; the counts are the
+  // labelled illustrative layout and change only when a sevadar
+  // redeployment is executed above.
 
   return (
     <div className="min-h-screen bg-temple-100 text-temple-900 font-sans pb-24 selection:bg-amber-500 selection:text-slate-950">
@@ -417,16 +385,6 @@ export const YatraNetCommandCenter: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <button
             type="button"
-            onClick={handleTriggerTelemetryPulse}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-temple-50 border border-temple-200 text-temple-700 text-xs sm:text-sm font-bold transition-all cursor-pointer"
-            title={t('surfaces.yatraCommand.ccRefreshTitle')}
-          >
-            <RefreshCw className="w-3.5 h-3.5 text-amber-700" />
-            <span className="hidden sm:inline">{t('surfaces.yatraCommand.ccSyncRadar')}</span>
-          </button>
-
-          <button
-            type="button"
             onClick={() => openGuide('YATRANET_GIS')}
             className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-700 text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer group"
             title={t('surfaces.yatraCommand.ccSopTitle')}
@@ -437,6 +395,15 @@ export const YatraNetCommandCenter: React.FC = () => {
           </button>
         </div>
       </header>
+
+      {/* AUDIT BATCH 7: permanent sample banner over the illustrative
+          sector/KPI half of this desk (the alerts half is real). */}
+      <div className="bg-amber-50 border-b border-amber-300 px-4 sm:px-6 py-2.5">
+        <p className="max-w-7xl mx-auto text-[11px] sm:text-xs font-bold text-amber-800 flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 shrink-0" />
+          {t('surfaces.yatraCommand.ccSampleBanner')}
+        </p>
+      </div>
 
       {/* ========================================================================= */}
       {/* 2. REAL-TIME KPI HUD BAR                                                  */}

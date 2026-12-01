@@ -109,7 +109,7 @@ export const TallyExportDesk: React.FC = () => {
             Tally Prime XML Export Engine
           </h1>
           <p className="text-xs sm:text-sm text-temple-500 mt-1">
-            Automated double-entry voucher XML generation for temple auditors and Chartered Accountants (CAs).
+            Exports each ledger entry as a double-entry Tally voucher — debit and credit legs generated from the single-entry ledger — for temple auditors and Chartered Accountants (CAs).
           </p>
           <p className="text-xs text-emerald-700 font-semibold mt-1.5">
             Source: your live treasury ledger ({ledgerTransactions.length} income transaction{ledgerTransactions.length !== 1 ? 's' : ''}) — no sample data.

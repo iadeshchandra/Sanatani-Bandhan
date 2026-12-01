@@ -330,7 +330,7 @@ export const PersonalAccountDesk: React.FC<{
       id: 'faq-8',
       category: 'MANAGER',
       role: 'Trustee / Admin',
-      title: 'How to perform Monthly Fiduciary Double-Entry Audit & Exports?',
+      title: 'How to perform Monthly Fiduciary Audit & Exports?',
       steps: [
         'Go to Audit Log Desk under Enterprise Compliance.',
         'Select date range and filter by Cash, UPI, Bank Transfer, or In-Kind Asset donations.',

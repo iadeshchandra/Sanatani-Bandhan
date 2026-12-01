@@ -228,7 +228,13 @@ describe('surfaces + vibe dict completeness (en/hi/bn authored)', () => {
     // ONLY the core-fragment surfaces slice, as it always did; the
     // FULL dictionary (all namespaces, all 10 languages, exact total
     // 7,905 + parity) is guarded by languageCensusBatch3.test.ts.
-    expect(keysOf(en).length).toBe(2447);
+    // AUDIT BATCH 7 (2026-12-01) raises the slice pin to 2449: +2
+    // leaves — surfaces.yatraCommand.ccSampleBanner and
+    // surfaces.tacticalRadar.simBanner (the permanent SAMPLE /
+    // SIMULATION banners on the two live-mounted simulation
+    // surfaces), in all 10 languages. en/hi/bn authored;
+    // gu/kn/ml/mr/sa/ta/te are careful drafts (proofread follow-up).
+    expect(keysOf(en).length).toBe(2449);
     for (const bucket of Object.keys(en)) {
       for (const leaf of Object.keys(en[bucket])) {
         for (const dict of [en, hi, bn]) {
@@ -438,7 +444,14 @@ const WIRED: Array<[string, string]> = [
   ["components/domain2/HundiCountingAuditDesk.tsx", "org.finance.hundiAudit.foreignCurrenciesUsdgbpeur"],
   ["components/domain2/HundiCountingAuditDesk.tsx", "org.finance.hundiAudit.foreignCurrencyVideshiMudra"],
   ["components/domain2/HundiCountingAuditDesk.tsx", "org.finance.hundiAudit.foreignValue"],
-  ["components/domain2/HundiCountingAuditDesk.tsx", "org.finance.hundiAudit.generateRandomSealNo"],
+  // AUDIT BATCH 7: the pair for org.finance.hundiAudit.generateRandomSealNo
+  // is REMOVED from this pin list — deliberately, not by drift. The leaf
+  // titled the dice button that randomly generated a lead-seal serial;
+  // Batch 7 removed that button (a custody attestation must carry the
+  // serial stamped on the physical seal, typed in — never a generated
+  // number), so the desk no longer calls the leaf. The leaf itself stays
+  // in the dictionary (Batch 2's key-presence pin still covers it); only
+  // the wiring expectation goes, with the feature it wired.
   ["components/domain2/HundiCountingAuditDesk.tsx", "org.finance.hundiAudit.intactUntampered"],
   ["components/domain2/HundiCountingAuditDesk.tsx", "org.finance.hundiAudit.itemizedDenominationBreakdown"],
   ["components/domain2/HundiCountingAuditDesk.tsx", "org.finance.hundiAudit.leadSealSerial"],

@@ -539,6 +539,12 @@ export const PurohitManagementDesk: React.FC = () => {
 
   const handleConfirmDisbursal = () => {
     if (!settlingBooking) return;
+    // Audit Batch 7 (defence in depth): refuse to record a settlement
+    // for a booking with no recorded dakshina.
+    if (!(typeof settlingBooking.dakshinaAmount === 'number' && settlingBooking.dakshinaAmount > 0)) {
+      showToast('No dakshina recorded for this booking — record the amount before disbursing.', 'error', 'Cannot Disburse');
+      return;
+    }
     const ref = settlementRefInput || `SB-DAKSHINA-${Date.now().toString().slice(-6)}`;
     const updated = {
       ...settledTxIds,
@@ -600,7 +606,11 @@ export const PurohitManagementDesk: React.FC = () => {
         };
       }
 
-      const gross = b.dakshinaAmount || 2100;
+      // Audit Batch 7: a booking with NO recorded dakshina counts
+      // as 0 — this line used to substitute an invented ₹2,100, so
+      // settlements and honorarium totals were computed on money
+      // nobody recorded.
+      const gross = b.dakshinaAmount || 0;
       const trustDed = Math.round(gross * 0.15); // 15% mandir kalyan nidhi
       const net = gross - trustDed;
 
@@ -1358,7 +1368,10 @@ export const PurohitManagementDesk: React.FC = () => {
                   const assigned = booking.assignedPurohit || booking.purohitAssigned || booking.priestAssigned;
                   const isSettled = !!settledTxIds[booking.id];
                   const settlementData = settledTxIds[booking.id];
-                  const netAmount = Math.round((booking.dakshinaAmount || 2100) * 0.85);
+                  // Audit Batch 7: no recorded dakshina → no figure.
+                  // The net used to be computed on an invented ₹2,100.
+                  const hasDakshina = typeof booking.dakshinaAmount === 'number' && booking.dakshinaAmount > 0;
+                  const netAmount = hasDakshina ? Math.round((booking.dakshinaAmount as number) * 0.85) : 0;
 
                   return (
                     <div
@@ -1372,7 +1385,7 @@ export const PurohitManagementDesk: React.FC = () => {
                           <span className="text-stone-600">Yajamana: {booking.devoteeName}</span>
                         </div>
                         <p className="text-[11px] text-stone-500">
-                          Acharya: <strong className="text-amber-700">{assigned || 'Unassigned'}</strong> • Dakshina: {inr(booking.dakshinaAmount)} • Net Honorarium: <strong className="text-emerald-600">{inr(netAmount)}</strong>
+                          Acharya: <strong className="text-amber-700">{assigned || 'Unassigned'}</strong> • Dakshina: {hasDakshina ? inr(booking.dakshinaAmount) : 'Not recorded'}{hasDakshina && <> • Net Honorarium: <strong className="text-emerald-600">{inr(netAmount)}</strong></>}
                         </p>
                       </div>
 
@@ -1389,6 +1402,15 @@ export const PurohitManagementDesk: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => {
+                                // Audit Batch 7: never settle against
+                                // an invented amount — a booking with
+                                // no recorded dakshina cannot be
+                                // disbursed until the real amount is
+                                // recorded on the booking.
+                                if (!hasDakshina) {
+                                  showToast('No dakshina recorded for this booking — record the amount before disbursing.', 'error', 'Cannot Disburse');
+                                  return;
+                                }
                                 setSettlingBooking(booking);
                                 setSettlementRefInput(`UPI-SB-${Date.now().toString().slice(-4)}`);
                               }}
@@ -1784,13 +1806,13 @@ export const PurohitManagementDesk: React.FC = () => {
                 <div className="flex justify-between">
                   <span className="text-stone-500">{t('surfaces.purohitMgmt.mandirKalyanNidhi15')}</span>
                   <span className="font-bold text-stone-500">
-                    -{inr(Math.round((settlingBooking.dakshinaAmount || 2100) * 0.15))}
+                    -{inr(Math.round((settlingBooking.dakshinaAmount || 0) * 0.15))}
                   </span>
                 </div>
                 <div className="border-t border-stone-200 pt-1 flex justify-between text-sm font-black">
                   <span className="text-amber-700">{t('surfaces.purohitMgmt.netPayable2')}</span>
                   <span className="text-emerald-600">
-                    {inr(Math.round((settlingBooking.dakshinaAmount || 2100) * 0.85))}
+                    {inr(Math.round((settlingBooking.dakshinaAmount || 0) * 0.85))}
                   </span>
                 </div>
               </div>

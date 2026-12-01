@@ -672,9 +672,6 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
     guardianName: 'Sri Shrikant Sharma',
     guardianPhone: '+91 94220 88123',
     dateOfUpanayanam: '2025-05-10',
-    sandhyaVandanaRegularity: 100,
-    shlokaRecitationScore: 92,
-    attendancePct: 96,
   });
   // R-1: samskaras already completed at admission (recorded onto the shishya).
   const [enrollSamskaras, setEnrollSamskaras] = useState<string[]>(['Upanayana']);
@@ -752,8 +749,11 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
       studentName: enrollForm.studentName.trim(),
       rollNo: enrollForm.rollNo.trim(),
       courseLevel: enrollForm.courseLevel,
-      sandhyaVandanaRegularity: Number(enrollForm.sandhyaVandanaRegularity) || 100,
-      shlokaRecitationScore: Number(enrollForm.shlokaRecitationScore) || 90,
+      // Audit Batch 7: NO performance metrics are written at
+      // enrolment. Regularity / recitation / attendance are absent
+      // until real marks are recorded — this form used to persist
+      // invented 100 / 90 / 95 for a student who had not yet
+      // attended a single day.
       guardianName: enrollForm.guardianName.trim() || 'Parent/Guardian',
       guardianPhone: enrollForm.guardianPhone.trim() || '+91 99999 99999',
       dateOfUpanayanam: enrollForm.dateOfUpanayanam,
@@ -762,7 +762,6 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
         name,
         date: name === 'Upanayana' ? enrollForm.dateOfUpanayanam : new Date().toISOString().split('T')[0],
       })),
-      attendancePct: Number(enrollForm.attendancePct) || 95,
     });
 
     setIsEnrollModalOpen(false);
@@ -1437,7 +1436,7 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
                       </div>
 
                       <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-amber-500/10 text-amber-700 border border-amber-500/30">
-                        {stud.attendancePct || 98}% Attend
+                        {stud.attendancePct != null ? `${stud.attendancePct}% Attend` : 'Attendance not recorded'}
                       </span>
                     </div>
 
@@ -1446,12 +1445,12 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
                       <div>
                         <div className="flex justify-between text-[11px] text-temple-500 mb-1">
                           <span>{t('surfaces.ashram.sandhyavandanamRegularity')}</span>
-                          <span className="font-bold text-amber-700">{stud.sandhyaVandanaRegularity}%</span>
+                          <span className="font-bold text-amber-700">{stud.sandhyaVandanaRegularity != null ? `${stud.sandhyaVandanaRegularity}%` : 'Not recorded'}</span>
                         </div>
                         <div className="w-full h-1.5 bg-temple-100 rounded-full overflow-hidden">
                           <div
                             className="h-full bg-gradient-to-r from-amber-500 to-amber-400 rounded-full"
-                            style={{ width: `${Math.min(100, stud.sandhyaVandanaRegularity || 90)}%` }}
+                            style={{ width: `${Math.min(100, stud.sandhyaVandanaRegularity || 0)}%` }}
                           ></div>
                         </div>
                       </div>
@@ -1459,12 +1458,12 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
                       <div>
                         <div className="flex justify-between text-[11px] text-temple-500 mb-1">
                           <span>{t('surfaces.ashram.shlokaRecitationScore')}</span>
-                          <span className="font-bold text-emerald-600">{stud.shlokaRecitationScore}/100</span>
+                          <span className="font-bold text-emerald-600">{stud.shlokaRecitationScore != null ? `${stud.shlokaRecitationScore}/100` : 'Not recorded'}</span>
                         </div>
                         <div className="w-full h-1.5 bg-temple-100 rounded-full overflow-hidden">
                           <div
                             className="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full"
-                            style={{ width: `${Math.min(100, stud.shlokaRecitationScore || 90)}%` }}
+                            style={{ width: `${Math.min(100, stud.shlokaRecitationScore || 0)}%` }}
                           ></div>
                         </div>
                       </div>

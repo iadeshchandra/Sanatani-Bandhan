@@ -153,7 +153,7 @@ export const DarshanCheckInDesk: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-amber-500/20 text-amber-700 border border-amber-500/30">
-              Domain 1 &bull; Biometric Turnstile Terminal
+              Domain 1 &bull; Simulated Turnstile Terminal
             </span>
             <span className="text-xs text-temple-500 font-mono">{t('org.people.darshanCheckin.terminalTurnstilegate02BullModeHighveloc')}</span>
           </div>
@@ -162,7 +162,7 @@ export const DarshanCheckInDesk: React.FC = () => {
             <span>Biometric Gate Command & Corridor Routing</span>
           </h1>
           <p className="text-xs sm:text-sm text-temple-500 mt-1">
-            Sub-second facial mesh anti-scalping verification with dynamic Shastric corridor load dispatch.
+            Simulation desk: rehearses gate flow with sample pilgrims — no camera or biometric system is connected.
           </p>
         </div>
 
@@ -173,9 +173,18 @@ export const DarshanCheckInDesk: React.FC = () => {
             className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors cursor-pointer shadow-xs min-h-[44px]"
           >
             <RefreshCw className="w-3.5 h-3.5 text-temple-500" />
-            <span>Reset Camera</span>
+            <span>Reset Scanner</span>
           </button>
         </div>
+      </div>
+
+      {/* AUDIT BATCH 7: permanent simulation banner — this desk has no
+          camera, sensor or turnstile behind it; every scan, match and
+          count here is illustrative. */}
+      <div className="bg-amber-50 border border-amber-300 rounded-2xl px-4 py-2.5">
+        <p className="text-[11px] sm:text-xs font-bold text-amber-800">
+          SIMULATION — no camera, sensor or turnstile is connected to this desk. Scans, matches and corridor counts are illustrative.
+        </p>
       </div>
 
       {/* Main Command Grid */}
@@ -187,11 +196,11 @@ export const DarshanCheckInDesk: React.FC = () => {
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600">
-                LIVENESS SENSOR ACTIVE
+                SIMULATED SENSOR · NO CAMERA CONNECTED
               </span>
             </div>
             <span className="text-[11px] font-mono text-temple-500 bg-white px-2 py-0.5 rounded border border-temple-200">
-              FPS: 60 &bull; HD 1080p
+              SIMULATED FEED
             </span>
           </div>
 
@@ -315,7 +324,7 @@ export const DarshanCheckInDesk: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-emerald-600 block">
-                      STATUS: PASS VERIFIED & AUTHENTICATED
+                      SIMULATED RESULT: PASS MATCHED (SAMPLE PILGRIM)
                     </span>
                     <span className="text-base font-black text-temple-900">{t('org.people.darshanCheckin.validPilgrimPassIssued')}</span>
                   </div>
@@ -323,7 +332,7 @@ export const DarshanCheckInDesk: React.FC = () => {
 
                 <div className="text-right">
                   <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-500/20 text-emerald-700 border border-emerald-500/40">
-                    Biometric: {devoteeData.matchConfidence}% Match
+                    Simulated match: {devoteeData.matchConfidence}%
                   </span>
                 </div>
               </div>
@@ -449,13 +458,13 @@ export const DarshanCheckInDesk: React.FC = () => {
         </div>
       )}
 
-      {/* SECTION 4: LIVE LOAD TELEMETRY (Bottom Live Turnstile Bar) */}
+      {/* SECTION 4: SIMULATED LOAD (Bottom Turnstile Bar — counts jitter locally, illustrative only) */}
       <div className="bg-temple-100 border border-temple-200 rounded-2xl p-4 shadow-lg text-temple-700">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Activity className="w-4 h-4 text-emerald-600 animate-pulse" />
             <span className="text-xs font-bold uppercase tracking-wider text-temple-500">
-              Live Queue Velocity & Turnstile Throughput:
+              Simulated Queue Velocity & Turnstile Throughput (illustrative):
             </span>
           </div>
 

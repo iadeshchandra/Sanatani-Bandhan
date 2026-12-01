@@ -879,7 +879,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
       taxReceiptIssued: voucherType === 'Income' && voucherIs80G && canMark80G,
       taxReceiptNumber: undefined,
       memoImageUrl: voucherMemoUrl || undefined,
-      auditVerified: true,
+      auditVerified: false,
     };
 
     try {
@@ -1999,7 +1999,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
                     New General Ledger Voucher Entry
                   </h3>
                   <p className="text-xs text-temple-600 mt-0.5">
-                    Log double-entry disbursements, priest honorariums, vendor bills, or manual receipts.
+                    Log disbursements, priest honorariums, vendor bills, or manual receipts — every entry carries its maker and a hash-chained audit trail.
                   </p>
                 </div>
                 <button

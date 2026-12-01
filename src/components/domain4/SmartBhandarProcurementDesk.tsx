@@ -924,7 +924,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
             <Receipt className="w-4 h-4" />
             <span>{t('surfaces.smartBhandar.tab4GrnGoodsReceiptTreasury')}</span>
             <span className="text-[10px] px-2 py-0.5 rounded-full font-black bg-emerald-500/20 text-emerald-700 border border-emerald-500/30">
-              Double-Entry Auto
+              Auto-Post to Ledger
             </span>
           </button>
         </div>
@@ -1407,12 +1407,12 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
       ===================================================================== */}
       {activeTab === 'GRN_TREASURY' && (
         <section className="space-y-6 animate-fadeIn">
-          {/* Double Entry Notice */}
+          {/* Ledger Sync Notice */}
           <div className="bg-white border border-emerald-500/30 rounded-2xl p-4 flex items-start gap-3">
             <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             <div className="space-y-1 text-xs">
               <span className="font-bold text-emerald-700">
-                Automated Double-Entry Synchronization Protocol:
+                Automated Ledger Synchronization Protocol:
               </span>
               <p className="text-temple-600 leading-relaxed">
                 When a Goods Receipt Note (GRN) is accepted, the system simultaneously updates two operational databases in real time:

@@ -53,7 +53,7 @@ export const MODULE_ROLE_SOPS_A: Record<string, Record<string, ModuleRoleSOP>> =
         {
           stepNumber: 2,
           title: {
-            en: '2. Accept GRN & Double-Entry Treasury Sync',
+            en: '2. Accept GRN & Treasury Ledger Sync',
             hi: '२. जी.आर.एन. (GRN) स्वीकारें एवं स्वतः ट्रेजरी प्रविष्टि',
             bn: '২. চালানের সাথে আইটেম মিলিয়ে "Accept GRN" সম্পন্নকরণ',
             sa: '२. स्वीकार-पत्रम् (GRN) अङ्गीकरणं च',

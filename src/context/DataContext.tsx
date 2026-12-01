@@ -370,7 +370,7 @@ export const INITIAL_TREASURY: TreasuryTransaction[] = [
     is80GEligible: true,
     taxReceiptIssued: true,
     taxReceiptNumber: 'SB-80G-2026-0042',
-    auditVerified: true,
+    auditVerified: false,
   },
   {
     id: 'tx-02',
@@ -386,7 +386,7 @@ export const INITIAL_TREASURY: TreasuryTransaction[] = [
     is80GEligible: true,
     taxReceiptIssued: true,
     taxReceiptNumber: 'SB-80G-2026-0043',
-    auditVerified: true,
+    auditVerified: false,
   },
   {
     id: 'tx-03',
@@ -399,7 +399,7 @@ export const INITIAL_TREASURY: TreasuryTransaction[] = [
     vendorName: 'Kashi Desi Ghee & Grain Bhandar',
     paymentMode: 'Bank Transfer (NEFT)',
     purpose: 'Pure Desi Bilona Ghee, Basmati Rice & Moong Dal for Bhandara',
-    auditVerified: true,
+    auditVerified: false,
   },
   {
     id: 'tx-04',
@@ -416,7 +416,7 @@ export const INITIAL_TREASURY: TreasuryTransaction[] = [
     is80GEligible: true,
     taxReceiptIssued: true,
     taxReceiptNumber: 'SB-80G-2026-0044',
-    auditVerified: true,
+    auditVerified: false,
   },
   {
     id: 'tx-05',
@@ -429,7 +429,7 @@ export const INITIAL_TREASURY: TreasuryTransaction[] = [
     vendorName: 'Rigveda Parayana Acharyas (5 Pandits)',
     paymentMode: 'Cash / Voucher',
     purpose: 'Shravana Somwar Vedic Chant and Archana Sambhavana',
-    auditVerified: true,
+    auditVerified: false,
   },
   {
     id: 'tx-06',
@@ -445,7 +445,7 @@ export const INITIAL_TREASURY: TreasuryTransaction[] = [
     is80GEligible: true,
     taxReceiptIssued: true,
     taxReceiptNumber: 'SB-80G-2026-0045',
-    auditVerified: true,
+    auditVerified: false,
   }
 ];
 
@@ -2759,7 +2759,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         paymentMethod,
         referenceId: paymentMethod === 'UPI' ? `UPI-SEED-${1001 + i}` : undefined,
         handledBy,
-        auditVerified: true,
+        auditVerified: false,
       }) as unknown as TreasuryTransaction),
       ...prev,
     ]);
@@ -3253,7 +3253,12 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       ...(_branchId ? { branchId: _branchId } : {}),
       createdAt: tx.createdAt || now,
       updatedAt: tx.updatedAt || now,
-      auditVerified: true,
+      // Audit Batch 7: a row is born UNVERIFIED. auditVerified is an
+      // earned state (a completed audit of this row), never a birth
+      // assertion — before this, every row in the app claimed an
+      // audit that had never happened. No flow sets it true today;
+      // the future audit action is the legitimate earner.
+      auditVerified: false,
       taxReceiptNumber: assignedReceipt,
       _createdAt: now,
       // Honest pending state: a real workspace's row is "saving"
@@ -3275,7 +3280,12 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       showToast(
         `${tx.type === 'Income' ? 'Chanda / Income' : 'Expense'} of ${activeWorkspace.currencySymbol} ${tx.amount.toLocaleString('en-IN')} logged.`,
         'success',
-        'Double-Entry Ledger Updated'
+        // Audit Batch 7: the ledger is single-entry (one signed row
+        // per transaction, with maker–checker approval and a
+        // hash-chained audit trail) — the toast used to claim
+        // "Double-Entry", an accounting model this write path does
+        // not implement.
+        'Ledger Updated'
       );
       onSettled?.(true);
     };
@@ -3988,7 +3998,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return false;
     }
 
-    // 1. Auto-post Treasury Income (double-entry into the audited ledger)
+    // 1. Auto-post Treasury Income (single-entry into the audited ledger)
     const posted = addTreasuryTransaction({
       type: 'Income',
       category: 'Recurring Seva',

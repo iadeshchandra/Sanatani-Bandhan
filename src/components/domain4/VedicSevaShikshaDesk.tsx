@@ -122,11 +122,11 @@ const GurukulShishyaDeskInner: React.FC = () => {
       studentName: name.trim(),
       rollNo: `GUK-${Date.now().toString().slice(-4)}`,
       courseLevel: 'Prathama (Grammar)',
-      sandhyaVandanaRegularity: 100,
-      shlokaRecitationScore: 95,
+      // Audit Batch 7: no invented performance metrics at enrolment
+      // (was regularity 100 / recitation 95 / attendance 100). The
+      // fields stay absent until real marks are recorded.
       guardianName: 'N/A',
       guardianPhone: 'N/A',
-      attendancePct: 100
     });
     setIsAddModalOpen(false);
     showToast(`Shishya ${name} enrolled into Gurukul Registry!`, 'success');

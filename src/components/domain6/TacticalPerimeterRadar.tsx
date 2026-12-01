@@ -84,6 +84,15 @@ export const TacticalPerimeterRadar: React.FC = () => {
         </div>
       </div>
 
+      {/* AUDIT BATCH 7: permanent simulation banner — no sensor,
+          turnstile or gate is connected to this desk; the lockdown
+          control below rehearses the drill inside the simulation. */}
+      <div className="bg-amber-50 border border-amber-300 rounded-2xl px-4 py-2.5">
+        <p className="text-[11px] sm:text-xs font-bold text-amber-800">
+          {t('surfaces.tacticalRadar.simBanner')}
+        </p>
+      </div>
+
       {/* UI Section 2: The Emergency Perimeter Lockdown Switch */}
       {currentRole === 'SuperAdmin' ? (
         !isLockdownActive ? (
@@ -243,7 +252,7 @@ export const TacticalPerimeterRadar: React.FC = () => {
             >
               <div className="flex items-center justify-between text-xs font-mono mb-1">
                 <span className="font-bold text-temple-600">{t('surfaces.tacticalRadar.gate1Name')}</span>
-                <span className="text-emerald-600 font-bold">42/min</span>
+                <span className="text-emerald-600 font-bold">—/min</span>
               </div>
               <p className="text-[11px] text-temple-500">{t('surfaces.tacticalRadar.gate1Desc')}</p>
               <span className="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-700">
@@ -265,7 +274,7 @@ export const TacticalPerimeterRadar: React.FC = () => {
               </div>
               <div className="flex items-center justify-between text-xs font-mono mb-1">
                 <span className="font-bold text-rose-600">{t('surfaces.tacticalRadar.gate2Name')}</span>
-                <span className="text-rose-600 font-black animate-pulse">138/min</span>
+                <span className="text-rose-600 font-black animate-pulse">—/min</span>
               </div>
               <p className="text-[11px] text-temple-600">{t('surfaces.tacticalRadar.gate2Desc')}</p>
               <span className="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-black bg-rose-500 text-white animate-pulse">
@@ -284,7 +293,7 @@ export const TacticalPerimeterRadar: React.FC = () => {
             >
               <div className="flex items-center justify-between text-xs font-mono mb-1">
                 <span className="font-bold text-temple-600">{t('surfaces.tacticalRadar.gate3Name')}</span>
-                <span className="text-emerald-600 font-bold">12/min</span>
+                <span className="text-emerald-600 font-bold">—/min</span>
               </div>
               <p className="text-[11px] text-temple-500">{t('surfaces.tacticalRadar.gate3Desc')}</p>
               <span className="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-700">
@@ -306,7 +315,7 @@ export const TacticalPerimeterRadar: React.FC = () => {
             >
               <div className="flex items-center justify-between text-xs font-mono mb-1">
                 <span className="font-black text-amber-700">{t('surfaces.tacticalRadar.corridorName')}</span>
-                <span className="text-amber-700 font-mono font-bold animate-pulse">88/min</span>
+                <span className="text-amber-700 font-mono font-bold animate-pulse">—/min</span>
               </div>
               <p className="text-[11px] text-temple-600">{t('surfaces.tacticalRadar.corridorDesc')}</p>
               <span className="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/30 text-amber-700 font-bold">
@@ -346,7 +355,7 @@ export const TacticalPerimeterRadar: React.FC = () => {
             >
               <div className="flex items-center justify-between text-xs font-mono mb-1">
                 <span className="font-black text-amber-800">{t('surfaces.tacticalRadar.sanctumName')}</span>
-                <span className="text-amber-700 font-bold">60/min</span>
+                <span className="text-amber-700 font-bold">—/min</span>
               </div>
               <p className="text-[11px] text-temple-500">{t('surfaces.tacticalRadar.sanctumDesc')}</p>
               <span className="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/20 text-amber-700">
@@ -364,7 +373,7 @@ export const TacticalPerimeterRadar: React.FC = () => {
             >
               <div className="flex items-center justify-between text-xs font-mono mb-1">
                 <span className="font-bold text-temple-600">{t('surfaces.tacticalRadar.gate4Name')}</span>
-                <span className="text-emerald-600 font-bold">110/min</span>
+                <span className="text-emerald-600 font-bold">—/min</span>
               </div>
               <p className="text-[11px] text-temple-500">{t('surfaces.tacticalRadar.gate4Desc')}</p>
               <span className="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-700">

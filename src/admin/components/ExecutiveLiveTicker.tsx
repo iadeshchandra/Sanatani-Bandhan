@@ -33,7 +33,7 @@ const STREAM_ITEMS: TickerFeedItem[] = [
   { id: '3', type: 'drop', text: 'Sample hundi entry: ₹5,100 — Annapurna Bhandar', highlight: true },
   { id: '4', type: 'drop', text: 'Sample hundi entry: ₹21,000 — Somnath Swarna Daan', highlight: true },
   { id: '5', type: 'gate', text: 'Sample gate reading: 480 pilgrims/min at Gate 4', badge: 'MONITOR' },
-  { id: '6', type: 'audit', text: 'Sample: Kashi Vishwanath double-entry ledger auto-reconciled', badge: '80G SYNC' },
+  { id: '6', type: 'audit', text: 'Sample: Kashi Vishwanath ledger auto-reconciled', badge: '80G SYNC' },
   { id: '7', type: 'drop', text: 'Sample UPI booking: ₹1,008 — Maha Rudrabhishek' },
   { id: '8', type: 'gate', text: 'Sample queue reading: 14 min average darshan wait, Corridor 2', badge: 'FLOW NORMAL' },
 ];

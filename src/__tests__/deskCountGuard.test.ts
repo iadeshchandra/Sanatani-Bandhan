@@ -73,8 +73,17 @@ describe('D-08 — one desk count, from the catalog', () => {
 
   it('LandingPage states the catalog count everywhere it counts desks', () => {
     const landingCopy = landing + '\n' + landingDict;
-    expect(landingCopy).toContain(`, ${DESK_COUNT} desks,`);
-    expect(landingCopy).toContain(`All ${DESK_COUNT} desks`);
+    // AUDIT BATCH 7 RE-PIN (justification): the JSON-LD line and the
+    // footer "All desks" link no longer carry a frozen literal for
+    // this guard to chase — both now DERIVE from MODULE_CATALOG at
+    // runtime (the same pattern the trustDesks stat pair already
+    // used), so the count cannot drift even if a future editor
+    // forgets this guard. The assertions below pin the derivation
+    // wiring itself, which is strictly stronger than pinning the
+    // literal: remove the wiring and the test fails.
+    expect(landing).toContain('${MODULE_CATALOG.length} desks');
+    expect(landingDict).toContain('allDesks: "All {n} desks"');
+    expect(landing).toContain("t('surfaces.landing.allDesks').replace('{n}', deskCountLabel(language))");
     expect(deskNumbers(landingCopy).every((n) => n === DESK_COUNT)).toBe(true);
     // The stat pair (Design Elevation W1, audit #8): the landing no
     // longer retypes the numbers — it consumes MODULE_CATALOG directly
@@ -96,6 +105,20 @@ describe('D-08 — one desk count, from the catalog', () => {
   it('README states the catalog count', () => {
     expect(deskNumbers(readme).every((n) => n === DESK_COUNT)).toBe(true);
     expect(readme).toContain(`${DESK_COUNT} desks`);
+  });
+
+  it('every language fills the footer desk count from the catalog (allDesks carries a {n} slot)', () => {
+    // AUDIT BATCH 7: the allDesks leaf in all 10 fragment files holds
+    // a '{n}' slot, never a frozen numeral (Bengali previously froze
+    // ৭৩ in the leaf itself). If any language re-freezes a number,
+    // this fails.
+    for (const lang of ['en', 'hi', 'bn', 'gu', 'kn', 'ml', 'mr', 'sa', 'ta', 'te']) {
+      const core = fs.readFileSync(path.join(root, `src/i18n/lang/${lang}/core.ts`), 'utf-8');
+      const m = core.match(/allDesks:\s*"([^"]*)"/);
+      expect(m).not.toBeNull();
+      expect(m![1]).toContain('{n}');
+      expect(m![1]).not.toMatch(/\d/);
+    }
   });
 
   it('the AI fact set states no desk count (add one only through this guard)', () => {

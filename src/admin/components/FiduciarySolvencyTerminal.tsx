@@ -1,4 +1,14 @@
+/**
+ * AUDIT BATCH 7 — ILLUSTRATIVE PANEL. Every figure in this component
+ * is hardcoded sample data: the platform has no aggregate solvency
+ * data source (no cross-tenant collection exists, and none may be
+ * invented). The panel therefore carries a permanent SAMPLE label and
+ * makes no solvency, statutory or compliance claim. If a real
+ * platform aggregate is ever built, it must be computed from real
+ * tenant records and this banner removed in the same change.
+ */
 import React from 'react';
+import { SampleBadge } from '../../components/common/SampleBadge';
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -12,10 +22,8 @@ import {
 } from 'recharts';
 import {
   Landmark,
-  ShieldCheck,
   TrendingUp,
   Percent,
-  Lock,
   ArrowUpRight,
   Clock,
   Globe,
@@ -48,21 +56,13 @@ export const FiduciarySolvencyTerminal: React.FC = () => {
                 <h3 className="text-sm font-bold text-temple-900 tracking-wide uppercase">
                   Institutional Fiduciary Solvency & Corpus Lock
                 </h3>
-                <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-700 border border-emerald-500/30">
-                  <Lock className="w-2.5 h-2.5" />
-                  Section 11(1)(d)
-                </span>
+                <SampleBadge />
               </div>
               <p className="text-[11px] text-temple-500">
-                Double-Entry Capital Endowment & Operational Burn Telemetry
+                Illustrative layout only — no live platform accounts are connected to this panel, and every figure below is sample data.
               </p>
             </div>
           </div>
-
-          <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-600 text-xs font-mono font-bold">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            Solvency: AAA+
-          </span>
         </div>
 
         {/* Sub-Metrics Band */}
@@ -89,8 +89,8 @@ export const FiduciarySolvencyTerminal: React.FC = () => {
             <div className="flex items-baseline gap-1.5 mt-1">
               <span className="text-base font-black font-mono text-emerald-600">38.4 Months</span>
             </div>
-            <span className="text-[10px] text-emerald-500/90 font-semibold mt-1 flex items-center gap-1">
-              <TrendingUp className="w-3 h-3" /> Zero Solvency Risk
+            <span className="text-[10px] text-temple-500 font-semibold mt-1 flex items-center gap-1">
+              <TrendingUp className="w-3 h-3" /> Illustrative figure
             </span>
           </div>
 
@@ -104,7 +104,7 @@ export const FiduciarySolvencyTerminal: React.FC = () => {
               <span className="text-xs text-temple-500">/ 86%</span>
             </div>
             <span className="text-[10px] text-temple-500 mt-1 block">
-              MHA FCRA Bank Lock &bull; SBI NDMB
+              Illustrative split
             </span>
           </div>
         </div>
@@ -141,11 +141,11 @@ export const FiduciarySolvencyTerminal: React.FC = () => {
                 wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }}
                 iconType="circle"
               />
-              <Bar dataKey="expense" name="Operational Expenses" fill="#f59e0b" radius={[4, 4, 0, 0]} barSize={22} />
+              <Bar dataKey="expense" name="Operational Expenses (sample)" fill="#f59e0b" radius={[4, 4, 0, 0]} barSize={22} />
               <Area
                 type="monotone"
                 dataKey="corpusGrowth"
-                name="Perpetual Corpus Lock"
+                name="Corpus Growth (sample)"
                 stroke="#10b981"
                 strokeWidth={2.5}
                 fillOpacity={1}
@@ -157,8 +157,8 @@ export const FiduciarySolvencyTerminal: React.FC = () => {
       </div>
 
       <div className="pt-3 border-t border-temple-200 flex items-center justify-between text-[11px] text-temple-500 font-mono">
-        <span>Form 10BD Statutory Reconciliation: Synced</span>
-        <span className="text-emerald-600 font-bold">100% Tax Compliant</span>
+        <span>Sample panel — figures are illustrative, not live accounts</span>
+        <span className="font-bold">SAMPLE</span>
       </div>
     </div>
   );
