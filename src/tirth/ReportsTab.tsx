@@ -4,6 +4,7 @@ import { useTirth, todayISO, tokensFor, slotUtilPct, noShowPct, peakCrowd, sevaI
 import { T, Card, Btn, Field, Empty } from './ui';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Tirth One — reports: daily darshan report (printable), CSV exports,
  * backup/restore. */
@@ -116,7 +117,7 @@ export const ReportsTab: React.FC = () => {
           <Btn variant="ghost" onClick={exportSevaCSV}>📥 <T en="Seva CSV" bn="সেবা CSV" hi="सेवा CSV" /></Btn>
           <Btn variant="ghost" onClick={doBackup}>💾 <T en="Backup JSON" bn="ব্যাকআপ" hi="बैकअप" /></Btn>
           <Btn variant="ghost" onClick={() => fileRef.current?.click()}>📤 <T en="Restore" bn="পুনরুদ্ধার" hi="पुनर्स्थापित करें" /></Btn>
-          <Btn variant="danger" onClick={() => { if (window.confirm(t('suites.tirth.reports.confirmReset'))) { resetAll(); showToast(t('suites.tirth.reports.toastReset'), 'success'); } }}>
+          <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: t('suites.tirth.reports.confirmReset'), message: t('common.confirmCannotUndoBody'), danger: true })) { resetAll(); showToast(t('suites.tirth.reports.toastReset'), 'success'); } }}>
             <T en="Reset" bn="রিসেট" hi="रीसेट" />
           </Btn>
           <input ref={fileRef} type="file" accept=".json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) doImport(f); e.target.value = ''; }} />

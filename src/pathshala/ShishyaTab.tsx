@@ -9,6 +9,7 @@ import { Card, Btn, Field, inputCls, Modal, Empty, useLocaleText } from './ui';
 import { todayISO, downloadCSV, parseCSV, uid, fmtDateEn } from './bn';
 import { SampleBadge } from '../components/common/SampleBadge';
 import { isSampleRecord } from '../lib/sampleData';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Checklist #2 — shishya management: admission, edit, varga promotion,
    CSV import/export. Checklist #13 — admission & stipend register. */
@@ -101,10 +102,10 @@ export const ShishyaTab: React.FC = () => {
     }
     setForm({ studentName: '', rollNo: '', courseLevel: LEVELS[0], guardianName: '', guardianPhone: '', vargaId: '', admissionNo: '', admissionDate: todayISO() });
   };
-  const promote = (s: GurukulStudent) => {
+  const promote = async (s: GurukulStudent) => {
     const i = LEVELS.indexOf(s.courseLevel);
     if (i < 0 || i === LEVELS.length - 1) { alert(t('suites.pathshala.shishya.topLevel')); return; }
-    if (window.confirm(t('suites.pathshala.shishya.promoteConfirm').replace('{name}', s.studentName).replace('{level}', levelLabel(LEVELS[i + 1])))) updateGurukulStudent(s.id, { courseLevel: LEVELS[i + 1] });
+    if (await confirmDialog({ title: t('suites.pathshala.shishya.promoteTip'), message: t('suites.pathshala.shishya.promoteConfirm').replace('{name}', s.studentName).replace('{level}', levelLabel(LEVELS[i + 1])) })) updateGurukulStudent(s.id, { courseLevel: LEVELS[i + 1] });
   };
 
   /* ---------- CSV ---------- */

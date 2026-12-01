@@ -4,6 +4,7 @@ import { usePathshala } from './pathshalaStore';
 import { useLanguage } from '../context/LanguageContext';
 import { Card, Btn, Field, inputCls, Empty } from './ui';
 import { uid } from './bn';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Checklist #14 — varga & subject management: add varga, subject setup,
    copy subjects across vargas. Also guru/staff roster (teachers). */
@@ -61,7 +62,7 @@ export const VargaTab: React.FC = () => {
                   <option value="">{t('suites.pathshala.varga.classTeacherPh')}</option>
                   {state.gurus.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
                 </select>
-                <button onClick={() => { if (window.confirm(t('suites.pathshala.varga.confirmVargaDelete'))) remove('vargas', v.id); }} className="text-red-400" aria-label={t('suites.pathshala.varga.deleteTip')}><Trash2 className="w-4 h-4" /></button>
+                <button onClick={async () => { if (await confirmDialog({ title: t('suites.pathshala.varga.confirmVargaDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('vargas', v.id); }} className="text-red-400" aria-label={t('suites.pathshala.varga.deleteTip')}><Trash2 className="w-4 h-4" /></button>
               </div>
             </div>
           ))}
@@ -121,7 +122,7 @@ export const VargaTab: React.FC = () => {
             {state.gurus.map((g) => (
               <div key={g.id} className="flex items-center justify-between border-b border-stone-100 py-1.5 text-sm">
                 <div><div className="font-semibold">{g.name}</div><div className="text-xs text-stone-500">{g.designation}{g.phone ? ` • ${g.phone}` : ''}</div></div>
-                <button onClick={() => { if (window.confirm(t('suites.pathshala.varga.confirmDelete'))) remove('gurus', g.id); }} className="text-red-400 no-print" aria-label={t('suites.pathshala.varga.deleteTip')}><Trash2 className="w-4 h-4" /></button>
+                <button onClick={async () => { if (await confirmDialog({ title: t('suites.pathshala.varga.confirmDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('gurus', g.id); }} className="text-red-400 no-print" aria-label={t('suites.pathshala.varga.deleteTip')}><Trash2 className="w-4 h-4" /></button>
               </div>
             ))}
           </div>
@@ -140,7 +141,7 @@ export const VargaTab: React.FC = () => {
             {state.staff.map((s) => (
               <div key={s.id} className="flex items-center justify-between border-b border-stone-100 py-1.5 text-sm">
                 <div><div className="font-semibold">{s.name}</div><div className="text-xs text-stone-500">{s.role}{s.phone ? ` • ${s.phone}` : ''}</div></div>
-                <button onClick={() => { if (window.confirm(t('suites.pathshala.varga.confirmDelete'))) remove('staff', s.id); }} className="text-red-400 no-print" aria-label={t('suites.pathshala.varga.deleteTip')}><Trash2 className="w-4 h-4" /></button>
+                <button onClick={async () => { if (await confirmDialog({ title: t('suites.pathshala.varga.confirmDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('staff', s.id); }} className="text-red-400 no-print" aria-label={t('suites.pathshala.varga.deleteTip')}><Trash2 className="w-4 h-4" /></button>
               </div>
             ))}
             {!state.staff.length && <Empty text={t('suites.pathshala.varga.noStaff')} />}

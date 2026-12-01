@@ -4,6 +4,7 @@ import { Member, SPECIALIZATIONS, SPEC_LABEL, TIER_LABEL, VerificationTier } fro
 import { T, Card, Btn, Field, inputCls, Modal, StatusPill, fmtDate, Empty } from './ui';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* ------------------------------------------------------------------ */
 /* Member directory — purohit members with specializations, experience */
@@ -116,7 +117,7 @@ export const MembersTab: React.FC = () => {
               <Btn variant="ghost" onClick={() => { update('members', m.id, { active: !m.active }); }}>
                 {m.active ? <T en="Deactivate" bn="নিষ্ক্রিয়" hi="निष्क्रिय करें" /> : <T en="Activate" bn="সক্রিয়" hi="सक्रिय करें" />}
               </Btn>
-              <Btn variant="danger" onClick={() => { if (window.confirm(t('suites.sabha.members.confirmRemove'))) { remove('members', m.id); showToast(t('suites.sabha.members.toastRemoved'), 'info'); } }}>
+              <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: t('suites.sabha.members.confirmRemove'), message: t('common.confirmCannotUndoBody'), danger: true })) { remove('members', m.id); showToast(t('suites.sabha.members.toastRemoved'), 'info'); } }}>
                 <T en="Remove" bn="মুছুন" hi="हटाएं" />
               </Btn>
             </div>

@@ -4,6 +4,7 @@ import { T, Card, Btn, Field, inputCls, fmtDate, fmtPeriod } from './ui';
 import { useInr } from '../hooks/useWorkspaceInr';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Yoga One — reports: printable registers, CSV exports, backup/restore. */
 
@@ -116,7 +117,7 @@ export const ReportsTab: React.FC = () => {
             💾 <T en="Download backup" bn="ব্যাকআপ ডাউনলোড" hi="बैकअप डाउनलोड करें" />
           </Btn>
           <Btn variant="ghost" onClick={() => setRestoring(true)}><T en="Restore…" bn="পুনরুদ্ধার…" hi="पुनर्स्थापित करें…" /></Btn>
-          <Btn variant="danger" onClick={() => { if (window.confirm(t('suites.yoga.reports.confirmReset'))) { resetAll(); showToast(t('suites.yoga.reports.toastReset'), 'success'); } }}>
+          <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: t('suites.yoga.reports.confirmReset'), message: t('common.confirmCannotUndoBody'), danger: true })) { resetAll(); showToast(t('suites.yoga.reports.toastReset'), 'success'); } }}>
             <T en="Reset" bn="রিসেট" hi="रीसेट" />
           </Btn>
         </div>

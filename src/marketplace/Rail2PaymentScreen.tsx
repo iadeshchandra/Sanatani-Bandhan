@@ -10,12 +10,12 @@
  * Flow: create Rail-2 order → show payment instructions → client pays →
  * client submits proof → order becomes 'paid' → provider confirms.
  */
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Copy, CheckCircle2, AlertTriangle, QrCode, Link2, ChevronLeft, RefreshCw } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
 import { createRail2Order, submitRail2Proof, validateTrxId } from '../lib/rail2';
 import { safeExternalUrl } from '../lib/safeUrl';
-import type { Gig } from '../lib/marketplace';
+import { previewGigCommission, type Gig } from '../lib/marketplace';
 import { formatMoney } from '../lib/money';
 import type { PriceChangeNote } from '../lib/rebook';
 import { useLanguage } from '../context/LanguageContext';
@@ -30,8 +30,20 @@ interface Created {
 }
 
 export const Rail2PaymentScreen: React.FC<{ gig: Gig; onDone: () => void; onBack: () => void; priceNote?: PriceChangeNote | null }> = ({ gig, onDone, onBack, priceNote }) => {
-  const { currentLang } = useLanguage();
+  const { currentLang, t } = useLanguage();
   const { showToast } = useToast();
+  // BATCH 5 — fee line: the rail-2 rate this booking will snapshot
+  // (preview of the exact resolver createRail2Order uses). The exact
+  // payable amount only exists after creation (Layer-3 sequence markup),
+  // so step 1 states the rate; the amount follows from it.
+  const [feeRate, setFeeRate] = useState<number | null>(null);
+  useEffect(() => {
+    let alive = true;
+    previewGigCommission(gig, 'rail2')
+      .then((f) => { if (alive) setFeeRate(f.ratePercent); })
+      .catch(() => { if (alive) setFeeRate(null); });
+    return () => { alive = false; };
+  }, [gig]);
   const [created, setCreated] = useState<Created | null>(null);
   const [creating, setCreating] = useState(false);
   const [notes, setNotes] = useState('');
@@ -90,6 +102,16 @@ export const Rail2PaymentScreen: React.FC<{ gig: Gig; onDone: () => void; onBack
             </p>
           )}
           <p className="text-[11px] text-stone-500 mt-2">This provider accepts <b>direct payment</b>. You'll pay them via their own QR / UPI / link below, then submit proof here.</p>
+          {/* BATCH 5 — price breakdown at the decision moment, before the
+              order exists: dakshina + the seva contribution rate. */}
+          <div className="flex justify-between mt-3 pt-3 border-t border-stone-100 text-sm">
+            <span className="text-stone-500">Dakshina</span><b>{formatMoney(Number(gig.priceAmount), gig.priceCurrency)}</b>
+          </div>
+          {feeRate !== null && (
+            <p className="text-[11px] font-bold text-stone-500 mt-1">
+              {t('marketplace.provider.feeRateLine').replace('{rate}', String(feeRate))}
+            </p>
+          )}
         </div>
         <div className="bg-white rounded-2xl border border-stone-200 p-4 space-y-3">
           <label className="text-[11px] font-bold text-stone-500">Preferred date/time (optional)

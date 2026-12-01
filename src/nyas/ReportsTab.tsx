@@ -6,6 +6,7 @@ import { useInr } from '../hooks/useWorkspaceInr';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useData } from '../context/DataContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Nyas One — reports: printable CA status report, 10BE donor CSV,
  * registrations/compliance CSVs, backup/restore. */
@@ -168,7 +169,7 @@ export const ReportsTab: React.FC = () => {
           <div className="flex flex-wrap gap-2">
             <Btn variant="ghost" onClick={backup}>💾 <T en="Backup" bn="ব্যাকআপ" hi="बैकअप" /></Btn>
             <Btn variant="ghost" onClick={restore}>📂 <T en="Restore" bn="পুনরুদ্ধার" hi="पुनर्स्थापना" /></Btn>
-            <Btn variant="danger" onClick={() => { if (window.confirm(t('suites.nyas.reports.confirmReset'))) { resetAll(); showToast(t('suites.nyas.reports.toastReset'), 'success'); } }}>
+            <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: t('suites.nyas.reports.confirmReset'), message: t('common.confirmCannotUndoBody'), danger: true })) { resetAll(); showToast(t('suites.nyas.reports.toastReset'), 'success'); } }}>
               <T en="Reset" bn="রিসেট" hi="रीसेट" />
             </Btn>
           </div>

@@ -7,6 +7,7 @@ import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useData } from '../context/DataContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* ------------------------------------------------------------------ */
 /* Membership dues — annual collection with receipts, posted to       */
@@ -111,7 +112,7 @@ export const DuesTab: React.FC = () => {
               </div>
               <div className="flex flex-wrap gap-2 mt-3 no-print">
                 {!d.treasuryTxId && <Btn onClick={() => postToTreasury(d)}>💰 <T en="Post to treasury" bn="কোষাগারে পোস্ট" hi="कोषागार में दर्ज करें" /></Btn>}
-                <Btn variant="danger" onClick={() => { if (window.confirm(t('suites.sabha.dues.confirmRemove'))) { remove('dues', d.id); showToast(t('suites.sabha.common.toastRemoved'), 'info'); } }}>
+                <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: t('suites.sabha.dues.confirmRemove'), message: t('common.confirmCannotUndoBody'), danger: true })) { remove('dues', d.id); showToast(t('suites.sabha.common.toastRemoved'), 'info'); } }}>
                   <T en="Remove" bn="মুছুন" hi="हटाएं" />
                 </Btn>
               </div>

@@ -5,6 +5,7 @@ import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
 import { useLanguage } from '../context/LanguageContext';
 import { Card, Btn, Field, inputCls, Empty, Modal, useLocaleText } from './ui';
 import { todayISO, uid, fmtDateEn } from './bn';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Checklist #10 — notice board: publish, A4 print with institution logo/name.
    Checklist #11 — homework: varga/subject-wise, bulk print. */
@@ -73,7 +74,7 @@ export const NoticeHomeworkTab: React.FC = () => {
                     <p className="text-sm text-stone-700 whitespace-pre-wrap">{n.body}</p></div>
                   <div className="flex gap-1 no-print shrink-0">
                     <button onClick={() => setPrintNotice(n.id)} className="p-2 rounded-lg bg-stone-100 hover:bg-stone-200" aria-label={t('suites.pathshala.notice.print')}><Printer className="w-4 h-4" /></button>
-                    <button onClick={() => { if (window.confirm(t('suites.pathshala.notice.confirmDelete'))) remove('suchanas', n.id); }} className="p-2 rounded-lg bg-red-50 text-red-600" aria-label={t('suites.pathshala.notice.delete')}><Trash2 className="w-4 h-4" /></button>
+                    <button onClick={async () => { if (await confirmDialog({ title: t('suites.pathshala.notice.confirmDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('suchanas', n.id); }} className="p-2 rounded-lg bg-red-50 text-red-600" aria-label={t('suites.pathshala.notice.delete')}><Trash2 className="w-4 h-4" /></button>
                   </div>
                 </div>
               </Card>

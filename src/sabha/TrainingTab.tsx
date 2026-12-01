@@ -4,6 +4,7 @@ import { Training } from './types';
 import { T, Card, Btn, Field, inputCls, Modal, fmtDate, Empty } from './ui';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* ------------------------------------------------------------------ */
 /* Training & certification — workshops like Veda path and karmakanda */
@@ -18,6 +19,7 @@ export const TrainingTab: React.FC = () => {
   const { t } = useLanguage();
   const certMsg = t('suites.sabha.training.toastCertificate');
   const confirmRemoveMsg = t('suites.sabha.training.confirmRemove');
+  const cannotUndoMsg = t('common.confirmCannotUndoBody');
   const removedMsg = t('suites.sabha.common.toastRemoved');
   const [forming, setForming] = useState(false);
   const [editing, setEditing] = useState<Training | null>(null);
@@ -108,7 +110,7 @@ export const TrainingTab: React.FC = () => {
             </div>
             <div className="flex flex-wrap gap-2 mt-2 no-print">
               <Btn variant="ghost" onClick={() => openEdit(t)}><T en="Edit" bn="সম্পাদনা" hi="संपादित करें" /></Btn>
-              <Btn variant="danger" onClick={() => { if (window.confirm(confirmRemoveMsg)) { remove('trainings', t.id); showToast(removedMsg, 'info'); } }}>
+              <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: confirmRemoveMsg, message: cannotUndoMsg, danger: true })) { remove('trainings', t.id); showToast(removedMsg, 'info'); } }}>
                 <T en="Remove" bn="মুছুন" hi="हटाएं" />
               </Btn>
             </div>

@@ -7,6 +7,7 @@ import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useData } from '../context/DataContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* ------------------------------------------------------------------ */
 /* Welfare fund — member-emergency corpus. Contributions build it,     */
@@ -108,7 +109,7 @@ export const WelfareTab: React.FC = () => {
                 {w.treasuryTxId
                   ? <StatusPill status="posted" />
                   : <Btn onClick={() => postToTreasury(w)}>💰 <T en="Post to treasury" bn="কোষাগারে পোস্ট" hi="कोषागार में दर्ज करें" /></Btn>}
-                <Btn variant="danger" onClick={() => { if (window.confirm(t('suites.sabha.welfare.confirmRemove'))) { remove('welfare', w.id); showToast(t('suites.sabha.common.toastRemoved'), 'info'); } }}>
+                <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: t('suites.sabha.welfare.confirmRemove'), message: t('common.confirmCannotUndoBody'), danger: true })) { remove('welfare', w.id); showToast(t('suites.sabha.common.toastRemoved'), 'info'); } }}>
                   <T en="Remove" bn="মুছুন" hi="हटाएं" />
                 </Btn>
               </div>

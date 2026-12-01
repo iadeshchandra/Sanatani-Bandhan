@@ -4,6 +4,7 @@ import { T, Card, Btn, Field, Empty, fmtDate } from './ui';
 import { useInr } from '../hooks/useWorkspaceInr';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Utsav One — reports: utilisation certificate (printable), festival
  * summary, CSV exports, backup/restore.
@@ -149,7 +150,7 @@ export const ReportsTab: React.FC = () => {
         <div className="flex flex-wrap gap-2 no-print">
           <Btn variant="ghost" onClick={() => { download('utsav-backup.json', exportJSON(), 'application/json'); showToast(t('ritual.utsav.reports.toastBackup'), 'success'); }}>💾 {t('ritual.utsav.reports.download_backup')}</Btn>
           <Btn variant="ghost" onClick={() => fileRef.current?.click()}>📂 {t('ritual.utsav.reports.restore_backup')}</Btn>
-          <Btn variant="danger" onClick={() => { if (window.confirm(t('ritual.utsav.reports.confirmReset'))) { resetAll(); showToast(t('ritual.utsav.reports.toastReset'), 'success'); } }}>↺ {t('ritual.utsav.reports.reset_data')}</Btn>
+          <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: t('ritual.utsav.reports.confirmReset'), message: t('common.confirmCannotUndoBody'), danger: true })) { resetAll(); showToast(t('ritual.utsav.reports.toastReset'), 'success'); } }}>↺ {t('ritual.utsav.reports.reset_data')}</Btn>
           <input ref={fileRef} type="file" accept="application/json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) doImport(f); e.target.value = ''; }} />
         </div>
         <p className="text-[11px] text-stone-400 mt-2">

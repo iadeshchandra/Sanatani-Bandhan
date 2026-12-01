@@ -8,6 +8,7 @@ import { Card, Btn, Empty, useLocaleText } from './ui';
 import { LocalOnlyBadge } from '../components/common/LocalOnlyBadge';
 import { todayISO, downloadJSON, uid } from './bn';
 import { useInr } from '../hooks/useWorkspaceInr';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Checklist #1 — dashboard: counts, today's attendance %, today's fees,
    monthly calendar, bhavan list. Checklist #15 — backup/restore (security). */
@@ -153,7 +154,7 @@ export const DashboardTab: React.FC = () => {
             <div className="flex flex-wrap gap-2">
               <Btn variant="ghost" onClick={() => downloadJSON(`pathshala-backup-${activeWorkspace.id}-${today}.json`, JSON.parse(exportJSON()))}><Download className="w-4 h-4" /> {t('suites.pathshala.dashboard.backup')}</Btn>
               <Btn variant="ghost" onClick={() => fileRef.current?.click()}><Upload className="w-4 h-4" /> {t('suites.pathshala.dashboard.restore')}</Btn>
-              <Btn variant="danger" onClick={() => { if (window.confirm(t('suites.pathshala.dashboard.eraseConfirm'))) resetAll(); }}><RotateCcw className="w-4 h-4" /> {t('suites.pathshala.dashboard.reset')}</Btn>
+              <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: t('suites.pathshala.dashboard.eraseConfirm'), message: t('common.confirmCannotUndoBody'), danger: true })) resetAll(); }}><RotateCcw className="w-4 h-4" /> {t('suites.pathshala.dashboard.reset')}</Btn>
               <input ref={fileRef} type="file" accept="application/json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) doImport(f); e.target.value = ''; }} />
             </div>
           </Card>

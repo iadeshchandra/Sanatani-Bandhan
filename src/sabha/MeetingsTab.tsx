@@ -4,6 +4,7 @@ import { Meeting } from './types';
 import { T, Card, Btn, Field, inputCls, Modal, fmtDate, Empty } from './ui';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* ------------------------------------------------------------------ */
 /* Meetings & resolutions — sabha meetings with agenda, minutes and   */
@@ -99,7 +100,7 @@ export const MeetingsTab: React.FC = () => {
             )}
             <div className="flex flex-wrap gap-2 mt-3 no-print">
               <Btn variant="ghost" onClick={() => openEdit(m)}><T en="Edit" bn="সম্পাদনা" hi="संपादित करें" /></Btn>
-              <Btn variant="danger" onClick={() => { if (window.confirm(t('suites.sabha.meetings.confirmRemove'))) { remove('meetings', m.id); showToast(t('suites.sabha.common.toastRemoved'), 'info'); } }}>
+              <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: t('suites.sabha.meetings.confirmRemove'), message: t('common.confirmCannotUndoBody'), danger: true })) { remove('meetings', m.id); showToast(t('suites.sabha.common.toastRemoved'), 'info'); } }}>
                 <T en="Remove" bn="মুছুন" hi="हटाएं" />
               </Btn>
             </div>

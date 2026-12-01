@@ -4,6 +4,7 @@ import { DutyAssignment, DutyStatus } from './types';
 import { T, Card, Btn, Field, inputCls, Modal, StatusPill, fmtDate, Empty } from './ui';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* ------------------------------------------------------------------ */
 /* Festival duty roster — assign purohits to duties across member      */
@@ -82,7 +83,7 @@ export const DutiesTab: React.FC = () => {
               </div>
               <div className="flex flex-wrap gap-2 mt-3 no-print">
                 <Btn variant="ghost" onClick={() => openEdit(d)}><T en="Edit" bn="সম্পাদনা" hi="संपादित करें" /></Btn>
-                <Btn variant="danger" onClick={() => { if (window.confirm(t('suites.sabha.duties.confirmRemove'))) { remove('duties', d.id); showToast(t('suites.sabha.common.toastRemoved'), 'info'); } }}>
+                <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: t('suites.sabha.duties.confirmRemove'), message: t('common.confirmCannotUndoBody'), danger: true })) { remove('duties', d.id); showToast(t('suites.sabha.common.toastRemoved'), 'info'); } }}>
                   <T en="Remove" bn="মুছুন" hi="हटाएं" />
                 </Btn>
               </div>

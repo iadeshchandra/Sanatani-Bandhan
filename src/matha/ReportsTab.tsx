@@ -4,6 +4,7 @@ import { Card, Btn, Field, inputCls, fmtDate, fmtTime, fmtMonthDay } from './ui'
 import { useInr } from '../hooks/useWorkspaceInr';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Matha One — reports: printable registry, CSV exports, backup/restore. */
 
@@ -172,7 +173,7 @@ export const ReportsTab: React.FC = () => {
           <Btn variant="ghost" onClick={() => setRestoring((v) => !v)}>
             ⬆️ {t('suites.matha.reports.restoreBackup')}
           </Btn>
-          <Btn variant="danger" onClick={() => { if (window.confirm(t('suites.matha.reports.confirmReset'))) { resetAll(); showToast(t('suites.matha.reports.toastReset'), 'info'); } }}>
+          <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: t('suites.matha.reports.confirmReset'), message: t('common.confirmCannotUndoBody'), danger: true })) { resetAll(); showToast(t('suites.matha.reports.toastReset'), 'info'); } }}>
             {t('suites.matha.reports.reset')}
           </Btn>
         </div>

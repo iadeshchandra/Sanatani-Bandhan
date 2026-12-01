@@ -7,6 +7,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { Card, Btn, Field, inputCls, Empty, Modal, useLocaleText } from './ui';
 import { todayISO, uid, fmtDateEn } from './bn';
 import { CertificateRecord } from './types';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Checklist #9 — certificates: proshongshapotro (testimonial), chharpotro
    (transfer), letterhead — photo/watermark, print-ready. */
@@ -119,7 +120,7 @@ export const CertificateTab: React.FC = () => {
                 <div className="text-xs text-stone-500">{gurukulStudents.find((s) => s.id === c.studentId)?.studentName || '—'}</div></div>
               <div className="flex gap-1 no-print">
                 <button onClick={() => setPreview(c)} className="p-2 rounded-lg bg-stone-100 hover:bg-stone-200" aria-label={t('suites.pathshala.certificate.reprintTip')}><Printer className="w-4 h-4" /></button>
-                <button onClick={() => { if (window.confirm(t('suites.pathshala.certificate.confirmDelete'))) remove('certificates', c.id); }} className="p-2 rounded-lg bg-red-50 text-red-600" aria-label={t('suites.pathshala.certificate.deleteTip')}>✕</button>
+                <button onClick={async () => { if (await confirmDialog({ title: t('suites.pathshala.certificate.confirmDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('certificates', c.id); }} className="p-2 rounded-lg bg-red-50 text-red-600" aria-label={t('suites.pathshala.certificate.deleteTip')}>✕</button>
               </div>
             </div>
           ))}

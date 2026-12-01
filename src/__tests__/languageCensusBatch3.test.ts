@@ -9,7 +9,7 @@
  * This census statically imports every fragment of every language (the
  * same seven fragments src/i18n/translations.ts deep-merges at runtime),
  * unions their leaf paths, and asserts:
- *   1. EXACT TOTAL: every language carries exactly 7,905 leaves
+ *   1. EXACT TOTAL: every language carries exactly 7,916 leaves
  *      (Batch 3 closing census, 2026-12-01: 6,714 at batch start
  *      + 280 Solo labels + 911 desk/public-shelf/godmode leaves).
  *   2. FULL PARITY: every language's leaf-path set is identical to en's.
@@ -125,9 +125,9 @@ for (const [code, frags] of Object.entries(FRAGMENTS)) {
 }
 
 describe('full-dictionary census (Batch 3)', () => {
-  it('every language carries exactly 7,905 leaves', () => {
+  it('every language carries exactly 7,916 leaves', () => {
     for (const [code, m] of Object.entries(perLang)) {
-      expect({ code, leaves: m.size }).toEqual({ code, leaves: 7905 });
+      expect({ code, leaves: m.size }).toEqual({ code, leaves: 7916 });
     }
   });
   it('every language has the identical leaf-path set as en', () => {

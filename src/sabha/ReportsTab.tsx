@@ -5,6 +5,7 @@ import { T, Card, Btn, fmtDate } from './ui';
 import { useInr } from '../hooks/useWorkspaceInr';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* ------------------------------------------------------------------ */
 /* Reports — printable sabha summary, member directory, dues defaulter */
@@ -114,7 +115,7 @@ export const ReportsTab: React.FC = () => {
           <Btn variant="ghost" onClick={() => setImporting((v) => !v)}>
             <T en="Restore backup" bn="ব্যাকআপ পুনরুদ্ধার" hi="बैकअप पुनर्स्थापित करें" />
           </Btn>
-          <Btn variant="danger" onClick={() => { if (window.confirm(t('suites.sabha.reports.confirmReset'))) { resetAll(); showToast(t('suites.sabha.reports.toastReset'), 'info'); } }}>
+          <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: t('suites.sabha.reports.confirmReset'), message: t('common.confirmCannotUndoBody'), danger: true })) { resetAll(); showToast(t('suites.sabha.reports.toastReset'), 'info'); } }}>
             <T en="Reset" bn="রিসেট" hi="रीसेट" />
           </Btn>
         </div>

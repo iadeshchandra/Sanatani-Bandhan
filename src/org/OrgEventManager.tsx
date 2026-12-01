@@ -36,6 +36,7 @@ import {
 } from '../lib/eventRecurrence';
 import { schedulingHintsFor } from '../lib/eventSchedulingHints';
 import { buildIcsCalendar, downloadIcs, icsFileName } from '../lib/icsExport';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 export interface OrgEventManagerProps {
   orgId: string;
@@ -220,7 +221,7 @@ export const OrgEventManager: React.FC<OrgEventManagerProps> = ({
 
   const deleteItem = async (index: number) => {
     const it = items[index];
-    if (!window.confirm(T('orgev_delete_confirm', `Remove "${it.title}" from your org page?`, `"${it.title}" আপনার প্রতিষ্ঠানের পেজ থেকে সরিয়ে দেবেন?`, `"${it.title}" को आपके संस्थान के पेज से हटाएँ?`))) return;
+    if (!await confirmDialog({ title: T('orgev_delete_confirm', `Remove "${it.title}" from your org page?`, `"${it.title}" আপনার প্রতিষ্ঠানের পেজ থেকে সরিয়ে দেবেন?`, `"${it.title}" को आपके संस्थान के पेज से हटाएँ?`), message: T('common_cannot_undo', 'This cannot be undone.', 'এটি পূর্বাবস্থায় ফেরানো যাবে না।', 'इसे वापस नहीं किया जा सकता।'), danger: true })) return;
     setBusyKey(`del-${it.id}`, true);
     try {
       if (isShared(it)) {
@@ -272,7 +273,7 @@ export const OrgEventManager: React.FC<OrgEventManagerProps> = ({
 
   const unshareFromSangam = async (item: OrgEventItem) => {
     if (!isShared(item)) return;
-    if (!window.confirm(T('orgev_unshare_confirm', `Remove "${item.title}" from Sangam? RSVPs will be lost.`, `"${item.title}" সংগম থেকে সরিয়ে দেবেন? RSVP হারিয়ে যাবে।`, `"${item.title}" को संगम से हटाएँ? RSVP खो जाएँगे।`))) return;
+    if (!await confirmDialog({ title: T('orgev_unshare_confirm', `Remove "${item.title}" from Sangam? RSVPs will be lost.`, `"${item.title}" সংগম থেকে সরিয়ে দেবেন? RSVP হারিয়ে যাবে।`, `"${item.title}" को संगम से हटाएँ? RSVP खो जाएँगे।`), message: T('common_cannot_undo', 'This cannot be undone.', 'এটি পূর্বাবস্থায় ফেরানো যাবে না।', 'इसे वापस नहीं किया जा सकता।'), danger: true })) return;
     setBusyKey(`unshare-${item.id}`, true);
     try {
       await deleteDoc(doc(db, 'sangamEvents', item.sangamEventId as string));

@@ -6,6 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { Card, Btn, Field, inputCls, Empty, Modal, useLocaleText } from './ui';
 import { uid } from './bn';
 import { SkillGrade } from './types';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Checklist #12 — learning tracking: indicator-based A/B/C/D grades
    per skill per shishya per term. */
@@ -75,7 +76,7 @@ export const TrackingTab: React.FC = () => {
           <div className="flex flex-wrap gap-2 mt-2">
             {skills.map((sk) => (
               <span key={sk.id} className="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-full px-3 py-1 text-sm">
-                {sk.nameBn} <button onClick={() => { if (window.confirm(t('suites.pathshala.tracking.confirmDelete'))) remove('skills', sk.id); }} className="text-red-400" aria-label={t('suites.pathshala.tracking.confirmDelete')}><Trash2 className="w-3.5 h-3.5" /></button>
+                {sk.nameBn} <button onClick={async () => { if (await confirmDialog({ title: t('suites.pathshala.tracking.confirmDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('skills', sk.id); }} className="text-red-400" aria-label={t('suites.pathshala.tracking.confirmDelete')}><Trash2 className="w-3.5 h-3.5" /></button>
               </span>
             ))}
           </div>

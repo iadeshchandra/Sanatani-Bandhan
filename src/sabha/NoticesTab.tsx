@@ -3,6 +3,7 @@ import { useSabha, uid } from './sabhaStore';
 import { T, Card, Btn, Field, inputCls, Modal, fmtDate, Empty } from './ui';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* ------------------------------------------------------------------ */
 /* Notice board — internal sabha announcements. Pinned notices stay   */
@@ -58,7 +59,7 @@ export const NoticesTab: React.FC = () => {
               <Btn variant="ghost" onClick={() => { update('notices', n.id, { pinned: !n.pinned }); }}>
                 {n.pinned ? <T en="Unpin" bn="আনপিন" hi="अनपिन करें" /> : <T en="Pin" bn="পিন" hi="पिन करें" />}
               </Btn>
-              <Btn variant="danger" onClick={() => { if (window.confirm(t('suites.sabha.notices.confirmRemove'))) { remove('notices', n.id); showToast(t('suites.sabha.common.toastRemoved'), 'info'); } }}>
+              <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: t('suites.sabha.notices.confirmRemove'), message: t('common.confirmCannotUndoBody'), danger: true })) { remove('notices', n.id); showToast(t('suites.sabha.common.toastRemoved'), 'info'); } }}>
                 <T en="Remove" bn="মুছুন" hi="हटाएं" />
               </Btn>
             </div>

@@ -31,7 +31,7 @@ import {
   type BookingDraft,
   type BookingMode,
 } from './sevaBooking';
-import { createSevaBazarOrder, submitAdvanceProof } from '../lib/sevaBazarOrders';
+import { createSevaBazarOrder, submitAdvanceProof, previewSevaBazarCommission } from '../lib/sevaBazarOrders';
 import { extractReferrer, resolveReferralAttribution } from './referrals';
 import { recordReferralClaim } from './referralThanksService';
 import { getOrCreateDirectChat, sendMessage } from '../chat/chatService';
@@ -88,6 +88,17 @@ export const SevaBookingSheet: React.FC<SevaBookingSheetProps> = ({
     [card, shradhaPct]
   );
   const advance = useMemo(() => suggestTokenAdvance(totals.total), [totals.total]);
+  // BATCH 5 — fee line: preview of the exact commission the booking will
+  // snapshot (same resolver inputs as createSevaBazarOrder). Display-only.
+  const [fee, setFee] = useState<{ ratePercent: number; commission: number; net: number } | null>(null);
+  useEffect(() => {
+    if (!card?.providerUid || totals.total <= 0) { setFee(null); return; }
+    let alive = true;
+    previewSevaBazarCommission(card.providerUid, totals.total)
+      .then((f) => { if (alive) setFee(f); })
+      .catch(() => { if (alive) setFee(null); });
+    return () => { alive = false; };
+  }, [card?.providerUid, totals.total]);
   const offline = typeof navigator !== 'undefined' && !navigator.onLine;
 
   useEffect(() => {
@@ -458,6 +469,18 @@ export const SevaBookingSheet: React.FC<SevaBookingSheetProps> = ({
                   )}
                 </span>
               </div>
+
+              {/* BATCH 5 — fee line at the decision moment: the seva
+                  contribution inside this dakshina, rate + amount. */}
+              {fee && (
+                <p className="text-[11px] font-bold text-stone-500 -mt-2">
+                  <T
+                    en={`Seva contribution: ${money(fee.commission)} (${fee.ratePercent}% of the dakshina) — taken from the dakshina, never added to what you pay.`}
+                    hi={`सेवा योगदान: ${money(fee.commission)} (दक्षिणा का ${fee.ratePercent}%) — दक्षिणा में से लिया जाता है, आपके भुगतान में कभी जोड़ा नहीं जाता।`}
+                    bn={`সেবা অবদান: ${money(fee.commission)} (দক্ষিণার ${fee.ratePercent}%) — দক্ষিণা থেকেই নেওয়া হয়, আপনার পেমেন্টে কখনো যোগ হয় না।`}
+                  />
+                </p>
+              )}
 
               <button
                 type="button"

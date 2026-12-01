@@ -8,6 +8,7 @@ import { Card, Btn, Field, inputCls, Empty, Modal, useLocaleText } from './ui';
 import { todayISO, receiptWords, uid, fmtDateEn } from './bn';
 import { useInr, useWorkspaceCurrency } from '../hooks/useWorkspaceInr';
 import { FeeReceipt, FeeHead } from './types';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Checklist #8 — fee collection & receipts: multiple heads, auto totals,
    amount-in-words (Bengali + English), duplicate receipt print,
@@ -122,7 +123,7 @@ export const FeeTab: React.FC = () => {
           {state.feeHeads.map((h) => (
             <span key={h.id} className="inline-flex items-center gap-2 bg-stone-50 border border-stone-200 rounded-full px-3 py-1.5 text-sm">
               <b>{h.nameBn}</b> {inr(h.amount)} <span className="text-stone-400 text-xs">({h.frequency})</span>
-              <button onClick={() => { if (window.confirm(t('suites.pathshala.fee.confirmDelete'))) remove('feeHeads', h.id); }} className="text-red-400 hover:text-red-600" aria-label={t('suites.pathshala.fee.confirmDelete')}><Trash2 className="w-3.5 h-3.5" /></button>
+              <button onClick={async () => { if (await confirmDialog({ title: t('suites.pathshala.fee.confirmDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('feeHeads', h.id); }} className="text-red-400 hover:text-red-600" aria-label={t('suites.pathshala.fee.confirmDelete')}><Trash2 className="w-3.5 h-3.5" /></button>
             </span>
           ))}
         </div>

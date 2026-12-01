@@ -10,7 +10,9 @@ import { useState } from 'react';
 import type { SangamPost } from './types';
 import type { ReceiptMeta } from '../chat/types';
 import { sendMessage } from '../chat/chatService';
-import { orderTransition } from '../lib/marketplace';
+import { orderTransition, getMarketplaceOrder } from '../lib/marketplace';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
+import { formatMoney } from '../lib/money';
 import { useToast } from '../context/ToastContext';
 
 export function useSevaBooking(viewer: { uid: string; name: string }, lang: 'en' | 'hi' | 'bn') {
@@ -43,6 +45,35 @@ export function useSevaBooking(viewer: { uid: string; name: string }, lang: 'en'
    */
   const confirmReceipt = async (receipt: ReceiptMeta, cid: string, confirmerUid: string) => {
     if (confirming) return;
+    // BATCH 5 — gig-accept honesty in chat: "Received ✓" moves the order
+    // to accepted, so the money facts are confirmed explicitly first.
+    // The order doc (read-only fetch) carries the snapshotted split;
+    // if the fetch fails, fall back to confirming the receipt amount
+    // alone — never block the handshake on a display read.
+    let order: Awaited<ReturnType<typeof getMarketplaceOrder>> = null;
+    try { order = await getMarketplaceOrder(receipt.orderId); } catch { order = null; }
+    const warn = lang === 'bn'
+      ? 'অনুগ্রহ করে তখনই নিশ্চিত করুন যখন অর্থ সত্যিই আপনার কাছে পৌঁছেছে।'
+      : lang === 'hi'
+        ? 'कृपया तभी पुष्टि करें जब धन वास्तव में आपके पास पहुँच गया हो।'
+        : 'Please confirm only when the money has actually reached you.';
+    const facts = order
+      ? (lang === 'bn'
+          ? `দক্ষিণা ${formatMoney(order.amountGross, order.currency)} · সেবা অবদান (${order.commissionPercent}%) ${formatMoney(order.commissionAmount, order.currency)} · আপনি পান ${formatMoney(order.providerNet, order.currency)}।`
+          : lang === 'hi'
+            ? `दक्षिणा ${formatMoney(order.amountGross, order.currency)} · सेवा योगदान (${order.commissionPercent}%) ${formatMoney(order.commissionAmount, order.currency)} · आपको मिलता है ${formatMoney(order.providerNet, order.currency)}।`
+            : `Dakshina ${formatMoney(order.amountGross, order.currency)} · Seva contribution (${order.commissionPercent}%) ${formatMoney(order.commissionAmount, order.currency)} · You receive ${formatMoney(order.providerNet, order.currency)}.`)
+      : (lang === 'bn'
+          ? `ভক্ত ${formatMoney(receipt.amount, receipt.currency)} পাঠিয়েছেন বলে জানিয়েছেন।`
+          : lang === 'hi'
+            ? `भक्त ने ${formatMoney(receipt.amount, receipt.currency)} भेजने की सूचना दी है।`
+            : `The devotee reports paying ${formatMoney(receipt.amount, receipt.currency)}.`);
+    const ok = await confirmDialog({
+      title: lang === 'bn' ? 'দক্ষিণা প্রাপ্তি নিশ্চিত করবেন?' : lang === 'hi' ? 'दक्षिणा प्राप्ति की पुष्टि करें?' : 'Confirm dakshina received?',
+      message: `${facts} ${warn}`,
+      confirmLabel: lang === 'bn' ? 'পেয়েছি ✓' : lang === 'hi' ? 'मिल गया ✓' : 'Received ✓',
+    });
+    if (!ok) return;
     setConfirming(true);
     try {
       const msg =
