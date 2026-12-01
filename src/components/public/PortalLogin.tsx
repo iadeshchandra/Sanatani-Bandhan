@@ -6,7 +6,7 @@ import {
   Lock, ArrowLeft, Eye, EyeOff, AlertTriangle, MapPin, AlignLeft,
   Globe2, Navigation, QrCode, X, WifiOff, CheckCircle2, Flame, Fingerprint, Ban
 } from 'lucide-react';
-import jsQR from 'jsqr';
+import type jsQR from 'jsqr';
 import AppLogo from '../common/AppLogo';
 import './auth-animations.css';
 import { AuthArt, type AuthLang } from './AuthArt';
@@ -362,6 +362,9 @@ export const PortalLogin: React.FC<PortalLoginProps> = ({ initialMode = 'login',
   const [isBiometricPromptActive, setIsBiometricPromptActive] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // Batch 4 diet: the jsQR decoder loads on demand in startScanner and is
+  // stashed here for the rAF tick loop — it is only needed while scanning.
+  const jsQRRef = useRef<typeof jsQR | null>(null);
 
   // REGISTRATION STATES
   const [regData, setRegData] = useState({
@@ -459,6 +462,9 @@ export const PortalLogin: React.FC<PortalLoginProps> = ({ initialMode = 'login',
     setIsScanning(true);
     setError('');
     try {
+      if (!jsQRRef.current) {
+        jsQRRef.current = (await import('jsqr')).default;
+      }
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
@@ -491,7 +497,7 @@ export const PortalLogin: React.FC<PortalLoginProps> = ({ initialMode = 'login',
       if (ctx) {
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
         const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const code = jsQR(imageData.data, imageData.width, imageData.height);
+        const code = jsQRRef.current?.(imageData.data, imageData.width, imageData.height);
         if (code) {
           stopScanner();
           handleSmartLogin(undefined, code.data, 'QR_SCAN', true);

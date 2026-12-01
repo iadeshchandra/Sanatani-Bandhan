@@ -20,7 +20,7 @@
  */
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Html5Qrcode } from "html5-qrcode";
+import type { Html5Qrcode } from "html5-qrcode";
 import {
   HandCoins,
   QrCode,
@@ -196,6 +196,9 @@ export default function P2PScanSheet({
     setRequestOpen(false);
     (async () => {
       try {
+        // Batch 4 diet: the scanner engine (html5-qrcode + zxing) loads
+        // on demand — it is only ever needed while this sheet is open.
+        const { Html5Qrcode } = await import("html5-qrcode");
         const qr = new Html5Qrcode(containerId);
         qrRef.current = qr;
         await qr.start(

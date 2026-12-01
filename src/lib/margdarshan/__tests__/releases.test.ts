@@ -16,8 +16,10 @@
  *    stamp) highlights NOTHING — the archive is history for a new
  *    reader. Only releases shipped between two visits highlight.
  *  - The wing is live, the public route is registered, and the
- *    release data is wired into the margdarshan-content chunk (the
- *    build-level grep proof lives in the batch NOTES).
+ *    release data stays OUT of the entry / first paint: it is only
+ *    reachable behind lazy boundaries (Batch 4 re-pointed this pin
+ *    from the removed vite manualChunks mechanism at the boundaries
+ *    themselves — see staging/batch4/NOTES.md §4).
  */
 
 import { readFileSync } from 'fs';
@@ -203,12 +205,30 @@ describe("What's New — wing, route and chunk wiring (structural pins)", () => 
     expect(views).toContain('readWhatsNewSeen()');
   });
 
-  it('the release data ships in the margdarshan-content chunk, not the entry', () => {
-    const vite = readFileSync(resolve(root, 'vite.config.ts'), 'utf8');
-    const chunkBlock = vite.slice(
-      vite.indexOf("'margdarshan-content'"),
-      vite.indexOf("'ai-draft-content'")
+  it('the release data stays out of the entry: every path to it is lazy', () => {
+    const app = readFileSync(resolve(root, 'src/App.tsx'), 'utf8');
+    const main = readFileSync(resolve(root, 'src/main.tsx'), 'utf8');
+    const manualAnswers = readFileSync(
+      resolve(root, 'src/ai/manualAnswers.ts'),
+      'utf8'
     );
-    expect(chunkBlock).toContain("'./src/lib/margdarshan/releases.ts'");
+    // The margdarshan faces are lazy() routes in App.tsx — the manual
+    // (and the release data inside it) loads only when a face opens.
+    expect(app).toContain(
+      "const MargdarshanCentre = lazy(() => import('./components/margdarshan/MargdarshanCentre')"
+    );
+    expect(app).toContain(
+      "const PublicWhatsNew = lazy(() => import('./components/margdarshan/PublicMargdarshan')"
+    );
+    // The assistant reaches the manual only through a dynamic import.
+    expect(manualAnswers).toContain(
+      "await import('../lib/margdarshan/manual')"
+    );
+    // And nothing on the entry path imports margdarshan statically:
+    // a static import in App.tsx or main.tsx would weld the release
+    // data back onto first paint — exactly what this pin exists to stop.
+    const staticMargdarshanImport = /^import\s[^;]*margdarshan/m;
+    expect(app).not.toMatch(staticMargdarshanImport);
+    expect(main).not.toMatch(staticMargdarshanImport);
   });
 });

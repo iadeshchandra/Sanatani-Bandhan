@@ -91,51 +91,24 @@ export default defineConfig(() => {
           // it only ever loads when the user touches the on-device voice.
           manualChunks: {
             'web-llm': ['@mlc-ai/web-llm'],
-            // The 7 draft languages' locator-catalogue + module-guide
-            // overlays (Locator/Howto completion batch, 2026-10-31) are
-            // ~590 KB of pure data. In the entry chunk they pushed it
-            // past the 6.5 MB PWA precache limit — the same failure the
-            // web-llm split above fixed in 2026-10-18. As their own
-            // chunk they stay out of the precache (the glob takes only
-            // assets/index-*.js) and arrive via the /assets/**
-            // StaleWhileRevalidate runtime cache on first use.
-            // Margdarshan J1 (2026-10-31): the manual's authored
-            // content — 95 desk pages × en/hi/bn (what-it-does,
-            // real-life examples, steps, mistakes, capabilities) — is
-            // ~200 KB of pure data. Same law as ai-draft-content: as
-            // its own chunk it stays out of the precache (the glob
-            // takes only assets/index-*.js) and arrives via the
-            // /assets/** StaleWhileRevalidate runtime cache on first
-            // use. The centre UI itself is small and lazy-loaded.
-            'margdarshan-content': [
-              './src/lib/margdarshan/manual.ts',
-              './src/lib/margdarshan/releases.ts',
-              './src/lib/margdarshan/content/manual-d1.ts',
-              './src/lib/margdarshan/content/manual-d2a.ts',
-              './src/lib/margdarshan/content/manual-d2b.ts',
-              './src/lib/margdarshan/content/manual-d3d7.ts',
-              './src/lib/margdarshan/content/manual-d4a.ts',
-              './src/lib/margdarshan/content/manual-d4b.ts',
-              './src/lib/margdarshan/content/manual-d5d6a.ts',
-              './src/lib/margdarshan/content/manual-d5d6b.ts',
-              './src/lib/margdarshan/content/manual-topics.ts',
-            ],
-            'ai-draft-content': [
-              './src/ai/lang/ta-locator.ts',
-              './src/ai/lang/ta-howto.ts',
-              './src/ai/lang/te-locator.ts',
-              './src/ai/lang/te-howto.ts',
-              './src/ai/lang/mr-locator.ts',
-              './src/ai/lang/mr-howto.ts',
-              './src/ai/lang/gu-locator.ts',
-              './src/ai/lang/gu-howto.ts',
-              './src/ai/lang/kn-locator.ts',
-              './src/ai/lang/kn-howto.ts',
-              './src/ai/lang/ml-locator.ts',
-              './src/ai/lang/ml-howto.ts',
-              './src/ai/lang/sa-locator.ts',
-              './src/ai/lang/sa-howto.ts',
-            ],
+            // Batch 4 first-load diet (2026-12-01): the former
+            // 'margdarshan-content' and 'ai-draft-content' manual
+            // groups were REMOVED. They backfired: Rollup captured the
+            // manual members' shared dependencies (i18n translations +
+            // the English dictionary via suggestions/moduleCopy, and
+            // ai/lang/shared + all overlay data via deskPages/manual)
+            // into those chunks, and because the entry statically
+            // needs those shared modules, both chunks became
+            // modulepreloaded first paint (2.3 MB + 0.6 MB raw).
+            // The content itself was never boot-needed — every
+            // consumer is already behind a lazy boundary
+            // (MargdarshanCentre/PublicMargdarshan are lazy() routes;
+            // the assistant reaches the manual via dynamic import).
+            // Natural partitioning now keeps the content in lazy
+            // chunks (still out of the precache — the glob takes only
+            // assets/index-*.js — and still served via the /assets/**
+            // StaleWhileRevalidate runtime cache on first use), while
+            // the boot-needed shared modules sit on the entry side.
           },
         },
       },

@@ -1,7 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useAuthWorkspace } from '../../context/AuthWorkspaceContext';
-import { AssistantSheet } from './AssistantSheet';
+
+// Batch 4 first-load diet: the sheet (and with it the whole assistant
+// graph — templates, corpus, tasks, godmode tools, the ai/lang overlay
+// data) is a user-moment surface: it is only ever visible after a tap
+// on this FAB or the ASSISTANT_OPEN_EVENT door, and it renders null
+// while closed. Load it on first open and keep it mounted afterwards,
+// so its open/close behaviour is unchanged but none of its weight sits
+// in first paint.
+const AssistantSheet = lazy(() =>
+  import('./AssistantSheet').then((m) => ({ default: m.AssistantSheet }))
+);
 
 /** Event that opens the assistant sheet from anywhere (e.g. the Profile
  *  "🙏 Ask" row). The FAB stays the primary entry; this is the named door. */
@@ -53,6 +63,13 @@ export const AskButton: React.FC = () => {
   const { isAuthenticated, sessionKind } = useAuthWorkspace();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  // Mount-on-first-open for the lazy sheet (see the import above):
+  // once true it stays true, so the sheet keeps its mounted state
+  // across open/close cycles exactly as when it was statically loaded.
+  const [sheetMounted, setSheetMounted] = useState(false);
+  useEffect(() => {
+    if (open) setSheetMounted(true);
+  }, [open ]);
   // QUEUED #52 (audit D12): while the devotee is scrolling, the FAB
   // steps aside — the audit caught it sitting on real controls mid-page
   // (the Seva Wallet "Top up" button rendered as "🙏op up"). The
@@ -145,7 +162,11 @@ export const AskButton: React.FC = () => {
           </span>
         </div>
       )}
-      <AssistantSheet open={open} onClose={() => setOpen(false)} />
+      {sheetMounted && (
+        <Suspense fallback={null}>
+          <AssistantSheet open={open} onClose={() => setOpen(false)} />
+        </Suspense>
+      )}
     </>
   );
 };

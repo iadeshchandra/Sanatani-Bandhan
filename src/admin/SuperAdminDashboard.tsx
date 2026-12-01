@@ -23,7 +23,11 @@ import { OnboardTenantModal } from './components/OnboardTenantModal';
 import { useLanguage } from '../context/LanguageContext';
 import { ExecutiveLiveTicker } from './components/ExecutiveLiveTicker';
 import { PredictiveCrowdForecast } from './components/PredictiveCrowdForecast';
-import { FiduciarySolvencyTerminal } from './components/FiduciarySolvencyTerminal';
+// Batch 4 diet: the solvency terminal is the only recharts consumer on
+// this surface — load it (and recharts) on demand instead of at boot.
+const FiduciarySolvencyTerminal = React.lazy(
+  () => import('./components/FiduciarySolvencyTerminal')
+);
 
 export const SuperAdminDashboard: React.FC = () => {
   const { getTaxonomy } = useLanguage();
@@ -174,7 +178,16 @@ export const SuperAdminDashboard: React.FC = () => {
       {/* Row 3: Dual Intelligence Command Sector (Panchang AI + Fiduciary Solvency) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <PredictiveCrowdForecast />
-        <FiduciarySolvencyTerminal />
+        <React.Suspense
+          fallback={
+            <div
+              aria-hidden="true"
+              className="bg-white border border-temple-200 rounded-2xl p-6 shadow-xl min-h-[340px] animate-pulse"
+            />
+          }
+        >
+          <FiduciarySolvencyTerminal />
+        </React.Suspense>
       </div>
 
       {/* Row 4: Live Tenant Status Roster & RRT Intervention Desk */}
