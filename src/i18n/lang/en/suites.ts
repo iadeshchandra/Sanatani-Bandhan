@@ -74,7 +74,7 @@ export const suites = {
     },
     "treasury": {
       name: "Treasury & Expense Ledger",
-      desc: "Every rupee accounted for — audited double-entry ledger the trustees can defend.",
+      desc: "Every rupee accounted for — audited ledger with a hash-chained trail the trustees can defend.",
     },
     "treasury-audit": {
       name: "Treasury & Audit Ledger",
