@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { allowsSeedData } from '../lib/workspaceKind';
 import { purgePersistedSeedState } from '../lib/seedPurge';
-import { DEMO_GOSHALA_HERD } from '../lib/demoGoshalaHerd';
+import { DEMO_GOSHALA_HERD, demoMilkSessionLiters } from '../lib/demoGoshalaHerd';
 import {
   GoshalaState, Nandi, HealthRecord, MilkRecord, MilkDisposal,
   FodderItem, FodderConsumption, Sponsorship, DutySlot, GrantRecord,
@@ -49,7 +49,7 @@ function loadState(ws: string): GoshalaState {
 }
 
 /* ------------------------- demo seed ------------------------- */
-function buildSeed(): GoshalaState {
+export function buildSeed(): GoshalaState {
   // Batch 8: the register maps the ONE canonical demo herd
   // (src/lib/demoGoshalaHerd.ts) — the same 8 animals seedDemoData
   // lays down on the DataContext plane, so Goshala One and GauSevaDesk
@@ -75,12 +75,22 @@ function buildSeed(): GoshalaState {
     { id: 'h_5', nandiId: 'n_4', date: daysFrom(-10), kind: 'checkup', title: 'General health checkup', vetName: 'Dr. R. P. Singh', cost: 200 },
   ];
   const milk: MilkRecord[] = [];
-  const yields: Record<string, number> = { n_1: 9.5, n_2: 8.0 };
+  // Batch 8.1: the day's recorded yield IS the herd's stated yield —
+  // yields derive from the canonical herd and each day is laid down
+  // as deterministic session splits (demoMilkSessionLiters) that sum
+  // exactly to the animal's dailyLiters. The previous generator
+  // jittered every session with Math.random, so Goshala One showed
+  // a different total on every fresh seed (17.2 L on the Batch 8
+  // live walk) against the herd's stated 17.5 L — a demo whose
+  // numbers change per visit cannot tell one story.
+  const yields: Record<string, number> = Object.fromEntries(
+    DEMO_GOSHALA_HERD.filter((a) => a.dailyMilkLiters > 0).map((a) => [a.id, a.dailyMilkLiters])
+  );
   [0, -1, -2].forEach((d) => {
-    (['morning', 'evening'] as const).forEach((s) => {
-      Object.entries(yields).forEach(([nid, base]) => {
-        milk.push({ id: uid('ml'), nandiId: nid, date: daysFrom(d), session: s, liters: Math.round((base / 2 + (Math.random() * 0.6 - 0.3)) * 10) / 10 });
-      });
+    Object.entries(yields).forEach(([nid, base]) => {
+      const split = demoMilkSessionLiters(base, d);
+      milk.push({ id: uid('ml'), nandiId: nid, date: daysFrom(d), session: 'morning', liters: split.morning });
+      milk.push({ id: uid('ml'), nandiId: nid, date: daysFrom(d), session: 'evening', liters: split.evening });
     });
   });
   const disposals: MilkDisposal[] = [

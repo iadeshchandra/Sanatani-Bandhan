@@ -108,3 +108,26 @@ export const DEMO_HERD_DAILY_MILK_LITERS = DEMO_GOSHALA_HERD.reduce(
   (sum, a) => sum + a.dailyMilkLiters,
   0
 );
+
+/**
+ * Deterministic morning/evening split of one animal's daily yield,
+ * in exact tenths: the two sessions always sum to dailyLiters, so a
+ * day's recorded yield in the suite equals the herd's stated yield
+ * to the decimal. The split alternates by day so the ledger reads
+ * like a real register instead of a photocopy. (Batch 8.1 — the
+ * suite's generator previously jittered each session with
+ * Math.random, so the recorded day total never matched 17.5 L and
+ * changed on every fresh seed.)
+ */
+export function demoMilkSessionLiters(
+  dailyLiters: number,
+  dayOffset: number
+): { morning: number; evening: number } {
+  const totalTenths = Math.round(dailyLiters * 10);
+  const morningTenths =
+    Math.ceil(totalTenths / 2) + (Math.abs(dayOffset) % 2 === 1 ? -1 : 0);
+  return {
+    morning: morningTenths / 10,
+    evening: (totalTenths - morningTenths) / 10,
+  };
+}

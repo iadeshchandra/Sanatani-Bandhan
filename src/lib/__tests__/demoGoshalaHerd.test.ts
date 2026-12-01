@@ -9,6 +9,8 @@
  * mother references that resolve inside the register.
  */
 import { DEMO_GOSHALA_HERD, DEMO_HERD_DAILY_MILK_LITERS } from '../demoGoshalaHerd';
+import { demoMilkSessionLiters } from '../demoGoshalaHerd';
+import { buildSeed } from '../../goshala/goshalaStore';
 
 describe('DEMO_GOSHALA_HERD — the one canonical demo herd', () => {
   it('carries exactly 8 animals', () => {
@@ -76,5 +78,40 @@ describe('DEMO_GOSHALA_HERD — the one canonical demo herd', () => {
     expect(DEMO_GOSHALA_HERD.find((a) => a.name === 'Vrishabha')?.gender).toBe('Nandi');
     expect(DEMO_GOSHALA_HERD.filter((a) => a.gender === 'Gomata')).toHaveLength(5);
     expect(DEMO_GOSHALA_HERD.filter((a) => a.gender === 'Calf (Male)')).toHaveLength(2);
+  });
+});
+
+describe('demoMilkSessionLiters — the recorded yield is the stated yield (Batch 8.1)', () => {
+  it('splits sum exactly to the daily yield for every milking cow and seeded day', () => {
+    for (const a of DEMO_GOSHALA_HERD.filter((x) => x.dailyMilkLiters > 0)) {
+      for (const d of [0, -1, -2]) {
+        const s = demoMilkSessionLiters(a.dailyMilkLiters, d);
+        expect(Math.round((s.morning + s.evening) * 10)).toBe(Math.round(a.dailyMilkLiters * 10));
+      }
+    }
+  });
+
+  it('is deterministic, with the alternating split pinned', () => {
+    expect(demoMilkSessionLiters(9.5, 0)).toEqual({ morning: 4.8, evening: 4.7 });
+    expect(demoMilkSessionLiters(9.5, -1)).toEqual({ morning: 4.7, evening: 4.8 });
+    expect(demoMilkSessionLiters(8.0, 0)).toEqual({ morning: 4.0, evening: 4.0 });
+    expect(demoMilkSessionLiters(8.0, -1)).toEqual({ morning: 3.9, evening: 4.1 });
+    expect(demoMilkSessionLiters(9.5, 0)).toEqual(demoMilkSessionLiters(9.5, 0));
+  });
+});
+
+describe('buildSeed (Goshala One) — milk ledger coherence (Batch 8.1)', () => {
+  it('records exactly 17.5 L on each of the three seeded days', () => {
+    const seed = buildSeed();
+    const byDate = new Map<string, number>();
+    for (const m of seed.milk) byDate.set(m.date, (byDate.get(m.date) ?? 0) + m.liters);
+    expect(byDate.size).toBe(3);
+    for (const total of byDate.values()) expect(Math.round(total * 10)).toBe(175);
+  });
+
+  it('produces identical milk figures on every seed — no dice in the dairy', () => {
+    const shape = (sd: ReturnType<typeof buildSeed>) =>
+      sd.milk.map((m) => `${m.date}|${m.session}|${m.nandiId}|${m.liters}`).sort();
+    expect(shape(buildSeed())).toEqual(shape(buildSeed()));
   });
 });
