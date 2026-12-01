@@ -795,3 +795,43 @@ geometry only — no behaviour, data or rules changes.
   out of the entry — every path to it is lazy), proven to still fail
   if a static margdarshan import returns to the entry path.
 - Offline precache: 54 entries / 6,151.50 KiB -> 55 / 5,696.27 KiB.
+
+
+## Audit Batch 5 — Money clarity + interaction honesty (2026-12-01)
+
+- Fee lines at every money moment that lacked one: BookGig (rate % +
+  computed amount per pay-path rail), Rail2PaymentScreen step 1
+  (rail-2 rate line — rate only, honestly, since the exact payable
+  exists only at order creation), SevaBookingSheet total card,
+  DakshinaSheet, CommissionPayScreen, ProviderOrders cards (the
+  order's snapshotted rate), MyServices and ProUpsellCard (their
+  hardcoded rate notes replaced). Every number renders at runtime
+  from useTerms() or from read-only preview helpers calling the
+  writers' own resolveCommissionRate/computeCommission with the
+  writers' exact inputs — the money libraries gained additions only,
+  zero changed lines. Wallet top-up carries no fee (census no-change
+  verdict); plan upgrade was already terms-rendered.
+- Payout timing: the published sentence "Payouts are processed
+  within 3 working days of your request." (dictionary leaf
+  marketplace.provider.payoutTimingNote) now sits inside the
+  ProviderEarnings payout-request modal at the decision moment.
+- Gig-accept class: ProviderOrders Accept, chat accept and
+  FindGigsTab confirm with the money facts (dakshina, fee, net)
+  before committing; declining commits nothing.
+- Confirm sweep: all 61 real window.confirm / bare-confirm sites
+  migrated to the house ConfirmDialog (zero remain — the only grep
+  hits are comments); four no-confirm destructive actions gained
+  confirms (branch delete, emergency-contact remove, unpublish —
+  honestly NOT labelled irreversible — and draft-batch delete);
+  the DemoBanner Reset (F3 flag) rides the house dialog too.
+- DS-7 remainder: the hover-vanishing ghost-button class fixed at
+  30 sites in 17 files (Nilam named; Sidebar/Button/CameraScanner
+  occurrences proven non-defects); Margdarshan loading is now a
+  light skeleton component at both App.tsx mount points; the login
+  forgot-password message is devotee-plain in all 10 languages
+  (auth.enterAdminEmail fragment rewritten; the legacy monolith
+  still carries the old English value as dead text — flagged for a
+  dictionary-hygiene pass).
+- I18N: 11 new leaves x 10 languages; census pin 7,905 -> 7,916;
+  surfaces pin unmoved; the 7 draft languages join the standing
+  native-speaker proofread queue.
