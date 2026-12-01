@@ -967,3 +967,22 @@ geometry only — no behaviour, data or rules changes.
   (73 entries after this batch) and has been failing inside the
   standing suite signature since before this batch; left
   byte-identical here and flagged for a dedicated cleanup.
+
+## Audit Batch 8.1 — Deterministic demo milk + What's New pin truth (2026-12-02)
+
+- The Batch 8 live walk caught Goshala One's "Today's milk" at
+  17.2 L against the herd's stated 17.5 L: buildSeed jittered every
+  session with Math.random (±0.3 L), so the recorded day total
+  changed on every fresh seed. The suite now derives its yields
+  from DEMO_GOSHALA_HERD and lays each day down through
+  demoMilkSessionLiters (src/lib/demoGoshalaHerd.ts) — deterministic
+  morning/evening splits in exact tenths that always sum to the
+  animal's dailyMilkLiters; every seeded day records exactly
+  17.5 L, pinned by tests (split sums, determinism, per-day total).
+- releases.test.ts shipped-arc pin corrected to the true counts
+  (74 releases, 169 items after this entry). The pin had sat at
+  8/25 while the arc grew past it and the test failed inside the
+  standing suite signature; it now passes 18/18. New standing
+  expectation: the failing signature drops by exactly that one
+  test (13 suites / 256 tests at the Batch 8 baseline, plus any
+  date-flaky swing).

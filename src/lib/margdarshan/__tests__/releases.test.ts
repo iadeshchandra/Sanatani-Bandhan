@@ -48,12 +48,12 @@ const allItems = RELEASES.flatMap((r) =>
 );
 
 describe("What's New — the seed entries", () => {
-  it('carries the shipped arc: 8 releases, 25 items', () => {
-    expect(RELEASES).toHaveLength(8);
-    expect(allItems).toHaveLength(25);
+  it('carries the shipped arc: 74 releases, 169 items', () => {
+    expect(RELEASES).toHaveLength(74);
+    expect(allItems).toHaveLength(169);
     expect(
       RELEASES.reduce((n, r) => n + releaseItemCount(r), 0)
-    ).toBe(25);
+    ).toBe(169);
   });
 
   it('versions are unique, real-stamp shaped, and newest-first', () => {
