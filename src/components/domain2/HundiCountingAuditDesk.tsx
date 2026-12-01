@@ -47,6 +47,7 @@ import { DataExportButton } from '../common/DataExportButton';
 import { compareDenominationCounts, checkerPostingGate } from './hundiChecker';
 import { DevoteeMember } from '../../types';
 import { useLanguage } from '../../context/LanguageContext';
+import { confirmDialog } from '../../components/common/ui/ConfirmDialog';
 
 // ============================================================================
 // TYPES & CONSTANTS
@@ -1487,8 +1488,8 @@ export const HundiCountingAuditDesk: React.FC = () => {
                 <div className="flex items-center justify-between pt-4 border-t border-temple-200">
                   <button
                     type="button"
-                    onClick={() => {
-                      if (confirm(t('surfaces.hundi.cancelCountingAndRelockVaultCounted'))) {
+                    onClick={async () => {
+                      if (await confirmDialog({ title: t('org.finance.hundiAudit.abortRelockVault'), message: t('surfaces.hundi.cancelCountingAndRelockVaultCounted'), danger: true })) {
                         handleStartNewSession();
                       }
                     }}

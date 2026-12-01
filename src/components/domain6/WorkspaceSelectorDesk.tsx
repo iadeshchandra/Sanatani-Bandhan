@@ -131,7 +131,7 @@ export const WorkspaceSelectorDesk: React.FC = () => {
                 className={`w-full py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all ${
                   isActive
                     ? 'bg-saffron-500 text-temple-950 shadow-lg shadow-saffron-500/20'
-                    : 'bg-temple-100 text-temple-700 hover:bg-temple-700'
+                    : 'bg-temple-100 text-temple-700 hover:bg-temple-700 hover:text-white'
                 }`}
               >
                 <span>{isActive ? 'Current Active Workspace' : 'Activate Workspace'}</span>

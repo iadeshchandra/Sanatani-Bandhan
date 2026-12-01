@@ -88,7 +88,7 @@ export const GlobalTelemetryModal: React.FC<GlobalTelemetryModalProps> = ({
               <button
                 type="button"
                 onClick={handleExportJSON}
-                className="px-2.5 py-1.5 rounded-xl bg-temple-100 hover:bg-temple-700 text-temple-600 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                className="px-2.5 py-1.5 rounded-xl bg-temple-100 hover:bg-temple-700 hover:text-white text-temple-600 text-xs font-semibold flex items-center gap-1.5 transition-colors"
                 title="Export JSON"
               >
                 <Download className="w-3.5 h-3.5" />

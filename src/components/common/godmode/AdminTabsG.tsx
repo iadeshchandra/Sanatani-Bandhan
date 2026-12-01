@@ -18,7 +18,7 @@ const Empty: React.FC<{ text: string }> = ({ text }) => (
   <p className="text-xs text-temple-600 py-6 text-center">{text}</p>
 );
 const inputCls = 'w-full bg-white border border-temple-200 rounded-xl px-3 py-2.5 min-h-[44px] text-sm text-temple-700 outline-none focus:ring-2 focus:ring-saffron-500';
-const btnGhost = 'px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold bg-temple-100 text-temple-700 hover:bg-temple-700 transition-colors';
+const btnGhost = 'px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold bg-temple-100 text-temple-700 hover:bg-temple-700 hover:text-white transition-colors';
 
 const METHOD_COLORS: Record<string, string> = {
   bd_banglaqr: '#f59e0b', bd_bkash: '#e2136e', bd_nagad: '#f97316',

@@ -4,6 +4,7 @@ import { useAnnakshetra, lowStockItems, totalMeals, todayISO, daysFrom } from '.
 import { Card, Btn, T, useLocaleText } from './ui';
 import { useToast } from '../context/ToastContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Annakshetra One — reports: printable kitchen report, CSV exports
  * (meals, purchases, wastage), backup/restore. Device-local; printing
@@ -108,7 +109,7 @@ export const ReportsTab: React.FC = () => {
           <Btn variant="ghost" onClick={() => download(`annakshetra-backup-${todayISO()}.json`, exportJSON(), 'application/json')}>💾 {tr('anna.rep.download', 'Download backup', 'ব্যাকআপ নিন', 'बैकअप लें')}</Btn>
           <Btn variant="ghost" onClick={() => fileRef.current?.click()}>📂 {tr('anna.rep.restore', 'Restore backup', 'পুনরুদ্ধার', 'पुनर्स्थापित करें')}</Btn>
           <input ref={fileRef} type="file" accept="application/json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) doRestore(f); e.target.value = ''; }} />
-          <Btn variant="danger" onClick={() => { if (window.confirm(tr('anna.rep.resetconf', 'Reset all kitchen data to demo seed? This cannot be undone.', 'রিসেট করবেন?', 'रीसेट करें?'))) { resetAll(); showToast(tr('anna.rep.resetdone', 'Kitchen data reset.', 'রিসেট হয়েছে।', 'रीसेट हो गया।'), 'success'); } }}>
+          <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: tr('anna.rep.resetconf', 'Reset all kitchen data to demo seed? This cannot be undone.', 'রিসেট করবেন?', 'रीसेट करें?'), message: tr('common.confirmCannotUndoBody', 'This cannot be undone.', 'এটি পূর্বাবস্থায় ফেরানো যাবে না।', 'इसे वापस नहीं किया जा सकता।'), danger: true })) { resetAll(); showToast(tr('anna.rep.resetdone', 'Kitchen data reset.', 'রিসেট হয়েছে।', 'रीसेट हो गया।'), 'success'); } }}>
             {tr('anna.rep.reset', 'Reset demo data', 'রিসেট', 'रीसेट')}
           </Btn>
         </div>

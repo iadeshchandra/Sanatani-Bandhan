@@ -180,7 +180,7 @@ export const WhatsAppBroadcasterDesk: React.FC = () => {
                 key={tag}
                 type="button"
                 onClick={() => setMessageTemplate((prev) => `${prev} ${tag}`)}
-                className="px-2 py-0.5 rounded bg-temple-100 hover:bg-temple-700 text-[10px] font-mono text-saffron-700 border border-temple-200 cursor-pointer"
+                className="px-2 py-0.5 rounded bg-temple-100 hover:bg-temple-700 hover:text-white text-[10px] font-mono text-saffron-700 border border-temple-200 cursor-pointer"
               >
                 {tag}
               </button>

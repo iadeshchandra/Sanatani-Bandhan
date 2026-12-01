@@ -57,6 +57,9 @@ export const BK: Dict = {
   reviewBtn: { en: 'Review', bn: 'যাচাই করুন', hi: 'जाँचें' },
   viewBtn: { en: 'View', bn: 'দেখুন', hi: 'देखें' },
   deleteBtn: { en: 'Delete', bn: 'মুছুন', hi: 'हटाएँ' },
+  // BATCH 5 — explicit confirm before a draft batch is deleted.
+  deleteDraftConfirm: { en: 'Delete this draft batch?', bn: 'এই খসড়া ব্যাচ মুছে ফেলবেন?', hi: 'यह ड्राफ़्ट बैच हटाएँ?' },
+  deleteDraftBody: { en: 'The rows entered in this draft will be lost. Committed batches are never touched.', bn: 'এই খসড়ায় লেখা সারিগুলো হারিয়ে যাবে। সম্পন্ন ব্যাচ কখনো ছোঁয়া হয় না।', hi: 'इस ड्राफ़्ट की दर्ज पंक्तियाँ खो जाएँगी। पूर्ण बैच कभी नहीं छुए जाते।' },
   backBtn: { en: '← Back', bn: '← ফিরে যান', hi: '← वापस' },
   batchLabel: { en: 'Which book & pages? (e.g. Gai khata vol. 3, pages 12–15)', bn: 'কোন খাতা ও পৃষ্ঠা? (যেমন: গাই খাতা খণ্ড ৩, পৃষ্ঠা ১২–১৫)', hi: 'कौन-सी बही व पृष्ठ? (जैसे: गाय बही खंड 3, पृष्ठ 12–15)' },
   pageWord: { en: 'Page', bn: 'পৃষ্ঠা', hi: 'पृष्ठ' },

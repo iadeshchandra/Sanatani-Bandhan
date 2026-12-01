@@ -4,6 +4,7 @@ import { useAshram, uid, todayISO, roomLoadOn } from './ashramStore';
 import { Room, ROOM_TYPES, RoomType } from './types';
 import { Card, Btn, Field, inputCls, Empty, Modal, T, useLocaleText, StatusPill } from './ui';
 import { useToast } from '../context/ToastContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Ashram One — room registry: numbers, type, capacity, facilities,
  * daily suggested donation, maintenance flag. Live occupancy shown
@@ -158,10 +159,10 @@ export const RoomsTab: React.FC = () => {
                   </Btn>
                   <Btn
                     variant="danger" className="!py-2 !min-h-0 text-xs !px-3"
-                    onClick={() => {
+                    onClick={async () => {
                       const hasActive = state.stays.some((s) => s.roomId === r.id && s.status === 'checked-in');
                       if (hasActive) { showToast(tr('ashram.rooms.cantDel', 'Cannot delete — guests are staying in this room.', 'মুছা যাবে না।', 'हटाया नहीं जा सकता।'), 'warning'); return; }
-                      if (window.confirm(tr('ashram.rooms.confirmDel', `Delete room ${r.number}?`, `কক্ষ ${r.number} মুছবেন?`, `कमरा ${r.number} हटाएं?`))) remove('rooms', r.id);
+                      if (await confirmDialog({ title: tr('ashram.rooms.confirmDel', `Delete room ${r.number}?`, `কক্ষ ${r.number} মুছবেন?`, `कमरा ${r.number} हटाएं?`), message: tr('common.confirmCannotUndoBody', 'This cannot be undone.', 'এটি পূর্বাবস্থায় ফেরানো যাবে না।', 'इसे वापस नहीं किया जा सकता।'), danger: true })) remove('rooms', r.id);
                     }}
                   >
                     {tr('ashram.common.delete', 'Delete', 'মুছুন', 'हटाएं')}

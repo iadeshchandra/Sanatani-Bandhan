@@ -5,6 +5,7 @@ import { Card, Btn, Field, inputCls, T, useLocaleText } from './ui';
 import { useToast } from '../context/ToastContext';
 import { useData } from '../context/DataContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Ashram One — reports & data safety: printable daily occupancy
  * report, printable guest register (the legal register), CSV export
@@ -155,7 +156,7 @@ export const ReportsTab: React.FC = () => {
         </Card>
         <Card>
           <h4 className="font-bold text-stone-800 mb-2 text-sm"><T en="Reset demo data" bn="রিসেট" hi="रीसेट" /></h4>
-          <Btn variant="danger" className="w-full" onClick={() => { if (window.confirm(tr('ashram.rep.resetQ', 'Reset all Ashram One data to demo seed?', 'রিসেট করবেন?', 'रीसेट करें?'))) { resetAll(); showToast(tr('ashram.rep.resetOk', 'Data reset.', 'রিসেট।', 'रीसेट।'), 'success'); } }}>
+          <Btn variant="danger" className="w-full" onClick={async () => { if (await confirmDialog({ title: tr('ashram.rep.resetQ', 'Reset all Ashram One data to demo seed?', 'রিসেট করবেন?', 'रीसेट करें?'), message: tr('common.confirmCannotUndoBody', 'This cannot be undone.', 'এটি পূর্বাবস্থায় ফেরানো যাবে না।', 'इसे वापस नहीं किया जा सकता।'), danger: true })) { resetAll(); showToast(tr('ashram.rep.resetOk', 'Data reset.', 'রিসেট।', 'रीसेट।'), 'success'); } }}>
             {tr('ashram.rep.reset', 'Reset', 'রিসেট', 'रीसेट')}
           </Btn>
         </Card>

@@ -41,6 +41,7 @@ import { useAuthWorkspace } from '../../context/AuthWorkspaceContext';
 import { useToast } from '../../context/ToastContext';
 import { hasDanaSheetHandler, openDanaSheet } from '../../lib/danaSheet';
 import { GUIDES, useGuide, TourPill, CoachMark } from '../guide';
+import { confirmDialog } from '../../components/common/ui/ConfirmDialog';
 
 export interface SevaCard {
   id: string;
@@ -363,7 +364,7 @@ const SevaCardsManager: React.FC<{ orgId: string; cards: SevaCard[] }> = ({ orgI
   };
 
   const remove = async (card: SevaCard) => {
-    if (!window.confirm(T('sevacards.deleteConfirm', `Delete “${card.title}”? Devotees will no longer see it.`, `“${card.title}” মুছে ফেলবেন? ভক্তরা আর দেখতে পাবে না।`, `“${card.title}” हटाएँ? भक्त इसे नहीं देख पाएँगे।`))) return;
+    if (!await confirmDialog({ title: T('sevacards.deleteConfirm', `Delete “${card.title}”? Devotees will no longer see it.`, `“${card.title}” মুছে ফেলবেন? ভক্তরা আর দেখতে পাবে না।`, `“${card.title}” हटाएँ? भक्त इसे नहीं देख पाएँगे।`), message: T('common_cannot_undo', 'This cannot be undone.', 'এটি পূর্বাবস্থায় ফেরানো যাবে না।', 'इसे वापस नहीं किया जा सकता।'), danger: true })) return;
     try {
       await deleteDoc(doc(cardsCol(orgId), card.id));
       showToast(T('sevacards.deleted', 'Card deleted.', 'কার্ড মুছে ফেলা হয়েছে।', 'कार्ड हटाया गया।'), 'success');

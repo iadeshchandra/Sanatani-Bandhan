@@ -3,6 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { usePurohit } from '../../../context/PurohitContext';
 import { Card, SectionTitle, PrimaryButton, EmptyState } from '../ui';
 import { useLanguage } from '../../../context/LanguageContext';
+import { confirmDialog } from '../../../components/common/ui/ConfirmDialog';
 import { friendlyError } from '../../../lib/friendlyError';
 
 export const FindGigsTab: React.FC = () => {
@@ -22,7 +23,25 @@ export const FindGigsTab: React.FC = () => {
   }, [openGigs, cityFilter, typeFilter]);
 
   const handleAccept = async (gig: any) => {
-    if (!confirm(`${t('purohit.find.acceptConfirm')}: "${gig.ritualType}" — ${gig.devoteeName}`)) return;
+    // BATCH 5 — gig-accept honesty: the house confirm carries the facts
+    // that exist for a devotee-posted gig (ritual, devotee, date, budget
+    // range). No money moves at accept — dakshina is agreed with the
+    // devotee inside the budget and settled directly (purohit.find.acceptBody).
+    const ok = await confirmDialog({
+      title: t('purohit.find.acceptRitual'),
+      message: (
+        <span className="block space-y-1">
+          <span className="block font-bold text-stone-800">{gig.ritualType} — {gig.devoteeName}</span>
+          <span className="block">{gig.city} · {gig.preferredDate} · {gig.language}</span>
+          <span className="block font-bold text-emerald-700">
+            {t('purohit.find.budget')}: ₹{gig.budgetMin.toLocaleString('en-IN')} – ₹{gig.budgetMax.toLocaleString('en-IN')}
+          </span>
+          <span className="block pt-1">{t('purohit.find.acceptBody')}</span>
+        </span>
+      ),
+      confirmLabel: t('purohit.find.acceptConfirm'),
+    });
+    if (!ok) return;
     setAccepting(gig.id);
     try {
       await acceptGig(gig);

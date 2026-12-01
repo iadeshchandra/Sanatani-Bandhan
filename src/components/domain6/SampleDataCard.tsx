@@ -9,6 +9,7 @@ import {
   countSuiteSampleEraRows,
   sweepSuiteSampleEraRows,
 } from '../../lib/sampleData';
+import { confirmDialog } from '../../components/common/ui/ConfirmDialog';
 
 /**
  * SampleDataCard — QUEUED #59 (A4-4): the "delete them anytime" half
@@ -65,15 +66,17 @@ export const SampleDataCard: React.FC = () => {
   if (suiteCounts.goshalaFodderUse) parts.push(`${suiteCounts.goshalaFodderUse} ${safeTranslate('sample_part_fodder', 'fodder-use rows', 'খড় ব্যবহারের সারি', 'चारा उपयोग पंक्तियाँ')}`);
   if (suiteCounts.pathshalaMarks) parts.push(`${suiteCounts.pathshalaMarks} ${safeTranslate('sample_part_marks', 'marks rows', 'নম্বরের সারি', 'अंक पंक्तियाँ')}`);
 
-  const handleClear = () => {
-    const ok = window.confirm(
-      safeTranslate(
+  const handleClear = async () => {
+    const ok = await confirmDialog({
+      title: safeTranslate('sample_clear_title', 'Remove sample records?', 'নমুনা রেকর্ড মুছে ফেলবেন?', 'नमूना रिकॉर्ड हटाएँ?'),
+      message: safeTranslate(
         'sample_clear_confirm',
         `Remove all ${total} sample records from this workspace? Records you created yourself are never touched.`,
         `এই ওয়ার্কস্পেস থেকে সব ${total}টি নমুনা রেকর্ড মুছে ফেলবেন? আপনার নিজের তৈরি রেকর্ড কখনোই ছোঁয়া হবে না।`,
         `इस कार्यक्षेत्र से सभी ${total} नमूना रिकॉर्ड हटाएँ? आपके स्वयं बनाए रिकॉर्ड कभी नहीं छुए जाएँगे।`,
       ),
-    );
+      danger: true,
+    });
     if (!ok) return;
     const removed = data.clearSampleData(activeWorkspace.id);
     const swept = sweepSuiteSampleEraRows(activeWorkspace.id);

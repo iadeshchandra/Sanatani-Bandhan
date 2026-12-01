@@ -50,7 +50,7 @@ const labelCls = 'block text-[11px] font-bold uppercase tracking-wider text-temp
 const btnPrimary =
   'min-h-[44px] px-4 py-2.5 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-temple-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg shadow-saffron-600/20 transition-all cursor-pointer disabled:opacity-50';
 const btnGhost =
-  'min-h-[44px] px-3 py-2 rounded-xl bg-temple-100 hover:bg-temple-700 text-temple-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50';
+  'min-h-[44px] px-3 py-2 rounded-xl bg-temple-100 hover:bg-temple-700 hover:text-white text-temple-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50';
 const cardCls = 'rounded-2xl bg-white/70 border border-temple-200 p-4 sm:p-5 space-y-4';
 
 const fmtWhen = (ms?: number): string =>

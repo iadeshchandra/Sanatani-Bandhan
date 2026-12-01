@@ -50,7 +50,7 @@ const SubTabs: React.FC<{ tabs: string[]; active: string; onChange: (t: string) 
 );
 const inputCls = 'w-full bg-white border border-temple-200 rounded-xl px-3 py-2.5 min-h-[44px] text-sm text-temple-700 outline-none focus:ring-2 focus:ring-saffron-500';
 const btnPrimary = 'px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-black bg-saffron-500 text-temple-950 hover:bg-saffron-400 transition-colors';
-const btnGhost = 'px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold bg-temple-100 text-temple-700 hover:bg-temple-700 transition-colors';
+const btnGhost = 'px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold bg-temple-100 text-temple-700 hover:bg-temple-700 hover:text-white transition-colors';
 const Kpi: React.FC<{ label: string; value: string; sub?: string; icon?: React.ReactNode }> = ({ label, value, sub, icon }) => (
   <div className="bg-white rounded-2xl p-3.5 border border-temple-200">
     <div className="flex items-center gap-2 mb-1">{icon}<p className="text-temple-600 text-[10px] uppercase tracking-wider font-bold">{label}</p></div>

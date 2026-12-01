@@ -299,7 +299,7 @@ export const FinanceTab: React.FC<{ goToTab: (t: string) => void }> = ({ goToTab
           <p className="text-[11px] text-temple-600 mt-0.5">Unified cash position — live from Firestore, owner-only.</p>
         </div>
         <button type="button" onClick={load} aria-label="Refresh"
-          className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-temple-100 text-temple-700 flex items-center justify-center hover:bg-temple-700">
+          className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-temple-100 text-temple-700 flex items-center justify-center hover:bg-temple-700 hover:text-white">
           <RefreshCw className="w-4 h-4" />
         </button>
       </div>
@@ -347,7 +347,7 @@ export const FinanceTab: React.FC<{ goToTab: (t: string) => void }> = ({ goToTab
               {q.rows}
               {q.count > 8 && (
                 <button type="button" onClick={() => goToTab(q.tab)}
-                  className="mt-2 w-full min-h-[44px] rounded-xl text-xs font-bold bg-temple-100 text-amber-700 hover:bg-temple-700">
+                  className="mt-2 w-full min-h-[44px] rounded-xl text-xs font-bold bg-temple-100 text-amber-700 hover:bg-temple-700 hover:text-white">
                   View all {q.count} in {q.tab === 'billing' ? 'Billing' : q.tab === 'commission' ? 'Commission' : 'Marketplace'} →
                 </button>
               )}
@@ -392,7 +392,7 @@ const SectionTitle: React.FC<{ icon: React.ReactNode; title: string; sub?: strin
   </div>
 );
 const inputCls = 'w-full bg-white border border-temple-200 rounded-xl px-3 py-2.5 min-h-[44px] text-sm text-temple-700 outline-none focus:ring-2 focus:ring-saffron-500';
-const btnGhost = 'px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold bg-temple-100 text-temple-700 hover:bg-temple-700 transition-colors';
+const btnGhost = 'px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold bg-temple-100 text-temple-700 hover:bg-temple-700 hover:text-white transition-colors';
 const btnGreen = 'px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-black bg-emerald-600 text-white hover:bg-emerald-500 transition-colors';
 const btnRed = 'px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-black bg-red-600 text-white hover:bg-red-500 transition-colors';
 const btnSaffron = 'px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-black bg-saffron-500 text-temple-950 hover:bg-saffron-400 transition-colors';

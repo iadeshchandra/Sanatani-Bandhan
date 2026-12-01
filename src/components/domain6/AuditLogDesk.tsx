@@ -322,7 +322,7 @@ export const AuditLogDesk: React.FC = () => {
                             <p className="text-xs font-bold text-temple-700">{u.fullName || u.name || 'Unknown'}</p>
                             <p className="text-[10px] text-rose-600 font-mono uppercase">{u.role}</p>
                           </div>
-                          <button className="min-h-[44px] text-[10px] bg-temple-100 hover:bg-temple-700 text-temple-600 px-2 py-1 rounded border border-temple-200 transition-colors">
+                          <button className="min-h-[44px] text-[10px] bg-temple-100 hover:bg-temple-700 hover:text-white text-temple-600 px-2 py-1 rounded border border-temple-200 transition-colors">
                             {t('org.audit.desk.review')}
                           </button>
                         </div>

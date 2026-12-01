@@ -4,6 +4,7 @@ import { useAnnakshetra, uid, todayISO, bomFor, cookShortfalls, estimateCost } f
 import { Card, Btn, Field, inputCls, Modal, T, useLocaleText, StatusPill } from './ui';
 import { useToast } from '../context/ToastContext';
 import { MealSlot, RecipeIngredient } from './types';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Annakshetra One — menu & recipe planning: per-recipe ingredient BOM
  * (per 100 servings), weekly menu planner, and one-tap "Cook" that
@@ -94,7 +95,7 @@ export const MenuTab: React.FC = () => {
                 </div>
                 <div className="flex gap-1 no-print">
                   <button onClick={() => openEditRecipe(r.id)} className="text-xs px-2 py-1 rounded-lg bg-stone-100 hover:bg-stone-200">✎</button>
-                  <button onClick={() => { if (window.confirm(tr('anna.menu.del', 'Delete recipe?', 'মুছবেন?', 'हटाएं?'))) remove('recipes', r.id); }} className="text-xs px-2 py-1 rounded-lg bg-red-50 text-red-600 hover:bg-red-100">🗑</button>
+                  <button onClick={async () => { if (await confirmDialog({ title: tr('anna.menu.del', 'Delete recipe?', 'মুছবেন?', 'हटाएं?'), message: tr('common.confirmCannotUndoBody', 'This cannot be undone.', 'এটি পূর্বাবস্থায় ফেরানো যাবে না।', 'इसे वापस नहीं किया जा सकता।'), danger: true })) remove('recipes', r.id); }} className="text-xs px-2 py-1 rounded-lg bg-red-50 text-red-600 hover:bg-red-100">🗑</button>
                 </div>
               </div>
               <ul className="mt-2 text-xs text-stone-600 space-y-0.5">

@@ -6,6 +6,7 @@ import { useToast } from '../../context/ToastContext';
 import { usePlanLimits } from '../../hooks/usePlanLimits';
 import { LimitReachedModal } from '../billing/LimitReachedModal';
 import type { BranchInfo, BranchMemberAccess } from '../../types';
+import { confirmDialog } from '../common/ui/ConfirmDialog';
 
 /**
  * BranchManager — workspace Settings section for multi-branch organisations.
@@ -135,7 +136,7 @@ export const BranchManager: React.FC = () => {
     showToast('Branch renamed.', 'success');
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     const count = getBranchRecordCount(id);
     if (count > 0) {
       showToast(
@@ -145,6 +146,16 @@ export const BranchManager: React.FC = () => {
       return;
     }
     const target = branches.find((b) => b.id === id);
+    // BATCH 5 — no-confirm fix: branch removal restructures the workspace
+    // (and may promote another branch to main); confirm explicitly first.
+    const ok = await confirmDialog({
+      title: `Remove ${target?.name || 'this branch'}?`,
+      message: target?.isMain
+        ? 'This is the main branch — the next branch becomes the main branch. This cannot be undone.'
+        : 'The branch is removed from this workspace. This cannot be undone.',
+      danger: true,
+    });
+    if (!ok) return;
     let next = branches.filter((b) => b.id !== id);
     // Never leave the workspace without a main branch.
     if (target?.isMain && next.length > 0 && !next.some((b) => b.isMain)) {

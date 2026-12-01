@@ -72,6 +72,7 @@ import { MembershipProvider, useMembership } from './context/MembershipContext';
 import { landingSurfaceForMembership, resolveOrgLandingRole } from './lib/landingSurface';
 import { isPublicPath as matchesPublicPath } from './lib/publicPaths';
 import { PublicWarmSkeleton } from './components/common/Skeleton';
+import { MargdarshanSkeleton } from './components/common/Skeleton';
 import { useAuthWorkspace } from './context/AuthWorkspaceContext';
 import { QuickGuideModal } from './components/common/QuickGuideModal';
 import { RBACQuickGuideDrawer } from './components/common/RBACQuickGuideDrawer';
@@ -573,13 +574,7 @@ const AppContent: React.FC = () => {
       }
       if (activeModule === 'margdarshan') {
         return (
-          <Suspense
-            fallback={
-              <div className="flex flex-col items-center justify-center h-full text-center">
-                <Loader2 className="w-8 h-8 text-amber-600 animate-spin mb-4" />
-              </div>
-            }
-          >
+          <Suspense fallback={<MargdarshanSkeleton />}>
             <MargdarshanCentre onNavigate={(id) => setActiveModule(id)} />
           </Suspense>
         );
@@ -642,7 +637,7 @@ const AppContent: React.FC = () => {
     // above returns for them on every path).
     if (activeModule === 'margdarshan') {
       return (
-        <Suspense fallback={null}>
+        <Suspense fallback={<MargdarshanSkeleton />}>
           <MargdarshanCentre onNavigate={(id) => setActiveModule(id)} />
         </Suspense>
       );

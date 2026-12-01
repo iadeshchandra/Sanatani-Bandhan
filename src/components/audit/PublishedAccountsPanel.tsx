@@ -29,6 +29,7 @@ import {
   type PublishedAccountsDoc,
 } from '../../lib/publishedAccounts';
 import type { AggregatableTx } from '../../lib/treasuryAggregates';
+import { confirmDialog } from '../common/ui/ConfirmDialog';
 import { fetchFullTreasurySet } from '../../context/data/summaryStore';
 import {
   fetchPublishedAccounts,
@@ -139,6 +140,15 @@ export const PublishedAccountsPanel: React.FC = () => {
 
   const handleUnpublish = async (doc: PublishedAccountsDoc) => {
     if (busy) return;
+    // BATCH 5 — no-confirm fix: unpublishing withdraws a public record
+    // from the Transparency Board; confirm explicitly first.
+    const ok = await confirmDialog({
+      title: `${t('org.audit.publish.unpublishButton')} — ${doc.month}`,
+      message: t('org.audit.publish.unpublishConfirmBody'),
+      confirmLabel: t('org.audit.publish.unpublishButton'),
+      danger: true,
+    });
+    if (!ok) return;
     setBusy(true);
     try {
       await unpublishSnapshot(workspaceId, doc.month);

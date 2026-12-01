@@ -35,6 +35,7 @@ import { Card } from '../common/ui/Card';
 import { Chip } from '../common/ui/Chip';
 import { Button } from '../common/ui/Button';
 import { EmptyState } from '../common/EmptyState';
+import { confirmDialog } from '../../components/common/ui/ConfirmDialog';
 
 type Tab = 'MEMBERS' | 'REQUESTS' | 'INVITE';
 
@@ -232,7 +233,7 @@ export const MembershipDesk: React.FC = () => {
   };
 
   const doRemove = async (m: WorkspaceMembership) => {
-    if (!window.confirm(`Remove ${m.displayName || 'this member'} from the organisation?`)) return;
+    if (!await confirmDialog({ title: `Remove ${m.displayName || 'this member'} from the organisation?`, message: 'They will lose access to the organisation.', danger: true })) return;
     setBusyId(m.id);
     setError('');
     try {

@@ -28,6 +28,7 @@ import { getPaymentMethods, clearPaymentMethodsCache, type PaymentMethodDoc, typ
 import { QrCodeManager } from '../godmode/QrCodeManager';
 import { useLanguage } from '../../context/LanguageContext';
 import { friendlyError } from '../../lib/friendlyError';
+import { confirmDialog } from '../../components/common/ui/ConfirmDialog';
 
 const METHOD_TYPES: { id: PaymentMethodType; label: string }[] = [
   { id: 'bangla_qr', label: 'Bangla QR' },
@@ -447,7 +448,7 @@ export const GeoPaymentsManager: React.FC = () => {
     if (config.defaultRegion === id) { showToast('Cannot delete the default region. Change the default first.', 'error'); return; }
     const hasMethods = methods.some((m) => m.region === id);
     if (hasMethods) { showToast('Region has payment methods. Delete or move them first.', 'error'); return; }
-    if (!window.confirm(`Delete region "${id}"? This cannot be undone.`)) return;
+    if (!await confirmDialog({ title: `Delete region "${id}"?`, message: 'This cannot be undone.', danger: true })) return;
     const ok = await saveConfig({ ...config, regions: config.regions.filter((r) => r.id !== id) });
     if (ok && activeRegion === id) setActiveRegion(config.regions[0]?.id || 'BD');
   };

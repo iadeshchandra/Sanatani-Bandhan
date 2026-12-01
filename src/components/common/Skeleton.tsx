@@ -132,6 +132,41 @@ export const PublicWarmSkeleton: React.FC = () => (
   </div>
 );
 
+/**
+ * Margdarshan skeleton — the centre home (greeting, search, the four
+ * wings, most-needed rows) while the lazy MargdarshanCentre chunk loads.
+ * BATCH 5 (DS-7): both App.tsx mount points previously fell back to a
+ * bare spinner (org shell) or nothing at all (Personal branch) — this
+ * light composition mirrors the centre's own footprint so the page that
+ * arrives replaces a shape like itself.
+ */
+export const MargdarshanSkeleton: React.FC = () => (
+  <div className="w-full max-w-5xl mx-auto px-4 py-6 sm:px-6 space-y-6" role="status" aria-label="Loading">
+    <div className="space-y-3">
+      <Skeleton tone="light" className="h-8 w-64 max-w-full" />
+      <Skeleton tone="light" className="h-4 w-full max-w-md opacity-80" />
+    </div>
+    <Skeleton tone="light" className="h-12 w-full !rounded-full" />
+    <div className="grid gap-4 sm:grid-cols-2">
+      {Array.from({ length: 4 }).map((_, i) => (
+        <div key={i} className="space-y-3 rounded-2xl border border-orange-100 bg-white/70 p-5">
+          <Skeleton tone="light" className="h-5 w-32" />
+          <Skeleton tone="light" className="h-3.5 w-full opacity-80" />
+          <Skeleton tone="light" className="h-3.5 w-4/5 opacity-80" />
+        </div>
+      ))}
+    </div>
+    <div className="space-y-3">
+      {Array.from({ length: 3 }).map((_, i) => (
+        <div key={i} className="flex items-center gap-3 rounded-2xl border border-orange-100 bg-white/70 px-4 py-3">
+          <Skeleton tone="light" className="h-9 w-9 !rounded-full shrink-0" />
+          <Skeleton tone="light" className="h-4 w-48 max-w-full" />
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
 /** Profile skeleton — the Sanatani ID card + detail rows while loading. */
 export const ProfileSkeleton: React.FC = () => (
   <div className="space-y-4" aria-hidden="true">

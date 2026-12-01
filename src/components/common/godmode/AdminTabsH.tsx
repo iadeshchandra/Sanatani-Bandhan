@@ -17,6 +17,7 @@ import { firestoreAdmin } from '../../../lib/firestoreAdmin';
 import { safeExternalUrl } from '../../../lib/safeUrl';
 import { adminApi } from '../../../lib/adminApi';
 import { ConfirmDialog } from '../GodModeConsole2';
+import { confirmDialog } from '../ui/ConfirmDialog';
 import { useToast } from '../../../context/ToastContext';
 import { useLanguage } from '../../../context/LanguageContext';
 import { friendlyError } from '../../../lib/friendlyError';
@@ -270,7 +271,7 @@ export const BypassRulesTab: React.FC = () => {
   };
 
   const remove = async (id: string) => {
-    if (!confirm('Deactivate this pattern?')) return;
+    if (!await confirmDialog({ title: 'Deactivate this pattern?', message: 'It will stop matching new content. You can add it again later if needed.' })) return;
     const r = await adminApi.bypassKeywordDelete(id);
     if (r.ok) { showToast('Deactivated.', 'success'); load(); }
     else showToast((r as any).error || 'Failed.', 'error');

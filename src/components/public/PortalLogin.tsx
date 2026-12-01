@@ -1067,7 +1067,7 @@ export const PortalLogin: React.FC<PortalLoginProps> = ({ initialMode = 'login',
   const handleForgotPassword = async () => {
     if (!navigator.onLine) return showToast(gt('auth.resetPasswordInternet'), "error");
     if (!loginIdentity.includes('@')) {
-      return setError("Please enter your Admin Email Address in the Identity field first.");
+      return setError(gt('auth.enterAdminEmail'));
     }
     
     setLoading(true);

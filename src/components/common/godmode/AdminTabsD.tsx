@@ -777,7 +777,7 @@ const SiteContentView: React.FC = () => {
           <div className="flex flex-wrap gap-1.5">
             {SUGGESTED.map((k) => (
               <button key={k} type="button" onClick={() => setNewKey(k)}
-                className="px-2.5 py-1.5 rounded-lg bg-temple-100 text-[11px] font-mono text-saffron-700 hover:bg-temple-700 min-h-[36px]">{k}</button>
+                className="px-2.5 py-1.5 rounded-lg bg-temple-100 text-[11px] font-mono text-saffron-700 hover:bg-temple-700 hover:text-white min-h-[36px]">{k}</button>
             ))}
           </div>
         </Card>

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useAshram, uid, todayISO, daysFrom, roomLoadOn } from './ashramStore';
 import { Card, Btn, Field, inputCls, T, useLocaleText } from './ui';
 import { useToast } from '../context/ToastContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Ashram One — Bhandara / kitchen link: daily meal counts derived from
  * occupancy (auto-suggested, confirmable) with manual override. Feeds
@@ -93,7 +94,7 @@ export const BhandaraTab: React.FC = () => {
               {existing ? tr('ashram.bh.update', 'Update meal count', 'হালনাগাদ', 'अद्यतन') : tr('ashram.bh.save', 'Save meal count', 'সংরক্ষণ', 'सहेजें')}
             </Btn>
             {existing && (
-              <Btn variant="danger" type="button" onClick={() => { if (window.confirm(tr('ashram.bh.delQ', 'Delete this meal count?', 'মুছবেন?', 'हटाएं?'))) remove('meals', existing.id); }}>
+              <Btn variant="danger" type="button" onClick={async () => { if (await confirmDialog({ title: tr('ashram.bh.delQ', 'Delete this meal count?', 'মুছবেন?', 'हटाएं?'), message: tr('common.confirmCannotUndoBody', 'This cannot be undone.', 'এটি পূর্বাবস্থায় ফেরানো যাবে না।', 'इसे वापस नहीं किया जा सकता।'), danger: true })) remove('meals', existing.id); }}>
                 {tr('ashram.common.delete', 'Delete', 'মুছুন', 'हटाएं')}
               </Btn>
             )}

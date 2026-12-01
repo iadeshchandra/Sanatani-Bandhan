@@ -27,6 +27,7 @@ import { exportToCSV } from '../../utils/csvEngine';
 import { nextReceiptSeq, formatReceiptNumber } from '../../utils/receiptNumbers';
 import { LocalOnlyBadge } from '../common/LocalOnlyBadge';
 import { useLanguage } from '../../context/LanguageContext';
+import { confirmDialog } from '../../components/common/ui/ConfirmDialog';
 
 const inputCls =
   'w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-temple-50 border border-temple-200 text-temple-900 placeholder-stone-400 text-sm focus:border-saffron-500 focus:outline-none transition-colors';
@@ -34,7 +35,7 @@ const labelCls = 'block text-[11px] font-bold uppercase tracking-wider text-temp
 const btnPrimary =
   'min-h-[44px] px-4 py-2.5 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-temple-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg shadow-saffron-600/20 transition-all cursor-pointer';
 const btnGhost =
-  'min-h-[44px] px-3 py-2 rounded-xl bg-temple-100 hover:bg-temple-700 text-temple-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer';
+  'min-h-[44px] px-3 py-2 rounded-xl bg-temple-100 hover:bg-temple-700 hover:text-white text-temple-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer';
 
 const PROPERTY_TYPES = [
   'Commercial Shop',
@@ -173,8 +174,8 @@ export const BhoomiRealEstateDesk: React.FC = () => {
     setIsPropertyModalOpen(false);
   };
 
-  const handleDelete = (p: BhoomiProperty) => {
-    if (window.confirm(`Delete "${p.name}" and its rent receipts from the registry?`)) {
+  const handleDelete = async (p: BhoomiProperty) => {
+    if (await confirmDialog({ title: `Delete "${p.name}" and its rent receipts from the registry?`, message: 'This cannot be undone.', danger: true })) {
       deleteBhoomiProperty(p.id);
     }
   };
@@ -512,7 +513,7 @@ export const BhoomiRealEstateDesk: React.FC = () => {
           <div className="bg-white border border-temple-200 rounded-3xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2 flex-wrap"><h3 className="text-lg font-extrabold text-temple-900">{editingProperty ? 'Edit Property' : 'Add Property'}</h3><LocalOnlyBadge /></div>
-              <button type="button" onClick={() => setIsPropertyModalOpen(false)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-temple-100 text-temple-600 hover:bg-temple-700" aria-label={t('org.finance.bhoomi.close')}>
+              <button type="button" onClick={() => setIsPropertyModalOpen(false)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-temple-100 text-temple-600 hover:bg-temple-700 hover:text-white" aria-label={t('org.finance.bhoomi.close')}>
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -546,7 +547,7 @@ export const BhoomiRealEstateDesk: React.FC = () => {
           <div className="bg-white border border-temple-200 rounded-3xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-1">
               <h3 className="text-lg font-extrabold text-temple-900">Collect Rent</h3>
-              <button type="button" onClick={() => setIsRentModalOpen(false)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-temple-100 text-temple-600 hover:bg-temple-700" aria-label="Close">
+              <button type="button" onClick={() => setIsRentModalOpen(false)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-temple-100 text-temple-600 hover:bg-temple-700 hover:text-white" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>

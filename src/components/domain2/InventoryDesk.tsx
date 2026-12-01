@@ -213,7 +213,7 @@ export const InventoryDesk: React.FC = () => {
           <button
             type="button"
             onClick={exportToPDF}
-            className="px-4 py-2 rounded-xl bg-temple-100 hover:bg-temple-700 border border-temple-200 text-temple-700 font-bold text-xs flex items-center gap-1.5 shadow-lg transition-all cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-temple-100 hover:bg-temple-700 hover:text-white border border-temple-200 text-temple-700 font-bold text-xs flex items-center gap-1.5 shadow-lg transition-all cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>{t('org.finance.assets.exportPdf')}</span>

@@ -5,6 +5,7 @@ import { T, Card, Btn, Field, inputCls, fmtDateTime } from './ui';
 import { useInr } from '../hooks/useWorkspaceInr';
 import { useToast } from '../context/ToastContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* ------------------------------------------------------------------ */
 /* Reports — printable daily collection report, CSV export, and local  */
@@ -88,7 +89,7 @@ export const ReportTab: React.FC = () => {
           <Btn variant="ghost" onClick={() => fileRef.current?.click()}>📥 <T en="Restore" bn="পুনরুদ্ধার" hi="पुनर्स्थापित करें" /></Btn>
           <input ref={fileRef} type="file" accept="application/json" className="hidden"
             onChange={(e) => { const f = e.target.files?.[0]; if (f) restore(f); e.target.value = ''; }} />
-          <Btn variant="danger" onClick={() => { if (window.confirm('Reset all cash-custody data on this device?')) resetAll(); }}>
+          <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: 'Reset all cash-custody data on this device?', message: 'This cannot be undone.', danger: true })) resetAll(); }}>
             <T en="Reset" bn="রিসেট" hi="रीसेट" />
           </Btn>
         </div>

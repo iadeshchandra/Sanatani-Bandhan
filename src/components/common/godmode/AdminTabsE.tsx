@@ -120,7 +120,7 @@ const FlagsView: React.FC = () => {
           <div className="flex flex-wrap gap-1.5">
             {SUGGESTED.map((k) => (
               <button key={k} type="button" onClick={() => setNewKey(k)}
-                className="px-2.5 py-1.5 rounded-lg bg-temple-100 text-[11px] font-mono text-saffron-700 hover:bg-temple-700 min-h-[36px]">{k}</button>
+                className="px-2.5 py-1.5 rounded-lg bg-temple-100 text-[11px] font-mono text-saffron-700 hover:bg-temple-700 hover:text-white min-h-[36px]">{k}</button>
             ))}
           </div>
         </Card>
@@ -462,7 +462,7 @@ const PlansView: React.FC = () => {
               </span>
               <button type="button" aria-label={`Edit ${p.name} terms`}
                 onClick={() => setForm({ ...p, limits: { ...p.limits } })}
-                className="px-4 py-2.5 min-h-[44px] rounded-xl bg-temple-100 text-xs font-bold text-temple-700 hover:bg-temple-700">Edit terms</button>
+                className="px-4 py-2.5 min-h-[44px] rounded-xl bg-temple-100 text-xs font-bold text-temple-700 hover:bg-temple-700 hover:text-white">Edit terms</button>
             </div>
           </div>
         </Card>
@@ -561,7 +561,7 @@ const PlansView: React.FC = () => {
                       </div>
                       {e.before && (
                         <button type="button" onClick={() => askRevert(e)} disabled={working}
-                          className="px-3 py-2 min-h-[36px] rounded-lg bg-temple-100 text-[11px] font-bold text-temple-700 hover:bg-temple-700 disabled:opacity-50 shrink-0">
+                          className="px-3 py-2 min-h-[36px] rounded-lg bg-temple-100 text-[11px] font-bold text-temple-700 hover:bg-temple-700 hover:text-white disabled:opacity-50 shrink-0">
                           Revert
                         </button>
                       )}

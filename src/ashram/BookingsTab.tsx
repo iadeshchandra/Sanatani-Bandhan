@@ -3,6 +3,7 @@ import { useAshram, uid, todayISO, isRoomFreeForRange, findFreeRoom } from './as
 import { Booking, ROOM_TYPES, RoomType } from './types';
 import { Card, Btn, Field, inputCls, Empty, Modal, T, useLocaleText, StatusPill } from './ui';
 import { useToast } from '../context/ToastContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Ashram One — advance bookings: date-range reservations with room
  * hold, automatic overbooking protection (bed-level for dormitories),
@@ -141,7 +142,7 @@ export const BookingsTab: React.FC = () => {
           <Btn variant="ghost" className="!py-1.5 !min-h-0 text-xs" onClick={() => setStatus(b, 'no-show')}>
             {tr('ashram.book.noShow', 'No-show', 'আসেনি', 'नहीं आया')}
           </Btn>
-          <Btn variant="danger" className="!py-1.5 !min-h-0 text-xs" onClick={() => { if (window.confirm(tr('ashram.book.cancelQ', 'Cancel this booking?', 'বাতিল করবেন?', 'रद्द करें?'))) setStatus(b, 'cancelled'); }}>
+          <Btn variant="danger" className="!py-1.5 !min-h-0 text-xs" onClick={async () => { if (await confirmDialog({ title: tr('ashram.book.cancelQ', 'Cancel this booking?', 'বাতিল করবেন?', 'रद्द करें?'), message: tr('common.confirmCannotUndoBody', 'This cannot be undone.', 'এটি পূর্বাবস্থায় ফেরানো যাবে না।', 'इसे वापस नहीं किया जा सकता।'), danger: true })) setStatus(b, 'cancelled'); }}>
             {tr('ashram.common.cancel', 'Cancel', 'বাতিল', 'रद्द')}
           </Btn>
         </div>

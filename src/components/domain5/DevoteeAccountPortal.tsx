@@ -41,6 +41,7 @@ import {
   generateAnnualDonationSummaryPDF 
 } from '../../utils/pdfGenerator';
 import { DevoteeMember, PoojaBooking, PitruRecord, TreasuryTransaction, UserRole } from '../../types';
+import { confirmDialog } from '../../components/common/ui/ConfirmDialog';
 
 // Tab identifiers
 export type DevoteePortalTab = 'PASS' | 'SADHANA' | 'SEVA_RECEIPTS' | 'FAMILY_PITRU' | 'PILGRIMAGE';
@@ -316,8 +317,8 @@ export const DevoteeAccountPortal: React.FC<DevoteeAccountPortalProps> = ({
     updateSadhana({ japaCount: newCount, completedMalas: malas });
   };
 
-  const handleResetJapa = () => {
-    if (confirm(t('surfaces.devoteePortal.resetTodaySChantingCount'))) {
+  const handleResetJapa = async () => {
+    if (await confirmDialog({ title: t('surfaces.devoteePortal.resetTodaySChantingCount'), message: t('common.confirmCannotUndoBody'), danger: true })) {
       updateSadhana({ japaCount: 0, completedMalas: 0 });
       showToast(t('surfaces.devoteePortal.japaCountResetForToday'), 'info');
     }

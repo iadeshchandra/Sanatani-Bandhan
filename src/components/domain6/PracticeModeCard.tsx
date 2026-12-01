@@ -5,6 +5,7 @@ import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { isPracticeModeOn } from '../../lib/practiceMode';
+import { confirmDialog } from '../../components/common/ui/ConfirmDialog';
 
 /**
  * PracticeModeCard — Blueprint D, deliverable 1 (Settings → General,
@@ -55,15 +56,17 @@ export const PracticeModeCard: React.FC = () => {
     );
   };
 
-  const handleClear = () => {
-    const ok = window.confirm(
-      safeTranslate(
+  const handleClear = async () => {
+    const ok = await confirmDialog({
+      title: safeTranslate('practice_clear_title', 'Remove practice records?', 'অনুশীলন রেকর্ড মুছে ফেলবেন?', 'अभ्यास रिकॉर्ड हटाएँ?'),
+      message: safeTranslate(
         'practice_clear_confirm',
         `Remove all ${counts.total} practice records from this workspace? Your real records are never touched.`,
         `এই ওয়ার্কস্পেস থেকে সব ${counts.total}টি অনুশীলন রেকর্ড মুছে ফেলবেন? আপনার আসল রেকর্ড কখনোই ছোঁয়া হবে না।`,
         `इस कार्यक्षेत्र से सभी ${counts.total} अभ्यास रिकॉर्ड हटाएँ? आपके वास्तविक रिकॉर्ड कभी नहीं छुए जाएँगे।`,
       ),
-    );
+      danger: true,
+    });
     if (!ok) return;
     const removed = data.clearPracticeData(activeWorkspace.id);
     showToast(

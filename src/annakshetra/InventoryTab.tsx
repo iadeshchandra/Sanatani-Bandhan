@@ -6,6 +6,7 @@ import { useData } from '../context/DataContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
 import { useToast } from '../context/ToastContext';
 import { Unit } from './types';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Annakshetra One — kitchen inventory: staples with stock, low-stock
  * alerts, purchase entries. Purchases optionally post an expense to
@@ -115,8 +116,8 @@ export const InventoryTab: React.FC = () => {
                 }}>
                   ✎
                 </Btn>
-                <Btn variant="danger" className="!min-h-0 !py-1.5 text-xs !px-3" onClick={() => {
-                  if (window.confirm(tr('anna.inv.delconfirm', 'Delete this item?', 'মুছবেন?', 'हटाएं?'))) remove('items', it.id);
+                <Btn variant="danger" className="!min-h-0 !py-1.5 text-xs !px-3" onClick={async () => {
+                  if (await confirmDialog({ title: tr('anna.inv.delconfirm', 'Delete this item?', 'মুছবেন?', 'हटाएं?'), message: tr('common.confirmCannotUndoBody', 'This cannot be undone.', 'এটি পূর্বাবস্থায় ফেরানো যাবে না।', 'इसे वापस नहीं किया जा सकता।'), danger: true })) remove('items', it.id);
                 }}>
                   🗑
                 </Btn>

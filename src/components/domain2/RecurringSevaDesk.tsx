@@ -26,6 +26,7 @@ import { exportToCSV } from '../../utils/csvEngine';
 import { LocalOnlyBadge } from '../common/LocalOnlyBadge';
 import { useLanguage } from '../../context/LanguageContext';
 import { useWorkspaceTaxonomy } from '../../hooks/useWorkspaceTaxonomy';
+import { confirmDialog } from '../../components/common/ui/ConfirmDialog';
 
 const PLANS = ['Nitya Annadanam', 'Gau Seva Monthly', 'Deep Seva', 'Nitya Pushpanjali', 'Custom'] as const;
 const FREQUENCIES: SevaSubscription['frequency'][] = ['Monthly', 'Quarterly', 'Annually'];
@@ -232,8 +233,8 @@ export const RecurringSevaDesk: React.FC = () => {
     showToast(`${s.devoteeName}'s subscription ${next === 'Paused' ? 'paused' : 'resumed'}.`, 'info', 'Nitya Seva');
   };
 
-  const handleCancel = (s: SevaSubscription) => {
-    if (!window.confirm(`Cancel ${s.devoteeName}'s ${s.planName} subscription? Collected history is preserved.`)) return;
+  const handleCancel = async (s: SevaSubscription) => {
+    if (!await confirmDialog({ title: `Cancel ${s.devoteeName}'s ${s.planName} subscription?`, message: 'Collected history is preserved.', danger: true })) return;
     updateSevaSubscription(s.id, { status: 'Cancelled' });
     showToast(`Subscription cancelled for ${s.devoteeName}.`, 'warning', 'Nitya Seva');
   };
@@ -280,7 +281,7 @@ export const RecurringSevaDesk: React.FC = () => {
           <button
             type="button"
             onClick={handleExport}
-            className="px-4 py-2.5 rounded-xl bg-temple-100 hover:bg-temple-700 border border-temple-200 text-temple-700 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer min-h-[44px]"
+            className="px-4 py-2.5 rounded-xl bg-temple-100 hover:bg-temple-700 hover:text-white border border-temple-200 text-temple-700 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer min-h-[44px]"
           >
             <Download className="w-4 h-4" />
             <span>{t('org.finance.recurringSeva.exportCsv')}</span>
@@ -395,7 +396,7 @@ export const RecurringSevaDesk: React.FC = () => {
             <button
               type="button"
               onClick={() => { setSearchTerm(''); setStatusFilter('all'); setPlanFilter('all'); }}
-              className="px-5 py-2.5 rounded-xl bg-temple-100 hover:bg-temple-700 border border-temple-200 text-temple-700 font-bold text-xs cursor-pointer min-h-[44px]"
+              className="px-5 py-2.5 rounded-xl bg-temple-100 hover:bg-temple-700 hover:text-white border border-temple-200 text-temple-700 font-bold text-xs cursor-pointer min-h-[44px]"
             >{t('org.finance.recurringSeva.clearFilters')}</button>
           )}
         </div>
@@ -482,7 +483,7 @@ export const RecurringSevaDesk: React.FC = () => {
                       type="button"
                       onClick={() => handlePauseResume(s)}
                       title={s.status === 'Paused' ? 'Resume' : 'Pause'}
-                      className="p-2.5 rounded-xl bg-temple-100 hover:bg-temple-700 border border-temple-200 text-temple-600 transition-all cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
+                      className="p-2.5 rounded-xl bg-temple-100 hover:bg-temple-700 hover:text-white border border-temple-200 text-temple-600 transition-all cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
                     >
                       {s.status === 'Paused' ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
                     </button>

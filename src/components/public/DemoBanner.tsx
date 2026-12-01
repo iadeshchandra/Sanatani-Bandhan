@@ -4,6 +4,7 @@ import { useAuthWorkspace } from '../../context/AuthWorkspaceContext';
 import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { confirmDialog } from '../common/ui/ConfirmDialog';
 
 interface DemoBannerProps {
   onRegister: () => void;
@@ -61,11 +62,13 @@ export const DemoBanner: React.FC<DemoBannerProps> = ({ onRegister }) => {
 
   const { totalCreates } = getDemoStats();
 
-  const handleReset = () => {
+  const handleReset = async () => {
     if (
-      window.confirm(
-        t('surfaces.demo.resetTheDemoWorkspaceYourCreated')
-      )
+      await confirmDialog({
+        title: t('surfaces.demo.resetTheDemoWorkspaceYourCreated'),
+        message: t('common.confirmCannotUndoBody'),
+        danger: true,
+      })
     ) {
       resetDemoWorkspace();
     }

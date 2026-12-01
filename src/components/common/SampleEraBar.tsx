@@ -2,6 +2,7 @@ import React from 'react';
 import { FlaskConical } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../context/ToastContext';
+import { confirmDialog } from './ui/ConfirmDialog';
 
 interface SampleEraBarProps {
   /** How many identifiable sample-era rows remain. Bar hides at 0. */
@@ -28,15 +29,17 @@ export const SampleEraBar: React.FC<SampleEraBarProps> = ({ count, nounEn, nounB
 
   const noun = safeTranslate('sample_era_noun', nounEn, nounBn, nounHi);
 
-  const handleClear = () => {
-    const ok = window.confirm(
-      safeTranslate(
+  const handleClear = async () => {
+    const ok = await confirmDialog({
+      title: safeTranslate('sample_era_confirm_title', 'Remove sample-era records?', 'নমুনা-যুগের রেকর্ড মুছে ফেলবেন?', 'नमूना-युग के रिकॉर्ड हटाएँ?'),
+      message: safeTranslate(
         'sample_era_confirm',
         `Remove the ${count} sample-era ${noun}? Records you created yourself are never touched.`,
         `${count}টি নমুনা-যুগের ${noun} মুছে ফেলবেন? আপনার নিজের তৈরি রেকর্ড কখনোই ছোঁয়া হবে না।`,
         `${count} नमूना-युग की ${noun} हटाएँ? आपके स्वयं बनाए रिकॉर्ड कभी नहीं छुए जाएँगे।`,
       ),
-    );
+      danger: true,
+    });
     if (!ok) return;
     onClear();
     showToast(

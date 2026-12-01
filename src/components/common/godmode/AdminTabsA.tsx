@@ -8,6 +8,7 @@ import { Search, RefreshCw, Ban, CheckCircle2, XCircle } from 'lucide-react';
 import { adminApi, type UserRecord, type WorkspaceRecord, type VerificationApplication } from '../../../lib/adminApi';
 import { validateSuspendReason } from '../../../lib/softBan';
 import { BackendDownBanner, ConfirmDialog } from '../GodModeConsole2';
+import { confirmDialog } from '../ui/ConfirmDialog';
 import { useToast } from '../../../context/ToastContext';
 
 /* -------------------------------- Users --------------------------------- */
@@ -238,7 +239,7 @@ export const WorkspacesTab: React.FC = () => {
   const toggleBypass = async (w: WorkspaceRecord) => {
     const cur = (w as WorkspaceRecord & { limitsBypassed?: boolean }).limitsBypassed === true;
     const label = cur ? 're-enable freemium limits for' : 'BYPASS all freemium limits for';
-    if (!window.confirm(`${label} ${w.name || w.id}?\n\nBypassed workspaces skip devotee/seat/transaction/branch caps. This is recorded in the audit trail.`)) return;
+    if (!await confirmDialog({ title: `${label} ${w.name || w.id}?`, message: 'Bypassed workspaces skip devotee/seat/transaction/branch caps. This is recorded in the audit trail.', danger: !cur })) return;
     setWorking(true);
     const r = await adminApi.setLimitsBypass(w.id, !cur);
     setWorking(false);

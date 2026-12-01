@@ -4,6 +4,7 @@ import type { Nandi } from '../goshala/types';
 import type { BahiTarget, BatchActor, BatchCommitSummary, ImportBatch } from './types';
 import { TARGET_EMOJI, canApproveAnyBahi, canApproveBahi, canEnterBahi } from './types';
 import { bk, bkLangOf, type BkLang } from './copy';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 import {
   applyTransition, batchHasEnteredRows, createBatch, resolveActorName, useBahiKhata,
 } from './bahikhataStore';
@@ -495,7 +496,17 @@ export const BahiKhataDesk: React.FC<Props> = ({ targets, existingHerd, herdComm
             onOpen={() => openBatch(b)}
             onDelete={
               b.state === 'draft' && (b.enteredBy.uid === actor.uid || canApproveAnyBahi(role))
-                ? () => store.deleteBatch(b.id)
+                ? async () => {
+                    // BATCH 5 — no-confirm fix: deleting a draft batch
+                    // destroys entered rows; confirm explicitly first.
+                    const ok = await confirmDialog({
+                      title: bk(lang, 'deleteDraftConfirm'),
+                      message: bk(lang, 'deleteDraftBody'),
+                      confirmLabel: bk(lang, 'deleteBtn'),
+                      danger: true,
+                    });
+                    if (ok) store.deleteBatch(b.id);
+                  }
                 : undefined
             }
           />
