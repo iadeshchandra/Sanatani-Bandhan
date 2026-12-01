@@ -2,7 +2,7 @@
  * auditPack.ts — P2: one-click "Audit Pack" export.
  *
  * Bundles REAL workspace data only:
- *   1. treasury-ledger.csv      — full double-entry ledger
+ *   1. treasury-ledger.csv      — full ledger (single-entry rows, as recorded)
  *   2. 80g-receipts.csv         — 80G-eligible receipt register
  *   3. form-10bd-donors.csv     — donor-wise FY aggregate (Form 10BD-ready)
  *   4. asset-inventory.csv       — asset register with valuations

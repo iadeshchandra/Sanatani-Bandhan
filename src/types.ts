@@ -883,8 +883,14 @@ export interface GurukulStudent extends TenantScoped {
     | 'Madhyama (Shastras)'
     | 'Shastri (Philosophy)'
     | 'Acharya (Vedanta)';
-  sandhyaVandanaRegularity: number;
-  shlokaRecitationScore: number;
+  // Audit Batch 7: the three performance metrics are OPTIONAL and
+  // absent until real marks exist. Enrolment used to persist invented
+  // values (regularity 100, recitation 90/95, attendance 95/100) for
+  // students who had not attended a single day — fabricated records.
+  // Readers must tolerate absence (show "not recorded", never a
+  // default number).
+  sandhyaVandanaRegularity?: number;
+  shlokaRecitationScore?: number;
   guardianName: string;
   guardianPhone: string;
   dateOfUpanayanam?: string;
@@ -894,7 +900,7 @@ export interface GurukulStudent extends TenantScoped {
    * Namakarana, Annaprashana, Chudakarana, Vedarambha, Samavartana, etc.
    */
   samskaras?: Array<{ name: string; date: string; note?: string }>;
-  attendancePct: number;
+  attendancePct?: number;
 }
 
 export interface CampaignCrowdfund extends TenantScoped {

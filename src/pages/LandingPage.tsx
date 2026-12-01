@@ -106,11 +106,19 @@ import { DemoSelectionModal, type DemoView } from '../components/public/DemoSele
 import { PublicLanguageButton } from '../components/public/PublicLanguageButton';
 import { NativeLanguageStrip } from '../components/language/NativeLanguageStrip';
 import { MODULE_CATALOG } from '../components/common/Sidebar';
+import { toBengaliNumerals } from '../lib/bengaliCalendar';
 
 // Design Audit 2 #8: the trust-strip desk count is CONSUMED from the
 // canonical desk registry (Sidebar's MODULE_CATALOG) — nobody retypes
 // the number, so the landing can never drift from the console again.
 const DESK_DOMAIN_COUNT = new Set(MODULE_CATALOG.map((m) => m.domain)).size;
+// Audit Batch 7: EVERY desk count on this page derives from the same
+// registry — including the footer link label (surfaces.landing
+// .allDesks carries a '{n}' slot, filled here; Bengali renders its
+// own numerals, as the leaf did when the number was frozen into it)
+// and the JSON-LD description below.
+const deskCountLabel = (lang: string): string =>
+  lang === 'bn' ? toBengaliNumerals(MODULE_CATALOG.length) : String(MODULE_CATALOG.length);
 import { WorkspaceType } from '../types';
 
 interface LandingPageProps {
@@ -558,7 +566,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   const navigate = useNavigate();
   const startDemo = useDemoStarter();
   const { isAuthenticated } = useAuthWorkspace();
-  const { safeTranslate, t } = useLanguage();
+  const { safeTranslate, t, language } = useLanguage();
 
   // FIX (2026-10-18): demo sandboxes are anonymous-only by design —
   // useDemoStarter refuses signed-in users to protect their live session
@@ -736,7 +744,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 operatingSystem: 'Web browser, Progressive Web App',
                 applicationCategory: 'BusinessApplication',
                 description:
-                  'Free dharmic institution management platform for mandirs, goshalas, ashrams, gurukuls and sanghas — treasury, audits, member CRM, 80G receipts, 73 desks, and 100% offline-first. ₹0 forever.',
+                  `Free dharmic institution management platform for mandirs, goshalas, ashrams, gurukuls and sanghas — treasury, audits, member CRM, 80G receipts, ${MODULE_CATALOG.length} desks, and 100% offline-first. ₹0 forever.`,
                 offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
               },
               {
@@ -1904,7 +1912,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <nav aria-label="Features">
               <h4 className="text-xs font-black tracking-widest uppercase text-stone-500 mb-4">{t('surfaces.landing.footerFeatures')}</h4>
               <ul className="space-y-2.5 text-sm font-medium">
-                <li><button type="button" onClick={() => scrollTo('showcase')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.allDesks')}</button></li>
+                <li><button type="button" onClick={() => scrollTo('showcase')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.allDesks').replace('{n}', deskCountLabel(language))}</button></li>
                 <li><button type="button" onClick={() => scrollTo('showcase')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.treasuryAmp80g')}</button></li>
                 <li><button type="button" onClick={() => scrollTo('showcase')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.goshalaAmpBhandar')}</button></li>
                 <li><button type="button" onClick={() => scrollTo('dharma')} className="hover:text-orange-600 transition-colors cursor-pointer min-h-[44px] inline-flex items-center">{t('surfaces.landing.whyDharma')}</button></li>
