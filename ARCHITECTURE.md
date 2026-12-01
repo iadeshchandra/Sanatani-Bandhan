@@ -835,3 +835,36 @@ geometry only — no behaviour, data or rules changes.
 - I18N: 11 new leaves x 10 languages; census pin 7,905 -> 7,916;
   surfaces pin unmoved; the 7 draft languages join the standing
   native-speaker proofread queue.
+
+
+## Audit Batch 6 — Engineering safety, code half (2026-12-01)
+
+- Client error visibility (src/lib/clientErrors.ts, wired in
+  main.tsx): window error + unhandledrejection handlers installed
+  once at boot; reports are pinned to a technical shape {kind,
+  message <=300 (redacted), stackTop (3 frames, <=900), route
+  (pathname only), appVersion, lang, at, uid}, buffered device-
+  locally (cap 20, drop-oldest) and flushed to the NEW clientErrors
+  collection only from a non-anonymous signed-in session, via
+  dynamic imports at flush time so the boot path stays light.
+  Fail-silent throughout; <=5 writes per session; on permission-
+  denied the buffer is dropped and reporting disables for the
+  session — the writer is dark-safe until the collection's rules
+  ship with the Diet-4 file (post-Batch-0), and anonymous/demo
+  sessions never write.
+- Preload self-heal: a vite:preloadError reloads the page once per
+  session (sessionStorage guard); a second failure records locally
+  and never loops.
+- DS-3 first piece: the shared ui/Modal now renders through
+  createPortal(..., document.body) — API and visuals unchanged;
+  ConfirmDialog inherits the portal. The remaining hand-rolled
+  inline overlays are censused at 154 files in the batch record —
+  a future sweep, deliberately not this batch.
+- Document deliverables (NOT in this push): the Diet-4 rules file
+  (42,254 core tokens, expansion-proven identical, + the additive
+  clientErrors block; ships after Batch 0 closes), the workflow
+  package (read-back-verified rules deploy, firebase-tools pinned,
+  ratchet checks + emulator jobs — owner-paste), and the
+  orgLiveStatus design. The batch record also corrects the
+  5eb555e history: run #1585's rules step did not skip — it failed
+  3x on Google firebaserules 503s (2026-11-28).
