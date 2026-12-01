@@ -920,3 +920,50 @@ geometry only — no behaviour, data or rules changes.
 - Dictionary: 7,916 -> 7,918 leaves (2 new banner leaves);
   surfaces pin 2447 -> 2449. en/hi/bn authored; 7 draft languages
   to the proofread queue.
+
+## Audit Batch 8 — Demo coherence (2026-12-01)
+
+- One seed truth per entity: the Goshala herd is canonical in
+  src/lib/demoGoshalaHerd.ts (8 animals, 17.5 L/day) and mapped by
+  both the DataContext seed and the Goshala suite store — the home
+  count, the Gau Seva desk and both demo profiles now read the same
+  herd. Fixed Assets seeds the same INITIAL_ASSETS register
+  (₹49,50,000) into demo workspaces instead of showing ₹0; hundi
+  boxes are the same 5 on both planes; campaigns carry their
+  topDonors; Annakshetra seeds 21 days of meal logs so the 7-day
+  and month views derive from one spread. Seed dates are
+  relative-ised (demoSeedDates) so the showroom never rots.
+- Needs Attention truth: the 80G-pending count derives from one
+  shared is80GPending (src/lib/treasuryDisplay.ts) at both homes —
+  the phantom "11 pending" is now the seeded truth (2 issued,
+  1 pending); the DayBand headline counts approvals + standby
+  together. Seed anchors held: Mandir demo net ₹103,003,
+  Goshala net ₹28,500; no transaction amount/date/category moved.
+- Small defects at source: Karma hours seeded + render-guarded;
+  Rituals seeds write bare YMD dates (render slices to the day);
+  the Shiksha gate message names the desk actually opened; the
+  sandbox counter no longer charges for samples or rejected rows;
+  Sampradaya/Kuladevata seed unset instead of placeholder words;
+  Form 10BD makes no percentage claim over zero records; Tally
+  export defaults to the last 30 days; the Workspace Hub labels
+  each org type (duplicate slot now Trust); blood donors are
+  demo-only with masked phones; Pitru Paksha seeds 5 records;
+  the Crisis access check resolves instantly for trustees and
+  demo workspaces skip the impossible Firestore read (~6 s gone).
+- DS-6: Nilam's empty state rides the shared EmptyState kit (the
+  kit already existed; no new components, no new dictionary
+  leaves — dictionary stays 7,918 leaves, surfaces pin 2449).
+- Batch 1.5 residues closed: the demo seed flag is written only
+  after every seed commit lands, and both Net Treasury sites hold
+  the skeleton while a seed is in flight — the mid-seeding
+  treasury figure can no longer render. Published Accounts reads
+  the local ledger plane in demo workspaces (no spurious error
+  toast); real-workspace behaviour untouched. Honest edge: a
+  previously persisted partial seed snapshot still renders its
+  own sum until state settles — the poison lives in the
+  persistence layer and is named for a future batch.
+- Observed, not swept: releases.test.ts's shipped-arc pin
+  (8 releases / 25 items) is long stale against the real arc
+  (73 entries after this batch) and has been failing inside the
+  standing suite signature since before this batch; left
+  byte-identical here and flagged for a dedicated cleanup.
