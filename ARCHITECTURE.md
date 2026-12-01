@@ -769,3 +769,29 @@ geometry only — no behaviour, data or rules changes.
   denomination tiles stay dark data tiles with their paired text.
 - The solo AppShell selected tab converged from amber to the DS-2
   saffron pill, closing the One System pass's last flagged residue.
+
+
+## Audit Batch 4 — First-load diet (2026-12-01)
+
+- First paint (the JS a visitor downloads before the first screen)
+  cut from 2,100,340 B gzip to 1,171,474 B gzip (−44.2%), under the
+  audit's ~1.2 MB target. Measured identically before/after; the
+  served index.html now modulepreloads nothing beyond the entry.
+- Root cause was welding, not weight: the margdarshan-content and
+  ai-draft-content manualChunks groups had captured shared
+  dependencies (the English dictionary + translations loader, the AI
+  guide overlays), so the entry statically imported both chunks.
+  The two manualChunks groups are removed (web-llm kept); the
+  content now partitions naturally behind its existing lazy faces.
+  The dictionary itself was already language-lazy (en + active at
+  boot, other 8 on switch) and is untouched — not one leaf changed.
+- Also moved behind use-moment doors: the assistant sheet (lazy on
+  first open in AskButton), the html5-qrcode engine in P2PScanSheet
+  (dynamic import in the scanner-start effect), jsQR in PortalLogin
+  (dynamic import, decoder held in a ref), and recharts via the
+  lazy FiduciarySolvencyTerminal in SuperAdminDashboard.
+- The releases test's chunk pin was re-pointed from the removed
+  manualChunks mechanism to the surviving fact (release data stays
+  out of the entry — every path to it is lazy), proven to still fail
+  if a static margdarshan import returns to the entry path.
+- Offline precache: 54 entries / 6,151.50 KiB -> 55 / 5,696.27 KiB.
