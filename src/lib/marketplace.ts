@@ -239,6 +239,31 @@ export async function createOrder(input: {
   return ref.id;
 }
 
+/**
+ * BATCH 5 (display-only): preview the commission a gig booking WILL
+ * snapshot, using the exact resolver + inputs createOrder uses.
+ * Read-only — order creation still recomputes at write time; nothing
+ * about amounts, splits or money logic changes.
+ */
+export async function previewGigCommission(
+  gig: Gig,
+  rail: 'rail1' | 'rail2',
+): Promise<{ ratePercent: number; commission: number; net: number }> {
+  const { ratePercent, minCommission, maxCommission } = await resolveCommissionRate(
+    gig.providerUid, gig.category, gig.providerType, rail,
+  );
+  const { commission, net } = computeCommission(Number(gig.priceAmount), ratePercent, minCommission, maxCommission);
+  return { ratePercent, commission, net };
+}
+
+/** BATCH 5 (display-only): read one marketplace order by id (null if absent). */
+export async function getMarketplaceOrder(id: string): Promise<MarketplaceOrder | null> {
+  const s = await getDoc(doc(db, 'marketplaceOrders', id));
+  if (!s.exists()) return null;
+  const data = s.data() as any;
+  return { id: s.id, ...data, createdAt: tsIso(data.createdAt) } as MarketplaceOrder;
+}
+
 export async function myOrdersAsClient(): Promise<MarketplaceOrder[]> {
   const uid = requireUser();
   const snap = await getDocs(query(collection(db, 'marketplaceOrders'), where('clientUid', '==', uid), limit(100)));

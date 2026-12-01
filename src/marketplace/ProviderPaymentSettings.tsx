@@ -15,6 +15,7 @@ import {
   contactOwner, myInquiries, myStrikes,
   type ProviderPaymentMethod, type ProviderInquiry, type ProviderStrike,
 } from '../lib/providerPayments';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 const inputCls = 'w-full bg-white border border-stone-200 rounded-xl px-3 py-2.5 min-h-[44px] text-sm outline-none focus:ring-2 focus:ring-amber-500';
 const btnP = 'px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-black bg-amber-500 text-stone-950 hover:bg-amber-400 disabled:opacity-40';
@@ -84,7 +85,7 @@ export const ProviderPaymentSettings: React.FC<{ providerType: 'purohit' | 'jyot
   };
 
   const switchToPlatform = async () => {
-    if (!confirm('Switch to platform payment? Clients will pay through the platform.')) return;
+    if (!await confirmDialog({ title: 'Switch to platform payment?', message: 'Clients will pay through the platform.' })) return;
     try {
       await usePlatformPayment(providerType, providerName);
       showToast('Switched to platform payment.', 'success');

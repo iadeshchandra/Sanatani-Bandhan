@@ -30,6 +30,7 @@ export interface TranslationSchema {
     syncing: string;
     status: string;
     back: string;
+    confirmCannotUndoBody: string;
   };
   // VIBE B1 (2026-10-24) — greeting–panchang header chrome. Optional so
   // the 7 AI-draft languages keep compiling; t()/safeTranslate fall back
@@ -879,6 +880,7 @@ export interface TranslationSchema {
       accepting: string;
       acceptFailed: string;
       acceptConfirm: string;
+      acceptBody: string;
       budget: string;
       showingAs: string;
     };
@@ -1288,6 +1290,14 @@ export interface TranslationSchema {
       trxId: string;
       payoutHistory: string;
       requestPayout: string;
+      payoutTimingNote: string;
+      feeLineClient: string;
+      feeRateLine: string;
+      contributionRateLine: string;
+      acceptConfirmTitle: string;
+      acceptConfirmCommit: string;
+      receiptConfirmTitle: string;
+      receiptConfirmWarn: string;
       saveService: string;
       submitDispute: string;
       submitRequest: string;
@@ -2891,6 +2901,7 @@ export interface TranslationSchema {
           notePlaceholder: string;
           publishButton: string;
           unpublishButton: string;
+          unpublishConfirmBody: string;
           computedNote: string;
           noneYet: string;
           noRecords: string;

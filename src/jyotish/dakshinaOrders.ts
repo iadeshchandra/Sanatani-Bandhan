@@ -38,6 +38,26 @@ export async function findExistingDakshinaOrder(consultationId: string): Promise
   return snap.empty ? null : snap.docs[0].id;
 }
 
+/**
+ * BATCH 5 (display-only): preview the commission a dakshina order WILL
+ * snapshot, using the exact resolver + inputs
+ * createConsultationDakshinaOrder uses. Read-only — creation still
+ * recomputes at write time.
+ */
+export async function previewDakshinaCommission(
+  c: Consultation,
+  amount: number,
+): Promise<{ ratePercent: number; commission: number; net: number }> {
+  const { ratePercent, minCommission, maxCommission } = await resolveCommissionRate(
+    c.assignedJyotishUid as string,
+    c.consultationType,
+    'jyotishi',
+    'rail1',
+  );
+  const { commission, net } = computeCommission(amount, ratePercent, minCommission, maxCommission);
+  return { ratePercent, commission, net };
+}
+
 /** Default currency from the devotee's region (phone → IP → default). */
 export async function defaultDakshinaCurrency(): Promise<string> {
   try {

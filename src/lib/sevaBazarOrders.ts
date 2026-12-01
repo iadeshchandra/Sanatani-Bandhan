@@ -133,6 +133,25 @@ export async function createSevaBazarOrder(input: SevaBazarOrderInput): Promise<
   return ref.id;
 }
 
+/**
+ * BATCH 5 (display-only): preview the commission a Seva Bazar booking
+ * WILL snapshot, using the exact resolver + inputs createSevaBazarOrder
+ * uses. Read-only — creation still recomputes at write time.
+ */
+export async function previewSevaBazarCommission(
+  providerUid: string,
+  amountGross: number,
+): Promise<{ ratePercent: number; commission: number; net: number }> {
+  const { ratePercent, minCommission, maxCommission } = await resolveCommissionRate(
+    providerUid,
+    'seva',
+    'purohit',
+    'rail2'
+  );
+  const { commission, net } = computeCommission(amountGross, ratePercent, minCommission, maxCommission);
+  return { ratePercent, commission, net };
+}
+
 export interface AdvanceProofInput {
   orderId: string;
   trxId: string;

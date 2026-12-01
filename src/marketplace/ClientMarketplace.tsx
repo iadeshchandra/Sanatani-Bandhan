@@ -12,7 +12,7 @@ import { db } from '../lib/firebase';
 import { Search, Star, Clock, X, CheckCircle2, RefreshCw, AlertTriangle, ChevronLeft, ShieldCheck } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
 import {
-  listGigs, getGig, createOrder, myOrdersAsClient, orderTransition, openDispute,
+  listGigs, getGig, createOrder, previewGigCommission, myOrdersAsClient, orderTransition, openDispute,
   type Gig, type MarketplaceOrder,
 } from '../lib/marketplace';
 import { detectRail } from '../lib/rail2';
@@ -127,7 +127,7 @@ export const BookGig: React.FC<{ gig: Gig; onDone: () => void; onBack: () => voi
   const { showToast } = useToast();
   const { firebaseUser } = useAuthWorkspace();
   const bookerUid = ((firebaseUser as { uid?: string } | null)?.uid || 'anon') as string;
-  const { currentLang } = useLanguage();
+  const { currentLang, t } = useLanguage();
   const L = (currentLang === 'bn' || currentLang === 'hi' ? currentLang : 'en') as MktLang;
   const [region, setRegion] = useState<PayRegion>('BD');
   /** IN fallback: until the owner configures the UPI QR, Indian users pay via the international rail. */
@@ -137,6 +137,17 @@ export const BookGig: React.FC<{ gig: Gig; onDone: () => void; onBack: () => voi
   const [scheduledAt, setScheduledAt] = useState('');
   const [working, setWorking] = useState(false);
   const [payPath, setPayPath] = useState<'now' | 'wallet' | 'after'>('now');
+  // BATCH 5 — fee line: preview of the exact commission createOrder will
+  // snapshot for the chosen pay path (wallet/now → rail1, after → rail2).
+  // Display-only; creation recomputes at write time.
+  const [fee, setFee] = useState<{ ratePercent: number; commission: number; net: number } | null>(null);
+  useEffect(() => {
+    let alive = true;
+    previewGigCommission(gig, payPath === 'after' ? 'rail2' : 'rail1')
+      .then((f) => { if (alive) setFee(f); })
+      .catch(() => { if (alive) setFee(null); });
+    return () => { alive = false; };
+  }, [gig, payPath]);
   const [walletBalance, setWalletBalance] = useState<number | null>(null);
   const [walletCurrency, setWalletCurrency] = useState<string>('BDT');
 
@@ -230,7 +241,15 @@ export const BookGig: React.FC<{ gig: Gig; onDone: () => void; onBack: () => voi
         <p className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-lg px-2 py-1.5 mt-2">
           <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden />{mkt(L, 'dakshinaNote')}
         </p>
-        <p className="text-[10px] text-stone-400 mt-1">{L === 'en' ? 'Includes a small seva contribution that sustains Sanatani Bandhan — what you see is what you offer.' : L === 'bn' ? 'সনাতনী বন্ধনকে টিকিয়ে রাখে এমন একটি ছোট সেবা অবদান অন্তর্ভুক্ত — যা দেখছেন তাই অর্পণ করুন।' : 'सनातनी बंधन को बनाए रखने वाला एक छोटा सेवा योगदान शामिल — जो दिख रहा है वही अर्पित करें।'}</p>
+        {fee ? (
+          <p className="text-[11px] font-bold text-stone-500 mt-1">
+            {t('marketplace.provider.feeLineClient')
+              .replace('{amount}', formatMoney(fee.commission, gig.priceCurrency))
+              .replace('{rate}', String(fee.ratePercent))}
+          </p>
+        ) : (
+          <p className="text-[10px] text-stone-400 mt-1">{L === 'en' ? 'Includes a small seva contribution that sustains Sanatani Bandhan — what you see is what you offer.' : L === 'bn' ? 'সনাতনী বন্ধনকে টিকিয়ে রাখে এমন একটি ছোট সেবা অবদান অন্তর্ভুক্ত — যা দেখছেন তাই অর্পণ করুন।' : 'सनातनी बंधन को बनाए रखने वाला एक छोटा सेवा योगदान शामिल — जो दिख रहा है वही अर्पित करें।'}</p>
+        )}
       </div>
       <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4">
         <p className="text-xs font-bold text-amber-900 mb-2">{mkt(L, 'takeSankalp')} — {L === 'en' ? 'how would you like to offer' : L === 'bn' ? 'আপনি কীভাবে অর্পণ করতে চান' : 'आप कैसे अर्पित करना चाहेंगे'} {formatMoney(Number(gig.priceAmount), gig.priceCurrency)}?</p>
@@ -375,6 +394,8 @@ const MyBookings: React.FC<{
         orderId={commissionFor.id as string}
         orderCode={`SB-${String(commissionFor.id).slice(0, 6).toUpperCase()}`}
         commissionAmount={Number((commissionFor as any).commissionAmount || 0)}
+        commissionPercent={Number((commissionFor as any).commissionPercent || 0)}
+        amountGross={Number((commissionFor as any).amountGross || 0)}
         currency={((commissionFor as any).currency || 'BDT') as WalletCurrency}
         onBack={() => setCommissionFor(null)}
         onDone={() => { setCommissionFor(null); load(); }}

@@ -32,6 +32,7 @@ import { friendlyError } from '../lib/friendlyError';
 import { summariseDakshinaOrders } from './dakshinaBridge';
 import { formatMoney } from '../lib/money';
 import { useGeoCurrency } from './useGeoCurrency';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* ------------------------------------------------------------------ */
 /* Overview                                                            */
@@ -284,10 +285,10 @@ export const MyConsultationsTab: React.FC = () => {
                       <Btn
                         key={next}
                         variant={next === 'CANCELLED' ? 'danger' : next === 'DAKSHINA_RELEASED' ? 'primary' : 'ghost'}
-                        onClick={() => {
+                        onClick={async () => {
                           const label = ACTION_LABEL[next] || next;
-                          if (next === 'CANCELLED' && !confirm('Cancel this consultation?')) return;
-                          if (next === 'DAKSHINA_RELEASED' && !confirm('Confirm the devotee has paid the agreed dakshina? (Workflow record only — no money moves.)')) return;
+                          if (next === 'CANCELLED' && !await confirmDialog({ title: 'Cancel this consultation?', message: 'This cannot be undone.', danger: true })) return;
+                          if (next === 'DAKSHINA_RELEASED' && !await confirmDialog({ title: 'Confirm dakshina paid?', message: 'Confirm the devotee has paid the agreed dakshina? (Workflow record only — no money moves.)' })) return;
                           advanceConsultation(c, next).catch((e) => { console.error(e); showToast(friendlyError(e, t, 'save'), 'error'); });
                         }}
                       >

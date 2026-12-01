@@ -163,6 +163,27 @@ export function contributionNote(lang: MktLang, ratePercent: number): string {
   return notes[lang] || notes.en;
 }
 
+/**
+ * BATCH 5: rates-aware contribution explainer for the gig editor.
+ * The rates are the PUBLISHED terms, passed in from useTerms() at the
+ * call site — never literals. Shows both tiers honestly: a gig can be
+ * booked on either rail, and the provider's own tier decides the rate
+ * (snapshotted per order at booking).
+ */
+export function contributionNoteRates(
+  lang: MktLang,
+  freeRate: number,
+  proRail1Rate: number,
+  proRail2Rate: number,
+): string {
+  const notes = {
+    en: `Seva contribution — Community ${freeRate}% · Pro ${proRail1Rate}% (Rail-1) / ${proRail2Rate}% (Rail-2) of the dakshina. Shown to yajmans at booking; you receive the net dakshina.`,
+    bn: `সেবা অবদান — কমিউনিটি ${freeRate}% · Pro ${proRail1Rate}% (রেল-১) / ${proRail2Rate}% (রেল-২) দক্ষিণার। বুকিংয়ের সময় যজমানকে দেখানো হয়; আপনি নিট দক্ষিণা পান।`,
+    hi: `सेवा योगदान — समुदाय ${freeRate}% · Pro ${proRail1Rate}% (रेल-1) / ${proRail2Rate}% (रेल-2) दक्षिणा का। बुकिंग पर यजमान को दिखाया जाता है; आपको शुद्ध दक्षिणा मिलती है।`,
+  };
+  return notes[lang] || notes.en;
+}
+
 /** Where the seva contribution goes — for the transparency page (GodMode → Content). */
 export const CONTRIBUTION_TRANSPARENCY = {
   en: 'Your seva contribution keeps Sanatani Bandhan free for thousands of temples, goshalas, and ashrams. It funds the servers, the Bangla QR payment rails, verification of purohits and jyotishis, and dispute protection for every yajman. Like dakshina to a temple, it circulates back into dharma.',

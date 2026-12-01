@@ -24,6 +24,10 @@ interface Props {
   orderId: string;
   orderCode: string;
   commissionAmount: number;
+  /** BATCH 5 (display-only): the rate + gross snapshotted on the order,
+   *  so the payer sees what the contribution is a percentage OF. */
+  commissionPercent?: number;
+  amountGross?: number;
   currency: WalletCurrency;
   onDone: () => void;
   onBack: () => void;
@@ -31,8 +35,8 @@ interface Props {
 
 const btnG = 'px-3 py-2 min-h-[44px] rounded-xl text-xs font-bold bg-stone-100 text-stone-700';
 
-export const CommissionPayScreen: React.FC<Props> = ({ orderId, orderCode, commissionAmount, currency, onDone, onBack }) => {
-  const { currentLang } = useLanguage();
+export const CommissionPayScreen: React.FC<Props> = ({ orderId, orderCode, commissionAmount, commissionPercent, amountGross, currency, onDone, onBack }) => {
+  const { currentLang, t } = useLanguage();
   const { showToast } = useToast();
   const [region, setRegion] = useState<PayRegion>('BD');
   const upiQrOk = useUpiQrAvailable();
@@ -96,6 +100,13 @@ export const CommissionPayScreen: React.FC<Props> = ({ orderId, orderCode, commi
           <span className="text-xs font-bold text-amber-800">Seva contribution</span>
           <span className="text-xl font-black text-amber-900">{fmtWallet(commissionAmount, currency)}</span>
         </div>
+        {!!commissionPercent && !!amountGross && (
+          <p className="text-[11px] text-amber-800 mt-1">
+            {t('marketplace.provider.contributionRateLine')
+              .replace('{rate}', String(commissionPercent))
+              .replace('{gross}', fmtWallet(amountGross, currency))}
+          </p>
+        )}
         <button type="button" onClick={() => copy(orderCode)}
           className="mt-2 flex items-center gap-2 px-3 py-2 bg-white rounded-xl border border-amber-200 min-h-[44px]">
           <span className="text-[11px] text-stone-500">Order ref:</span>

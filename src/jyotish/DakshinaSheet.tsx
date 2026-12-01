@@ -27,6 +27,7 @@ import {
 import {
   createConsultationDakshinaOrder,
   defaultDakshinaCurrency,
+  previewDakshinaCommission,
 } from './dakshinaOrders';
 import { Btn } from './ui';
 
@@ -37,7 +38,7 @@ const CURRENCIES = [
 ];
 
 export const DakshinaButton: React.FC<{ consultation: Consultation }> = ({ consultation }) => {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const { showToast } = useToast();
   const copy = DAKSHINA_COPY[toDakshinaLang(language)];
   const [open, setOpen] = useState(false);
@@ -72,6 +73,18 @@ export const DakshinaButton: React.FC<{ consultation: Consultation }> = ({ consu
 
   const validation = validateDakshinaAmount(amount);
   const canConfirm = validation.ok && !busy;
+
+  // BATCH 5 — fee line: preview of the exact commission the dakshina
+  // order will snapshot (same resolver inputs as creation). Display-only.
+  const [fee, setFee] = useState<{ ratePercent: number; commission: number; net: number } | null>(null);
+  useEffect(() => {
+    if (!open || !validation.ok || !validation.amount) { setFee(null); return; }
+    let alive = true;
+    previewDakshinaCommission(consultation, validation.amount)
+      .then((f) => { if (alive) setFee(f); })
+      .catch(() => { if (alive) setFee(null); });
+    return () => { alive = false; };
+  }, [open, validation.ok, validation.amount, consultation]);
 
   const send = async () => {
     if (!canConfirm || !validation.amount) return;
@@ -150,6 +163,13 @@ export const DakshinaButton: React.FC<{ consultation: Consultation }> = ({ consu
                     : ''}{' '}
                   · {copy.directNote}
                 </p>
+                {fee && (
+                  <p className="text-[11px] font-bold text-amber-800 mt-1">
+                    {t('marketplace.provider.feeLineClient')
+                      .replace('{amount}', formatMoney(fee.commission, currency))
+                      .replace('{rate}', String(fee.ratePercent))}
+                  </p>
+                )}
               </div>
             )}
 

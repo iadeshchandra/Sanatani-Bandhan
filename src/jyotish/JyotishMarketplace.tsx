@@ -31,6 +31,7 @@ import { DakshinaButton } from './DakshinaSheet';
 import { friendlyError } from '../lib/friendlyError';
 import { JyotishAvailabilityStrip } from './JyotishAvailability';
 import { useGeoCurrency } from './useGeoCurrency';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 type MarketTab = 'find' | 'post' | 'mine';
 
@@ -463,8 +464,8 @@ const MyConsultationsDevotee: React.FC = () => {
                         dakshina order instead of purely informal payment. */}
                     <DakshinaButton consultation={c} />
                     <Btn
-                      onClick={() => {
-                        if (confirm('Confirm the consultation is complete and release the agreed dakshina? (Workflow record only — pay the jyotishi directly.)')) {
+                      onClick={async () => {
+                        if (await confirmDialog({ title: t('jyotish.marketplace.confirmRelease'), message: 'Confirm the consultation is complete and release the agreed dakshina? (Workflow record only — pay the jyotishi directly.)', confirmLabel: t('jyotish.marketplace.confirmRelease') })) {
                           advanceConsultation(c, 'DAKSHINA_RELEASED').catch((e) => { console.error(e); showToast(friendlyError(e, t, 'save'), 'error'); });
                         }
                       }}
@@ -477,7 +478,7 @@ const MyConsultationsDevotee: React.FC = () => {
                   <Btn variant="ghost" onClick={() => setRatingFor(c)}>⭐ Rate</Btn>
                 )}
                 {c.status === 'OPEN' && (
-                  <Btn variant="danger" onClick={() => { if (confirm('Cancel this requirement?')) advanceConsultation(c, 'CANCELLED').catch((e) => { console.error(e); showToast(friendlyError(e, t, 'save'), 'error'); }); }}>
+                  <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: 'Cancel this requirement?', message: 'This cannot be undone.', danger: true })) advanceConsultation(c, 'CANCELLED').catch((e) => { console.error(e); showToast(friendlyError(e, t, 'save'), 'error'); }); }}>
                     Cancel
                   </Btn>
                 )}

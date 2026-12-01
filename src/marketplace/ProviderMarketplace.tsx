@@ -9,7 +9,9 @@ import { Plus, Pencil, Power, Star, Wallet, Send, RefreshCw, Package, CreditCard
 import { useToast } from '../context/ToastContext';
 import { ProviderPaymentSettings } from './ProviderPaymentSettings';
 import { useLanguage } from '../context/LanguageContext';
-import { mkt, contributionNote, type MktLang } from '../lib/marketplaceCopy';
+import { mkt, contributionNoteRates, type MktLang } from '../lib/marketplaceCopy';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
+import { useTerms } from '../hooks/useTerms';
 import {
   listGigs, myGigs, saveGig, setGigActive,
   myOrdersAsProvider, orderTransition, confirmRail1Receipt,
@@ -49,6 +51,7 @@ const statusColor: Record<string, string> = {
 
 const MyServices: React.FC<{ providerType: 'purohit' | 'jyotishi'; providerName: string }> = ({ providerType, providerName }) => {
   const { showToast } = useToast();
+  const terms = useTerms();
   const { currentLang } = useLanguage();
   const L = (currentLang === 'bn' || currentLang === 'hi' ? currentLang : 'en') as MktLang;
   const [gigs, setGigs] = useState<Gig[]>([]);
@@ -121,7 +124,7 @@ const MyServices: React.FC<{ providerType: 'purohit' | 'jyotishi'; providerName:
                   </select></label>
                 <label className="text-[11px] font-bold text-stone-500">Languages (comma)<input value={(editing.languages || []).join(', ')} onChange={(e) => setEditing({ ...editing, languages: e.target.value.split(',').map((s) => s.trim()).filter(Boolean) })} className={inputCls} placeholder="Hindi, Bengali" /></label>
               </div>
-              <p className="text-[10px] text-stone-400">🪔 {contributionNote(L, 12)}</p>
+              <p className="text-[10px] text-stone-400">🪔 {contributionNoteRates(L, terms.commission.freeRate, terms.commission.proRail1Rate, terms.commission.proRail2Rate)}</p>
               <div className="flex gap-2">
                 <button type="button" onClick={save} className={`${btnP} flex-1`}>Save service</button>
                 <button type="button" onClick={() => setEditing(null)} className={`${btnG} flex-1`}>Cancel</button>
@@ -138,7 +141,7 @@ const MyServices: React.FC<{ providerType: 'purohit' | 'jyotishi'; providerName:
 
 const ProviderOrders: React.FC = () => {
   const { showToast } = useToast();
-  const { currentLang } = useLanguage();
+  const { currentLang, t } = useLanguage();
   const L = (currentLang === 'bn' || currentLang === 'hi' ? currentLang : 'en') as MktLang;
   const [orders, setOrders] = useState<MarketplaceOrder[]>([]);
   const [loading, setLoading] = useState(true);
@@ -161,6 +164,26 @@ const ProviderOrders: React.FC = () => {
   useEffect(() => { load(); }, [load]);
 
   const go = async (o: MarketplaceOrder, to: 'accepted' | 'cancelled' | 'in_progress' | 'completed') => {
+    // BATCH 5 — gig-accept honesty: accepting commits the provider, so the
+    // money facts (dakshina / seva contribution with its rate / what the
+    // provider receives — all snapshotted on the order at booking) are
+    // confirmed explicitly before the transition commits.
+    if (to === 'accepted') {
+      const ok = await confirmDialog({
+        title: t('marketplace.provider.acceptConfirmTitle'),
+        message: (
+          <span className="block space-y-1">
+            <span className="block font-bold text-stone-800">{o.gigTitle}</span>
+            <span className="flex justify-between gap-3"><span>{L === 'en' ? 'Dakshina' : L === 'bn' ? 'দক্ষিণা' : 'दक्षिणा'}</span><b className="text-stone-800">{formatMoney(o.amountGross, o.currency)}</b></span>
+            <span className="flex justify-between gap-3"><span>{mkt(L, 'sevaContribution')} ({o.commissionPercent}%)</span><b className="text-amber-700">{formatMoney(o.commissionAmount, o.currency)}</b></span>
+            <span className="flex justify-between gap-3"><span>{L === 'en' ? 'You receive' : L === 'bn' ? 'আপনি পান' : 'आपको मिलता है'}</span><b className="text-emerald-700">{formatMoney(o.providerNet, o.currency)}</b></span>
+            <span className="block pt-1">{t('marketplace.provider.acceptConfirmCommit')}</span>
+          </span>
+        ),
+        confirmLabel: L === 'en' ? 'Accept seva' : L === 'bn' ? 'সেবা গ্রহণ করুন' : 'सेवा स्वीकार करें',
+      });
+      if (!ok) return;
+    }
     setWorking(o.id as string);
     try { await orderTransition(o.id as string, to); showToast('Order updated.', 'success'); load(); }
     catch (e: any) {
@@ -230,7 +253,7 @@ const ProviderOrders: React.FC = () => {
           </div>
           <div className="flex gap-3 mt-2 text-[11px]">
             <span className="text-stone-500">{L === 'en' ? 'Dakshina' : L === 'bn' ? 'দক্ষিণা' : 'दक्षिणा'} <b className="text-stone-800">{formatMoney(o.amountGross, o.currency)}</b></span>
-            <span className="text-stone-500">{mkt(L, 'sevaContribution')} <b className="text-amber-700">{formatMoney(o.commissionAmount, o.currency)}</b></span>
+            <span className="text-stone-500">{mkt(L, 'sevaContribution')} ({o.commissionPercent}%) <b className="text-amber-700">{formatMoney(o.commissionAmount, o.currency)}</b></span>
             <span className="text-stone-500">{L === 'en' ? 'You receive' : L === 'bn' ? 'আপনি পান' : 'आपको मिलता है'} <b className="text-emerald-700">{formatMoney(o.providerNet, o.currency)}</b></span>
           </div>
           {/* AUDIT FIX #4: Rail-1 direct payment — provider confirms receipt.
@@ -318,7 +341,7 @@ const ProviderOrders: React.FC = () => {
 /* ------------------------------ Earnings ------------------------------ */
 
 const ProviderEarnings: React.FC = () => {
-  const { currentLang } = useLanguage();
+  const { currentLang, t } = useLanguage();
   const L = (currentLang === 'bn' || currentLang === 'hi' ? currentLang : 'en') as MktLang;
   const { showToast } = useToast();
   const [sums, setSums] = useState<EarningsByCurrency[]>([]);
@@ -463,6 +486,11 @@ const ProviderEarnings: React.FC = () => {
                   <span className="block text-[10px] font-normal text-stone-400 mt-1">{mkt(L, 'payoutHomeHint')}</span>
                 </label>
               )}
+              {/* BATCH 5 — payout timing at the decision moment (the
+                  owner's published sentence, Batch 2 shelf). */}
+              <p className="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
+                🕒 {t('marketplace.provider.payoutTimingNote')}
+              </p>
               <div className="flex gap-2">
                 <button type="button" onClick={submit} className={`${btnP} flex-1`}><Send className="w-3.5 h-3.5 inline mr-1" />Submit request</button>
                 <button type="button" onClick={() => setReqOpen(false)} className={`${btnG} flex-1`}>Cancel</button>
@@ -488,6 +516,7 @@ const ProviderEarnings: React.FC = () => {
  */
 const ProUpsellCard: React.FC = () => {
   const { currentLang } = useLanguage();
+  const terms = useTerms();
   const L = (currentLang === 'bn' || currentLang === 'hi' ? currentLang : 'en') as MktLang;
   const [tier, setTier] = useState<'pro' | 'community' | null>(null);
   useEffect(() => {
@@ -525,10 +554,10 @@ const ProUpsellCard: React.FC = () => {
           </p>
           <p className="text-[11px] text-stone-600 mt-0.5">
             {L === 'en'
-              ? 'Unlimited sevas (free plan: 3 at a time), your verified badge, higher ranking, dispute protection — and 8%/12% commission instead of 15%.'
+              ? `Unlimited sevas (free plan: ${terms.commission.freeGigLimit} at a time), your verified badge, higher ranking, dispute protection — and ${terms.commission.proRail1Rate}%/${terms.commission.proRail2Rate}% commission instead of ${terms.commission.freeRate}%.`
               : L === 'bn'
-                ? 'অসীম সেবা (ফ্রি প্ল্যানে একসাথে ৩টি), যাচাইকৃত ব্যাজ, উচ্চতর র‍্যাঙ্কিং, বিরোধ সুরক্ষা — এবং ১৫%-এর বদলে ৮%/১২% কমিশন।'
-                : 'असीमित सेवाएँ (मुफ़्त योजना: एक बार में 3), सत्यापित बैज, उच्च रैंकिंग, विवाद सुरक्षा — और 15% के बजाय 8%/12% कमीशन।'}
+                ? `অসীম সেবা (ফ্রি প্ল্যানে একসাথে ${terms.commission.freeGigLimit}টি), যাচাইকৃত ব্যাজ, উচ্চতর র‍্যাঙ্কিং, বিরোধ সুরক্ষা — এবং ${terms.commission.freeRate}%-এর বদলে ${terms.commission.proRail1Rate}%/${terms.commission.proRail2Rate}% কমিশন।`
+                : `असीमित सेवाएँ (मुफ़्त योजना: एक बार में ${terms.commission.freeGigLimit}), सत्यापित बैज, उच्च रैंकिंग, विवाद सुरक्षा — और ${terms.commission.freeRate}% के बजाय ${terms.commission.proRail1Rate}%/${terms.commission.proRail2Rate}% कमीशन।`}
           </p>
           <button type="button" onClick={() => openPlanUpgrade('PUROHIT_PRO')}
             className="mt-2 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-black bg-amber-500 text-stone-950 hover:bg-amber-400">
