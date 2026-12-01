@@ -5,6 +5,16 @@ import './index.css';
 import './styles/motion.css';
 import { OfflineSyncManager } from './services/OfflineSyncManager';
 import { trackAppGrowthInstall } from './appgrowth/attribution';
+import { installClientErrorReporting } from './lib/clientErrors';
+
+// Client crash visibility (Batch 6): install before app work begins. The
+// module is dependency-light, buffers locally, dynamically loads Firebase
+// only when flushing, and swallows all of its own failures.
+try {
+  installClientErrorReporting();
+} catch {
+  /* error reporting must never break boot */
+}
 
 // Suppress React warning about duplicate keys for headless testing and handle sandbox Firestore permissions notices
 const originalConsoleError = console.error;
