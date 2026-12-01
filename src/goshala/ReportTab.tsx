@@ -7,6 +7,7 @@ import { useToast } from '../context/ToastContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
 import { LocalOnlyBadge } from '../components/common/LocalOnlyBadge';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Goshala One — Reports: printable animal register, health cards, donor
    statements (A4 print CSS), plus one-click backup / restore. */
@@ -130,7 +131,7 @@ export const ReportTab: React.FC = () => {
         <div className="flex flex-wrap gap-2">
           <Btn onClick={doBackup}>⬇ {t('suites.goshala.report.backup')}</Btn>
           <Btn variant="ghost" onClick={() => fileRef.current?.click()}>⬆ {t('suites.goshala.report.restore')}</Btn>
-          <Btn variant="danger" onClick={() => { if (confirm(t('suites.goshala.report.resetq'))) { resetAll(); showToast(t('suites.goshala.report.reset'), 'success'); } }}>{t('suites.goshala.report.resetb')}</Btn>
+          <Btn variant="danger" onClick={async () => { if (await confirmDialog({ title: t('suites.goshala.report.resetq'), message: t('common.confirmCannotUndoBody'), danger: true })) { resetAll(); showToast(t('suites.goshala.report.reset'), 'success'); } }}>{t('suites.goshala.report.resetb')}</Btn>
           <input ref={fileRef} type="file" accept="application/json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) doRestore(f); e.target.value = ''; }} />
         </div>
       </Card>

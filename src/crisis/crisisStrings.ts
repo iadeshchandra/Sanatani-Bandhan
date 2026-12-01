@@ -288,6 +288,18 @@ export const crisisCopy = {
     hi: 'आपका मंडल खाली है। किसी विश्वसनीय को आमंत्रित करें।',
   } as TriString,
   remove: { en: 'Remove', bn: 'সরান', hi: 'हटाएँ' } as TriString,
+  // BATCH 5 — explicit confirm before an emergency contact is removed
+  // (safety data; removal persists immediately).
+  removeContactConfirm: {
+    en: 'Remove this emergency contact?',
+    bn: 'এই জরুরি যোগাযোগ সরিয়ে দেবেন?',
+    hi: 'यह आपातकालीन संपर्क हटाएँ?',
+  } as TriString,
+  removeContactBody: {
+    en: 'They will no longer be called or messaged when you send an SOS.',
+    bn: 'আপনি SOS পাঠালে তাদের আর কল বা বার্তা যাবে না।',
+    hi: 'आपके SOS भेजने पर उन्हें कॉल या संदेश नहीं जाएगा।',
+  } as TriString,
   removeConfirm: {
     en: 'Remove them from your circle? They will no longer see your SOS history, and you will no longer see theirs.',
     bn: 'তাদের আপনার বৃত্ত থেকে সরাবেন? তারা আর আপনার SOS ইতিহাস দেখতে পাবে না, আপনিও তাদেরটা দেখতে পাবেন না।',

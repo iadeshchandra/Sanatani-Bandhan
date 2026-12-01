@@ -8,6 +8,7 @@ import { useToast } from '../context/ToastContext';
 import { useData } from '../context/DataContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Goshala One — Gau-seva sponsorships (adopt-a-cow): plans, sponsor
    records, renewal reminders; donations post to treasury with the 80G
@@ -143,7 +144,7 @@ export const SponsorshipTab: React.FC = () => {
                     <td className="py-2 flex gap-1 flex-wrap">
                       <button className="text-xs font-bold text-amber-700 hover:underline px-1" onClick={() => setPrintS(s.id)}>{t('suites.goshala.common.receipt')}</button>
                       {(s.status === 'expiring' || s.status === 'expired') && <button className="text-xs font-bold text-emerald-700 hover:underline px-1" onClick={() => renew(s.id)}>{t('suites.goshala.sponsorship.renew')}</button>}
-                      <button className="text-xs font-bold text-red-600 hover:underline px-1" onClick={() => { if (confirm(t('suites.goshala.common.confirmDelete'))) remove('sponsorships', s.id); }}>✕</button>
+                      <button className="text-xs font-bold text-red-600 hover:underline px-1" onClick={async () => { if (await confirmDialog({ title: t('suites.goshala.common.confirmDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('sponsorships', s.id); }}>✕</button>
                     </td>
                   </tr>
                 ))}

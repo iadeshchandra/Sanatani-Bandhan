@@ -9,6 +9,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { SampleBadge } from '../components/common/SampleBadge';
 import { SampleEraBar } from '../components/common/SampleEraBar';
 import { isSampleEraFodderUseRow } from '../lib/sampleData';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Goshala One — Chara (fodder): inventory, daily consumption, cost per
    animal per day, and the grant-vs-cost gap dashboard (research: ~₹50
@@ -117,7 +118,7 @@ export const CharaTab: React.FC = () => {
                 <li key={it.id} className={`border rounded-xl px-3 py-2 text-sm ${low ? 'border-red-300 bg-red-50' : 'border-stone-200'}`}>
                   <div className="flex justify-between items-center">
                     <span className="font-bold">{it.name} <span className="font-mono text-xs text-stone-500">{labelFor(t, FODDER_KIND_KEY, it.kind)}</span></span>
-                    <button className="text-xs text-red-600 font-bold hover:underline" onClick={() => { if (confirm(t('suites.goshala.common.confirmDelete'))) remove('fodderItems', it.id); }}>✕</button>
+                    <button className="text-xs text-red-600 font-bold hover:underline" onClick={async () => { if (await confirmDialog({ title: t('suites.goshala.common.confirmDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('fodderItems', it.id); }}>✕</button>
                   </div>
                   <div className="flex justify-between text-xs text-stone-600 mt-1">
                     <span>{it.stockQty} {it.unit} · {inr(it.ratePerUnit)}/{it.unit}</span>

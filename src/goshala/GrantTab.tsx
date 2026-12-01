@@ -6,6 +6,7 @@ import { fmtDateEn } from '../pathshala/bn';
 import { useInr } from '../hooks/useWorkspaceInr';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Goshala One — Grant & scheme tracker: government goshala grants and
    subsidies applied / approved / received / pending. The ₹50/day/animal
@@ -86,7 +87,7 @@ export const GrantTab: React.FC = () => {
                   <select className="text-xs border border-stone-300 rounded-lg px-2 py-1" value={g.status} onChange={(e) => update('grants', g.id, { status: e.target.value as GrantStatus })}>
                     {STATUSES.map((s) => <option key={s} value={s}>{t(GRANT_STATUS_KEY[s])}</option>)}
                   </select>
-                  <button className="text-xs font-bold text-red-600 hover:underline" onClick={() => { if (confirm(t('suites.goshala.common.confirmDelete'))) remove('grants', g.id); }}>{t('suites.goshala.common.delete')}</button>
+                  <button className="text-xs font-bold text-red-600 hover:underline" onClick={async () => { if (await confirmDialog({ title: t('suites.goshala.common.confirmDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('grants', g.id); }}>{t('suites.goshala.common.delete')}</button>
                 </div>
               </li>
             ))}

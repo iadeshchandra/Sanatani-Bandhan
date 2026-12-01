@@ -2398,6 +2398,7 @@ export const core: CoreFragment = {
       syncing: "Syncing",
       status: "Status",
       back: "Back",
+      confirmCannotUndoBody: "This cannot be undone.",
     },
     errors: {
       saveFailed: "We could not save this. Please try again in a moment.",
@@ -2448,7 +2449,7 @@ export const core: CoreFragment = {
       closeScanner: "Close scanner",
       completeLocation: "Please complete the Location / Address Picker section.",
       creatingAccount: "Creating your account…",
-      enterAdminEmail: "Please enter your Admin Email Address in the Identity field first.",
+      enterAdminEmail: "Please enter your email address in the Identity field first — we will send the password reset link there.",
       fillRequired: "Please fill all core required fields.",
       googleExpired: "Google session expired — please tap “Sign up with Google” again.",
       googleMismatch: "Google session mismatch — please try again.",

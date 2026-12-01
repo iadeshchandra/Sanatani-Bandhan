@@ -6,6 +6,7 @@ import { fmtDateEn } from '../pathshala/bn';
 import { useInr } from '../hooks/useWorkspaceInr';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Goshala One — Swasthya (health & veterinary): vaccination schedule +
    reminders, treatment log, vet visit records, deworming calendar. */
@@ -106,7 +107,7 @@ export const SwasthyaTab: React.FC = () => {
                   <span className="text-stone-500 ml-auto">{fmtDateEn(h.date)}</span>
                   {h.cost > 0 && <span className="font-semibold">{inr(h.cost)}</span>}
                   {h.nextDue && <span className="text-xs text-amber-700">↻ {fmtDateEn(h.nextDue)}</span>}
-                  <button className="text-xs font-bold text-red-600 hover:underline" onClick={() => { if (confirm(t('suites.goshala.common.confirmDelete'))) remove('health', h.id); }}>{t('suites.goshala.common.delete')}</button>
+                  <button className="text-xs font-bold text-red-600 hover:underline" onClick={async () => { if (await confirmDialog({ title: t('suites.goshala.common.confirmDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('health', h.id); }}>{t('suites.goshala.common.delete')}</button>
                 </li>
               );
             })}

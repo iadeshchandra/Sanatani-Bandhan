@@ -5,6 +5,7 @@ import { Card, Btn, Field, inputCls, Empty, Modal, StatusPill, SEX_KEY, SOURCE_K
 import { downloadCSV } from '../pathshala/bn';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Goshala One — Nandi registry: individual cattle records with ear-tag /
    QR ids, breed, source, life-status. */
@@ -131,7 +132,7 @@ export const NandiTab: React.FC = () => {
                     <td className="py-2 pr-3"><StatusPill status={n.status} /></td>
                     <td className="py-2 flex gap-1">
                       <button className="text-xs font-bold text-amber-700 hover:underline px-2 py-1" onClick={() => startEdit(n)}>{t('suites.goshala.common.edit')}</button>
-                      <button className="text-xs font-bold text-red-600 hover:underline px-2 py-1" onClick={() => { if (confirm(t('suites.goshala.common.confirmDelete'))) remove('nandis', n.id); }}>{t('suites.goshala.common.delete')}</button>
+                      <button className="text-xs font-bold text-red-600 hover:underline px-2 py-1" onClick={async () => { if (await confirmDialog({ title: t('suites.goshala.common.confirmDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('nandis', n.id); }}>{t('suites.goshala.common.delete')}</button>
                     </td>
                   </tr>
                 ))}

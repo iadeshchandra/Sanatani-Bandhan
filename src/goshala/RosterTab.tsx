@@ -4,6 +4,7 @@ import { DutyShift, DutyKind } from './types';
 import { Card, Btn, Field, inputCls, Empty, DUTY_KIND_KEY } from './ui';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Goshala One — Sevadar roster: duty slots for feeding, cleaning, milking,
    vet-assist and security across morning/evening shifts. */
@@ -78,7 +79,7 @@ export const RosterTab: React.FC = () => {
                         {slots.filter((x) => x.shift === sh).map((x) => (
                           <div key={x.id} className="flex items-center justify-between text-sm py-0.5">
                             <span>{dutyIcon[x.duty]} <b>{x.assignee}</b> <span className="text-stone-500">· {t(DUTY_KIND_KEY[x.duty])}</span></span>
-                            <button className="text-xs text-red-600 font-bold hover:underline" onClick={() => { if (confirm(t('suites.goshala.common.confirmDelete'))) remove('duties', x.id); }}>✕</button>
+                            <button className="text-xs text-red-600 font-bold hover:underline" onClick={async () => { if (await confirmDialog({ title: t('suites.goshala.common.confirmDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('duties', x.id); }}>✕</button>
                           </div>
                         ))}
                       </div>

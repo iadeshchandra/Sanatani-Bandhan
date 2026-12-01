@@ -15,6 +15,7 @@ import { loadEmergencyContacts, saveEmergencyContacts } from './sosService';
 import { CrisisSkeletonList } from './CrisisSkeleton';
 import type { EmergencyContact } from './types';
 import { crisisCopy, useCrisisT } from './crisisStrings';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 const PHONE_RE = /^[+\d][\d\s\-()]{5,18}$/;
 
@@ -108,6 +109,15 @@ export const EmergencyContacts: React.FC<{ onClose?: () => void }> = ({ onClose 
   };
 
   const remove = async (i: number) => {
+    // BATCH 5 — no-confirm fix: removing an emergency contact persists
+    // immediately and weakens the SOS net; confirm explicitly first.
+    const ok = await confirmDialog({
+      title: t(crisisCopy.removeContactConfirm),
+      message: t(crisisCopy.removeContactBody),
+      confirmLabel: t(crisisCopy.remove),
+      danger: true,
+    });
+    if (!ok) return;
     await persist(contacts.filter((_, j) => j !== i));
   };
 

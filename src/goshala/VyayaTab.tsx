@@ -8,6 +8,7 @@ import { useToast } from '../context/ToastContext';
 import { useData } from '../context/DataContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
 import { useLanguage } from '../context/LanguageContext';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Goshala One — Vyaya (expenses): feed, vet, staff, maintenance — posted
    to treasury with fund segregation (Goshala One subcategory). */
@@ -84,7 +85,7 @@ export const VyayaTab: React.FC = () => {
               <li key={e.id} className="flex flex-wrap justify-between gap-2 border-b border-stone-100 py-1.5">
                 <span><span className="font-mono text-xs bg-stone-100 rounded px-1.5 py-0.5 mr-1">{labelFor(t, EXPENSE_HEAD_KEY, e.head)}</span>{e.paidTo || ''}{e.treasuryTxId && <span className="text-emerald-700 text-xs ml-1">· {t('suites.goshala.common.treasuryPosted')}</span>}</span>
                 <span><b className="text-red-700">{inr(e.amount)}</b> <span className="text-stone-500">{e.paymentMode} · {fmtDateEn(e.date)}</span>
-                  <button className="ml-2 text-xs font-bold text-red-600 hover:underline" onClick={() => { if (confirm(t('suites.goshala.common.confirmDelete'))) remove('expenses', e.id); }}>✕</button>
+                  <button className="ml-2 text-xs font-bold text-red-600 hover:underline" onClick={async () => { if (await confirmDialog({ title: t('suites.goshala.common.confirmDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('expenses', e.id); }}>✕</button>
                 </span>
               </li>
             ))}

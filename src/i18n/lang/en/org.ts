@@ -1322,6 +1322,7 @@ export const orgNs: OrgFragment = {
           notePlaceholder: "Optional note for devotees (e.g. Published after monthly reconciliation)",
           publishButton: "Publish",
           unpublishButton: "Unpublish",
+          unpublishConfirmBody: "It will no longer appear on the public Transparency Board. You can publish it again at any time.",
           computedNote: "Publishing reads the full ledger for the month and snapshots its totals and category breakdown. Republishing replaces the snapshot.",
           noneYet: "No month has been published yet.",
           noRecords: "That month has no ledger records to publish.",

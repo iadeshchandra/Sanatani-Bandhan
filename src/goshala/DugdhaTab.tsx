@@ -9,6 +9,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { SampleBadge } from '../components/common/SampleBadge';
 import { SampleEraBar } from '../components/common/SampleEraBar';
 import { isSampleEraMilkRow } from '../lib/sampleData';
+import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Goshala One — Dugdha (milk ledger): daily yield per animal, session-wise
    entry, disposal (sold / distributed / donated), simple lactation view. */
@@ -170,7 +171,7 @@ export const DugdhaTab: React.FC = () => {
                 <li key={x.id} className="flex justify-between border-b border-stone-100 py-1">
                   <span><span className="font-mono text-xs bg-stone-100 rounded px-1.5 py-0.5 mr-1">{labelFor(t, DISPOSAL_KIND_KEY, x.kind)}</span>{x.party || ''}</span>
                   <span><b>{x.liters.toFixed(1)} L</b>{x.amount > 0 && <span className="text-emerald-700"> · {inr(x.amount)}</span>} <span className="text-stone-500">{fmtDateEn(x.date)}</span>
-                    <button className="ml-2 text-xs font-bold text-red-600 hover:underline" onClick={() => { if (confirm(t('suites.goshala.common.confirmDelete'))) remove('disposals', x.id); }}>✕</button>
+                    <button className="ml-2 text-xs font-bold text-red-600 hover:underline" onClick={async () => { if (await confirmDialog({ title: t('suites.goshala.common.confirmDelete'), message: t('common.confirmCannotUndoBody'), danger: true })) remove('disposals', x.id); }}>✕</button>
                   </span>
                 </li>
               ))}
