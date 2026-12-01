@@ -1329,6 +1329,7 @@ export const orgNs: OrgFragment = {
           publishedToast: "ખાતા પારદર્શિતા બોર્ડ પર પ્રકાશિત થયા",
           refresh: "રિફ્રેશ",
           unpublishButton: "અપ્રકાશિત કરો",
+          unpublishConfirmBody: "આ હવે જાહેર પારદર્શિતા બોર્ડ પર દેખાશે નહીં. તમે તેને ગમે ત્યારે ફરીથી પ્રકાશિત કરી શકો છો.",
           unpublishedToast: "મહિનો અપ્રકાશિત — હવે તે જાહેર બોર્ડ પર દેખાતો નથી",
         },
         receipts: {
