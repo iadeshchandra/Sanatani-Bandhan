@@ -868,3 +868,55 @@ geometry only — no behaviour, data or rules changes.
   orgLiveStatus design. The batch record also corrects the
   5eb555e history: run #1585's rules step did not skip — it failed
   3x on Google firebaserules 503s (2026-11-28).
+
+
+## Audit Batch 7 — Simulation & label honesty (2026-12-01)
+
+- Simulation surfaces (route: permanent label + strip; no honest
+  live data source exists for any of them): FiduciarySolvencyTerminal
+  carries a Sample badge and lost its invented "Solvency: AAA+",
+  tax-compliance stamps and authority claims; PredictiveCrowdForecast
+  lost the "Gemini 2.5 / Real-Time AI" claim, the hardcoded 96.4%
+  confidence, the invented surge figures and both fake dispatch
+  actions — it is labelled a sample scenario pointing at the real
+  rules engine (src/lib/festivalForecast.ts); YatraNetCommandCenter
+  lost its three invented alerts and the Math.random telemetry pulse
+  (alerts are real via yatranetService; a permanent banner covers
+  the illustrative sector half); DarshanCheckInDesk (Gate Command)
+  and TacticalPerimeterRadar carry permanent SIMULATION banners and
+  drill wording (radar flow readings show —/min).
+- "Double-entry" naming corrected everywhere user-visible (code
+  copy + 10 dictionary leaves x10 languages): the ledger is
+  single-entry with maker-checker approval and a hash-chained
+  audit trail, and now says so. tallyXmlGenerator genuinely emits
+  both Tally legs and carried no such claim — untouched.
+- auditVerified: treasury rows are born false at every creation
+  site (writer, seeds, desks). No earning path exists yet — the
+  stamp is now honestly "not yet verified" until a real audit
+  action is built. Stored rows untouched.
+- Maker-checker coverage: NOT built at the shared writer — the
+  feasibility bar failed (fatally: approval execution re-enters
+  the same writer with a digest-bound bare payload, so a bypass
+  marker would be unprotected). Census + phased design in the
+  batch record and the goal files (maker-checker-design.md):
+  desk-layer helper, source-guard ratchet, rules-side enforcement
+  after Batch 0.
+- Hundi counting: the random seal generator is removed; posting
+  requires the typed physical box serial; the record is labelled
+  device-local on History and the printed voucher; the false
+  "verified against box dispatch ledger" copy is replaced x10
+  languages. The full server chain-of-custody remains its own
+  programme; no new collection.
+- Desk count: the two frozen copies (footer leaf, JSON-LD) now
+  derive from MODULE_CATALOG.length like the sidebar and landing
+  already did. No desk added or removed.
+- Invented persisted data stopped at the writers: Gurukul
+  enrolment (both desks) no longer writes the three invented
+  scores (fields optional; readers show "Not recorded"); the
+  priest settlement's invented Rs 2,100 dakshina fallback is gone
+  (missing dakshina contributes 0, shows "Not recorded", and
+  settlement is blocked with a plain message). Stored data
+  untouched.
+- Dictionary: 7,916 -> 7,918 leaves (2 new banner leaves);
+  surfaces pin 2447 -> 2449. en/hi/bn authored; 7 draft languages
+  to the proofread queue.
