@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { allowsSeedData } from '../lib/workspaceKind';
 import { purgePersistedSeedState } from '../lib/seedPurge';
+import { DEMO_GOSHALA_HERD } from '../lib/demoGoshalaHerd';
 import {
   GoshalaState, Nandi, HealthRecord, MilkRecord, MilkDisposal,
   FodderItem, FodderConsumption, Sponsorship, DutySlot, GrantRecord,
@@ -49,16 +50,23 @@ function loadState(ws: string): GoshalaState {
 
 /* ------------------------- demo seed ------------------------- */
 function buildSeed(): GoshalaState {
-  const nandis: Nandi[] = [
-    { id: 'n_1', name: 'Kamdhenu', tagId: 'GM-0001', breed: 'Gir', sex: 'cow', ageYears: 7, source: 'donated', status: 'milking', addedDate: '2021-03-14' },
-    { id: 'n_2', name: 'Nandini', tagId: 'GM-0002', breed: 'Sahiwal', sex: 'cow', ageYears: 6, source: 'donated', status: 'milking', addedDate: '2021-06-02' },
-    { id: 'n_3', name: 'Surabhi', tagId: 'GM-0003', breed: 'Tharparkar', sex: 'cow', ageYears: 5, source: 'rescued', status: 'pregnant', addedDate: '2022-01-20', notes: 'Rescued from highway — fully recovered' },
-    { id: 'n_4', name: 'Dhenu', tagId: 'GM-0004', breed: 'Gir', sex: 'cow', ageYears: 9, source: 'donated', status: 'dry', addedDate: '2020-11-05' },
-    { id: 'n_5', name: 'Kapila', tagId: 'GM-0005', breed: 'Red Sindhi', sex: 'cow', ageYears: 4, source: 'born', status: 'sick', motherId: 'n_1', addedDate: '2022-08-11', notes: 'Mild mastitis — under treatment' },
-    { id: 'n_6', name: 'Vrishabha', tagId: 'GM-0006', breed: 'Gir', sex: 'bull', ageYears: 8, source: 'donated', status: 'retired', addedDate: '2020-05-30' },
-    { id: 'n_7', name: 'Vatsa Gopal', tagId: 'GM-0007', breed: 'Sahiwal', sex: 'vatsa', ageYears: 1, source: 'born', status: 'vatsa', motherId: 'n_2', addedDate: '2025-09-02' },
-    { id: 'n_8', name: 'Vatsa Mohan', tagId: 'GM-0008', breed: 'Gir', sex: 'vatsa', ageYears: 0, source: 'born', status: 'vatsa', motherId: 'n_1', addedDate: '2026-04-18' },
-  ];
+  // Batch 8: the register maps the ONE canonical demo herd
+  // (src/lib/demoGoshalaHerd.ts) — the same 8 animals seedDemoData
+  // lays down on the DataContext plane, so Goshala One and GauSevaDesk
+  // can never tell two different herd stories again.
+  const nandis: Nandi[] = DEMO_GOSHALA_HERD.map((a) => ({
+    id: a.id,
+    name: a.name,
+    tagId: a.tagId,
+    breed: a.breed,
+    sex: a.sex,
+    ageYears: a.ageYears,
+    source: a.source,
+    status: a.status,
+    ...(a.motherKey ? { motherId: a.motherKey } : {}),
+    ...(a.notes ? { notes: a.notes } : {}),
+    addedDate: a.addedDate,
+  }));
   const health: HealthRecord[] = [
     { id: 'h_1', nandiId: 'n_1', date: daysFrom(-60), kind: 'vaccination', title: 'FMD vaccination', vetName: 'Dr. R. P. Singh', cost: 150, nextDue: daysFrom(120) },
     { id: 'h_2', nandiId: 'n_2', date: daysFrom(-60), kind: 'vaccination', title: 'FMD vaccination', vetName: 'Dr. R. P. Singh', cost: 150, nextDue: daysFrom(120) },

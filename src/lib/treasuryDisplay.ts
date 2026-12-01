@@ -127,6 +127,31 @@ const firstNonEmpty = (ws: any, keys: string[]): string | null => {
  * flag AND a URN are saved, because a certificate without a real
  * identifier is an official-looking document the org cannot stand behind.
  */
+/**
+ * Is this voucher a REAL pending 80G receipt? (Batch 8 — Needs
+ * Attention truth.) A receipt can only be pending for a donation that
+ * was marked 80G-eligible and has not been issued one yet. The RoleHome
+ * derivations previously counted every Income row without a receipt
+ * number — in the demo that printed "11 80G receipts pending" over a
+ * seed in which NO row was eligible: a phantom queue. This predicate
+ * is the TaxReceiptDesk's own eligibility rule (Income &&
+ * is80GEligible) plus not-yet-issued, shared so every surface counts
+ * the same real records.
+ */
+export function is80GPending(tx: {
+  type?: string;
+  is80GEligible?: boolean;
+  taxReceiptIssued?: boolean;
+  taxReceiptNumber?: string;
+}): boolean {
+  return (
+    tx?.type === 'Income' &&
+    tx.is80GEligible === true &&
+    tx.taxReceiptIssued !== true &&
+    !(tx.taxReceiptNumber || '').trim()
+  );
+}
+
 export function org80GStatus(ws: any): Org80GStatus {
   const registered = !!ws?.trust80GRegistered;
   const identifier = firstNonEmpty(ws, [

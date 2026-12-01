@@ -22,8 +22,14 @@ import {
   seedPurgeMarkerKey,
 } from '../seedPurge';
 
-const SUITE_STORES: Record<string, string> = {
-  goshala: '../../goshala/goshalaStore.tsx',
+const SUITE_STORES: Record<string, string | string[]> = {
+  // Batch 8: the goshala seed's nandi literals moved into the shared
+  // canonical herd module (src/lib/demoGoshalaHerd.ts), which
+  // goshalaStore's buildSeed now maps — the hygiene scan reads that
+  // module alongside the store. The exact-equality requirement below
+  // is unchanged: registry ids must still match the seed literals in
+  // source exactly, in both directions.
+  goshala: ['../../goshala/goshalaStore.tsx', '../demoGoshalaHerd.ts'],
   ashram: '../../ashram/ashramStore.tsx',
   annakshetra: '../../annakshetra/annakshetraStore.tsx',
   matha: '../../matha/mathaStore.tsx',
@@ -83,7 +89,9 @@ describe('registry hygiene', () => {
 
   it('exactly matches the deterministic buildSeed literals in every store source', () => {
     for (const [suite, rel] of Object.entries(SUITE_STORES)) {
-      const src = fs.readFileSync(path.join(__dirname, rel), 'utf8');
+      const src = (Array.isArray(rel) ? rel : [rel])
+        .map((r) => fs.readFileSync(path.join(__dirname, r), 'utf8'))
+        .join('\n');
       const found = new Set<string>();
       for (const m of src.matchAll(/(?:id:|subj\()\s*'([^']+)'/g)) found.add(m[1]);
       const registered = new Set<string>(

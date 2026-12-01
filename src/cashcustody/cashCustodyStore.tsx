@@ -157,10 +157,16 @@ function loadState(ws: string): CashCustodyState {
 
 function buildSeed(): CashCustodyState {
   const s: CashCustodyState = { ...EMPTY, settings: { slipSeq: {}, defaultBankName: '', defaultBankBranch: '' } };
+  // Batch 8: the SAME five boxes the Hundi Counting desk shows in the
+  // demo (HundiCountingAuditDesk HUNDI_BOXES) — custody previously
+  // seeded a different set of 3, so the two desks' registers disagreed
+  // about which boxes exist. Names/locations mirror the desk's story.
   const boxes: HundiBox[] = [
-    { id: 'bx_1', boxCode: 'HND-001', name: 'Garbhagriha Hundi', location: 'sanctum', sealNumber: 'SL-2026-0142', custodian1: 'Shri R. Sharma', custodian2: 'Shri M. Gupta', status: 'sealed', createdAt: Date.now() - 90 * 864e5 },
-    { id: 'bx_2', boxCode: 'HND-002', name: 'Main Gate Donation Box', location: 'gate', sealNumber: 'SL-2026-0143', custodian1: 'Shri R. Sharma', custodian2: 'Smt. K. Devi', status: 'sealed', createdAt: Date.now() - 90 * 864e5 },
-    { id: 'bx_3', boxCode: 'HND-003', name: 'Annakshetra Box', location: 'annakshetra', sealNumber: 'SL-2026-0144', custodian1: 'Shri M. Gupta', custodian2: 'Shri D. Yadav', status: 'sealed', createdAt: Date.now() - 60 * 864e5 },
+    { id: 'bx_1', boxCode: 'HND-001', name: 'Main Sanctum Golak #1 (Garbhagriha - Shri Ram Darbar)', location: 'Inner Sanctum', sealNumber: 'SL-2026-0142', custodian1: 'Shri R. Sharma', custodian2: 'Shri M. Gupta', status: 'sealed', createdAt: Date.now() - 90 * 864e5 },
+    { id: 'bx_2', boxCode: 'HND-002', name: 'Parikrama Hundi #2 (Hanuman Mandapam)', location: 'Outer Circumambulation', sealNumber: 'SL-2026-0143', custodian1: 'Shri R. Sharma', custodian2: 'Smt. K. Devi', status: 'sealed', createdAt: Date.now() - 90 * 864e5 },
+    { id: 'bx_3', boxCode: 'HND-003', name: 'Navagraha Temple Hundi #3', location: 'Navagraha Sthalam', sealNumber: 'SL-2026-0144', custodian1: 'Shri M. Gupta', custodian2: 'Shri D. Yadav', status: 'sealed', createdAt: Date.now() - 60 * 864e5 },
+    { id: 'bx_4', boxCode: 'HND-004', name: 'Annadanam Hall Golak #4', location: 'Prasadam Dining Complex', sealNumber: 'SL-2026-0145', custodian1: 'Shri M. Gupta', custodian2: 'Smt. K. Devi', status: 'sealed', createdAt: Date.now() - 60 * 864e5 },
+    { id: 'bx_5', boxCode: 'HND-005', name: 'Festival Mahotsav Special Hundi #5', location: 'Utsav Pandal', sealNumber: 'SL-2026-0146', custodian1: 'Shri R. Sharma', custodian2: 'Shri D. Yadav', status: 'sealed', createdAt: Date.now() - 30 * 864e5 },
   ];
   s.boxes = boxes;
   let prev: CustodyEvent | undefined;

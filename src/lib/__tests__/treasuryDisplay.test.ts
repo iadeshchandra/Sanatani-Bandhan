@@ -11,6 +11,7 @@ import {
   formatAmountForWorkspace,
   org80GStatus,
   eightyGReceiptGate,
+  is80GPending,
 } from '../treasuryDisplay';
 
 describe('resolveWorkspaceCurrency', () => {
@@ -143,5 +144,42 @@ describe('eightyGReceiptGate — the full matrix', () => {
   it('never official for a missing transaction', () => {
     expect(eightyGReceiptGate(null, registeredOrg).mode).toBe('sample');
     expect(eightyGReceiptGate(undefined, registeredOrg).mode).toBe('sample');
+  });
+});
+
+describe('is80GPending — Batch 8 Needs Attention truth', () => {
+  // The phantom: the old RoleHome derivation counted every Income row
+  // without a receipt number — 11 in the demo, none of them eligible.
+  it('is false for income that was never marked eligible (the phantom shape)', () => {
+    expect(is80GPending({ type: 'Income' })).toBe(false);
+    expect(is80GPending({ type: 'Income', taxReceiptNumber: undefined })).toBe(false);
+  });
+
+  it('is true only for eligible income with no receipt issued yet', () => {
+    expect(is80GPending({ type: 'Income', is80GEligible: true })).toBe(true);
+    expect(is80GPending({ type: 'Income', is80GEligible: true, taxReceiptIssued: false })).toBe(true);
+  });
+
+  it('is false once a receipt is issued (flag or number)', () => {
+    expect(is80GPending({ type: 'Income', is80GEligible: true, taxReceiptIssued: true })).toBe(false);
+    expect(
+      is80GPending({ type: 'Income', is80GEligible: true, taxReceiptNumber: 'SB-80G-2026-0042' })
+    ).toBe(false);
+  });
+
+  it('is false for expenses and non-income rows', () => {
+    expect(is80GPending({ type: 'Expense', is80GEligible: true })).toBe(false);
+  });
+
+  it('counts exactly the demo seed story: 1 pending of 3 eligible', () => {
+    const rows = [
+      { type: 'Income', is80GEligible: true, taxReceiptIssued: true, taxReceiptNumber: 'SB-80G-2026-0042' },
+      { type: 'Income', is80GEligible: true, taxReceiptIssued: true, taxReceiptNumber: 'SB-80G-2026-0043' },
+      { type: 'Income', is80GEligible: true, taxReceiptIssued: false },
+      { type: 'Income' },
+      { type: 'Income' },
+      { type: 'Expense' },
+    ];
+    expect(rows.filter((r) => is80GPending(r)).length).toBe(1);
   });
 });

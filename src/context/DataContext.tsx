@@ -76,7 +76,8 @@ import {
   type TreasuryMutation,
 } from './data/summaryWriter';
 import { allowsSeedData } from '../lib/workspaceKind';
-import { localYmdDaysAgo } from '../lib/localDate';
+import { localYmdDaysAgo, localYmdDaysAhead } from '../lib/localDate';
+import { DEMO_GOSHALA_HERD } from '../lib/demoGoshalaHerd';
 import type { SampleRecordCounts } from '../lib/sampleData';
 import {
   countPracticeRecords,
@@ -763,8 +764,11 @@ export const INITIAL_ROOMS: AshramKutirRoom[] = [
     capacity: 2,
     isOccupied: true,
     currentGuestName: 'Swami Niranjananda',
-    checkInDate: '2026-08-20',
-    checkOutDate: '2026-08-30',
+    // Batch 8: relative to the day the module loads — the absolute
+    // Aug-2026 window read as a long-finished stay still marked
+    // occupied once the calendar passed it.
+    checkInDate: localYmdDaysAgo(2),
+    checkOutDate: localYmdDaysAhead(5),
     suggestedDonationPerDay: 800,
     cleaningStatus: 'Ready',
   },
@@ -2501,6 +2505,16 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         treasury: counts.treasury,
       },
     });
+    // Batch 8: clearing the sample set also clears the demo seed
+    // flags (mirrors resetDemoWorkspace) — the workspace is back to
+    // unseeded, so a later demo entry re-seeds instead of the flag's
+    // early return keeping an emptied demo empty, and no consumer
+    // can wait forever on seed rows that were deliberately removed.
+    try {
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith('sb_demo_seeded_v') && k.endsWith(`_${workspaceId}`))
+        .forEach((k) => localStorage.removeItem(k));
+    } catch { /* ignore */ }
     return counts;
   };
 
@@ -2595,7 +2609,11 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setAllCows((prev) => prev.filter((r) => !isStaleSeed(r)));
     setAllGuests((prev) => prev.filter((r) => !isStaleSeed(r)));
     setAllCampaigns((prev) => prev.filter((r) => !isStaleSeed(r)));
-    localStorage.setItem(seedFlag, '1');
+    // Batch 8 (Batch 1.5 residue): the version flag is written at the
+    // END of this function, after every seed commit — flag set ⟺ seed
+    // issued. Writing it here let an interrupted first seed leave the
+    // flag set over a partial set, and every later entry took the
+    // early return above and kept the partial set forever.
 
     const ts = Date.now();
     const day = 86400000;
@@ -2604,21 +2622,23 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const seedTag = { isDemoSeed: true, workspaceId } as const;
 
     // ---- 10 devotees: a thriving community on first load ----
-    const devoteeSeed: Array<[string, string, string, string, string, string, number, string[]]> = [
-      // name, phone, gotra, city, tier, address, joinedDaysAgo, skills
-      ['Ananya Iyer', '+91 98410 22334', 'Kashyapa', 'Kashi', 'lifetime', 'Godowlia, Varanasi', 340, ['Volunteer', 'Pooja']],
-      ['Vikram Malhotra', '+91 98110 44556', 'Bharadwaja', 'Ayodhya', 'patron', 'Naya Ghat, Ayodhya', 300, ['Donor', 'Seva']],
-      ['Meera Nair', '+91 98470 11223', 'Vashishtha', 'Mathura', 'annual', 'Krishna Janmabhoomi Rd', 260, ['Bhajan', 'Accounts']],
-      ['Arjun Deshmukh', '+91 98220 33445', 'Gautama', 'Ujjain', 'lifetime', 'Mahakal Marg, Ujjain', 220, ['Volunteer', 'Crowd Control']],
-      ['Lakshmi Venkat', '+91 98400 55667', 'Atri', 'Kashi', 'annual', 'Assi Ghat, Varanasi', 180, ['Prasadam', 'Seva']],
-      ['Rohan Kulkarni', '+91 98230 77889', 'Kaushika', 'Vrindavan', 'annual', 'Parikrama Marg', 140, ['Kirtan', 'Volunteer']],
-      ['Divya Reddy', '+91 98490 99001', 'Shandilya', 'Haridwar', 'patron', 'Har Ki Pauri', 100, ['Donor', 'Annadanam']],
-      ['Karan Singhania', '+91 98120 12121', 'Gargya', 'Ayodhya', 'annual', 'Ram Path, Ayodhya', 70, ['Seva', 'Logistics']],
-      ['Pooja Bhatt', '+91 98330 34343', 'Bharadwaja', 'Mathura', 'lifetime', 'Dwarkadhish Rd', 40, ['Pooja', 'Volunteer']],
-      ['Suresh Menon', '+91 98460 56565', 'Kashyapa', 'Ujjain', 'annual', 'Harsiddhi Rd', 15, ['Accounts', 'Audit']],
+    const devoteeSeed: Array<[string, string, string, string, string, string, number, string[], number]> = [
+      // name, phone, gotra, city, tier, address, joinedDaysAgo, skills, volunteerHours
+      // Batch 8: volunteerHours seeded — KarmaLedgerDesk renders the
+      // figure unguarded, and unseeded it printed a bare "h".
+      ['Ananya Iyer', '+91 98410 22334', 'Kashyapa', 'Kashi', 'lifetime', 'Godowlia, Varanasi', 340, ['Volunteer', 'Pooja'], 42],
+      ['Vikram Malhotra', '+91 98110 44556', 'Bharadwaja', 'Ayodhya', 'patron', 'Naya Ghat, Ayodhya', 300, ['Donor', 'Seva'], 12],
+      ['Meera Nair', '+91 98470 11223', 'Vashishtha', 'Mathura', 'annual', 'Krishna Janmabhoomi Rd', 260, ['Bhajan', 'Accounts'], 28],
+      ['Arjun Deshmukh', '+91 98220 33445', 'Gautama', 'Ujjain', 'lifetime', 'Mahakal Marg, Ujjain', 220, ['Volunteer', 'Crowd Control'], 64],
+      ['Lakshmi Venkat', '+91 98400 55667', 'Atri', 'Kashi', 'annual', 'Assi Ghat, Varanasi', 180, ['Prasadam', 'Seva'], 35],
+      ['Rohan Kulkarni', '+91 98230 77889', 'Kaushika', 'Vrindavan', 'annual', 'Parikrama Marg', 140, ['Kirtan', 'Volunteer'], 51],
+      ['Divya Reddy', '+91 98490 99001', 'Shandilya', 'Haridwar', 'patron', 'Har Ki Pauri', 100, ['Donor', 'Annadanam'], 18],
+      ['Karan Singhania', '+91 98120 12121', 'Gargya', 'Ayodhya', 'annual', 'Ram Path, Ayodhya', 70, ['Seva', 'Logistics'], 9],
+      ['Pooja Bhatt', '+91 98330 34343', 'Bharadwaja', 'Mathura', 'lifetime', 'Dwarkadhish Rd', 40, ['Pooja', 'Volunteer'], 47],
+      ['Suresh Menon', '+91 98460 56565', 'Kashyapa', 'Ujjain', 'annual', 'Harsiddhi Rd', 15, ['Accounts', 'Audit'], 22],
     ];
     setAllDevotees((prev) => [
-      ...devoteeSeed.map(([name, phone, gotra, city, tier, address, joinedAgo, skills], i) => ({
+      ...devoteeSeed.map(([name, phone, gotra, city, tier, address, joinedAgo, skills, volunteerHours], i) => ({
         id: `dev_${ts}_seed_${i + 1}`,
         ...seedTag,
         name,
@@ -2626,6 +2646,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         phone,
         gotra,
         joinedDate: isoDaysAgo(joinedAgo),
+        volunteerHours,
         skills,
         address: `${address}, ${city}`,
         city,
@@ -2685,7 +2706,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         [8200, 'Income', 'Milk & Products', 'A2 milk & ghee sales (weekly)', 'Cash', 'Demo Admin', 3],
         [12500, 'Expense', 'Fodder', 'Green fodder & dry hay (monthly)', 'UPI', 'Demo Admin', 4],
         [2100, 'Income', 'Godaan', 'Godaan sankalp — Vikram Malhotra', 'UPI', 'Demo Admin', 6],
-        [3400, 'Expense', 'Veterinary', 'Vaccination drive — 40 cattle', 'Cash', 'Demo Admin', 8],
+        [3400, 'Expense', 'Veterinary', 'Vaccination drive — resident herd', 'Cash', 'Demo Admin', 8],
         [15000, 'Income', 'Gau Seva', 'Monthly patron — Karan Singhania', 'UPI', 'Demo Admin', 11],
         [2800, 'Expense', 'Shed upkeep', 'Goshala shed repairs', 'Cash', 'Demo Admin', 13],
         [5100, 'Income', 'Milk & Products', 'Panchagavya product sales', 'UPI', 'Demo Admin', 16],
@@ -2744,23 +2765,51 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
     const txSeed = TX_BY_PROFILE[seedProfile];
     setAllTreasury((prev) => [
-      ...txSeed.map(([amount, type, category, description, paymentMethod, handledBy, daysAgo], i) => ({
-        id: `tx_${ts}_seed_${i + 1}`,
-        ...seedTag,
-        // Audit Batch 1: seed rows carry the LOCAL day (bare YMD),
-        // the same shape user vouchers carry — a full UTC timestamp
-        // made .slice(0,10) day attribution disagree with the user's
-        // calendar for every "today" aggregate.
-        date: localYmdDaysAgo(daysAgo),
-        amount,
-        type,
-        category,
-        description,
-        paymentMethod,
-        referenceId: paymentMethod === 'UPI' ? `UPI-SEED-${1001 + i}` : undefined,
-        handledBy,
-        auditVerified: false,
-      }) as unknown as TreasuryTransaction),
+      ...txSeed.map(([amount, type, category, description, paymentMethod, handledBy, daysAgo], i) => {
+        const row: Record<string, unknown> = {
+          id: `tx_${ts}_seed_${i + 1}`,
+          ...seedTag,
+          // Audit Batch 1: seed rows carry the LOCAL day (bare YMD),
+          // the same shape user vouchers carry — a full UTC timestamp
+          // made .slice(0,10) day attribution disagree with the user's
+          // calendar for every "today" aggregate.
+          date: localYmdDaysAgo(daysAgo),
+          amount,
+          type,
+          category,
+          description,
+          paymentMethod,
+          referenceId: paymentMethod === 'UPI' ? `UPI-SEED-${1001 + i}` : undefined,
+          handledBy,
+          auditVerified: false,
+        };
+        // Batch 8: the mandir demo's named sponsorships carry their
+        // honest 80G state — two receipts issued, one genuinely
+        // pending — so the Tax Receipts desk lists exactly these
+        // records and Needs Attention counts ONE real pending receipt
+        // (it previously counted all 11 income rows, a phantom: the
+        // derivation ignored is80GEligible entirely). Amounts, dates
+        // and categories untouched — the seed anchors do not move.
+        if (seedProfile === 'mandir' && type === 'Income') {
+          if (description.includes('Meera Nair')) {
+            Object.assign(row, {
+              devoteeName: 'Meera Nair', is80GEligible: true,
+              taxReceiptIssued: true, taxReceiptNumber: 'SB-80G-2026-0042',
+            });
+          } else if (description.includes('Vikram Malhotra')) {
+            Object.assign(row, {
+              devoteeName: 'Vikram Malhotra', is80GEligible: true,
+              taxReceiptIssued: true, taxReceiptNumber: 'SB-80G-2026-0043',
+            });
+          } else if (description.includes('Divya Reddy')) {
+            Object.assign(row, {
+              devoteeName: 'Divya Reddy', is80GEligible: true,
+              taxReceiptIssued: false,
+            });
+          }
+        }
+        return row as unknown as TreasuryTransaction;
+      }),
       ...prev,
     ]);
 
@@ -2768,21 +2817,21 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const CAMP_BY_PROFILE: Record<SeedProfile, Array<[string, string, number, number, string]>> = {
       mandir: [
         ['Mandir Jirnoddhar', 'Renovation of the main sanctum and gopuram', 5000000, 1250000, 'Mandir Nirman'],
-        ['Goshala Fodder Fund', 'Monthly fodder for 120 desi cows', 200000, 145000, 'Gau Seva / Healthcare'],
-        ['Annadanam Maha Yajna', 'Daily free meals for 2000 pilgrims this Kartik', 1000000, 320000, 'Annakshetra Fund'],
+        ['Goshala Fodder Fund', 'Monthly fodder for the resident gomata herd', 200000, 145000, 'Gau Seva / Healthcare'],
+        ['Annadanam Maha Yajna', 'Daily free meals for pilgrims this Kartik', 1000000, 320000, 'Annakshetra Fund'],
       ],
       goshala: [
-        ['Goshala Fodder Fund', 'Monthly fodder for 120 desi cattle', 200000, 145000, 'Gau Seva / Healthcare'],
-        ['Nandi Care Shed', 'New shaded paddock for 20 nandis', 350000, 98000, 'Gau Seva / Healthcare'],
+        ['Goshala Fodder Fund', 'Monthly fodder for the resident herd', 200000, 145000, 'Gau Seva / Healthcare'],
+        ['Nandi Care Shed', 'New shaded paddock for Nandi and resting cattle', 350000, 98000, 'Gau Seva / Healthcare'],
         ['Panchagavya Unit', 'A2 ghee & panchagavya processing setup', 500000, 210000, 'Gau Seva / Healthcare'],
       ],
       ashram: [
         ['Annakshetra Expansion', 'Daily free meals capacity — 500 to 1000', 800000, 310000, 'Annakshetra Fund'],
-        ['Kutir Renovation', 'Renovating 12 sadhak kutirs', 1200000, 420000, 'Ashram Nirman'],
+        ['Kutir Renovation', 'Renovating the sadhak kutirs', 1200000, 420000, 'Ashram Nirman'],
         ['Granthalaya', 'Ashram library — shastra collection', 300000, 95000, 'Vidya Fund'],
       ],
       gurukul: [
-        ['Vidyarthi Sponsorship', 'Full-year sponsorship for 25 vidyarthis', 750000, 280000, 'Vidya Fund'],
+        ['Vidyarthi Sponsorship', 'Full-year sponsorship for vidyarthis', 750000, 280000, 'Vidya Fund'],
         ['Pathashala Hall', 'New Veda pathashala hall construction', 2000000, 640000, 'Vidya Fund'],
         ['Acharya Nidhi', 'Acharya honorarium corpus', 1000000, 350000, 'Vidya Fund'],
       ],
@@ -2797,12 +2846,144 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         ['Arogya Seva', 'Mobile medical seva for villages', 1500000, 460000, 'Arogya Fund'],
       ],
       tirth: [
-        ['Yatri Niwas', 'Dharamshala rooms for 200 yatris', 3000000, 890000, 'Tirth Vikas'],
+        ['Yatri Niwas', 'Dharamshala rooms for yatris', 3000000, 890000, 'Tirth Vikas'],
         ['Ghat Restoration', 'Heritage ghat steps restoration', 1800000, 520000, 'Tirth Vikas'],
         ['Yatra Seva Kendra', 'Drinking water & rest shelters on parikrama marg', 700000, 230000, 'Tirth Vikas'],
       ],
     };
     const campSeed = CAMP_BY_PROFILE[seedProfile];
+    // Batch 8: every seeded campaign with money collected carries the
+    // contributors who gave it — the campaigns desk renders its thanks
+    // wall from topDonors, and the old seed set a stray recentDonors
+    // field nothing reads, so a campaign at 25% collected still
+    // printed "No contributions yet". Donors are the seeded devotee
+    // community (names/cities match the devotee seed above); counts
+    // are the campaign's full donor counts, topDonors its most recent
+    // contributors — the same shape addCampaignDonation maintains.
+    const CAMP_DONORS_BY_PROFILE: Record<SeedProfile, Array<{
+      donorsCount: number;
+      topDonors: Array<{ name: string; amount: number; city: string }>;
+    }>> = {
+      mandir: [
+        { donorsCount: 214, topDonors: [
+          { name: 'Vikram Malhotra', amount: 51000, city: 'Ayodhya' },
+          { name: 'Lakshmi Venkat', amount: 21000, city: 'Kashi' },
+          { name: 'Suresh Menon', amount: 11000, city: 'Ujjain' },
+        ] },
+        { donorsCount: 168, topDonors: [
+          { name: 'Divya Reddy', amount: 11000, city: 'Haridwar' },
+          { name: 'Meera Nair', amount: 5100, city: 'Mathura' },
+          { name: 'Rohan Kulkarni', amount: 2100, city: 'Vrindavan' },
+        ] },
+        { donorsCount: 342, topDonors: [
+          { name: 'Meera Nair', amount: 21000, city: 'Mathura' },
+          { name: 'Ananya Iyer', amount: 11000, city: 'Kashi' },
+          { name: 'Karan Singhania', amount: 5100, city: 'Ayodhya' },
+        ] },
+      ],
+      goshala: [
+        { donorsCount: 168, topDonors: [
+          { name: 'Divya Reddy', amount: 11000, city: 'Haridwar' },
+          { name: 'Meera Nair', amount: 5100, city: 'Mathura' },
+          { name: 'Rohan Kulkarni', amount: 2100, city: 'Vrindavan' },
+        ] },
+        { donorsCount: 96, topDonors: [
+          { name: 'Karan Singhania', amount: 11000, city: 'Ayodhya' },
+          { name: 'Divya Reddy', amount: 5100, city: 'Haridwar' },
+          { name: 'Pooja Bhatt', amount: 2100, city: 'Mathura' },
+        ] },
+        { donorsCount: 187, topDonors: [
+          { name: 'Vikram Malhotra', amount: 21000, city: 'Ayodhya' },
+          { name: 'Lakshmi Venkat', amount: 11000, city: 'Kashi' },
+          { name: 'Arjun Deshmukh', amount: 5100, city: 'Ujjain' },
+        ] },
+      ],
+      ashram: [
+        { donorsCount: 264, topDonors: [
+          { name: 'Meera Nair', amount: 21000, city: 'Mathura' },
+          { name: 'Ananya Iyer', amount: 11000, city: 'Kashi' },
+          { name: 'Suresh Menon', amount: 5100, city: 'Ujjain' },
+        ] },
+        { donorsCount: 158, topDonors: [
+          { name: 'Vikram Malhotra', amount: 51000, city: 'Ayodhya' },
+          { name: 'Pooja Bhatt', amount: 11000, city: 'Mathura' },
+          { name: 'Rohan Kulkarni', amount: 5100, city: 'Vrindavan' },
+        ] },
+        { donorsCount: 121, topDonors: [
+          { name: 'Suresh Menon', amount: 11000, city: 'Ujjain' },
+          { name: 'Lakshmi Venkat', amount: 5100, city: 'Kashi' },
+          { name: 'Arjun Deshmukh', amount: 2100, city: 'Ujjain' },
+        ] },
+      ],
+      gurukul: [
+        { donorsCount: 203, topDonors: [
+          { name: 'Vikram Malhotra', amount: 51000, city: 'Ayodhya' },
+          { name: 'Meera Nair', amount: 11000, city: 'Mathura' },
+          { name: 'Divya Reddy', amount: 5100, city: 'Haridwar' },
+        ] },
+        { donorsCount: 176, topDonors: [
+          { name: 'Karan Singhania', amount: 51000, city: 'Ayodhya' },
+          { name: 'Ananya Iyer', amount: 21000, city: 'Kashi' },
+          { name: 'Suresh Menon', amount: 11000, city: 'Ujjain' },
+        ] },
+        { donorsCount: 149, topDonors: [
+          { name: 'Lakshmi Venkat', amount: 21000, city: 'Kashi' },
+          { name: 'Arjun Deshmukh', amount: 11000, city: 'Ujjain' },
+          { name: 'Pooja Bhatt', amount: 5100, city: 'Mathura' },
+        ] },
+      ],
+      sangha: [
+        { donorsCount: 231, topDonors: [
+          { name: 'Karan Singhania', amount: 21000, city: 'Ayodhya' },
+          { name: 'Rohan Kulkarni', amount: 11000, city: 'Vrindavan' },
+          { name: 'Meera Nair', amount: 5100, city: 'Mathura' },
+        ] },
+        { donorsCount: 194, topDonors: [
+          { name: 'Vikram Malhotra', amount: 51000, city: 'Ayodhya' },
+          { name: 'Divya Reddy', amount: 11000, city: 'Haridwar' },
+          { name: 'Ananya Iyer', amount: 5100, city: 'Kashi' },
+        ] },
+        { donorsCount: 137, topDonors: [
+          { name: 'Pooja Bhatt', amount: 11000, city: 'Mathura' },
+          { name: 'Arjun Deshmukh', amount: 5100, city: 'Ujjain' },
+          { name: 'Lakshmi Venkat', amount: 2100, city: 'Kashi' },
+        ] },
+      ],
+      trust: [
+        { donorsCount: 342, topDonors: [
+          { name: 'Meera Nair', amount: 21000, city: 'Mathura' },
+          { name: 'Ananya Iyer', amount: 11000, city: 'Kashi' },
+          { name: 'Karan Singhania', amount: 5100, city: 'Ayodhya' },
+        ] },
+        { donorsCount: 268, topDonors: [
+          { name: 'Vikram Malhotra', amount: 100000, city: 'Ayodhya' },
+          { name: 'Lakshmi Venkat', amount: 51000, city: 'Kashi' },
+          { name: 'Suresh Menon', amount: 21000, city: 'Ujjain' },
+        ] },
+        { donorsCount: 215, topDonors: [
+          { name: 'Divya Reddy', amount: 51000, city: 'Haridwar' },
+          { name: 'Arjun Deshmukh', amount: 21000, city: 'Ujjain' },
+          { name: 'Rohan Kulkarni', amount: 11000, city: 'Vrindavan' },
+        ] },
+      ],
+      tirth: [
+        { donorsCount: 296, topDonors: [
+          { name: 'Karan Singhania', amount: 51000, city: 'Ayodhya' },
+          { name: 'Vikram Malhotra', amount: 51000, city: 'Ayodhya' },
+          { name: 'Meera Nair', amount: 21000, city: 'Mathura' },
+        ] },
+        { donorsCount: 243, topDonors: [
+          { name: 'Ananya Iyer', amount: 51000, city: 'Kashi' },
+          { name: 'Lakshmi Venkat', amount: 21000, city: 'Kashi' },
+          { name: 'Pooja Bhatt', amount: 11000, city: 'Mathura' },
+        ] },
+        { donorsCount: 168, topDonors: [
+          { name: 'Rohan Kulkarni', amount: 21000, city: 'Vrindavan' },
+          { name: 'Suresh Menon', amount: 11000, city: 'Ujjain' },
+          { name: 'Divya Reddy', amount: 5100, city: 'Haridwar' },
+        ] },
+      ],
+    };
     setAllCampaigns((prev) => [
       ...campSeed.map(([title, description, targetAmount, collectedAmount, category], i) => ({
         id: `camp_${ts}_seed_${i + 1}`,
@@ -2812,11 +2993,12 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         category,
         targetAmount,
         collectedAmount,
+        donorsCount: CAMP_DONORS_BY_PROFILE[seedProfile][i].donorsCount,
+        topDonors: CAMP_DONORS_BY_PROFILE[seedProfile][i].topDonors,
         currency: 'INR',
-        startDate: isoDaysAgo(20),
-        endDate: isoDaysAhead(70),
+        startDate: localYmdDaysAgo(20),
+        endDate: localYmdDaysAhead(70),
         status: 'active',
-        recentDonors: [],
       }) as unknown as CampaignCrowdfund),
       ...prev,
     ]);
@@ -2836,7 +3018,10 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           pujaName,
           ritualName: pujaName,
           deity: 'Sri Vishwanath',
-          timings: isoDaysAhead(daysAhead),
+          // Batch 8: a bare local day, not a full ISO timestamp — the
+          // timings field everywhere else carries a human day/range,
+          // and the stored ISO string leaked raw into desk copy.
+          timings: localYmdDaysAhead(daysAhead),
           time: '06:00 AM',
           leadPurohit,
           priestName: leadPurohit,
@@ -2851,7 +3036,10 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         ['Ananya Iyer', '+91 98410 22334', 'Rudrabhishek', 'Kashyapa', '06:00 - 08:00', 2100, 'Confirmed', 3],
         ['Vikram Malhotra', '+91 98110 44556', 'Satyanarayan Katha', 'Bharadwaja', '10:00 - 13:00', 5100, 'Confirmed', 5],
         ['Meera Nair', '+91 98470 11223', 'Archana (Sahasranama)', 'Vashishtha', '08:00 - 09:00', 1101, 'Confirmed', 8],
-        ['Arjun Deshmukh', '+91 98220 33445', 'Maha Mrityunjaya Jaap', 'Gautama', '05:00 - 07:00', 11000, 'Standby', 11],
+        // Batch 8: the standby row asked for a decision 2 days ago,
+        // not 11 — Needs Attention must read as a live queue, and an
+        // 11-day-old standby contradicts the card that surfaces it.
+        ['Arjun Deshmukh', '+91 98220 33445', 'Maha Mrityunjaya Jaap', 'Gautama', '05:00 - 07:00', 11000, 'Standby', 2],
         ['Divya Reddy', '+91 98490 99001', 'Gau Puja & Godaan', 'Shandilya', '09:00 - 10:00', 5100, 'Confirmed', 14],
       ];
       setAllPoojaBookings((prev) => [
@@ -2867,35 +3055,86 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           status,
           paymentStatus: 'Paid',
           receiptRef: `RCPT-SEED-${2001 + i}`,
-          bookingDate: isoDaysAgo(daysAgo),
-          tithiDate: isoDaysAhead(2),
+          // Batch 8: bare local days (Batch 1's treasury law, extended
+          // to bookings) — PoojaBookingDesk renders bookingDate raw,
+          // and the full ISO timestamp leaked onto the booking cards.
+          bookingDate: localYmdDaysAgo(daysAgo),
+          tithiDate: localYmdDaysAhead(2),
         }) as unknown as PoojaBooking),
+        ...prev,
+      ]);
+
+      // ---- fixed assets: the same register the fixtures carry ----
+      // Batch 8: AssetInventoryDesk read ₹0 in the demo — the fixture
+      // assets are stamped ws-mandir and filtered out of DEMO_
+      // workspaces, and seedDemoData seeded none. Seed the SAME three
+      // items (one truth, mapped from INITIAL_ASSETS itself) so the
+      // Fixed Assets desk shows the register's ₹49,50,000 alongside
+      // Ratna Bhandar's separate sacred-vault story.
+      setAllAssets((prev) => [
+        ...INITIAL_ASSETS.map((a, i) => ({
+          ...a,
+          id: `ast_${ts}_seed_${i + 1}`,
+          ...seedTag,
+        }) as unknown as AssetRecord),
+        ...prev,
+      ]);
+
+      // ---- pitru records: seeded to the sibling festival standard ----
+      // Batch 8: PitruShradhDesk was the thinnest festival desk in the
+      // demo — the fixture plane carries a single record and
+      // seedDemoData seeded none. Five records from the seeded devotee
+      // community (names/gotras match the devotee seed), with
+      // relative dates so reminders never rot into the past.
+      const pitruSeed: Array<[string, string, string, string, string, string, string, number, string, number]> = [
+        // devoteeName, phone, ancestorName, relation, gotra, tithiOfDemise, nakshatra, lastShradhDaysAgo, location, nextReminderDaysAhead
+        ['Ananya Iyer', '+91 98410 22334', 'Late Sri Srinivasa Iyer (Father)', 'Father', 'Kashyapa', 'Ashwin Krishna Amavasya (Sarva Pitru)', 'Hasta', 38, 'Gaya Kshetra (Vishnupada)', 24],
+        ['Vikram Malhotra', '+91 98110 44556', 'Late Sri Om Prakash Malhotra (Grandfather)', 'Grandfather', 'Bharadwaja', 'Bhadrapada Shukla Ekadashi', 'Shravana', 52, 'Prayagraj (Triveni Sangam)', 41],
+        ['Meera Nair', '+91 98470 11223', 'Late Smt. Saraswati Nair (Mother)', 'Mother', 'Vashishtha', 'Magha Krishna Trayodashi', 'Rohini', 64, 'Rameswaram Kshetra', 57],
+        ['Arjun Deshmukh', '+91 98220 33445', 'Late Sri Bhaskar Deshmukh (Father)', 'Father', 'Gautama', 'Chaitra Shukla Pratipada', 'Ashwini', 71, 'Nashik (Godavari Ghat)', 63],
+        ['Lakshmi Venkat', '+91 98400 55667', 'Late Smt. Kamala Venkat (Grandmother)', 'Grandmother', 'Atri', 'Kartik Krishna Dwitiya', 'Krittika', 29, 'Kashi (Manikarnika Ghat)', 15],
+      ];
+      setAllPitruRecords((prev) => [
+        ...pitruSeed.map(([devoteeName, devoteePhone, ancestorName, relation, gotra, tithiOfDemise, nakshatra, lastAgo, shradhLocation, nextAhead], i) => ({
+          id: `pit_${ts}_seed_${i + 1}`,
+          ...seedTag,
+          devoteeName,
+          devoteePhone,
+          ancestorName,
+          relation,
+          gotra,
+          tithiOfDemise,
+          nakshatra,
+          lastShradhPerformed: localYmdDaysAgo(lastAgo),
+          shradhLocation,
+          nextScheduledReminder: localYmdDaysAhead(nextAhead),
+        }) as unknown as PitruRecord),
         ...prev,
       ]);
     }
 
     // ---- org-specific entity seeds ----
-    if (seedProfile === 'goshala') {
-      const cowSeed: Array<[string, string, string, string, number]> = [
-        // name, breed, gender, tag, ageYears
-        ['Kamdhenu', 'Gir', 'Gomata', 'GSH-001', 7],
-        ['Nandini', 'Sahiwal', 'Gomata', 'GSH-002', 5],
-        ['Dharma', 'Tharparkar', 'Nandi', 'GSH-003', 6],
-        ['Ganga', 'Kankrej', 'Gomata', 'GSH-004', 4],
-        ['Tulsi', 'Red Sindhi', 'Calf (Female)', 'GSH-005', 1],
-        ['Vrishabha', 'Rathi', 'Nandi', 'GSH-006', 8],
-      ];
+    // Batch 8: the herd is seeded from the ONE canonical register
+    // (src/lib/demoGoshalaHerd.ts — the same list goshalaStore maps
+    // for Goshala One) and for BOTH herd-keeping profiles: the Mandir
+    // demo's GauSevaDesk previously showed 0 animals and the Goshala
+    // demo showed a different 6. Milk lands on dailyMilkLiters /
+    // dailyMilkYieldLiters — the fields GauSevaDesk actually reads —
+    // at the suite's own yields (9.5 + 8.0 = 17.5 L/day).
+    if (seedProfile === 'goshala' || seedProfile === 'mandir') {
       setAllCows((prev) => [
-        ...cowSeed.map(([name, breed, gender, tagNumber, ageYears], i) => ({
+        ...DEMO_GOSHALA_HERD.map((a, i) => ({
           id: `cow_${ts}_seed_${i + 1}`,
           ...seedTag,
-          name,
-          breed,
-          gender,
-          tagNumber,
-          ageYears,
-          healthStatus: 'Healthy',
-          milkYieldLitres: gender === 'Gomata' ? 8 + (i % 5) : 0,
+          name: a.name,
+          breed: a.breed,
+          gender: a.gender,
+          tagNumber: a.tagId,
+          ageYears: a.ageYears,
+          healthStatus: a.healthStatus,
+          dailyMilkLiters: a.dailyMilkLiters,
+          dailyMilkYieldLiters: a.dailyMilkLiters,
+          ...(a.notes ? { notes: a.notes } : {}),
         }) as unknown as GoshalaCowRecord),
         ...prev,
       ]);
@@ -2955,6 +3194,9 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       ]);
     }
 
+    // Batch 8: flag LAST (see the note at the stale-seed sweep) — the
+    // seed is fully issued at this point, so the flag may now be set.
+    localStorage.setItem(seedFlag, '1');
   };
 
   const addDevotee = (data: Omit<DevoteeMember, 'id' | 'qrCodeRef' | 'joinedDate'>): string | boolean => {
@@ -3951,10 +4193,18 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const addSevaSubscription = (sub: Omit<SevaSubscription, 'id' | 'totalCollected' | 'paymentsCount'> & { silent?: boolean }): boolean => {
-    if (!checkAndIncrementModuleQuota('seva-subscriptions').allowed) return false;
+    // Batch 8: validate BEFORE the quota call, and never charge quota
+    // for sample rows. The quota helper increments + persists the
+    // demo "records created" counter as a side effect, so the old
+    // order (quota first) burned counter on rejected rows — and
+    // RecurringSevaDesk's 3 auto-loaded SAMPLE subscriptions moved
+    // the sandbox counter 0→3 with nothing user-created.
     if (!sub.devoteeName?.trim() || !(sub.amount > 0)) {
       showToast('Devotee name and a positive amount are required.', 'warning', 'Invalid Subscription');
       return false;
+    }
+    if ((sub as { isSample?: boolean }).isSample !== true) {
+      if (!checkAndIncrementModuleQuota('seva-subscriptions').allowed) return false;
     }
 
     const id = `seva-${Date.now()}`;

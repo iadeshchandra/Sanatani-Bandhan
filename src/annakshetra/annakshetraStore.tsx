@@ -158,9 +158,26 @@ function buildSeed(): AnnakshetraState {
       receiptNo: 'SEED', status: 'planned',
     },
   ];
+  // Batch 8: 21 days of meal logs, not 2. The dashboard derives its
+  // last-7-days and this-month windows from these logs (the derivation
+  // was always correct) — with only yesterday + today seeded, both
+  // windows contained the same two logs and printed the same 785, and
+  // the kitchen looked dead beyond two days. Counts vary by a fixed
+  // arithmetic pattern (deterministic — no Math.random in a seed).
   const meals: MealLog[] = [
     { id: 'ml_1', date: daysFrom(-1), breakfast: 60, lunch: 180, dinner: 150, prasad: 220 },
     { id: 'ml_2', date: todayISO(), breakfast: 55, lunch: 0, dinner: 0, prasad: 120 },
+    ...Array.from({ length: 19 }, (_, k) => {
+      const d = k + 2;
+      return {
+        id: `ml_${d + 1}`,
+        date: daysFrom(-d),
+        breakfast: 48 + ((d * 7) % 18),
+        lunch: 150 + ((d * 37) % 55),
+        dinner: 120 + ((d * 23) % 45),
+        prasad: 170 + ((d * 13) % 60),
+      } as MealLog;
+    }),
   ];
   return {
     ...EMPTY, items, recipes, bhandaras, meals,
