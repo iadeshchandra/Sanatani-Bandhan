@@ -336,7 +336,10 @@ export const Form10BDComplianceDesk: React.FC = () => {
     const totalWarnings = auditedRows.reduce((sum, r) => sum + r.warnings.length, 0);
     const nonCompliantRowsCount = auditedRows.filter((r) => !r.isCompliant).length;
     const compliantRowsCount = auditedRows.filter((r) => r.isCompliant).length;
-    const complianceRate = auditedRows.length > 0 ? Math.round((compliantRowsCount / auditedRows.length) * 100) : 100;
+    // Batch 8: no records means NO rate — the old fallback printed a
+    // vacuous 100 ("100% Validated / 100% Ready") over an empty desk.
+    // Claims derive from records or they do not render at all.
+    const complianceRate = auditedRows.length > 0 ? Math.round((compliantRowsCount / auditedRows.length) * 100) : 0;
 
     // Critical cash violations
     const cashViolationsCount = auditedRows.filter((r) => r.paymentMode === 'Cash' && r.amount > 2000).length;
@@ -630,7 +633,7 @@ export const Form10BDComplianceDesk: React.FC = () => {
               {auditMetrics.cashViolationsCount > 0 ? `${auditMetrics.cashViolationsCount} Cash > ₹2k` : ''}
               {auditMetrics.cashViolationsCount > 0 && auditMetrics.missingIdCount > 0 ? ' • ' : ''}
               {auditMetrics.missingIdCount > 0 ? `${auditMetrics.missingIdCount} Missing ID` : ''}
-              {auditMetrics.nonCompliantRowsCount === 0 ? '100% Validated by Shastric Rule 18AB' : ''}
+              {auditMetrics.totalRecords === 0 ? 'No donation records to validate yet' : auditMetrics.nonCompliantRowsCount === 0 ? '100% Validated by Shastric Rule 18AB' : ''}
             </span>
           </div>
           <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border ${
@@ -657,7 +660,7 @@ export const Form10BDComplianceDesk: React.FC = () => {
                 ? 'bg-emerald-500/20 text-emerald-700'
                 : 'bg-amber-500/20 text-amber-700'
             }`}>
-              {auditMetrics.complianceRate}% Ready
+              {auditMetrics.totalRecords === 0 ? 'No records yet' : `${auditMetrics.complianceRate}% Ready`}
             </span>
           </div>
 

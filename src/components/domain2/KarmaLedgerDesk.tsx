@@ -77,7 +77,7 @@ export const KarmaLedgerDesk: React.FC = () => {
                     )}
                   </td>
                   <td className="p-3 text-temple-600">{d.gotra}</td>
-                  <td className="p-3 font-mono text-sky-700">{d.volunteerHours}h</td>
+                  <td className="p-3 font-mono text-sky-700">{(d.volunteerHours ?? 0)}h</td>
                   <td className="p-3 text-right font-mono text-saffron-700">{inr((d.totalDonated || 0))}</td>
                 </tr>
               ))}

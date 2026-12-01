@@ -1230,7 +1230,7 @@ export const PoojaBookingDesk: React.FC = () => {
                     <div className="space-y-1.5 text-xs text-temple-700">
                       <div className="flex items-center justify-between">
                         <span className="text-temple-600">{t('ritual.pooja.dateSlot')}</span>
-                        <span className="font-mono text-amber-800 font-bold">{b.bookingDate} • {b.timeSlot}</span>
+                        <span className="font-mono text-amber-800 font-bold">{(b.bookingDate || '').slice(0, 10)} • {b.timeSlot}</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-temple-600">{t('ritual.pooja.purohit')}</span>

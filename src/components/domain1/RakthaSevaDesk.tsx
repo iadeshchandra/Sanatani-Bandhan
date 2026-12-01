@@ -3,6 +3,8 @@ import { HeartPulse, Search, Plus, Filter, Phone, MapPin, Activity, Droplet, Dow
 import { useAuthWorkspace } from '../../context/AuthWorkspaceContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { allowsSeedData } from '../../lib/workspaceKind';
+import { localYmdDaysAgo } from '../../lib/localDate';
 
 interface BloodDonor {
   id: string;
@@ -15,11 +17,18 @@ interface BloodDonor {
   donorType: 'Emergency' | 'Regular' | 'Rare';
 }
 
-const INITIAL_DONORS: BloodDonor[] = [
-  { id: '1', name: 'Rahul Sharma', bloodGroup: 'O+', phone: '+91 9876543210', location: 'Varanasi North', lastDonationDate: '2023-11-15', isAvailable: true, donorType: 'Regular' },
-  { id: '2', name: 'Vikram Singh', bloodGroup: 'AB-', phone: '+91 9123456789', location: 'Dashashwamedh', lastDonationDate: null, isAvailable: true, donorType: 'Rare' },
-  { id: '3', name: 'Priya Patel', bloodGroup: 'B+', phone: '+91 9988776655', location: 'Lanka', lastDonationDate: '2024-01-20', isAvailable: false, donorType: 'Regular' },
-  { id: '4', name: 'Amit Desai', bloodGroup: 'O-', phone: '+91 9998887776', location: 'Cantt', lastDonationDate: '2023-08-10', isAvailable: true, donorType: 'Emergency' },
+// Batch 8: sample donors exist ONLY in demo-class workspaces (a real
+// donor register starts empty — the QUEUED #45 seed law's spirit),
+// their phone numbers are masked in the app's own demo manner (the
+// old list carried sequential, dialable-looking fakes), and donation
+// dates are relative to today so the desk's 90-day recovery rule
+// reads truthfully whenever the demo is opened: one donor mid-
+// recovery (30 days), the rest past the window or never donated.
+const buildSampleDonors = (): BloodDonor[] => [
+  { id: '1', name: 'Rahul Sharma', bloodGroup: 'O+', phone: '+91 98XXX XXXXX', location: 'Varanasi North', lastDonationDate: localYmdDaysAgo(30), isAvailable: true, donorType: 'Regular' },
+  { id: '2', name: 'Vikram Singh', bloodGroup: 'AB-', phone: '+91 98XXX XXXXX', location: 'Dashashwamedh', lastDonationDate: null, isAvailable: true, donorType: 'Rare' },
+  { id: '3', name: 'Priya Patel', bloodGroup: 'B+', phone: '+91 98XXX XXXXX', location: 'Lanka', lastDonationDate: localYmdDaysAgo(120), isAvailable: false, donorType: 'Regular' },
+  { id: '4', name: 'Amit Desai', bloodGroup: 'O-', phone: '+91 98XXX XXXXX', location: 'Cantt', lastDonationDate: localYmdDaysAgo(150), isAvailable: true, donorType: 'Emergency' },
 ];
 
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
@@ -30,7 +39,9 @@ export const RakthaSevaDesk: React.FC = () => {
   const { showToast } = useToast();
   const [searchTerm, setSearchTerm] = useState('');
   const [filterGroup, setFilterGroup] = useState<string>('all');
-  const [donors, setDonors] = useState<BloodDonor[]>(INITIAL_DONORS);
+  const [donors, setDonors] = useState<BloodDonor[]>(() =>
+    allowsSeedData(activeWorkspace?.id) ? buildSampleDonors() : []
+  );
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   // Form State

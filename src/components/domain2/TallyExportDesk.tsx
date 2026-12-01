@@ -16,13 +16,19 @@ import {
 import { generateTallyVoucherXml, TallyTransaction } from '../../utils/tallyXmlGenerator';
 import { useToast } from '../../context/ToastContext';
 import { useData } from '../../context/DataContext';
+import { localYmdDaysAgo, todayLocalYmd } from '../../lib/localDate';
 
 export const TallyExportDesk: React.FC = () => {
   const inr = useInr();
   const { showToast } = useToast();
   const { treasury } = useData();
-  const [fromDate, setFromDate] = useState<string>('2026-09-01');
-  const [toDate, setToDate] = useState<string>('2026-09-30');
+  // Batch 8: the default window is the last 30 days RELATIVE to today
+  // — it previously hardcoded Sep 2026, a month that slides into the
+  // past (and never contains the demo's relative-dated seed rows), so
+  // the export opened on an empty XML. Thirty days covers the demo
+  // seed span and any live recent ledger alike.
+  const [fromDate, setFromDate] = useState<string>(() => localYmdDaysAgo(29));
+  const [toDate, setToDate] = useState<string>(() => todayLocalYmd());
   const [companyName, setCompanyName] = useState<string>('Sri Sanatan Mandir Trust');
   const [showXmlPreview, setShowXmlPreview] = useState<boolean>(false);
 

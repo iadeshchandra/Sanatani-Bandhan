@@ -40,6 +40,7 @@ import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useInr } from '../../hooks/useWorkspaceInr';
 import { resolveActorName } from '../../bahikhata/bahikhataStore';
+import { EmptyState } from '../common/EmptyState';
 import { friendlyError } from '../../lib/friendlyError';
 import type { ApprovalRequestDoc } from '../../lib/approvals';
 import { firestoreApprovalsBackend } from '../../context/data/approvalsStore';
@@ -1361,7 +1362,17 @@ export const NilamDesk: React.FC = () => {
       )}
 
       {lots.length === 0 && !creating && (
-        <p className="text-sm text-temple-600">{t('surfaces.nilam.emptyLots')}</p>
+        // Batch 8 (DS-6): the shared EmptyState — this was a bare
+        // paragraph on an otherwise ~60%-blank page. Copy is the
+        // desk's existing leaves; the action is the desk's own
+        // New Lot handler.
+        <EmptyState
+          icon={Gavel}
+          title={t('surfaces.nilam.emptyLots')}
+          description={t('surfaces.nilam.deskIntro')}
+          actionLabel={t('surfaces.nilam.newLot')}
+          onAction={() => { setCreating(true); setSelectedId(null); setDraft(emptyDraft()); }}
+        />
       )}
 
       <div className="space-y-3">
