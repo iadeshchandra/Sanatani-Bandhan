@@ -901,7 +901,7 @@ const AppContent: React.FC = () => {
       case 'satsang':
       case 'sanghaDrills':
       case 'sevaTrust':
-        return <VedicSevaShikshaDesk />;
+        return <VedicSevaShikshaDesk moduleId={activeModule} />;
       case 'pathshala':
         return <PathshalaDesk />;
       case 'goshala-one':
@@ -1278,8 +1278,14 @@ const MainAppView: React.FC = () => {  const { isAuthenticated, addWorkspace, sw
       currencySymbol: '₹',
       phone: '+91 99999 00000',
       email: `demo@${type.toLowerCase()}.org`,
-      sampradaya: 'Demo Mode',
-      kuladevata: 'Demo',
+      // Batch 8: sampradaya / kuladevata stay UNSET ('') on a demo
+      // workspace — the config desk previously displayed the
+      // placeholder strings 'Demo Mode' / 'Demo' as if they were the
+      // organisation's real tradition and deity. Empty renders the
+      // honest unset state everywhere (config form blank, display
+      // surfaces use their designed fallbacks).
+      sampradaya: '',
+      kuladevata: '',
       pinRequired: false,
       // SECURITY: demo workspaces never carry a real admin PIN. Admin auth is
       // verified server-side via /api/auth/verify-pin; this field is inert.

@@ -72,8 +72,14 @@ export const useDemoStarter = () => {
         currencySymbol: '₹',
         phone: '+91 99999 00000',
         email: `demo@${type.toLowerCase()}.org`,
-        sampradaya: 'Demo Mode',
-        kuladevata: 'Demo',
+        // Batch 8: sampradaya / kuladevata stay UNSET ('') on a demo
+        // workspace — the config desk previously displayed the
+        // placeholder strings 'Demo Mode' / 'Demo' as if they were
+        // the organisation's real tradition and deity. Empty renders
+        // the honest unset state everywhere (config form blank,
+        // display surfaces use their designed fallbacks).
+        sampradaya: '',
+        kuladevata: '',
         pinRequired: false,
         // SECURITY: demo workspaces never carry a real admin PIN. This field is inert.
         adminPin: '',

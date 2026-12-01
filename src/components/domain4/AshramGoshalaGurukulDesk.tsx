@@ -15,6 +15,7 @@ import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { AshramKutirRoom, GoshalaCowRecord, GurukulStudent, TreasuryTransaction } from '../../types';
 import { LocalOnlyBadge } from '../common/LocalOnlyBadge';
+import { localYmdDaysAgo, localYmdDaysAhead } from '../../lib/localDate';
 
 // Tab identifiers
 export type Domain4Tab = 'KUTIRS' | 'GOSHALA' | 'GURUKUL';
@@ -100,73 +101,113 @@ export const AshramGoshalaGurukulDesk: React.FC = () => {
       const saved = localStorage.getItem(roomsStorageKey);
       if (saved) return JSON.parse(saved);
     } catch (e) {}
-    // Seed default if empty
+    // Seed default if empty.
+    // Batch 8: this register now tells the SAME story as Ashram One
+    // (ashramStore buildSeed) — the same 9 rooms, numbers, capacities
+    // and suggested donations, with occupancy from the same stays
+    // (Lakshmi Devi in 101, Harishchandra Patel in 103, Ramesh Gupta
+    // in D-1; 105 under repair). The old 6-room seed also carried
+    // absolute Sep-2026 stay dates that read as long-finished stays
+    // still marked occupied; stay windows are now relative to today.
     return [
       {
         id: 'room-101',
         workspaceId: activeWorkspace.id,
-        roomNumber: 'Kutir 101 (Ganga Kutir)',
-        roomType: 'Sadhana Kutir',
-        capacity: 2,
-        isOccupied: false,
-        suggestedDonationPerDay: 800,
+        roomNumber: '101',
+        roomType: 'Single Room',
+        capacity: 1,
+        isOccupied: true,
+        currentGuestName: 'Smt. Lakshmi Devi',
+        checkInDate: localYmdDaysAgo(0),
+        checkOutDate: localYmdDaysAhead(4),
+        suggestedDonationPerDay: 201,
         cleaningStatus: 'Ready',
       },
       {
         id: 'room-102',
         workspaceId: activeWorkspace.id,
-        roomNumber: 'Kutir 102 (Shiva Kutir)',
-        roomType: 'Sadhana Kutir',
+        roomNumber: '102',
+        roomType: 'Single Room',
+        capacity: 1,
+        isOccupied: false,
+        suggestedDonationPerDay: 201,
+        cleaningStatus: 'Ready',
+      },
+      {
+        id: 'room-103',
+        workspaceId: activeWorkspace.id,
+        roomNumber: '103',
+        roomType: 'Double Room',
         capacity: 2,
         isOccupied: true,
-        currentGuestName: 'Swami Niranjananda Saraswati',
-        checkInDate: '2026-09-20',
-        checkOutDate: '2026-09-30',
-        suggestedDonationPerDay: 800,
+        currentGuestName: 'Shri Harishchandra Patel',
+        checkInDate: localYmdDaysAgo(1),
+        checkOutDate: localYmdDaysAhead(2),
+        suggestedDonationPerDay: 351,
+        cleaningStatus: 'Ready',
+      },
+      {
+        id: 'room-104',
+        workspaceId: activeWorkspace.id,
+        roomNumber: '104',
+        roomType: 'Double Room',
+        capacity: 2,
+        isOccupied: false,
+        suggestedDonationPerDay: 351,
         cleaningStatus: 'Ready',
       },
       {
         id: 'room-201',
         workspaceId: activeWorkspace.id,
-        roomNumber: 'Bhavan Suite 201 (Kashi Bhavan)',
-        roomType: 'Family Suite',
-        capacity: 5,
+        roomNumber: '201',
+        roomType: 'Family Room',
+        capacity: 4,
         isOccupied: false,
-        suggestedDonationPerDay: 1500,
+        suggestedDonationPerDay: 551,
         cleaningStatus: 'Ready',
       },
       {
         id: 'room-202',
         workspaceId: activeWorkspace.id,
-        roomNumber: 'Yatri Niwas 202 (Deluxe AC)',
-        roomType: 'Dharamshala Deluxe',
-        capacity: 3,
-        isOccupied: true,
-        currentGuestName: 'Rameshwar Vyas & Family',
-        checkInDate: '2026-09-22',
-        checkOutDate: '2026-09-25',
-        suggestedDonationPerDay: 1100,
+        roomNumber: '202',
+        roomType: 'Family Room',
+        capacity: 4,
+        isOccupied: false,
+        suggestedDonationPerDay: 551,
         cleaningStatus: 'Ready',
       },
       {
-        id: 'room-301',
+        id: 'room-d1',
         workspaceId: activeWorkspace.id,
-        roomNumber: 'Ananda Kutir VIP 301',
-        roomType: 'Sadhana Kutir',
-        capacity: 2,
-        isOccupied: false,
-        suggestedDonationPerDay: 2100,
-        cleaningStatus: 'Needs Cleaning',
+        roomNumber: 'D-1',
+        roomType: 'Dormitory',
+        capacity: 10,
+        isOccupied: true,
+        currentGuestName: 'Shri Ramesh Gupta',
+        checkInDate: localYmdDaysAgo(0),
+        checkOutDate: localYmdDaysAhead(1),
+        suggestedDonationPerDay: 101,
+        cleaningStatus: 'Ready',
       },
       {
-        id: 'room-401',
+        id: 'room-d2',
         workspaceId: activeWorkspace.id,
-        roomNumber: 'Brahmachari Dorm 401 (Bed 1-8)',
-        roomType: 'Dormitory Bed',
+        roomNumber: 'D-2',
+        roomType: 'Dormitory',
         capacity: 8,
         isOccupied: false,
-        suggestedDonationPerDay: 250,
+        suggestedDonationPerDay: 101,
         cleaningStatus: 'Ready',
+      },
+      {
+        id: 'room-105',
+        workspaceId: activeWorkspace.id,
+        roomNumber: '105',
+        roomType: 'Double Room',
+        capacity: 2,
+        isOccupied: false,
+        suggestedDonationPerDay: 351,
+        cleaningStatus: 'Needs Cleaning',
       },
     ];
   });

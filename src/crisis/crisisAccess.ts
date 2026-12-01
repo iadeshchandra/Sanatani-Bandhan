@@ -16,6 +16,7 @@ import { useEffect, useState } from 'react';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
+import { isDemoWorkspaceId } from '../lib/workspaceKind';
 import type { CrisisAccess, CrisisAccessLevel } from './crisisCommandTypes';
 
 function buildAccess(level: CrisisAccessLevel, loading: boolean): CrisisAccess {
@@ -45,6 +46,15 @@ export function useCrisisAccess(orgId: string | undefined): CrisisAccess {
       setCoordinator(null);
       return;
     }
+    // Batch 8: a DEMO workspace can never hold a coordinator edge doc
+    // (demo membership is device-local) — resolve locally instead of
+    // riding Firestore's cold-start/retry path for a read that can
+    // only ever answer "not a coordinator" (~6 s of locked-loading
+    // in the demo).
+    if (isDemoWorkspaceId(orgId)) {
+      setCoordinator(false);
+      return;
+    }
     let cancelled = false;
     getDoc(doc(db, 'crisisCoordinators', `${orgId}_${uid}`))
       .then((snap) => {
@@ -62,11 +72,15 @@ export function useCrisisAccess(orgId: string | undefined): CrisisAccess {
   if (!isAuthenticated || !orgId || !uid) {
     return buildAccess('locked', true);
   }
-  if (coordinator === null) {
-    return buildAccess('locked', true);
-  }
+  // Batch 8: the trustee level needs nothing from the edge doc (it is
+  // the ceiling — coordinator rights are a subset), so resolve it
+  // from the permission check immediately instead of holding even a
+  // trustee at locked-loading until the Firestore read lands.
   if (checkPermission(['SuperAdmin', 'Trustee'])) {
     return buildAccess('trustee', false);
+  }
+  if (coordinator === null) {
+    return buildAccess('locked', true);
   }
   if (coordinator) {
     return buildAccess('coordinator', false);

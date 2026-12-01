@@ -20,10 +20,29 @@ export const WorkspaceSelectorDesk: React.FC = () => {
     'AkshayaPatra',
     'KashiKshetra',
     'Gurukul',
-    'AkshayaPatra',
+    'Trust',
     'MahotsavSamiti',
     'PurohitSabha',
   ];
+
+  // Batch 8: each card is headed by its OWN org-type label. The card
+  // previously headed itself with the taxonomy matrix's workspaceLabel
+  // — types without their own matrix degrade to the Mandir matrix by
+  // design, so 6 of the 10 cards read "Mandir / Temple" (and
+  // AkshayaPatra appeared twice, Trust never). The matrix terms under
+  // the heading stay the matrix's own; the heading names the type.
+  const ORG_TYPE_LABELS: Partial<Record<WorkspaceType, string>> = {
+    Mandir: 'Mandir / Temple',
+    Goshala: 'Goshala',
+    Sangha: 'Sangha',
+    Ashram: 'Ashram',
+    AkshayaPatra: 'Akshaya Patra',
+    KashiKshetra: 'Kashi Kshetra',
+    Gurukul: 'Gurukul',
+    Trust: 'Trust',
+    MahotsavSamiti: 'Mahotsav Samiti',
+    PurohitSabha: 'Purohit Sabha',
+  };
 
   const handleSelectType = (type: WorkspaceType) => {
     // Find or craft workspace
@@ -34,9 +53,8 @@ export const WorkspaceSelectorDesk: React.FC = () => {
       // Switch active workspace type dynamically
       switchWorkspace(activeWorkspace.id);
     }
-    const taxonomy = getTaxonomy(type);
     showToast(
-      `Switched domain workspace to ${taxonomy.workspaceLabel}! All terms, directories, and database keys dynamically morphed.`,
+      `Switched domain workspace to ${ORG_TYPE_LABELS[type] || type}! All terms, directories, and database keys dynamically morphed.`,
       'success',
       'Dynamic Taxonomy Applied'
     );
@@ -93,7 +111,7 @@ export const WorkspaceSelectorDesk: React.FC = () => {
                       <Building2 className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-extrabold text-base text-temple-900">{taxonomy.workspaceLabel}</h3>
+                      <h3 className="font-extrabold text-base text-temple-900">{ORG_TYPE_LABELS[type] || type}</h3>
                       <p className="text-[11px] font-mono text-temple-500">Type: {type}</p>
                     </div>
                   </div>

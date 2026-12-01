@@ -34,6 +34,29 @@ import { WindowedNotice } from '../common/WindowedNotice';
 import { Button } from '../common/ui/Button';
 import { Chip } from '../common/ui/Chip';
 import { resolveHerdCount } from '../../lib/herdCount';
+import { is80GPending } from '../../lib/treasuryDisplay';
+import { isDemoWorkspaceId } from '../../lib/workspaceKind';
+
+/**
+ * Batch 8 (Batch 1.5 residue): is a demo workspace's seed still in
+ * flight? On a first-ever demo entry the Net Treasury card briefly
+ * rendered a mid-hydration sum (₹97,540) before settling on the true
+ * seeded figure — the isDataLoading gate covers the initial payload,
+ * not the seeding window. While the workspace's seed flag is set but
+ * NO treasury rows for it have landed in state yet, the only honest
+ * render is the skeleton: the seeded set is known to be coming, and
+ * any figure printed now would be a partial-stage sum. Once any row
+ * lands (or the flag is absent — an unseeded/real workspace), the
+ * card renders its true figure as before.
+ */
+function demoSeedPending(workspaceId: string | undefined, treasuryRowCount: number): boolean {
+  if (!isDemoWorkspaceId(workspaceId) || treasuryRowCount > 0) return false;
+  try {
+    return !!localStorage.getItem(`sb_demo_seeded_v3_${workspaceId}`);
+  } catch {
+    return false;
+  }
+}
 import { useToast } from '../../context/ToastContext';
 import { CountUp } from '../common/ui/CountUp';
 import { MODULE_CATALOG } from '../common/Sidebar';
@@ -346,10 +369,11 @@ export const KpiGrid: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavi
         >
           <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.netTreasuryFund')}</span>
           <div className="flex items-end justify-between mt-1">
-            {isDataLoading ? (
+            {isDataLoading || demoSeedPending(activeWorkspace.id, treasury.length) ? (
               // Batch 1.5: hold the figure (and its provenance pill) at a
               // neutral placeholder until the initial payload resolves —
               // a mid-hydration sum is not the ledger's figure.
+              // Batch 8: the same hold covers the demo seeding window.
               <span className="inline-block h-7 w-24 rounded bg-temple-100 animate-pulse" aria-hidden />
             ) : (
               <>
@@ -526,9 +550,10 @@ export const TrusteeDayBand: React.FC<{
         >
           <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.netTreasuryFund')}</span>
           <div className="flex items-end justify-between mt-1">
-            {isDataLoading ? (
+            {isDataLoading || demoSeedPending(activeWorkspace.id, treasury.length) ? (
               // Batch 1.5: same hydration gate as KpiGrid above — no
               // figure (or provenance pill) until the payload resolves.
+              // Batch 8: the same hold covers the demo seeding window.
               <span className="inline-block h-7 w-24 rounded bg-temple-100 animate-pulse" aria-hidden />
             ) : (
               <>
@@ -557,7 +582,11 @@ export const TrusteeDayBand: React.FC<{
         >
           <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.awaitingYourDecision')}</span>
           <div className="flex items-end justify-between mt-1">
-            <span className="text-2xl font-black text-temple-900 tnum"><CountUp value={approvalsAwaiting} /></span>
+            {/* Batch 8: ONE truth — standby bookings ARE decisions
+                awaiting the trustee, so the headline counts them too.
+                It previously showed approvalsAwaiting alone (0 in the
+                demo) directly over its own "1 standby bookings" line. */}
+            <span className="text-2xl font-black text-temple-900 tnum"><CountUp value={approvalsAwaiting + standbyCount} /></span>
           </div>
           <p className="text-[10px] text-temple-600 mt-1">
             {t('surfaces.roleHome.standbyBookingsCount').replace('{count}', String(standbyCount))}
@@ -1344,7 +1373,7 @@ export const AccountantHome: React.FC<{ onNavigate: (id: string) => void; onOpen
     [treasury, yesterdayISO]
   );
   const pending80G = useMemo(
-    () => treasury.filter((tx) => tx.type === 'Income' && !tx.taxReceiptNumber),
+    () => treasury.filter((tx) => is80GPending(tx)),
     [treasury]
   );
   const pending80GTotal = pending80G.reduce((a, c) => a + (c.amount || 0), 0);
@@ -1523,7 +1552,7 @@ export const TrusteeHome: React.FC<{ onNavigate: (id: string) => void; onOpenQui
     [poojaBookings]
   );
   const pending80GCount = useMemo(
-    () => treasury.filter((tx) => tx.type === 'Income' && !tx.taxReceiptNumber).length,
+    () => treasury.filter((tx) => is80GPending(tx)).length,
     [treasury]
   );
 

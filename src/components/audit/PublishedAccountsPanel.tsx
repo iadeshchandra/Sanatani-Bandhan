@@ -31,6 +31,8 @@ import {
 import type { AggregatableTx } from '../../lib/treasuryAggregates';
 import { confirmDialog } from '../common/ui/ConfirmDialog';
 import { fetchFullTreasurySet } from '../../context/data/summaryStore';
+import { useData } from '../../context/DataContext';
+import { isDemoWorkspaceId } from '../../lib/workspaceKind';
 import {
   fetchPublishedAccounts,
   publishSnapshot,
@@ -46,6 +48,7 @@ export const PublishedAccountsPanel: React.FC = () => {
   const inr = useInr();
 
   const workspaceId = activeWorkspace?.id || '';
+  const { treasury } = useData();
   const [fullSet, setFullSet] = useState<AggregatableTx[] | null>(null);
   const [published, setPublished] = useState<PublishedAccountsDoc[]>([]);
   const [month, setMonth] = useState('');
@@ -57,6 +60,21 @@ export const PublishedAccountsPanel: React.FC = () => {
     if (!workspaceId) return;
     setLoading(true);
     try {
+      // Batch 8: in a DEMO workspace the ledger lives on the device
+      // (DataContext) — demo membership is local-only, so the
+      // Firestore reads below are permission-denied by construction
+      // and the panel opened with a spurious "Could not load the
+      // ledger for publishing" toast. Read the local plane instead
+      // (the same source the summary maintainer uses off-window) and
+      // start from an honestly empty published list. Real workspaces
+      // keep the Firestore path and its honest error toast.
+      if (isDemoWorkspaceId(workspaceId)) {
+        setFullSet(
+          treasury.filter((tx) => tx.workspaceId === workspaceId) as unknown as AggregatableTx[]
+        );
+        setPublished([]);
+        return;
+      }
       const [rows, pubs] = await Promise.all([
         fetchFullTreasurySet(workspaceId),
         fetchPublishedAccounts(workspaceId),

@@ -8,6 +8,9 @@ import { formatDateIST } from '../../utils/format';
 import { EmptyState } from '../common/EmptyState';
 import { DataExportButton } from '../common/DataExportButton';
 import { PreviewDataBadge } from '../common/PreviewDataBadge';
+import { useAuthWorkspace } from '../../context/AuthWorkspaceContext';
+import { allowsSeedData } from '../../lib/workspaceKind';
+import { localYmdDaysAgo, localYmdDaysAhead } from '../../lib/localDate';
 
 type RoomStatus = 'AVAILABLE' | 'OCCUPIED' | 'CLEANING';
 type BookingStatus = 'Confirmed' | 'CheckedIn' | 'CheckedOut' | 'Cancelled';
@@ -36,8 +39,35 @@ interface Booking {
 // five fixture rooms and a fictitious checked-in guest ("Rahul Sharma") —
 // none of it labelled sample. A real dharamshala starts with no rooms and
 // no stays until its own sevaks add them. Empty means empty.
+//
+// Batch 8: the law stands for real workspaces. In a DEMO workspace the
+// desk is the showroom for yatri stays, so it seeds the sample rooms
+// below (demo-gated, under the desk's own Preview badge, dates relative
+// to today) — a demo visitor judging the product by an empty desk was
+// the coherence defect, not the law.
 
 const todayStr = () => new Date().toISOString().slice(0, 10);
+
+const buildDemoRooms = (): Room[] => [
+  { id: 'dr_1', type: 'Single Room', capacity: 2, price: 500, floor: 'Ground Floor', status: 'OCCUPIED' },
+  { id: 'dr_2', type: 'Double Room', capacity: 3, price: 800, floor: 'Ground Floor', status: 'AVAILABLE' },
+  { id: 'dr_3', type: 'Family Room', capacity: 5, price: 1200, floor: 'First Floor', status: 'AVAILABLE' },
+  { id: 'dr_4', type: 'Dormitory (per bed)', capacity: 8, price: 200, floor: 'Ground Floor', status: 'AVAILABLE' },
+  { id: 'dr_5', type: 'Double Room', capacity: 3, price: 800, floor: 'First Floor', status: 'CLEANING' },
+];
+
+const buildDemoBookings = (): Booking[] => [
+  {
+    id: 'db_1', roomId: 'dr_1', guestName: 'Rameshwar Vyas', phone: '+91 98XXX XXXXX',
+    checkIn: localYmdDaysAgo(1), checkOut: localYmdDaysAhead(2), status: 'CheckedIn',
+    createdAt: Date.now() - 86400000,
+  },
+  {
+    id: 'db_2', roomId: 'dr_3', guestName: 'Sunita Rao & Family', phone: '+91 98XXX XXXXX',
+    checkIn: localYmdDaysAhead(3), checkOut: localYmdDaysAhead(5), status: 'Confirmed',
+    createdAt: Date.now() - 3600000,
+  },
+];
 
 export const DharamshalaDesk: React.FC = () => {
   const inr = useInr();
@@ -45,8 +75,10 @@ export const DharamshalaDesk: React.FC = () => {
   const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState<'rooms' | 'bookings'>('rooms');
 
-  const [rooms, setRooms] = useState<Room[]>([]);
-  const [bookings, setBookings] = useState<Booking[]>([]);
+  const { activeWorkspace } = useAuthWorkspace();
+  const isDemoPlane = allowsSeedData(activeWorkspace?.id);
+  const [rooms, setRooms] = useState<Room[]>(() => (isDemoPlane ? buildDemoRooms() : []));
+  const [bookings, setBookings] = useState<Booking[]>(() => (isDemoPlane ? buildDemoBookings() : []));
 
   // Booking modal state
   const [isBookingOpen, setIsBookingOpen] = useState(false);

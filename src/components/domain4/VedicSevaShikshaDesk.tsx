@@ -456,7 +456,26 @@ const GurukulShishyaDeskInner: React.FC = () => {
  * (The mount guard in workspaceRegistry denies 'restricted' mounts
  * before this renders; this dispatcher is the second line of defence.)
  */
-export const VedicSevaShikshaDesk: React.FC = () => {
+/**
+ * Batch 8: the mismatch notice must name the desk the visitor actually
+ * opened. This one component serves the whole shiksha family, and the
+ * notice previously carried a hardcoded Gurukul label — a visitor who
+ * opened "Weekend Heritage School" was told the Gurukul desk doesn't
+ * belong. App.tsx passes the active module id; the label resolves
+ * from it (sidebar names), defaulting to the Gurukul desk, which is
+ * this component's inner desk.
+ */
+const SHIKSHA_DESK_LABELS: Record<string, string> = {
+  gurukul: 'The Gurukul — Shishya Registry desk',
+  'gurukul-education': 'The Gurukul — Shishya Registry desk',
+  gurukulAcademy: 'The Shastric Academy & Grading desk',
+  vidyalaya: 'The Weekend Heritage School desk',
+  satsang: 'The Satsang, Kirtan & Discourse desk',
+  sanghaDrills: 'The Sangha & Shakha Mobilization desk',
+  sevaTrust: 'The Seva Trust desk',
+};
+
+export const VedicSevaShikshaDesk: React.FC<{ moduleId?: string }> = ({ moduleId }) => {
   const { activeWorkspace } = useAuthWorkspace();
   const surface = resolveShikshaDeskSurface(activeWorkspace?.type);
 
@@ -465,7 +484,7 @@ export const VedicSevaShikshaDesk: React.FC = () => {
   if (surface === 'restricted') {
     return (
       <DeskOrgMismatchNotice
-        deskLabel="The Gurukul & Shastra Education desk"
+        deskLabel={SHIKSHA_DESK_LABELS[moduleId || ''] || 'The Gurukul & Shastra Education desk'}
         orgType={activeWorkspace?.type}
       />
     );
