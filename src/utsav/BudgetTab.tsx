@@ -7,6 +7,8 @@ import { useToast } from '../context/ToastContext';
 import { useData } from '../context/DataContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
 import { useLanguage } from '../context/LanguageContext';
+import { fileOrPostPayout, type FileOrPostPayoutOutcome } from '../lib/fileOrPostPayout';
+import { resolveActorName } from '../bahikhata/bahikhataStore';
 
 /* Utsav One — budget planner: income vs expense heads, planned vs actual,
  * variance. Actuals can be posted to treasury (the cloud leg). */
@@ -21,7 +23,7 @@ export const BudgetTab: React.FC = () => {
   const { state, add, update, remove } = useUtsav();
   const { showToast } = useToast();
   const { addTreasuryTransaction } = useData();
-  const { activeWorkspace } = useAuthWorkspace();
+  const { activeWorkspace, firebaseUser, effectiveRole } = useAuthWorkspace();
   const [festivalId, setFestivalId] = useState(state.festivals[0]?.id || '');
   const [editing, setEditing] = useState<BudgetLine | null>(null);
   const [form, setForm] = useState(blank);
@@ -51,14 +53,14 @@ export const BudgetTab: React.FC = () => {
   };
 
   /** Post the actual amount to treasury (income or expense). */
-  const postToTreasury = (l: BudgetLine) => {
+  const postToTreasury = async (l: BudgetLine) => {
     if (l.treasuryTxId) { showToast(t('ritual.utsav.budget.toastAlreadyPosted'), 'warning'); return; }
     if (l.actual <= 0) { showToast(t('ritual.utsav.budget.toastZeroActual'), 'warning'); return; }
     const isIncome = l.kind === 'income';
     // L7: capture the REAL treasury transaction id — the line used to
     // store the literal string 'posted', which pointed at nothing.
     let postedTxId = '';
-    const ok = addTreasuryTransaction({
+    const tx: any = {
       workspaceId: activeWorkspace.id,
       date: new Date().toISOString(),
       type: isIncome ? 'Income' : 'Expense',
@@ -70,8 +72,39 @@ export const BudgetTab: React.FC = () => {
       purpose: `Festival ${isIncome ? 'income' : 'expense'} — ${l.head} (${fest.name})${l.notes ? ` — ${l.notes}` : ''}`,
       is80GEligible: false, taxReceiptIssued: false,
       devoteeName: isIncome ? 'Festival collection' : undefined,
-    }, (id) => { postedTxId = id; });
-    if (ok) {
+    };
+    const post = () => addTreasuryTransaction(tx, (id) => { postedTxId = id; });
+    // Maker–Checker Phase 1: EXPENSE lines at/above the workspace
+    // threshold are FILED for a checker's approval instead of
+    // posting (shared desk-layer helper, lib/fileOrPostPayout) —
+    // the line is marked posted only when the voucher actually
+    // posts. Income lines keep the direct path, exactly as before.
+    let outcome: FileOrPostPayoutOutcome;
+    try {
+      outcome = isIncome
+        ? (post() ? 'posted' : 'failed')
+        : await fileOrPostPayout({
+            tx,
+            actor: {
+              uid: firebaseUser?.uid || '',
+              name: resolveActorName([firebaseUser?.displayName], firebaseUser?.email || ''),
+              role: (effectiveRole as string) || '',
+            },
+            workspace: activeWorkspace as any,
+            workspaceId: activeWorkspace.id,
+            summary: `Payout · Festival Expense · ${inr(l.actual)}`,
+            post,
+          });
+    } catch (err) {
+      console.error(err);
+      showToast(t('ritual.utsav.budget.toastPostFailed'), 'error');
+      return;
+    }
+    if (outcome === 'filed') {
+      showToast(t('org.access.approvals.payoutFiled'), 'success');
+      return;
+    }
+    if (outcome === 'posted') {
       update('budget', l.id, { treasuryTxId: postedTxId });
       showToast(t('ritual.utsav.budget.toastPosted'), 'success');
     } else {

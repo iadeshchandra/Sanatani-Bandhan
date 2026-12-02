@@ -7,6 +7,8 @@ import { useToast } from '../context/ToastContext';
 import { useData } from '../context/DataContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
 import { useLanguage } from '../context/LanguageContext';
+import { fileOrPostPayout, type FileOrPostPayoutOutcome } from '../lib/fileOrPostPayout';
+import { resolveActorName } from '../bahikhata/bahikhataStore';
 
 /* Utsav One — vendor management: quotes, advances, final payments.
  * Payments post to treasury as festival expenses. */
@@ -22,7 +24,7 @@ export const VendorsTab: React.FC = () => {
   const { state, add, update, remove } = useUtsav();
   const { showToast } = useToast();
   const { addTreasuryTransaction } = useData();
-  const { activeWorkspace } = useAuthWorkspace();
+  const { activeWorkspace, firebaseUser, effectiveRole } = useAuthWorkspace();
   const [festivalId, setFestivalId] = useState(state.festivals[0]?.id || '');
   const [editing, setEditing] = useState<Vendor | null>(null);
   const [form, setForm] = useState(blank);
@@ -49,13 +51,13 @@ export const VendorsTab: React.FC = () => {
   };
 
   /** Record a payment (advance top-up or final) and post to treasury. */
-  const recordPayment = (v: Vendor) => {
+  const recordPayment = async (v: Vendor) => {
     const amt = Math.round(Number(payAmt[v.id]) || 0);
     if (amt <= 0) { showToast(t('ritual.utsav.vendors.toastNeedAmount'), 'warning'); return; }
     // L7: capture the REAL treasury transaction id (was the literal
     // string 'posted'). With several payments, this holds the latest.
     let postedTxId = '';
-    const ok = addTreasuryTransaction({
+    const tx: any = {
       workspaceId: activeWorkspace.id,
       date: new Date().toISOString(),
       type: 'Expense',
@@ -66,8 +68,36 @@ export const VendorsTab: React.FC = () => {
       paymentMode: 'UPI',
       purpose: `Vendor payment — ${v.name} (${v.category}) for ${fest.name}`,
       is80GEligible: false, taxReceiptIssued: false,
-    }, (id) => { postedTxId = id; });
-    if (ok) {
+    };
+    // Maker–Checker Phase 1: at/above the workspace threshold the
+    // payment is FILED for a checker's approval instead of posting
+    // (shared desk-layer helper, lib/fileOrPostPayout) — the vendor
+    // is marked paid only when the voucher actually posts, now or
+    // on approval.
+    let outcome: FileOrPostPayoutOutcome;
+    try {
+      outcome = await fileOrPostPayout({
+        tx,
+        actor: {
+          uid: firebaseUser?.uid || '',
+          name: resolveActorName([firebaseUser?.displayName], firebaseUser?.email || ''),
+          role: (effectiveRole as string) || '',
+        },
+        workspace: activeWorkspace as any,
+        workspaceId: activeWorkspace.id,
+        summary: `Payout · Festival Expense · ${inr(amt)} · ${v.name}`,
+        post: () => addTreasuryTransaction(tx, (id) => { postedTxId = id; }),
+      });
+    } catch (err) {
+      console.error(err);
+      showToast(t('ritual.utsav.vendors.toastPostFailed'), 'error');
+      return;
+    }
+    if (outcome === 'filed') {
+      showToast(t('org.access.approvals.payoutFiled'), 'success');
+      return;
+    }
+    if (outcome === 'posted') {
       const newPaid = v.paid + amt;
       const newAdvance = Math.max(v.advance, v.status === 'quoted' ? amt : v.advance);
       update('vendors', v.id, {

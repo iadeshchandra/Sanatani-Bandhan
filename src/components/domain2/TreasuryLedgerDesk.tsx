@@ -74,10 +74,7 @@ import { generateTaxReceiptPDF, generateTreasuryLedgerPDF } from '../../utils/pd
 import { receiptCoverageFor } from '../../lib/receiptCoverage';
 import { RecordHistory } from '../audit/RecordHistory';
 import { ApprovalsPanel } from '../org/ApprovalsPanel';
-import { approvalService } from '../../context/data/approvalsStore';
-import {
-  buildPayoutPayload, payoutApprovalThreshold, payoutNeedsApproval,
-} from '../../lib/approvals';
+import { fileOrPostPayout } from '../../lib/fileOrPostPayout';
 import { resolveActorName } from '../../bahikhata/bahikhataStore';
 import { consumeDeskPanel, DESK_PANEL_EVENT } from '../../lib/deskPanel';
 import { printThermalReceipt } from '../../utils/printUtils';
@@ -890,29 +887,86 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
       // ApprovalsPanel, and only then does it commit — through
       // this same canonical path (the panel's applier calls
       // addTreasuryTransaction with the approved payload).
-      if (
-        voucherType === 'Expense' &&
-        !workspaceId.startsWith('DEMO_') &&
-        payoutNeedsApproval(
-          { type: 'Expense', amount: numAmount },
-          payoutApprovalThreshold(activeWorkspace as any)
-        )
-      ) {
-        await approvalService.request(
-          {
-            workspaceId,
-            workspaceName: activeWorkspace?.name || '',
-            kind: 'treasury.payout',
-            payload: buildPayoutPayload(newTx) as unknown as Record<string, unknown>,
-            summary: `Payout · ${voucherCategory} · ${fmtAmount(numAmount)}${voucherEntityName ? ` · ${voucherEntityName}` : ''}`,
-            amount: numAmount,
-          },
-          {
-            uid: firebaseUser?.uid || '',
-            name: resolveActorName([firebaseUser?.displayName], firebaseUser?.email || ''),
-            role: (effectiveRole as string) || '',
+      // Maker–Checker Phase 1: the branch lives in the shared
+      // desk-layer helper (lib/fileOrPostPayout) — this desk, the
+      // extraction source, now calls it with its own post path
+      // below, behaviour unchanged.
+      const postVoucher = (): boolean => {
+
+        // C-8: addTreasuryTransaction returns false when the module quota blocks
+        // the write — never inject the voucher locally in that case, or the
+        // ledger would show money that was never persisted.
+        //
+        // Audit Batch 1: this desk no longer keeps a private copy of the
+        // voucher at all. It used to inject one (under a DIFFERENT id
+        // than DataContext's row), so after a cloud rollback the phantom
+        // copy could resurface through the desk's fallback list.
+        // DataContext is the one ledger; this desk renders it. And the
+        // success celebration now waits for onSettled — the write's
+        // actual outcome — instead of firing on the synchronous return.
+        // On failure DataContext has already shown the one honest error
+        // and rolled the row back; the form simply stays open.
+        setPostingVoucher(true);
+        const posted = addTreasuryTransaction(newTx, undefined, (ok) => {
+          setPostingVoucher(false);
+          if (!ok) return;
+          showToast(
+            `${voucherType === 'Income' ? 'Receipt' : 'Payment'} Voucher recorded on the General Ledger!`,
+            'success',
+            'Voucher Posted'
+          );
+
+          // Seva Suggestions — trigger (c): the first basic "Hundi Collection"
+          // voucher is the moment the full dual-custody Hundi Audit desk earns
+          // its place. Fires once per workspace.
+          if (
+            voucherCategory === 'Hundi Collection' &&
+            !milestoneFired(workspaceId, 'first-hundi-collection')
+          ) {
+            markMilestone(workspaceId, 'first-hundi-collection');
+            fireSuggestion(
+              workspaceId,
+              'hundi-audit',
+              {
+                en: 'You recorded a hundi collection — the Hundi & Golak Dual Audit desk opens it with two custodians and a tamper-proof count.',
+                hi: 'आपने हुंडी संग्रह दर्ज किया — हुंडी एवं गोलक दोहरी अंकेक्षण डेस्क इसे दो संरक्षकों और छेड़छाड़-रहित गिनती के साथ खोलता है।',
+                bn: 'আপনি হুন্ডি সংগ্রহ নথিভুক্ত করেছেন — হুন্ডি ও গোলক দ্বৈত নিরীক্ষা ডেস্ক দুই তত্ত্বাবধায়ক ও কারচুপি-মুক্ত গণনায় এটি খোলে।',
+              },
+              isModuleAvailable
+            );
           }
-        );
+          setShowVoucherModal(false);
+          // Reset form
+          setVoucherAmount('');
+          setVoucherEntityName('');
+          setVoucherPurpose('');
+          setVoucherRefNo('');
+          setVoucherMemoUrl('');
+        });
+        if (!posted) {
+          setPostingVoucher(false);
+          showToast(
+            t('org.finance.treasury.voucherNotRecordedTransactionQuotaReache'),
+            'error',
+            'Quota Reached'
+          );
+          return;
+        }
+        return posted;
+      };
+      const outcome = await fileOrPostPayout({
+        tx: newTx,
+        actor: {
+          uid: firebaseUser?.uid || '',
+          name: resolveActorName([firebaseUser?.displayName], firebaseUser?.email || ''),
+          role: (effectiveRole as string) || '',
+        },
+        workspace: activeWorkspace as any,
+        workspaceId,
+        summary: `Payout · ${voucherCategory} · ${fmtAmount(numAmount)}${voucherEntityName ? ` · ${voucherEntityName}` : ''}`,
+        post: postVoucher,
+      });
+      if (outcome === 'filed') {
         showToast(t('org.access.approvals.payoutFiled'), 'success');
         setShowVoucherModal(false);
         setVoucherAmount('');
@@ -922,66 +976,9 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
         setVoucherMemoUrl('');
         return;
       }
-
-      // C-8: addTreasuryTransaction returns false when the module quota blocks
-      // the write — never inject the voucher locally in that case, or the
-      // ledger would show money that was never persisted.
-      //
-      // Audit Batch 1: this desk no longer keeps a private copy of the
-      // voucher at all. It used to inject one (under a DIFFERENT id
-      // than DataContext's row), so after a cloud rollback the phantom
-      // copy could resurface through the desk's fallback list.
-      // DataContext is the one ledger; this desk renders it. And the
-      // success celebration now waits for onSettled — the write's
-      // actual outcome — instead of firing on the synchronous return.
-      // On failure DataContext has already shown the one honest error
-      // and rolled the row back; the form simply stays open.
-      setPostingVoucher(true);
-      const posted = addTreasuryTransaction(newTx, undefined, (ok) => {
-        setPostingVoucher(false);
-        if (!ok) return;
-        showToast(
-          `${voucherType === 'Income' ? 'Receipt' : 'Payment'} Voucher recorded on the General Ledger!`,
-          'success',
-          'Voucher Posted'
-        );
-
-        // Seva Suggestions — trigger (c): the first basic "Hundi Collection"
-        // voucher is the moment the full dual-custody Hundi Audit desk earns
-        // its place. Fires once per workspace.
-        if (
-          voucherCategory === 'Hundi Collection' &&
-          !milestoneFired(workspaceId, 'first-hundi-collection')
-        ) {
-          markMilestone(workspaceId, 'first-hundi-collection');
-          fireSuggestion(
-            workspaceId,
-            'hundi-audit',
-            {
-              en: 'You recorded a hundi collection — the Hundi & Golak Dual Audit desk opens it with two custodians and a tamper-proof count.',
-              hi: 'आपने हुंडी संग्रह दर्ज किया — हुंडी एवं गोलक दोहरी अंकेक्षण डेस्क इसे दो संरक्षकों और छेड़छाड़-रहित गिनती के साथ खोलता है।',
-              bn: 'আপনি হুন্ডি সংগ্রহ নথিভুক্ত করেছেন — হুন্ডি ও গোলক দ্বৈত নিরীক্ষা ডেস্ক দুই তত্ত্বাবধায়ক ও কারচুপি-মুক্ত গণনায় এটি খোলে।',
-            },
-            isModuleAvailable
-          );
-        }
-        setShowVoucherModal(false);
-        // Reset form
-        setVoucherAmount('');
-        setVoucherEntityName('');
-        setVoucherPurpose('');
-        setVoucherRefNo('');
-        setVoucherMemoUrl('');
-      });
-      if (!posted) {
-        setPostingVoucher(false);
-        showToast(
-          t('org.finance.treasury.voucherNotRecordedTransactionQuotaReache'),
-          'error',
-          'Quota Reached'
-        );
-        return;
-      }
+      // 'posted': postVoucher's onSettled owns the success
+      // celebration + form reset. 'failed': postVoucher already
+      // showed the quota toast and the form stays open.
     } catch (err) {
       console.error(err);
       setPostingVoucher(false);

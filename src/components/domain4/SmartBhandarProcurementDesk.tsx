@@ -36,6 +36,8 @@ import {
 } from 'lucide-react';
 import { useAuthWorkspace } from '../../context/AuthWorkspaceContext';
 import { useData } from '../../context/DataContext';
+import { fileOrPostPayout, type FileOrPostPayoutOutcome } from '../../lib/fileOrPostPayout';
+import { resolveActorName } from '../../bahikhata/bahikhataStore';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -411,7 +413,7 @@ export const SmartBhandarProcurementDesk: React.FC = () => {
   const { t } = useLanguage();
   const wsCurrency = useWorkspaceCurrency();
   const inr = useInr();
-  const { activeWorkspace, currentUser } = useAuthWorkspace();
+  const { activeWorkspace, currentUser, firebaseUser, effectiveRole } = useAuthWorkspace();
   const { addTreasuryTransaction } = useData();
   const { showToast } = useToast();
 
@@ -639,7 +641,7 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
   };
 
   // 4. Accept GRN and Post Treasury Ledger Entry
-  const handleExecuteAcceptGRN = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleExecuteAcceptGRN = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!selectedPOForGRN) return;
 
@@ -696,23 +698,43 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
       p.id === selectedPOForGRN.id ? { ...p, status: 'FULFILLED' as const } : p
     );
 
-    // Step C: Post into Central Treasury Ledger as EXPENSE
+    // Step C: Post into Central Treasury Ledger as EXPENSE —
+    // Maker–Checker Phase 1: at/above the workspace threshold the
+    // settlement is FILED for a checker's approval instead of
+    // posting (shared desk-layer helper, lib/fileOrPostPayout).
+    // Stock, PO and GRN above stand either way; on 'filed' the GRN
+    // honestly shows Pending (not POSTED TO TREASURY) until a
+    // checker approves and the voucher posts.
+    const tx: any = {
+      workspaceId: activeWorkspace?.id || 'DEMO_ws-mandir',
+      date: new Date().toISOString().split('T')[0],
+      type: 'Expense',
+      category: 'Bhandar & Ration Procurement',
+      amount: selectedPOForGRN.totalAmount,
+      handledBy: currentUser?.name || 'Bhandari Karyakarta',
+      vendorName: selectedPOForGRN.vendorName,
+      paymentMode: 'Bank Transfer',
+      referenceNo: `${grnNum} (PO: ${selectedPOForGRN.poNumber})`,
+      purpose: `Automated Bhandar GRN settlement for ${selectedPOForGRN.items.length} items. Inwarded to temple store.`,
+    };
+    let outcome: FileOrPostPayoutOutcome | null = null;
     try {
-      addTreasuryTransaction({
-        workspaceId: activeWorkspace?.id || 'DEMO_ws-mandir',
-        date: new Date().toISOString().split('T')[0],
-        type: 'Expense',
-        category: 'Bhandar & Ration Procurement',
-        amount: selectedPOForGRN.totalAmount,
-        handledBy: currentUser?.name || 'Bhandari Karyakarta',
-        vendorName: selectedPOForGRN.vendorName,
-        paymentMode: 'Bank Transfer',
-        referenceNo: `${grnNum} (PO: ${selectedPOForGRN.poNumber})`,
-        purpose: `Automated Bhandar GRN settlement for ${selectedPOForGRN.items.length} items. Inwarded to temple store.`,
+      outcome = await fileOrPostPayout({
+        tx,
+        actor: {
+          uid: firebaseUser?.uid || '',
+          name: resolveActorName([firebaseUser?.displayName], firebaseUser?.email || ''),
+          role: (effectiveRole as string) || '',
+        },
+        workspace: activeWorkspace as any,
+        workspaceId: tx.workspaceId,
+        summary: `Payout · Bhandar & Ration Procurement · ${inr(selectedPOForGRN.totalAmount)} · ${selectedPOForGRN.vendorName}`,
+        post: () => addTreasuryTransaction(tx),
       });
     } catch (err) {
       console.warn('Treasury auto-post simulation:', err);
     }
+    if (outcome === 'filed') newGRN.treasuryPosted = false;
 
     persistItems(updatedItems);
     persistPOs(updatedPOs);
@@ -722,11 +744,15 @@ _Bhandar & Rasoi Desk - Sanatani Bandhan ERP_`;
     setSelectedPOForGRN(null);
     setViewingGRNVoucher(newGRN);
 
-    showToast(
-      `GRN ${grnNum} Accepted! Inventory incremented & ${inr(newGRN.totalAmount)} posted to Treasury Ledger! 📦⚡`,
-      'success',
-      'GRN & Treasury Synced'
-    );
+    if (outcome === 'filed') {
+      showToast(t('org.access.approvals.payoutFiled'), 'success', 'GRN & Treasury Synced');
+    } else {
+      showToast(
+        `GRN ${grnNum} Accepted! Inventory incremented & ${inr(newGRN.totalAmount)} posted to Treasury Ledger! 📦⚡`,
+        'success',
+        'GRN & Treasury Synced'
+      );
+    }
   };
 
   // 5. Reserve Recipe BOM Stock for an Upcoming Event

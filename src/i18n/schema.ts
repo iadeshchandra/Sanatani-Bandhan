@@ -3640,6 +3640,7 @@ export interface TranslationSchema {
       notes: string;
       need: string;
       added: string;
+      toastPostFailed: string;
       record: string;
       expenseLog: string;
     };

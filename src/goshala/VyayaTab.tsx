@@ -8,6 +8,8 @@ import { useToast } from '../context/ToastContext';
 import { useData } from '../context/DataContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
 import { useLanguage } from '../context/LanguageContext';
+import { fileOrPostPayout, type FileOrPostPayoutOutcome } from '../lib/fileOrPostPayout';
+import { resolveActorName } from '../bahikhata/bahikhataStore';
 import { confirmDialog } from '../components/common/ui/ConfirmDialog';
 
 /* Goshala One — Vyaya (expenses): feed, vet, staff, maintenance — posted
@@ -19,7 +21,7 @@ export const VyayaTab: React.FC = () => {
   const inr = useInr();
   const { state, add, remove } = useGoshala();
   const { addTreasuryTransaction } = useData();
-  const { activeWorkspace } = useAuthWorkspace();
+  const { activeWorkspace, firebaseUser, effectiveRole } = useAuthWorkspace();
   const { t } = useLanguage();
   const { showToast } = useToast();
   const [f, setF] = useState({ date: todayISO(), head: 'feed' as ExpenseHead, amount: 0, paidTo: '', paymentMode: 'Cash', notes: '' });
@@ -31,17 +33,50 @@ export const VyayaTab: React.FC = () => {
     return { month, byHead };
   }, [state.expenses]);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!(f.amount > 0)) { showToast(t('suites.goshala.vyaya.need'), 'warning'); return; }
-    const ok = addTreasuryTransaction({
+    const tx: any = {
       workspaceId: activeWorkspace.id,
       date: new Date(f.date).toISOString(), type: 'Expense', category: 'Gau Seva (Expense)',
       subcategory: `Goshala One — ${f.head}`, amount: Number(f.amount), handledBy: 'Goshala Karyalaya',
       paymentMode: f.paymentMode, purpose: `Goshala expense — ${f.head}${f.paidTo ? ` → ${f.paidTo}` : ''}${f.notes ? ` (${f.notes})` : ''}`,
-    });
-    add('expenses', { id: uid('e'), date: f.date, head: f.head, amount: Number(f.amount), paidTo: f.paidTo || undefined, paymentMode: f.paymentMode, treasuryTxId: ok ? 'posted' : undefined, notes: f.notes || undefined });
-    showToast(t('suites.goshala.vyaya.added'), 'success');
+    };
+    // The goshala expense log is this tab's own book — it is kept in
+    // every outcome; only the treasury marker and the message differ.
+    const recordLocal = (treasuryTxId: string | undefined) =>
+      add('expenses', { id: uid('e'), date: f.date, head: f.head, amount: Number(f.amount), paidTo: f.paidTo || undefined, paymentMode: f.paymentMode, treasuryTxId, notes: f.notes || undefined });
+    // Maker–Checker Phase 1: at/above the workspace threshold the
+    // expense is FILED for a checker's approval instead of posting
+    // (shared desk-layer helper, lib/fileOrPostPayout).
+    let outcome: FileOrPostPayoutOutcome;
+    try {
+      outcome = await fileOrPostPayout({
+        tx,
+        actor: {
+          uid: firebaseUser?.uid || '',
+          name: resolveActorName([firebaseUser?.displayName], firebaseUser?.email || ''),
+          role: (effectiveRole as string) || '',
+        },
+        workspace: activeWorkspace as any,
+        workspaceId: activeWorkspace.id,
+        summary: `Payout · Gau Seva (Expense) · ${inr(Number(f.amount))}${f.paidTo ? ` · ${f.paidTo}` : ''}`,
+        post: () => addTreasuryTransaction(tx),
+      });
+    } catch (err) {
+      console.error(err);
+      recordLocal(undefined);
+      showToast(t('suites.goshala.vyaya.toastPostFailed'), 'error');
+      setF({ date: todayISO(), head: 'feed', amount: 0, paidTo: '', paymentMode: 'Cash', notes: '' });
+      return;
+    }
+    if (outcome === 'filed') {
+      recordLocal(undefined);
+      showToast(t('org.access.approvals.payoutFiled'), 'success');
+    } else {
+      recordLocal(outcome === 'posted' ? 'posted' : undefined);
+      showToast(t('suites.goshala.vyaya.added'), 'success');
+    }
     setF({ date: todayISO(), head: 'feed', amount: 0, paidTo: '', paymentMode: 'Cash', notes: '' });
   };
 

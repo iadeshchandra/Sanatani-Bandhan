@@ -23,6 +23,8 @@ import {
 } from 'lucide-react';
 import { useAuthWorkspace } from '../../context/AuthWorkspaceContext';
 import { useData } from '../../context/DataContext';
+import { fileOrPostPayout, type FileOrPostPayoutOutcome } from '../../lib/fileOrPostPayout';
+import { resolveActorName } from '../../bahikhata/bahikhataStore';
 import { FleetVehicle } from '../../types';
 import { useToast } from '../../context/ToastContext';
 import { exportToCSV } from '../../utils/csvEngine';
@@ -70,7 +72,7 @@ export const VahanFleetDesk: React.FC = () => {
   const { t } = useLanguage();
   const inr = useInr();
   const wsCurrency = useWorkspaceCurrency();
-  const { activeWorkspace, currentRole } = useAuthWorkspace();
+  const { activeWorkspace, currentRole, firebaseUser, effectiveRole } = useAuthWorkspace();
   const {
     fleetVehicles, fuelLogs, serviceRecords,
     addFleetVehicle, updateFleetVehicle, deleteFleetVehicle,
@@ -228,6 +230,15 @@ export const VahanFleetDesk: React.FC = () => {
     }
   };
 
+  // Maker–Checker Phase 1: the approval actor, built the
+  // ApprovalsPanel way (Firebase uid — the self-approval law compares
+  // it against the decider's uid).
+  const payoutActor = () => ({
+    uid: firebaseUser?.uid || '',
+    name: resolveActorName([firebaseUser?.displayName], firebaseUser?.email || ''),
+    role: (effectiveRole as string) || '',
+  });
+
   // ---------- Fuel logging ----------
   const lastOdoFor = (vehicleId: string): number => {
     const logs = fuelLogs.filter((l) => l.vehicleId === vehicleId);
@@ -241,7 +252,7 @@ export const VahanFleetDesk: React.FC = () => {
     setIsFuelModalOpen(true);
   };
 
-  const handleLogFuel = (e: React.FormEvent) => {
+  const handleLogFuel = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!loggingVehicle) return;
     if (!fLiters || !fRate || fOdo === '') {
@@ -268,8 +279,12 @@ export const VahanFleetDesk: React.FC = () => {
     });
     if (!ok) return;
 
-    // Auto-post Expense to Treasury Ledger
-    addTreasuryTransaction({
+    // Auto-post Expense to Treasury Ledger — Maker–Checker Phase 1:
+    // at/above the workspace threshold the expense is FILED for a
+    // checker's approval instead of posting (shared desk-layer
+    // helper, lib/fileOrPostPayout). The fuel log above stands
+    // either way; the message says which happened.
+    const tx: any = {
       workspaceId: activeWorkspace.id,
       type: 'Expense',
       category: 'Vehicle Fuel & Maintenance',
@@ -280,8 +295,28 @@ export const VahanFleetDesk: React.FC = () => {
       paymentMode: fMode,
       purpose: `Fuel — ${loggingVehicle.registrationNo} — ${Number(fLiters)}L @ ${inr(Number(fRate))}/L`,
       vendorName: fStation.trim() || undefined,
-    });
-    showToast(t('surfaces.vahanFleet.treasuryAutoPostedFuelExpense'), 'info', 'Treasury Sync');
+    };
+    let outcome: FileOrPostPayoutOutcome;
+    try {
+      outcome = await fileOrPostPayout({
+        tx,
+        actor: payoutActor(),
+        workspace: activeWorkspace as any,
+        workspaceId: activeWorkspace.id,
+        summary: `Payout · Vehicle Fuel & Maintenance · ${inr(total)}${fStation.trim() ? ` · ${fStation.trim()}` : ''}`,
+        post: () => addTreasuryTransaction(tx),
+      });
+    } catch (err) {
+      console.error(err);
+      showToast(t('surfaces.vahanFleet.toastPostFailed'), 'error', 'Treasury Sync');
+      setIsFuelModalOpen(false);
+      return;
+    }
+    if (outcome === 'filed') {
+      showToast(t('org.access.approvals.payoutFiled'), 'success', 'Treasury Sync');
+    } else {
+      showToast(t('surfaces.vahanFleet.treasuryAutoPostedFuelExpense'), 'info', 'Treasury Sync');
+    }
     setIsFuelModalOpen(false);
   };
 
@@ -293,7 +328,7 @@ export const VahanFleetDesk: React.FC = () => {
     setIsServiceModalOpen(true);
   };
 
-  const handleLogService = (e: React.FormEvent) => {
+  const handleLogService = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!serviceVehicle) return;
     if (!sCost) {
@@ -314,8 +349,10 @@ export const VahanFleetDesk: React.FC = () => {
     });
     if (!ok) return;
 
-    // Auto-post Expense to Treasury Ledger
-    addTreasuryTransaction({
+    // Auto-post Expense to Treasury Ledger — Maker–Checker Phase 1:
+    // same gate as the fuel post above (shared desk-layer helper);
+    // the service record stands either way, the message says which.
+    const tx: any = {
       workspaceId: activeWorkspace.id,
       type: 'Expense',
       category: 'Vehicle Fuel & Maintenance',
@@ -326,8 +363,28 @@ export const VahanFleetDesk: React.FC = () => {
       paymentMode: sMode,
       purpose: `Service (${sType}) — ${serviceVehicle.registrationNo}`,
       vendorName: sVendor.trim() || undefined,
-    });
-    showToast(t('surfaces.vahanFleet.treasuryAutoPostedServiceExpense'), 'info', 'Treasury Sync');
+    };
+    let outcome: FileOrPostPayoutOutcome;
+    try {
+      outcome = await fileOrPostPayout({
+        tx,
+        actor: payoutActor(),
+        workspace: activeWorkspace as any,
+        workspaceId: activeWorkspace.id,
+        summary: `Payout · Vehicle Fuel & Maintenance · ${inr(Number(sCost))}${sVendor.trim() ? ` · ${sVendor.trim()}` : ''}`,
+        post: () => addTreasuryTransaction(tx),
+      });
+    } catch (err) {
+      console.error(err);
+      showToast(t('surfaces.vahanFleet.toastPostFailed'), 'error', 'Treasury Sync');
+      setIsServiceModalOpen(false);
+      return;
+    }
+    if (outcome === 'filed') {
+      showToast(t('org.access.approvals.payoutFiled'), 'success', 'Treasury Sync');
+    } else {
+      showToast(t('surfaces.vahanFleet.treasuryAutoPostedServiceExpense'), 'info', 'Treasury Sync');
+    }
     setIsServiceModalOpen(false);
   };
 
