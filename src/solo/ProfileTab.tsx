@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { formatMoney } from '../lib/money';
 import { useSolo } from './SoloContext';
+import { isPhoneClaimConflict } from '../lib/phoneRegistry';
 import { useSoloStore } from './soloStore';
 import { Card, T, Btn, Field, inputCls, useLocaleText } from './ui';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
@@ -218,6 +219,20 @@ export const ProfileTab: React.FC = () => {
         homeRegion: form.homeRegion.trim() || undefined,
       });
       showToast(tr('solo.profile.saved', 'Profile saved', 'প্রোফাইল সংরক্ষিত', 'परिचय सहेजा गया'), 'success');
+    } catch (err) {
+      // Phase 2: the number belongs to another account — updateProfile
+      // refused the whole save before writing anything.
+      if (isPhoneClaimConflict(err)) {
+        showToast(
+          tr(
+            'surfaces.phoneRegistry.conflict',
+            'This phone number is already linked to another Sanatani account, so it was not saved. If your family shares this number, the platform owner can free it for you.',
+            'এই ফোন নম্বরটি ইতিমধ্যে অন্য একটি সনাতনী অ্যাকাউন্টের সঙ্গে যুক্ত আছে, তাই এটি সংরক্ষণ করা হয়নি। আপনার পরিবার যদি এই নম্বরটি ভাগ করে ব্যবহার করে, প্ল্যাটফর্মের মালিক এটি আপনার জন্য মুক্ত করে দিতে পারেন।',
+            'यह फोन नंबर पहले से किसी अन्य सनातनी खाते से जुड़ा है, इसलिए यह सहेजा नहीं गया। यदि आपका परिवार यह नंबर साझा करता है, तो प्लेटफ़ॉर्म स्वामी इसे आपके लिए मुक्त कर सकते हैं।'
+          ),
+          'error'
+        );
+      }
     } finally {
       setSaving(false);
     }

@@ -302,6 +302,10 @@ export interface TranslationSchema {
     // ACCOUNT INTEGRITY P1 (2026-11-29) — the Profile tab's
     // completeness card (essential fields only). en/hi/bn authored.
     profileComplete?: { [key: string]: string };
+    // ACCOUNT INTEGRITY PHASE 2 (2026-12-02) — the phoneRegistry
+    // surfaces: the profile-save conflict message + the GodMode
+    // Phone Registry release tool. Authored in all 10.
+    phoneRegistry?: { [key: string]: string };
     // FOUR PILLARS (2026-11-24) — the section headers inside Personal.
     pillars?: { [key: string]: string };
     // NOTIFICATION WAVE 3 (2026-11-24) — the Suchana centre's copy,

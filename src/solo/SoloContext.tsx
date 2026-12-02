@@ -9,6 +9,12 @@ import {
   MintDetails,
 } from './soloSession';
 import { syncPublicProjection } from '../social/devoteeService';
+import {
+  claimPhone,
+  isPhoneClaimConflict,
+  normalisePhone,
+  releasePhone,
+} from '../lib/phoneRegistry';
 
 /* SoloContext — the Universal Sanatani ID spine.
  * =====================================================================
@@ -101,6 +107,33 @@ export const SoloProvider: React.FC<{ uid: string | null; children: React.ReactN
       // Privilege fields are never client-writable (rules enforce too).
       const { id, verificationTier, roles, synced, createdAt, gotra, ...safe } = patch as any;
       const next = { ...profile, ...safe, ...(gotra !== undefined ? { gotra } : {}), updatedAt: now() };
+      // Account Integrity Phase 2 — one phone, one account. A phone
+      // save/change claims the number in phoneRegistry BEFORE anything
+      // is written: on conflict this throws PhoneClaimConflictError and
+      // the contested number never reaches the profile. A claim that
+      // fails for any other reason (offline) does NOT block the save —
+      // the claim simply lands on a later save. Demo/anonymous sessions
+      // skip the registry entirely (the service refuses them too).
+      const newPhone = typeof safe.phone === 'string' ? safe.phone.trim() : undefined;
+      const oldPhone = profile.phone || undefined;
+      const phoneCleared = 'phone' in safe && !newPhone && !!oldPhone;
+      let claimedNew = false;
+      if (newPhone) {
+        const card = { displayName: next.displayName || '', universalId: profile.id };
+        const newE164 = normalisePhone(newPhone);
+        if (newE164 && newE164 !== normalisePhone(oldPhone || '')) {
+          try {
+            await claimPhone(uid, newPhone, card);
+            claimedNew = true;
+          } catch (err) {
+            if (isPhoneClaimConflict(err)) throw err;
+            /* offline — save proceeds; the claim retries on a later save */
+          }
+        } else if (newE164) {
+          // Same number re-saved — refresh the public card, never blocking.
+          void claimPhone(uid, newPhone, card).catch(() => undefined);
+        }
+      }
       setProfile(next);
       try {
         // Public doc: everything except gotra (sensitive → private subcollection).
@@ -128,6 +161,12 @@ export const SoloProvider: React.FC<{ uid: string | null; children: React.ReactN
         });
       } catch {
         /* offline — local copy is authoritative for the session */
+      }
+      // Phase 2: free the OLD number once the new state is saved —
+      // best-effort, and only ever a number this account actually owns
+      // (releasePhone checks ownership itself).
+      if (oldPhone && (claimedNew || phoneCleared)) {
+        void releasePhone(uid, oldPhone).catch(() => undefined);
       }
     },
     [uid, profile]

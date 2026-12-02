@@ -55,7 +55,7 @@ export const DELEGATED_ADMIN_ROLES: readonly DelegatedAdminRole[] = ['admin', 'm
 
 /** Every GodMode console tab id (mirrors GodModeConsole2's TabId union). */
 export const GODMODE_TAB_IDS = [
-  'overview', 'users', 'admins', 'workspaces', 'verification', 'moderation',
+  'overview', 'users', 'phones', 'admins', 'workspaces', 'verification', 'moderation',
   'suggestions',
   'billing', 'commission', 'finance', 'marketplace', 'professionals',
   'growth', 'apikeys', 'translations', 'ranking', 'messages', 'notices', 'database',
@@ -73,6 +73,9 @@ export type GodModeTabId = (typeof GODMODE_TAB_IDS)[number];
 export const OWNER_ONLY_TABS: readonly GodModeTabId[] = [
   'apikeys', 'billing', 'commission', 'finance',
   'database', 'settings', 'system', 'admins',
+  // Account Integrity Phase 2: the phone-registry release tool frees a
+  // number from an account — an identity action, never delegable.
+  'phones',
 ];
 
 /** Delegated `admin`: everything except the owner-only set. */

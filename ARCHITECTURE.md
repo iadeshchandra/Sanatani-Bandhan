@@ -1003,3 +1003,47 @@ geometry only — no behaviour, data or rules changes.
   timestamp; read by SuperAdmin/owner only; update/delete never.
   Until this ship the reporter treated permission-denied as terminal
   for the session; it is live from this deploy.
+
+## Account Integrity Phase 2 — phoneRegistry (2026-12-02)
+
+- NEW collection `phoneRegistry/{phoneE164}` (owner-flagged and
+  approved 2026-11-29): one phone number, one real account. The doc
+  id is the number in canonical E.164 (via the one geo-aware parser,
+  `parsePhone` in `src/utils/validation.ts`); the doc is the owner's
+  minimal public card { uid, displayName, universalId, claimedAt,
+  updatedAt } — public by design, so lookups never read the private
+  profile (`sanataniProfiles` is self/owner-read since Batch 0).
+- Service: `src/lib/phoneRegistry.ts` — normalisePhone / claimPhone /
+  releasePhone / releasePhoneForUid / lookupByPhone /
+  adminReleasePhone, with the typed `PhoneClaimConflictError`. A claim
+  is a transaction: absent → create, mine → refresh (claimedAt kept),
+  another's → conflict and nothing written. Every entry point
+  re-checks the live session — demo/anonymous sessions and uid
+  mismatches silently no-op, so a demo can never claim or release.
+- Wiring: `SoloContext.updateProfile` (the one profile-save path)
+  claims BEFORE writing when the phone changes — a conflict throws
+  and the contested number never reaches the profile; the old number
+  is released after a successful change/clear. A fresh mint claims
+  best-effort after its cloud write; legacy numbers backfill at the
+  owner's first interactive profile save. `releasePhoneForUid` is the
+  ready hook for the Phase-4 erasure path (no in-app account-deletion
+  flow exists yet).
+- Family-link-by-phone RESTORED: `lookupProfileBySanIdOrPhone`
+  (src/crisis/historyService.ts) resolves a phone through the
+  registry and returns the same { uid, sanId, displayName } shape the
+  invite flow already stored from — the private-profile query that
+  Batch 0 denied is gone.
+- GodMode: a new owner-only `phones` tab ("Phone Registry",
+  platformAdminRoles OWNER_ONLY_TABS; tab pin 24 → 25) — look up a
+  number's owner card and release it behind the house confirm, for
+  the genuine family-shared-phone case.
+- Rules: one compact block after clientErrors — get by any signed-in
+  non-anonymous user (exact-number lookup), list SuperAdmin/owner
+  only, create only self-attributed by a real account, update only
+  the owner with the uid field pinned (or SuperAdmin/owner), delete
+  by the owner or SuperAdmin/owner. 42,570 → 42,693 tokens (+123).
+- i18n: +13 `surfaces.phoneRegistry` leaves ×10 (census 7,918 →
+  7,931; surfaces slice pin 2,449 → 2,462). Tests:
+  `src/lib/__tests__/phoneRegistry.test.ts` (in-memory transaction
+  fake: normaliser, claim/refresh/conflict, demo refusal, release,
+  lookup).

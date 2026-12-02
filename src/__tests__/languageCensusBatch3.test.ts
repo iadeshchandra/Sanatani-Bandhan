@@ -9,13 +9,16 @@
  * This census statically imports every fragment of every language (the
  * same seven fragments src/i18n/translations.ts deep-merges at runtime),
  * unions their leaf paths, and asserts:
- *   1. EXACT TOTAL: every language carries exactly 7,918 leaves
+ *   1. EXACT TOTAL: every language carries exactly 7,931 leaves
  *      (Batch 3 closing census, 2026-12-01: 6,714 at batch start
  *      + 280 Solo labels + 911 desk/public-shelf/godmode leaves;
  *      AUDIT BATCH 7 adds 2 — surfaces.yatraCommand.ccSampleBanner
  *      and surfaces.tacticalRadar.simBanner, the permanent SAMPLE /
  *      SIMULATION banners for the two live-mounted simulation
- *      surfaces — taking the total to 7,918).
+ *      surfaces — taking the total to 7,918. ACCOUNT INTEGRITY
+ *      PHASE 2 (2026-12-02) adds 13 — the surfaces.phoneRegistry
+ *      bucket (the profile-save conflict message + the GodMode
+ *      Phone Registry release tool) — taking the total to 7,931).
  *   2. FULL PARITY: every language's leaf-path set is identical to en's.
  *   3. NO EMPTY LEAVES: every value is a non-empty string.
  *
@@ -129,9 +132,9 @@ for (const [code, frags] of Object.entries(FRAGMENTS)) {
 }
 
 describe('full-dictionary census (Batch 3)', () => {
-  it('every language carries exactly 7,918 leaves', () => {
+  it('every language carries exactly 7,931 leaves', () => {
     for (const [code, m] of Object.entries(perLang)) {
-      expect({ code, leaves: m.size }).toEqual({ code, leaves: 7918 });
+      expect({ code, leaves: m.size }).toEqual({ code, leaves: 7931 });
     }
   });
   it('every language has the identical leaf-path set as en', () => {

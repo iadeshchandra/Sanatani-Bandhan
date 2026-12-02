@@ -29,7 +29,7 @@ import {
   Lock, KeyRound, LayoutDashboard, Users, Building2, BadgeCheck,
   ShieldAlert, CreditCard, MessageSquare, ScrollText, Server,
   X, AlertTriangle, CheckCircle2, RefreshCw,
-  Database, Megaphone, SlidersHorizontal, LifeBuoy, HandCoins, Store, Crown, Rocket,
+  Database, Megaphone, SlidersHorizontal, LifeBuoy, HandCoins, Store, Crown, Rocket, Phone,
   Wallet, Languages, ShieldCheck, Feather,
 } from 'lucide-react';
 import { auth, signInWithEmailAndPassword, signInWithPopup, googleProvider, sendPasswordResetEmail } from '../../firebase';
@@ -57,6 +57,7 @@ import { CopilotLauncher } from '../../ai/godmode/CopilotPanel';
 import { AdminsTab } from './godmode/AdminsTab';
 import { SuggestionTriageTab } from './godmode/SuggestionTriageTab';
 import { PlatformNoticesTab } from './godmode/PlatformNoticesTab';
+import { PhoneRegistryTab } from './godmode/PhoneRegistryTab';
 import { ConsoleHeader } from './godmode/ConsoleHeader';
 import { NeedsAttention } from './godmode/NeedsAttention';
 import { useConsoleStatus } from './godmode/useConsoleStatus';
@@ -70,7 +71,7 @@ interface GodModeConsole2Props {
   onClose: () => void;
 }
 
-type TabId = 'overview' | 'users' | 'admins' | 'workspaces' | 'verification' | 'moderation'
+type TabId = 'overview' | 'users' | 'phones' | 'admins' | 'workspaces' | 'verification' | 'moderation'
   | 'suggestions'
   | 'billing' | 'commission' | 'finance' | 'messages' | 'notices' | 'audit'
   | 'database' | 'content' | 'settings' | 'support' | 'marketplace'
@@ -79,6 +80,7 @@ type TabId = 'overview' | 'users' | 'admins' | 'workspaces' | 'verification' | '
 const TABS: Array<{ id: TabId; label: string; icon: React.ReactNode }> = [
   { id: 'overview', label: 'Insights', icon: <LayoutDashboard className="w-4 h-4" /> },
   { id: 'users', label: 'Users', icon: <Users className="w-4 h-4" /> },
+  { id: 'phones', label: 'Phone Registry', icon: <Phone className="w-4 h-4" /> },
   { id: 'admins', label: 'Admins', icon: <ShieldCheck className="w-4 h-4" /> },
   { id: 'workspaces', label: 'Workspaces', icon: <Building2 className="w-4 h-4" /> },
   { id: 'verification', label: 'Verification', icon: <BadgeCheck className="w-4 h-4" /> },
@@ -682,6 +684,7 @@ export const GodModeConsole2: React.FC<GodModeConsole2Props> = ({ isOpen, onClos
     switch (tab) {
       case 'overview': return <InsightsTab goToTab={(t: string) => setTab(t as TabId)} />;
       case 'users': return <UsersTab />;
+      case 'phones': return <PhoneRegistryTab />;
       case 'admins': return <AdminsTab />;
       case 'workspaces': return <WorkspacesTab />;
       case 'verification': return <VerificationTab />;

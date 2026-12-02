@@ -234,7 +234,12 @@ describe('surfaces + vibe dict completeness (en/hi/bn authored)', () => {
     // SIMULATION banners on the two live-mounted simulation
     // surfaces), in all 10 languages. en/hi/bn authored;
     // gu/kn/ml/mr/sa/ta/te are careful drafts (proofread follow-up).
-    expect(keysOf(en).length).toBe(2449);
+    // ACCOUNT INTEGRITY PHASE 2 (2026-12-02) raises the slice pin
+    // to 2462: +13 leaves — the surfaces.phoneRegistry bucket (the
+    // profile-save conflict message + the GodMode Phone Registry
+    // release tool), in all 10 languages. en/hi/bn authored;
+    // gu/kn/ml/mr/sa/ta/te are careful drafts (proofread follow-up).
+    expect(keysOf(en).length).toBe(2462);
     for (const bucket of Object.keys(en)) {
       for (const leaf of Object.keys(en[bucket])) {
         for (const dict of [en, hi, bn]) {

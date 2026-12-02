@@ -231,6 +231,8 @@ describe('tab classification is exhaustive', () => {
     }
     // J3 (2026-11-01): +1 — the Margdarshan Suggestions triage tab.
     // NOTIFICATION WAVE 4 (2026-11-24): +1 — the platform Notices desk.
-    expect(GODMODE_TAB_IDS.length).toBe(24); // 21 legacy tabs + admins + suggestions + notices
+    // ACCOUNT INTEGRITY PHASE 2 (2026-12-02): +1 — the owner-only
+    // Phone Registry release tool.
+    expect(GODMODE_TAB_IDS.length).toBe(25); // 21 legacy tabs + admins + suggestions + notices + phones
   });
 });

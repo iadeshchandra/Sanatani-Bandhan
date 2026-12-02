@@ -4883,5 +4883,20 @@ match /fileVault/{fileId} {
       allow update, delete: if false;
     }
 
+    // Account Integrity Phase 2: one phone number, one real account.
+    // Doc id is the phone in canonical E.164; the doc is the owner's
+    // minimal public card (uid, displayName, universalId, claimedAt,
+    // updatedAt) so family-link lookups never read the private profile.
+    match /phoneRegistry/{phone} {
+      allow get: if isLoggedIn() && !isAnonymous();
+      allow list: if saOrOwner();
+      allow create: if isLoggedIn() && !isAnonymous()
+        && request.resource.data.uid == request.auth.uid;
+      allow update: if (resource.data.uid == request.auth.uid
+          && request.resource.data.uid == resource.data.uid)
+        || saOrOwner();
+      allow delete: if resource.data.uid == request.auth.uid || saOrOwner();
+    }
+
   }
 }

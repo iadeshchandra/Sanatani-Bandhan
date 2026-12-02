@@ -34,6 +34,7 @@ import {
   type DocumentData,
 } from 'firebase/firestore';
 import { db } from '../firebase';
+import { lookupByPhone } from '../lib/phoneRegistry';
 import {
   type CrisisEvent,
   type CrisisResponse,
@@ -605,26 +606,18 @@ export async function lookupProfileBySanIdOrPhone(
       /* denied / offline — fall through to "not found" */
     }
   }
-  // Phone resolution intentionally stays on sanataniProfiles: a phone
-  // number must never be copied into the public projection. Since F1
-  // that query is denied for other people's numbers, so this branch
-  // fails soft to "not found" — family-link-by-phone returns with the
-  // Phase-2 phoneRegistry design. It must never throw.
-  try {
-    const snap = await getDocs(
-      query(collection(db, 'sanataniProfiles'), where('phone', '==', input.trim())),
-    );
-    if (!snap.empty) {
-      const d = snap.docs[0];
-      const data = d.data();
-      return {
-        uid: d.id,
-        sanId: (data.id as string) ?? null,
-        displayName: String(data.displayName ?? 'Sanatani'),
-      };
-    }
-  } catch {
-    /* denied since F1 — "not found" is the honest answer for now */
+  // Phone resolution reads the Phase-2 phoneRegistry (Account
+  // Integrity): the registry doc IS the owner's minimal public card,
+  // so a lookup by exact number never touches the private profile
+  // (self-read since Batch 0 F1) and never copies a phone number into
+  // the public projection. Fails soft to "not found" — never throws.
+  const card = await lookupByPhone(input);
+  if (card) {
+    return {
+      uid: card.uid,
+      sanId: card.universalId || null,
+      displayName: card.displayName || 'Sanatani',
+    };
   }
   return null;
 }

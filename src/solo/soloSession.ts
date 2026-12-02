@@ -2,6 +2,7 @@ import { doc, getDoc, getDocs, limit, query, collection, setDoc, serverTimestamp
 import { auth, db } from '../firebase';
 import { generateSanataniId, SanataniProfile } from './types';
 import { syncPublicProjection } from '../social/devoteeService';
+import { claimPhone } from '../lib/phoneRegistry';
 
 /* soloSession — standalone (hook-free) Sanatani profile get-or-mint.
  * =====================================================================
@@ -368,6 +369,16 @@ export async function mintOrFetchSanataniProfile(
       }
       minted.synced = true;
       writeCachedProfile(uid, minted);
+      // Account Integrity Phase 2: a fresh mint carrying a phone claims
+      // the number best-effort (first saver owns it). Never blocks the
+      // mint — a conflict leaves the first owner in place, and an
+      // offline failure retries at the first interactive profile save.
+      if (minted.phone) {
+        void claimPhone(uid, minted.phone, {
+          displayName: minted.displayName,
+          universalId: minted.id,
+        }).catch(() => undefined);
+      }
       // Batch-0 write-through: a fresh mint publishes its public
       // projection in the same breath (chat/referral lookups read it).
       void syncPublicProjection(uid, {
