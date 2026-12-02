@@ -901,6 +901,29 @@ geometry only — no behaviour, data or rules changes.
   batch record and the goal files (maker-checker-design.md):
   desk-layer helper, source-guard ratchet, rules-side enforcement
   after Batch 0.
+- Maker-checker Phase 1 (2026-12-02): the desk-layer helper is
+  built — src/lib/fileOrPostPayout.ts (fileOrPostPayout): an
+  expense at/above the workspace threshold
+  (workspace.makerCheckerPayoutThreshold via
+  payoutApprovalThreshold, default 10,000) is FILED as a
+  treasury.payout approval request through approvalService
+  (payload + digest from src/lib/approvals.ts) and the desk
+  reports 'filed'; anything else posts through
+  addTreasuryTransaction and the writer's boolean is reported
+  honestly ('posted' / 'failed'). Demo workspaces (DEMO_ ids)
+  always post directly, exactly as the Treasury Ledger desk's
+  original branch did. The shared writer, the approvals
+  executor and the rules are untouched. Migrated desks:
+  TreasuryLedgerDesk (the extraction source — behaviour
+  identical), VahanFleetDesk (fuel + service auto-posts),
+  SmartBhandarProcurementDesk (GRN accept), goshala VyayaTab,
+  utsav VendorsTab and BudgetTab (expense lines only; income
+  lines keep the direct call). A filed payout is never shown as
+  posted: migrated desks show the approvals "filed for approval"
+  message instead of their success message, and desk-local
+  records are kept without a treasury marker until a checker
+  approves and the executor posts for real. Phase 2 (source
+  guard + remaining allowlisted flows) is separate material.
 - Hundi counting: the random seal generator is removed; posting
   requires the typed physical box serial; the record is labelled
   device-local on History and the printed voucher; the false
