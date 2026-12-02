@@ -1,7 +1,6 @@
 // Redeploy touch 2026-11-30 (Batch 0 rules retry after 503s).
 // Redeploy touch 2 — 2026-11-30 (Batch 0 rules retry after the firebaserules 503 outage)
 // Redeploy touch 3 — 2026-11-30 (Batch 0 rules retry; firebaserules 503 outage still open at the 09:19 run)
-// Redeploy touch 4 — 2026-12-01 (Batch 0 rules retry at Muse's chosen time; firebaserules 503 outage)
 // Sanatani Bandhan — Hardened Firestore Security Rules. DENY-BY-DEFAULT.
 // Redeploy touch 2026-11-28: rules content is the F2-approved file; the F2 rules deploy never reached production (live ruleset stayed the 2026-11-27 pre-F2 set) and the pipeline skip-if-unchanged logic stranded it. This comment forces the rules step to publish the current file.
 // Source-dieted 2026-11-24 (comments stripped to fit the 262,144-byte source cap;
@@ -162,7 +161,7 @@ service cloud.firestore {
       return isTenantMember(newDocWs());
     }
     function tkWsOld() {
-      return tkOldGet('workspaceId', '');
+      return oldStr('workspaceId');
     }
     function authUid() {
       return request.auth.uid;
@@ -171,10 +170,10 @@ service cloud.firestore {
       return request.time.toMillis();
     }
     function tkStatusNew() {
-      return tkNewGet('status', '');
+      return newStr('status');
     }
     function tkStatusOld() {
-      return tkOldGet('status', '');
+      return oldStr('status');
     }
     function dwoDoc() {
       return demoWriteOk(docWs());
@@ -184,10 +183,10 @@ service cloud.firestore {
     }
 
     function docWs() {
-      return tkOldGet('workspaceId', null);
+      return oldNull('workspaceId');
     }
     function newDocWs() {
-      return tkNewGet('workspaceId', null);
+      return newNull('workspaceId');
     }
     function wsImmutable() {
       return newDocWs() == docWs();
@@ -199,14 +198,14 @@ service cloud.firestore {
 
     function festRsvpShapeOk() {
       return reqWorkspaceId() != ''
-        && tkNewGet('eventId', '') != ''
+        && newStr('eventId') != ''
         && reqName().size() >= 2
         && reqName().size() <= 80
-        && tkNewGet('headcount', 0) >= 1
-        && tkNewGet('headcount', 0) <= 20
+        && newNum('headcount') >= 1
+        && newNum('headcount') <= 20
         && (!('days' in reqData())
-            || (tkNewGet('days', []) is list
-                && tkNewGet('days', []).size() <= 14))
+            || (newList('days') is list
+                && newList('days').size() <= 14))
         && reqKeys().hasOnly(
              ['eventId', 'workspaceId', 'uid', 'name', 'headcount', 'slotId', 'createdAt',
               'status', 'days', 'ticketId']);
@@ -275,10 +274,10 @@ service cloud.firestore {
         && (had || has)
         && diffKeys()
              .hasOnly(['rsvpHeadcount', 'slotBooked', 'slotWaitlist', 'updatedAt', anchorKey])
-        && tkNewGet('rsvpHeadcount', 0)
-             == tkOldGet('rsvpHeadcount', 0) + (hcAfter - hcBefore)
-        && tkNewGet('rsvpHeadcount', 0) >= 0
-        && tkNewGet('slotBooked', {}).diff(tkOldGet('slotBooked', {}))
+        && newNum('rsvpHeadcount')
+             == oldNum('rsvpHeadcount') + (hcAfter - hcBefore)
+        && newNum('rsvpHeadcount') >= 0
+        && newMap('slotBooked').diff(oldMap('slotBooked'))
              .affectedKeys().hasOnly([slotBefore, slotAfter])
         && festSlotMoveOk(resource.data, reqData(), slotBefore, slotAfter, hcBefore, hcAfter)
         && festSlotCapacityOk(resource.data, reqData(), slotAfter)
@@ -303,7 +302,7 @@ service cloud.firestore {
     }
 
     function anchoredDeskCounter(eventId) {
-      let auid = tkNewGet('rsvpAnchorUid', '');
+      let auid = newStr('rsvpAnchorUid');
       return festCounterOk(eventId,
         /databases/$(database)/documents/festival_rsvps/$(eventId + '__' + auid),
         auid, 'rsvpAnchorUid');
@@ -355,17 +354,17 @@ service cloud.firestore {
       return lad[i].get('percent', 0);
     }
     function tkPlanRes() {
-      return docData(fplPath(tkOldGet('festivalId', '')));
+      return docData(fplPath(oldStr('festivalId')));
     }
     function tkStaffVenue() {
       return hrDoc(R_ANY_STAFF())
-        && tkOldGet('paymentState', '') == 'pay-at-venue';
+        && oldStr('paymentState') == 'pay-at-venue';
     }
     function tkBuyerGuard() {
-      return loggedUidIs(tkOldGet('buyerUid', ''));
+      return loggedUidIs(oldStr('buyerUid'));
     }
     function tkIsTransferTo() {
-      return uidIs(tkOldGet('transferToUid', ''));
+      return uidIs(oldStr('transferToUid'));
     }
     function ticketPath(ticketId) {
       return /databases/$(database)/documents/event_tickets/$(ticketId);
@@ -376,7 +375,7 @@ service cloud.firestore {
     }
 
     function anchoredTierCounter(eventId) {
-      let tid = tkNewGet('tierAnchorTicketId', '');
+      let tid = newStr('tierAnchorTicketId');
       let tp = ticketPath(tid);
       let had = exists(tp);
       let has = existsAfter(tp);
@@ -384,8 +383,8 @@ service cloud.firestore {
       let qAfter = has ? tkEffQty(tkAfterData(tp)) : 0;
       let tierId = has ? tkTierOf(tkAfterData(tp))
         : (had ? tkTierOf(docData(tp)) : '');
-      let soldBefore = tkOldGet('tierSold', {});
-      let soldAfter = tkNewGet('tierSold', {});
+      let soldBefore = oldMap('tierSold');
+      let soldAfter = newMap('tierSold');
       return tid != ''
         && (had || has)
         && (has ? tkFestOf(tkAfterData(tp)) == eventId
@@ -395,8 +394,8 @@ service cloud.firestore {
         && soldAfter.get(tierId, 0) == soldBefore.get(tierId, 0) + (qAfter - qBefore)
         && soldAfter.get(tierId, 0) >= 0
         && (!('tierCaps' in reqData())
-            || !(tierId in tkNewGet('tierCaps', {}))
-            || soldAfter.get(tierId, 0) <= tkNewGet('tierCaps', {}).get(tierId, 0));
+            || !(tierId in newMap('tierCaps'))
+            || soldAfter.get(tierId, 0) <= newMap('tierCaps').get(tierId, 0));
     }
 
     function tkUnitPrice(tk, tierId) {
@@ -486,7 +485,7 @@ service cloud.firestore {
         && ((ns == 'refunded'
              && tkStateOf(resource.data) == 'paid-wallet'
              && due > 0
-             && tkNewGet('refundAmount', 0) == due)
+             && newNum('refundAmount') == due)
           || (ns == 'cancelled'
               && (tkStateOf(resource.data) != 'paid-wallet' || due == 0)));
     }
@@ -496,7 +495,7 @@ service cloud.firestore {
       return tkTrStateOf(resource.data) == 'offered'
         && tkIsTransferTo()
         && uidIs(tkBuyerOf(reqData()))
-        && tkNewGet('transferFromUid', '') == tkBuyerOf(resource.data)
+        && newStr('transferFromUid') == tkBuyerOf(resource.data)
         && !('transferToUid' in reqData())
         && !('transferState' in reqData())
         && tkDiff(['buyerUid', 'buyerName', 'transferFromUid', 'transferredAt',
@@ -567,7 +566,7 @@ service cloud.firestore {
       return /databases/$(database)/documents/event_dip_entries/$(festivalId + '__' + tierId + '__' + uid);
     }
     function moPath(id) {
-      return /databases/$(database)/documents/marketplaceOrders/$(id);
+      return marketplaceOrderPath(id);
     }
     function cgPath(id) {
       return /databases/$(database)/documents/chatGroups/$(id);
@@ -664,14 +663,14 @@ service cloud.firestore {
     }
 
     function festRsvpTransferDeleteOk() {
-      let tid = tkOldGet('ticketId', '');
+      let tid = oldStr('ticketId');
       let tp = ticketPath(tid);
       let tk = tkAfterData(tp);
       return tid != ''
         && existsAfter(tp)
         && uidIs(tkBuyerOf(tk))
         && tk.get('transferFromUid', '') == resUid()
-        && tkFestOf(tk) == tkOldGet('eventId', '');
+        && tkFestOf(tk) == oldStr('eventId');
     }
 
     function R_FINANCE() {
@@ -724,7 +723,7 @@ service cloud.firestore {
       return diffKeys().hasOnly([field])
         && tkNewGet(field, -1) >= 0
         && (fieldPlusOne(field, 0)
-            || tkNewGet(field, 0) == tkOldGet(field, 0) - 1);
+            || newNum(field) == oldNum(field) - 1);
     }
     function bumpUpOk(field) {
       return diffKeys().hasOnly([field])
@@ -768,6 +767,57 @@ service cloud.firestore {
     function loggedUidIs(x) {
       return isLoggedIn() && uidIs(x);
     }
+
+    // Compiled-size diet, round 7 (Diet 4): default-typed request getters
+    // and three doc-path builders. Each helper returns exactly the
+    // expression it replaces at every call site; verified by inverse
+    // expansion (Batch 6 staging notes).
+    function newStr(k) {
+      return tkNewGet(k, '');
+    }
+    function newNum(k) {
+      return tkNewGet(k, 0);
+    }
+    function newList(k) {
+      return tkNewGet(k, []);
+    }
+    function newMap(k) {
+      return tkNewGet(k, {});
+    }
+    function newNull(k) {
+      return tkNewGet(k, null);
+    }
+    function oldStr(k) {
+      return tkOldGet(k, '');
+    }
+    function oldNum(k) {
+      return tkOldGet(k, 0);
+    }
+    function oldList(k) {
+      return tkOldGet(k, []);
+    }
+    function oldMap(k) {
+      return tkOldGet(k, {});
+    }
+    function oldNull(k) {
+      return tkOldGet(k, null);
+    }
+    function docUid(p) {
+      return docGet(p, 'uid', '');
+    }
+    function afterRating(p) {
+      return afterDocGet(p, 'rating', 0);
+    }
+    function purohitPath(id) {
+      return /databases/$(database)/documents/purohits/$(id);
+    }
+    function jyotishProfilePath(id) {
+      return /databases/$(database)/documents/jyotishProfiles/$(id);
+    }
+    function marketplaceOrderPath(id) {
+      return /databases/$(database)/documents/marketplaceOrders/$(id);
+    }
+
 
     // Compiled-size diet, round 6 (2026-11-27): more shared expression
     // shapes. Each helper returns exactly the expression it replaces at
@@ -830,106 +880,106 @@ service cloud.firestore {
 
 
     function reqGigDoc() {
-      return get(gigPath(tkNewGet('orderId', '')));
+      return get(gigPath(newStr('orderId')));
     }
     function reqConsultDoc() {
-      return get(/databases/$(database)/documents/jyotishConsultations/$(tkNewGet('orderId', '')));
+      return get(/databases/$(database)/documents/jyotishConsultations/$(newStr('orderId')));
     }
     function reqCreditDoc() {
-      return get(rcPath(tkNewGet('lastReferralCreditId', '')));
+      return get(rcPath(newStr('lastReferralCreditId')));
     }
     function reqStatus() {
       return tkStatusNew();
     }
     function payoutHomeOk() {
-      return tkNewGet('homeWorkspaceId', '') == ''
-        || exists(/databases/$(database)/documents/workspaceMembers/$(tkNewGet('homeWorkspaceId', '') + '_' + authUid()));
+      return newStr('homeWorkspaceId') == ''
+        || exists(/databases/$(database)/documents/workspaceMembers/$(newStr('homeWorkspaceId') + '_' + authUid()));
     }
     function reqOrderId() {
-      return tkNewGet('orderId', '');
+      return newStr('orderId');
     }
     function reqUid() {
-      return tkNewGet('uid', '');
+      return newStr('uid');
     }
     function reqReferredBy() {
-      return tkNewGet('referredBy', {});
+      return newMap('referredBy');
     }
     function reqOrgId() {
-      return tkNewGet('orgId', '');
+      return newStr('orgId');
     }
     function reqText() {
-      return tkNewGet('text', '');
+      return newStr('text');
     }
     function reqOrderType() {
-      return tkNewGet('orderType', '');
+      return newStr('orderType');
     }
     function reqName() {
-      return tkNewGet('name', '');
+      return newStr('name');
     }
     function reqWorkspaceId() {
-      return tkNewGet('workspaceId', '');
+      return newStr('workspaceId');
     }
     function reqTitle() {
-      return tkNewGet('title', '');
+      return newStr('title');
     }
     function reqAmount() {
-      return tkNewGet('amount', 0);
+      return newNum('amount');
     }
     function reqRole() {
-      return tkNewGet('role', '');
+      return newStr('role');
     }
     function reqOptions() {
-      return tkNewGet('options', {});
+      return newMap('options');
     }
     function reqProviderUid() {
-      return tkNewGet('providerUid', '');
+      return newStr('providerUid');
     }
     function reqRatingCount() {
-      return tkNewGet('ratingCount', 0);
+      return newNum('ratingCount');
     }
     function reqVerificationTier() {
-      return tkNewGet('verificationTier', '');
+      return newStr('verificationTier');
     }
     function reqAuthorUid() {
-      return tkNewGet('authorUid', '');
+      return newStr('authorUid');
     }
     function reqAuthorName() {
-      return tkNewGet('authorName', '');
+      return newStr('authorName');
     }
     function reqRating() {
-      return tkNewGet('rating', 0);
+      return newNum('rating');
     }
     function reqOptionIds() {
-      return tkNewGet('optionIds', []);
+      return newList('optionIds');
     }
     function reqLastReferralCreditId() {
-      return tkNewGet('lastReferralCreditId', '');
+      return newStr('lastReferralCreditId');
     }
     function reqRsvpCount() {
-      return tkNewGet('rsvpCount', 0);
+      return newNum('rsvpCount');
     }
     function resStatus() {
       return tkStatusOld();
     }
     function resProviderUid() {
-      return tkOldGet('providerUid', '');
+      return oldStr('providerUid');
     }
     function resUid() {
-      return tkOldGet('uid', '');
+      return oldStr('uid');
     }
     function resClientUid() {
-      return tkOldGet('clientUid', '');
+      return oldStr('clientUid');
     }
     function resAuthorUid() {
-      return tkOldGet('authorUid', '');
+      return oldStr('authorUid');
     }
     function resExpiresAtTs() {
-      return tkOldGet('expiresAtTs', null);
+      return oldNull('expiresAtTs');
     }
 
     function rsvpWithinCap() {
-      return !('capacity' in resource.data) || tkOldGet('capacity', 0) <= 0
-        || reqRsvpCount() <= tkOldGet('capacity', 0);
+      return !('capacity' in resource.data) || oldNum('capacity') <= 0
+        || reqRsvpCount() <= oldNum('capacity');
     }
     function DECISION_KEYS() {
       return ['status', 'decidedBy', 'decidedByName', 'decidedAt', 'note'];
@@ -958,7 +1008,7 @@ service cloud.firestore {
            'grantedBy', 'grantedAt', 'updatedAt'])
         && reqUid() == adminUid
         && reqRole() in ['admin', 'moderator']
-        && uidIs(tkNewGet('grantedBy', ''));
+        && uidIs(newStr('grantedBy'));
       allow delete: if isOwner();
     }
 
@@ -967,22 +1017,22 @@ service cloud.firestore {
           'name', 'institution', 'orgType', 'email', 'phone',
           'message', 'source', 'status', 'createdAt'
         ])
-        && tkNewGet('name', '') is string
-        && tkNewGet('name', '').size() >= 1
-        && tkNewGet('name', '').size() <= 120
-        && tkNewGet('institution', '') is string
-        && tkNewGet('institution', '').size() <= 160
-        && tkNewGet('orgType', '') is string
-        && tkNewGet('orgType', '').size() <= 40
-        && tkNewGet('email', '') is string
-        && tkNewGet('email', '').size() <= 254
-        && tkNewGet('phone', '') is string
-        && tkNewGet('phone', '').size() <= 32
-        && tkNewGet('message', '') is string
-        && tkNewGet('message', '').size() <= 4000
-        && tkNewGet('source', '') == 'contact-page'
-        && tkNewGet('status', '') == 'new'
-        && tkNewGet('createdAt', null) == request.time;
+        && newStr('name') is string
+        && newStr('name').size() >= 1
+        && newStr('name').size() <= 120
+        && newStr('institution') is string
+        && newStr('institution').size() <= 160
+        && newStr('orgType') is string
+        && newStr('orgType').size() <= 40
+        && newStr('email') is string
+        && newStr('email').size() <= 254
+        && newStr('phone') is string
+        && newStr('phone').size() <= 32
+        && newStr('message') is string
+        && newStr('message').size() <= 4000
+        && newStr('source') == 'contact-page'
+        && newStr('status') == 'new'
+        && newNull('createdAt') == request.time;
       allow read, update: if saOrOwner();
       allow delete: if isSuperAdmin();
     }
@@ -1025,11 +1075,11 @@ service cloud.firestore {
     match /user_follows/{uid} {
       function followsShapeOk() {
         return reqKeys().hasOnly(['orgIds', 'festivalIds', 'updatedAt'])
-          && tkNewGet('orgIds', []) is list
-          && tkNewGet('orgIds', []).size() <= 200
-          && tkNewGet('festivalIds', []) is list
-          && tkNewGet('festivalIds', []).size() <= 200
-          && tkNewGet('updatedAt', 0) is number;
+          && newList('orgIds') is list
+          && newList('orgIds').size() <= 200
+          && newList('festivalIds') is list
+          && newList('festivalIds').size() <= 200
+          && newNum('updatedAt') is number;
       }
       allow read: if isSelf(uid);
       allow create: if isSelf(uid)
@@ -1096,7 +1146,7 @@ service cloud.firestore {
 
     match /treasury/{docId} {
       allow read: if dprDoc(R_OVERSIGHT())
-        || (tmDoc() && uidIs(tkOldGet('devoteeId', '')));
+        || (tmDoc() && uidIs(oldStr('devoteeId')));
       allow create: if hrNew(R_FINANCE());
       allow update: if hrDoc(R_FINANCE()) && wsImmutable();
       allow delete: if false;
@@ -1104,7 +1154,7 @@ service cloud.firestore {
 
     match /treasury_ledgers/{docId} {
       allow read: if dprDoc(R_OVERSIGHT())
-        || (tmDoc() && uidIs(tkOldGet('devoteeId', '')));
+        || (tmDoc() && uidIs(oldStr('devoteeId')));
       allow create: if (dwNew(R_FINANCE()));
       allow update: if (dwDoc(R_FINANCE())) && wsImmutable();
       allow delete: if false;
@@ -1112,9 +1162,9 @@ service cloud.firestore {
 
     match /donations/{donationId} {
       allow read: if dprDoc(R_OVERSIGHT())
-        || (tmDoc() && uidIs(tkOldGet('donorId', '')));
+        || (tmDoc() && uidIs(oldStr('donorId')));
       allow create: if (dwNew(R_FINANCE())
-        || (tmNew() && uidIs(tkNewGet('donorId', ''))
+        || (tmNew() && uidIs(newStr('donorId'))
             && reqStatus() == 'pledged'));
       allow update: if (dwDoc(R_FINANCE())) && wsImmutable();
       allow delete: if hrDoc(R_TRUSTEE());
@@ -1122,7 +1172,7 @@ service cloud.firestore {
 
     match /tax_receipts/{receiptId} {
       allow read: if dprDoc(R_OVERSIGHT())
-        || (tmDoc() && uidIs(tkOldGet('donorId', '')));
+        || (tmDoc() && uidIs(oldStr('donorId')));
       allow create: if (dwNew(R_FINANCE()));
       allow update: if (dwDoc(R_FINANCE())) && wsImmutable();
       allow delete: if false;
@@ -1133,24 +1183,24 @@ service cloud.firestore {
         || hasRole(tkWsOld(), R_OVERSIGHT());
       allow create: if (dwNew(R_FINANCE()))
         && reqWorkspaceId() != ''
-        && counterId == reqWorkspaceId() + '_' + tkNewGet('series', '') + '_' + string(tkNewGet('year', 0))
-        && tkNewGet('series', '') in ['SB-80G', 'SB-CHANDA']
+        && counterId == reqWorkspaceId() + '_' + newStr('series') + '_' + string(newNum('year'))
+        && newStr('series') in ['SB-80G', 'SB-CHANDA']
         && tkNewGet('seq', -1) >= 0;
       allow update: if (dwDoc(R_FINANCE()))
         && wsImmutable()
         && sameField('series', '')
         && sameField('year', 0)
-        && tkNewGet('seq', 0) > tkOldGet('seq', 0);
+        && newNum('seq') > oldNum('seq');
       allow delete: if false;
     }
 
     match /devotees/{devoteeId} {
       allow read: if dpDoc() || hrDoc(R_STAFF())
-        || uidIs(tkOldGet('userId', '')) || uidIs(devoteeId);
+        || uidIs(oldStr('userId')) || uidIs(devoteeId);
       allow create: if (dwNew(R_STAFF())
-        || (tmNew() && uidIs(tkNewGet('userId', ''))));
+        || (tmNew() && uidIs(newStr('userId'))));
       allow update: if (dwDoc(R_STAFF())
-        || (tmDoc() && uidIs(tkOldGet('userId', '')))) && wsImmutable();
+        || (tmDoc() && uidIs(oldStr('userId')))) && wsImmutable();
       allow delete: if hrDoc(R_TRUSTEE());
     }
 
@@ -1163,7 +1213,7 @@ service cloud.firestore {
     match /puja_bookings/{bookingId} {
       allow read: if dpDoc() || tmDoc();
       allow create: if (dwNew(R_RITUAL())
-        || (tmNew() && uidIs(tkNewGet('devoteeId', ''))));
+        || (tmNew() && uidIs(newStr('devoteeId'))));
       allow update: if (dwDoc(R_RITUAL())) && wsImmutable();
       allow delete: if hrDoc(R_TRUSTEE());
     }
@@ -1171,7 +1221,7 @@ service cloud.firestore {
     match /poojaBookings/{bookingId} {
       allow read: if dpDoc() || tmDoc();
       allow create: if (dwNew(R_RITUAL())
-        || (tmNew() && uidIs(tkNewGet('devoteeId', ''))));
+        || (tmNew() && uidIs(newStr('devoteeId'))));
       allow update: if (dwDoc(R_RITUAL())) && wsImmutable();
       allow delete: if hrDoc(R_TRUSTEE());
     }
@@ -1218,7 +1268,7 @@ service cloud.firestore {
         && festRsvpShapeOk()
         && tkNewGet('status', 'confirmed') == 'confirmed'
         && rsvpId == request.resource.data.get('eventId', '') + '__' + reqUid()
-        && tkDeskSaleWitnessOk(tkNewGet('eventId', ''), reqUid());
+        && tkDeskSaleWitnessOk(newStr('eventId'), reqUid());
       allow update: if (loggedUidIs(resUid())
           && tkDiff(['headcount', 'slotId', 'days', 'status'])
 
@@ -1234,7 +1284,7 @@ service cloud.firestore {
 
     match /event_tickets/{ticketId} {
       allow read: if isLoggedIn()
-        && (uidIs(tkOldGet('buyerUid', ''))
+        && (uidIs(oldStr('buyerUid'))
           || tkIsTransferTo()
           || hrDoc(R_ANY_STAFF()));
       allow create: if isLoggedIn() && tkCreateOk();
@@ -1247,8 +1297,8 @@ service cloud.firestore {
       allow update: if tkBuyerGuard()
         && tkStateOf(resource.data) in ['paid-wallet', 'pay-at-venue', 'comp']
         && tkTrStateOf(reqData()) == 'offered'
-        && tkNewGet('transferToUid', '') != ''
-        && tkNewGet('transferToUid', '') != tkBuyerOf(resource.data)
+        && newStr('transferToUid') != ''
+        && newStr('transferToUid') != tkBuyerOf(resource.data)
         && tkDiff(['transferToUid', 'transferToName', 'transferState', 'offeredAt', 'updatedAt']);
 
       allow update: if tkBuyerGuard()
@@ -1270,7 +1320,7 @@ service cloud.firestore {
       allow update: if tkStaffVenue()
         && tkOldGet('venueReceived', false) == true
         && tkStateOf(reqData()) == 'refunded'
-        && tkNewGet('refundAmount', 0) == tkTotalOf(resource.data)
+        && newNum('refundAmount') == tkTotalOf(resource.data)
         && tkDiff(['paymentState', 'refundAmount', 'refundedAt', 'updatedAt']);
 
       allow update: if tkStaffVenue()
@@ -1279,7 +1329,7 @@ service cloud.firestore {
         && tkDiff(['paymentState', 'updatedAt']);
 
       allow update: if hrDoc(R_ANY_STAFF())
-        && tkNewGet('treasuryTxId', '') != ''
+        && newStr('treasuryTxId') != ''
         && tkDiff(['treasuryTxId', 'treasuryPostedAt', 'updatedAt']);
       allow delete: if false;
     }
@@ -1300,75 +1350,75 @@ service cloud.firestore {
         && docGet(festRsvpPath(fid), 'checkedIn', false) == true;
     }
     function fbTextOk() {
-      return tkNewGet('text', '') is string && tkNewGet('text', '').size() <= 600;
+      return newStr('text') is string && newStr('text').size() <= 600;
     }
     function fbDayOk() {
       return !('attendedDay' in reqData())
-        || (tkNewGet('attendedDay', '') is string && tkNewGet('attendedDay', '').size() <= 10);
+        || (newStr('attendedDay') is string && newStr('attendedDay').size() <= 10);
     }
     match /event_feedback/{feedbackId} {
       allow read: if (loggedUidIs(resAuthorUid()))
         || hrDoc(R_STAFF());
-      allow create: if loggedUidIs(tkNewGet('authorUid', ''))
-        && feedbackId == tkNewGet('festivalId', '') + '__' + authUid()
+      allow create: if loggedUidIs(newStr('authorUid'))
+        && feedbackId == newStr('festivalId') + '__' + authUid()
         && newDocWs() != null && newDocWs() != ''
-        && tkNewGet('festivalId', '') != ''
-        && tkNewGet('authorName', '').size() >= 2
-        && tkNewGet('authorName', '').size() <= 80
-        && tkNewGet('state', '') == 'visible'
+        && newStr('festivalId') != ''
+        && newStr('authorName').size() >= 2
+        && newStr('authorName').size() <= 80
+        && newStr('state') == 'visible'
         && !('orgResponse' in reqData())
         && reqKeys().hasAll(['workspaceId', 'festivalId', 'authorUid', 'authorName',
              'aspects', 'overall', 'text', 'wouldReturn', 'createdAt', 'updatedAt', 'state'])
         && reqKeys().hasOnly(['workspaceId', 'festivalId', 'authorUid', 'authorName',
              'aspects', 'overall', 'text', 'wouldReturn', 'attendedDay',
              'createdAt', 'updatedAt', 'state'])
-        && fbAspectsOk(tkNewGet('aspects', {}))
-        && fbRatingOk(tkNewGet('overall', 0))
+        && fbAspectsOk(newMap('aspects'))
+        && fbRatingOk(newNum('overall'))
         && fbTextOk()
         && tkNewGet('wouldReturn', false) is bool
         && fbDayOk()
-        && fbAttendedOk(tkNewGet('festivalId', ''));
+        && fbAttendedOk(newStr('festivalId'));
       allow update: if (loggedUidIs(resAuthorUid())
-          && tkOldGet('state', '') == 'visible'
+          && oldStr('state') == 'visible'
           && tkDiff(['aspects', 'overall', 'text', 'wouldReturn', 'attendedDay', 'updatedAt'])
-          && fbAspectsOk(tkNewGet('aspects', {}))
-          && fbRatingOk(tkNewGet('overall', 0))
+          && fbAspectsOk(newMap('aspects'))
+          && fbRatingOk(newNum('overall'))
           && fbTextOk()
           && tkNewGet('wouldReturn', false) is bool
           && fbDayOk())
         || (hrDoc(R_STAFF())
           && tkDiff(['state', 'orgResponse', 'updatedAt'])
-          && tkNewGet('state', '') in ['visible', 'hidden']
+          && newStr('state') in ['visible', 'hidden']
           && (!('orgResponse' in reqData())
-              || (tkNewGet('orgResponse', {}).keys().hasOnly(['text', 'at', 'byName'])
-                  && tkNewGet('orgResponse', {}).get('text', '') is string
-                  && tkNewGet('orgResponse', {}).get('text', '').size() <= 600)));
+              || (newMap('orgResponse').keys().hasOnly(['text', 'at', 'byName'])
+                  && newMap('orgResponse').get('text', '') is string
+                  && newMap('orgResponse').get('text', '').size() <= 600)));
       allow delete: if false;
     }
 
     function dipEntryCreateOk(entryId) {
       let d = reqData();
-      let ev = docData(fevPath(tkNewGet('festivalId', '')));
-      let plan = docData(fplPath(tkNewGet('festivalId', '')));
-      let opens = ev.get('dipOpensAtMs', {}).get(tkNewGet('tierId', ''), 0);
-      let closes = ev.get('dipClosesAtMs', {}).get(tkNewGet('tierId', ''), 0);
-      return uidIs(tkNewGet('uid', ''))
-        && entryId == tkNewGet('festivalId', '') + '__' + tkNewGet('tierId', '') + '__' + authUid()
-        && tkNewGet('festivalId', '') != ''
-        && tkNewGet('tierId', '') != ''
+      let ev = docData(fevPath(newStr('festivalId')));
+      let plan = docData(fplPath(newStr('festivalId')));
+      let opens = ev.get('dipOpensAtMs', {}).get(newStr('tierId'), 0);
+      let closes = ev.get('dipClosesAtMs', {}).get(newStr('tierId'), 0);
+      return uidIs(newStr('uid'))
+        && entryId == newStr('festivalId') + '__' + newStr('tierId') + '__' + authUid()
+        && newStr('festivalId') != ''
+        && newStr('tierId') != ''
         && tkWsOf(d) != ''
         && tkWsOf(ev) == tkWsOf(d)
-        && tkNewGet('buyerName', '') is string
-        && tkNewGet('buyerName', '').size() >= 1
-        && tkNewGet('buyerName', '').size() <= 80
-        && tkNewGet('attendees', []) is list
-        && tkNewGet('attendees', []).size() >= 1
-        && tkNewGet('attendees', []).size() <= 20
-        && tkNewGet('heads', 0) == tkNewGet('attendees', []).size()
-        && tkNewGet('heads', 0) <= tkPlanCfg(plan).get('tierMax', {}).get(tkNewGet('tierId', ''), 6)
+        && newStr('buyerName') is string
+        && newStr('buyerName').size() >= 1
+        && newStr('buyerName').size() <= 80
+        && newList('attendees') is list
+        && newList('attendees').size() >= 1
+        && newList('attendees').size() <= 20
+        && newNum('heads') == newList('attendees').size()
+        && newNum('heads') <= tkPlanCfg(plan).get('tierMax', {}).get(newStr('tierId'), 6)
         && tkStatusNew() == 'entered'
-        && tkNewGet('createdAt', 0) is number
-        && tkNewGet('createdAt', 0) > 0
+        && newNum('createdAt') is number
+        && newNum('createdAt') > 0
         && d.keys().hasOnly(['festivalId', 'tierId', 'workspaceId', 'uid', 'buyerName',
              'attendees', 'heads', 'createdAt', 'status'])
         && opens > 0
@@ -1388,7 +1438,7 @@ service cloud.firestore {
     }
 
     function dipClaimConsumeOk() {
-      let evAfter = tkAfterData(fevPath(tkOldGet('festivalId', '')));
+      let evAfter = tkAfterData(fevPath(oldStr('festivalId')));
       let tp = ticketPath(evAfter.get('tierAnchorTicketId', ''));
       let tk = existsAfter(tp) ? tkAfterData(tp) : {};
       return tkStatusOld() == 'selected'
@@ -1396,15 +1446,15 @@ service cloud.firestore {
         && tkDiff(['status', 'updatedAt'])
         && tk.size() > 0
         && uidIs(tkBuyerOf(tk))
-        && tkFestOf(tk) == tkOldGet('festivalId', '')
-        && tkTierOf(tk) == tkOldGet('tierId', '')
+        && tkFestOf(tk) == oldStr('festivalId')
+        && tkTierOf(tk) == oldStr('tierId')
         && tkStateOf(tk) in ['paid-wallet', 'pay-at-venue', 'comp'];
     }
 
     function dipWithdrawOk() {
-      let ev = docData(fevPath(tkOldGet('festivalId', '')));
-      let closes = ev.get('dipClosesAtMs', {}).get(tkOldGet('tierId', ''), 0);
-      return uidIs(tkOldGet('uid', ''))
+      let ev = docData(fevPath(oldStr('festivalId')));
+      let closes = ev.get('dipClosesAtMs', {}).get(oldStr('tierId'), 0);
+      return uidIs(oldStr('uid'))
         && tkStatusOld() == 'entered'
         && closes > 0
         && nowMs() <= closes;
@@ -1412,11 +1462,11 @@ service cloud.firestore {
 
     match /event_dip_entries/{entryId} {
       allow read: if isSuperAdmin()
-        || (loggedUidIs(tkOldGet('uid', '')))
+        || (loggedUidIs(oldStr('uid')))
         || hrDoc(R_ANY_STAFF());
       allow create: if isLoggedIn() && dipEntryCreateOk(entryId);
       allow update: if dipStaffUpdateOk()
-        || (loggedUidIs(tkOldGet('uid', '')) && dipClaimConsumeOk());
+        || (loggedUidIs(oldStr('uid')) && dipClaimConsumeOk());
       allow delete: if isLoggedIn() && dipWithdrawOk();
     }
 
@@ -1432,12 +1482,12 @@ service cloud.firestore {
         && d.reservePrice is number && d.reservePrice >= 0
         && d.registrations is list && d.registrations.size() == 0
         && tkNewGet('lotMode', 'hall') in ['hall', 'sealed', 'live']
-        && tkNewGet('bidderUids', []) == []
+        && newList('bidderUids') == []
         && reqKeys().hasOnly(['workspaceId', 'source', 'lotClass', 'title', 'description', 'mediaRefs', 'reservePrice', 'valuationBasis', 'sanction', 'leaseTermYears', 'status', 'history', 'notice', 'affixtures', 'objections', 'registrations', 'outcome', 'settlement', 'failReason', 'createdAt', 'updatedAt', 'lotMode', 'bidderUids', 'bidIncrement', 'closeAt', 'highestBid', 'highestBidderUid', 'highestBidderName', 'highestBidId', 'bidCount', 'extensions', 'liveEmdUids', 'stallRef'])
         && (tkNewGet('lotMode', 'hall') != 'live'
-          || (tkNewGet('bidIncrement', 0) is number && tkNewGet('bidIncrement', 0) > 0
-            && tkNewGet('highestBid', 0) == 0 && tkNewGet('bidCount', 0) == 0
-            && tkNewGet('closeAt', 0) == 0));
+          || (newNum('bidIncrement') is number && newNum('bidIncrement') > 0
+            && newNum('highestBid') == 0 && newNum('bidCount') == 0
+            && newNum('closeAt') == 0));
     }
     function lotUpdateOk(lotId) {
       let os = resData().status;
@@ -1464,19 +1514,19 @@ service cloud.firestore {
         && (!(os in ['accepted', 'settled']) || d.outcome == o.outcome)
         && (!(os in ['noticed', 'open', 'accepted', 'settled']) || d.notice == o.notice)
         && sameField('lotMode', 'hall')
-        && tkNewGet('bidderUids', []).size() >= tkOldGet('bidderUids', []).size()
+        && newList('bidderUids').size() >= oldList('bidderUids').size()
         && d.registrations.size() >= o.registrations.size()
         && d.registrations.size() <= 100
         && d.objections.size() >= o.objections.size()
         && d.affixtures.size() >= o.affixtures.size()
         && sameField('bidIncrement', 0)
         && sameField('stallRef', {})
-        && (tkNewGet('bidderUids', []).size() <= tkOldGet('bidderUids', []).size()
-          || !tkNewGet('bidderUids', []).hasAny(barred)
-          || tkOldGet('bidderUids', []).hasAny(barred))
+        && (newList('bidderUids').size() <= oldList('bidderUids').size()
+          || !newList('bidderUids').hasAny(barred)
+          || oldList('bidderUids').hasAny(barred))
         && (sameField('closeAt', 0)
           || (os == 'approved' && ns == 'noticed'
-            && tkNewGet('closeAt', 0) == d.get('notice', {}).get('auctionAt', 0))
+            && newNum('closeAt') == d.get('notice', {}).get('auctionAt', 0))
           || liveBidMoveOk(lotId, o, d))
         && (!diffKeys().hasAny(['highestBid', 'highestBidderUid', 'highestBidderName', 'highestBidId', 'bidCount', 'extensions'])
           || liveBidMoveOk(lotId, o, d));
@@ -1492,10 +1542,10 @@ service cloud.firestore {
       allow delete: if false;
 
       match /bids/{bidId} {
-        allow read: if isSuperAdmin() || uidIs(tkOldGet('bidderUid', '')) || bidReadOk(lotId);
+        allow read: if isSuperAdmin() || uidIs(oldStr('bidderUid')) || bidReadOk(lotId);
         allow create: if isLoggedIn() && bidCreateOk(lotId, bidId);
         allow update: if bidOwnWindowOk(lotId) && tkDiff(['amount', 'updatedAt'])
-          && tkNewGet('amount', 0) > 0;
+          && newNum('amount') > 0;
         allow delete: if bidOwnWindowOk(lotId);
       }
       match /liveBids/{bidId} {
@@ -1524,17 +1574,17 @@ service cloud.firestore {
     function bidCreateOk(lotId, bidId) {
       let l = lotDoc(lotId);
       return bidId == authUid()
-        && uidIs(tkNewGet('bidderUid', ''))
+        && uidIs(newStr('bidderUid'))
         && lotSealedWindowOpen(l)
         && (authUid() in l.get('bidderUids', [])
             || demoWriteOk(tkWsOf(l)))
         && !(authUid() in barredUids(tkWsOf(l)))
-        && tkNewGet('amount', 0) > 0
+        && newNum('amount') > 0
         && reqKeys().hasOnly(['bidderUid', 'amount', 'createdAt', 'updatedAt']);
     }
 
     function bidOwnWindowOk(lotId) {
-      return uidIs(tkOldGet('bidderUid', ''))
+      return uidIs(oldStr('bidderUid'))
         && lotSealedWindowOpen(lotDoc(lotId));
     }
 
@@ -1600,24 +1650,24 @@ service cloud.firestore {
       let s = tkAfterData(lotPath(lotId));
       return isLoggedIn()
         && tkDiff(['highestBid', 'highestBidderUid', 'highestBidderName', 'highestBidId', 'bidCount', 'extensions', 'closeAt'])
-        && tkNewGet('highestBid', 0) == s.get('highestBid', 0)
-        && tkNewGet('highestBidderUid', '') == s.get('highestBidderUid', '')
-        && tkNewGet('bidCount', 0) == s.get('bidCount', 0)
-        && tkNewGet('extensions', 0) == s.get('extensions', 0)
-        && tkNewGet('closeAt', 0) == s.get('closeAt', 0);
+        && newNum('highestBid') == s.get('highestBid', 0)
+        && newStr('highestBidderUid') == s.get('highestBidderUid', '')
+        && newNum('bidCount') == s.get('bidCount', 0)
+        && newNum('extensions') == s.get('extensions', 0)
+        && newNum('closeAt') == s.get('closeAt', 0);
     }
     function liveBidCreateOk(lotId) {
       let l = lotDoc(lotId);
       let ws = tkWsOf(l);
-      let bu = tkNewGet('bidderUid', '');
-      let em = tkNewGet('entryMode', '');
-      let amt = tkNewGet('amount', 0);
-      let eu = tkNewGet('enteredByUid', '');
+      let bu = newStr('bidderUid');
+      let em = newStr('entryMode');
+      let amt = newNum('amount');
+      let eu = newStr('enteredByUid');
       return l.get('lotMode', 'hall') == 'live'
         && l.get('status', '') == 'open'
         && nowMs() < l.get('closeAt', 0)
-        && tkNewGet('bidderName', '') != ''
-        && tkNewGet('registrationId', '') != ''
+        && newStr('bidderName') != ''
+        && newStr('registrationId') != ''
         && (bu in l.get('liveEmdUids', []) || demoWriteOk(ws))
         && !(bu in barredUids(ws))
         && (em == 'hall'
@@ -1627,7 +1677,7 @@ service cloud.firestore {
         && (l.get('bidCount', 0) == 0
           ? amt >= l.get('reservePrice', 0)
           : amt >= l.get('highestBid', 0) + l.get('bidIncrement', 0))
-        && tkNewGet('createdAt', 0) == request.time
+        && newNum('createdAt') == request.time
         && reqKeys().hasOnly(['bidderUid', 'bidderName', 'registrationId', 'amount', 'createdAt', 'entryMode', 'enteredByUid']);
     }
 
@@ -1707,15 +1757,15 @@ service cloud.firestore {
 
     match /audit_logs/{logId} {
       allow read: if isOwner() || dprDoc(R_FINANCE());
-      allow create: if (isOwner() && uidIs(tkNewGet('actorUid', '')))
+      allow create: if (isOwner() && uidIs(newStr('actorUid')))
         || ((dwoNew() || tmNew())
-          && uidIs(tkNewGet('actorId', '')));
+          && uidIs(newStr('actorId')));
       allow update, delete: if false;
     }
 
     match /verificationApplications/{appId} {
       allow read: if saOrOwner();
-      allow create: if loggedUidIs(tkNewGet('applicantUid', ''))
+      allow create: if loggedUidIs(newStr('applicantUid'))
         && reqStatus() == 'pending';
       allow update: if isOwner();
       allow delete: if false;
@@ -1723,7 +1773,7 @@ service cloud.firestore {
 
     match /moderationReports/{reportId} {
       allow read: if saOrOwner();
-      allow create: if loggedUidIs(tkNewGet('reporterUid', ''));
+      allow create: if loggedUidIs(newStr('reporterUid'));
       allow update: if isOwner();
       allow delete: if false;
     }
@@ -1737,12 +1787,12 @@ service cloud.firestore {
     match /reminderQueue/{reminderId} {
 
       allow read: if isLoggedIn()
-        && (uidIs(tkOldGet('targetUid', ''))
-          || uidIs(tkOldGet('ownerUid', '')));
+        && (uidIs(oldStr('targetUid'))
+          || uidIs(oldStr('ownerUid')));
 
       allow update: if isLoggedIn()
-        && (uidIs(tkOldGet('targetUid', ''))
-          || uidIs(tkOldGet('ownerUid', '')))
+        && (uidIs(oldStr('targetUid'))
+          || uidIs(oldStr('ownerUid')))
         && tkDiff(['status'])
         && reqStatus() == 'sent';
       allow create, delete: if false;
@@ -1755,10 +1805,10 @@ service cloud.firestore {
 
     match /paymentClaims/{claimId} {
       allow read: if saOrOwner()
-        || (loggedUidIs(tkOldGet('applicantUid', '')))
+        || (loggedUidIs(oldStr('applicantUid')))
 
         || (isLoggedIn() && hasRole(tkWsOld(), R_FINANCE()));
-      allow create: if loggedUidIs(tkNewGet('applicantUid', ''))
+      allow create: if loggedUidIs(newStr('applicantUid'))
         && reqStatus() == 'pending';
       allow update: if isOwner();
       allow delete: if false;
@@ -1781,13 +1831,13 @@ service cloud.firestore {
     match /auditEvents/{eventId} {
       allow read: if dprDoc(R_OVERSIGHT());
       allow create: if (dwoNew() || tmNew())
-        && uidIs(tkNewGet('actorUid', ''));
+        && uidIs(newStr('actorUid'));
       allow update, delete: if false;
     }
 
     match /cashCustodyStates/{workspaceId} {
       allow read: if demoPublicRead(workspaceId) || hasRole(workspaceId, R_OVERSIGHT());
-      allow create, update: if hrNew(R_FINANCE()) && (resNullOrWsImm()) && uidIs(tkNewGet('savedByUid', ''));
+      allow create, update: if hrNew(R_FINANCE()) && (resNullOrWsImm()) && uidIs(newStr('savedByUid'));
       allow delete: if false;
     }
 
@@ -1800,17 +1850,17 @@ service cloud.firestore {
 
     match /approvalRequests/{requestId} {
       allow read: if dprDoc(R_OVERSIGHT())
-        || (loggedUidIs(tkOldGet('requestedBy', '')));
+        || (loggedUidIs(oldStr('requestedBy')));
       allow create: if tmNew()
-        && uidIs(tkNewGet('requestedBy', ''))
+        && uidIs(newStr('requestedBy'))
         && reqStatus() == 'PENDING';
       allow update: if
 
         (hrDoc(R_OVERSIGHT())
           && resStatus() == 'PENDING'
           && reqStatus() in ['APPROVED', 'REJECTED']
-          && uidIs(tkNewGet('decidedBy', ''))
-          && tkNewGet('decidedBy', '') != tkOldGet('requestedBy', '')
+          && uidIs(newStr('decidedBy'))
+          && newStr('decidedBy') != oldStr('requestedBy')
           && diffKeys()
             .hasOnly(DECISION_KEYS())
           && wsImmutable())
@@ -1822,7 +1872,7 @@ service cloud.firestore {
             .hasOnly(['appliedAt', 'applyError'])
           && wsImmutable())
 
-        || (loggedUidIs(tkOldGet('requestedBy', ''))
+        || (loggedUidIs(oldStr('requestedBy'))
           && resStatus() == 'PENDING'
           && reqStatus() == 'CANCELLED'
           && diffKeys()
@@ -1833,9 +1883,9 @@ service cloud.firestore {
 
     match /messages/{messageId} {
       allow read: if saOrOwner()
-        || (loggedUidIs(tkOldGet('targetUid', '')));
+        || (loggedUidIs(oldStr('targetUid')));
       allow create: if isOwner();
-      allow update: if loggedUidIs(tkOldGet('targetUid', ''))
+      allow update: if loggedUidIs(oldStr('targetUid'))
         && tkDiff(['read', 'readAt']);
       allow delete: if false;
     }
@@ -1903,10 +1953,10 @@ service cloud.firestore {
       allow create, update: if isOwner()
         && reqKeys().hasOnly(
           ['regions', 'defaultRegion', 'updatedAt', 'updatedBy'])
-        && tkNewGet('regions', []) is list
-        && tkNewGet('regions', []).size() >= 1
-        && tkNewGet('regions', []).size() <= 50
-        && tkNewGet('defaultRegion', '') is string;
+        && newList('regions') is list
+        && newList('regions').size() >= 1
+        && newList('regions').size() <= 50
+        && newStr('defaultRegion') is string;
       allow delete: if false;
     }
 
@@ -1969,20 +2019,20 @@ service cloud.firestore {
           && uidIs(reqProviderUid())
 
           && sameField('avgRating', 0)
-          && reqRatingCount() == tkOldGet('ratingCount', 0))
+          && reqRatingCount() == oldNum('ratingCount'))
 
         || (isLoggedIn()
           && tkDiff(['avgRating', 'ratingCount', 'updatedAt', 'lastRatedOrderId'])
           && reqProviderUid() == resProviderUid()
-          && tkNewGet('avgRating', 0) >= 1
-          && tkNewGet('avgRating', 0) <= 5
+          && newNum('avgRating') >= 1
+          && newNum('avgRating') <= 5
           && p1GigRatingOk(gigId));
       allow delete: if isOwner();
     }
 
     match /gigRatings/{orderId} {
       allow read: if true;
-      allow create: if loggedUidIs(tkNewGet('clientUid', ''))
+      allow create: if loggedUidIs(newStr('clientUid'))
         && reqRating() >= 1
         && reqRating() <= 5
         && reqKeys().hasOnly(
@@ -1998,7 +2048,7 @@ service cloud.firestore {
           uidIs(resClientUid())
           || uidIs(resProviderUid())));
       allow create: if !isAnonymous()
-        && loggedUidIs(tkNewGet('clientUid', ''))
+        && loggedUidIs(newStr('clientUid'))
         && reqStatus() == 'pending_payment';
       allow update: if isOwner()
         || (isLoggedIn()
@@ -2018,9 +2068,9 @@ service cloud.firestore {
             && resStatus() in ORDER_ACTIVE())
 
           || (uidIs(resProviderUid())
-            && tkOldGet('rail', '') == 'rail2'
+            && oldStr('rail') == 'rail2'
             && reqStatus() == 'pending_payment'
-            && tkNewGet('rail2Proof', {}).get('disputed', false) == true)
+            && newMap('rail2Proof').get('disputed', false) == true)
 
           || (uidIs(resClientUid())
             && reqStatus() in ['completed', 'cancelled']
@@ -2031,18 +2081,18 @@ service cloud.firestore {
             && tkOldGet('payWithWallet', false) == true
             && resStatus() == 'pending_payment'
             && reqStatus() == 'paid'
-            && tkNewGet('escrowHeld', 0) == tkOldGet('amountGross', 0))
+            && newNum('escrowHeld') == oldNum('amountGross'))
 
           || (uidIs(resClientUid())
-            && tkOldGet('rail', '') == 'rail2'
+            && oldStr('rail') == 'rail2'
             && resStatus() == 'pending_payment'
             && reqStatus() == 'paid'
-            && tkNewGet('rail2Proof', {}).get('trxId', '') != '')
+            && newMap('rail2Proof').get('trxId', '') != '')
 
           || (uidIs(resProviderUid())
             && resStatus() == 'pending_payment'
             && reqStatus() == 'paid'
-            && tkOldGet('rail', '') == 'rail1'
+            && oldStr('rail') == 'rail1'
             && tkOldGet('payWithWallet', false) == false
             && tkDiff(['status', 'paidAt', 'paymentNote', 'updatedAt']))
 
@@ -2051,7 +2101,7 @@ service cloud.firestore {
               || uidIs(resClientUid()))
             && resStatus() in ORDER_ACTIVE()
             && reqStatus() == 'commission_held'
-            && uidIs(tkNewGet('commissionHold', {}).get('frozenByUid', '')))
+            && uidIs(newMap('commissionHold').get('frozenByUid', '')))
 
           || (isLoggedIn()
             && (uidIs(resProviderUid())
@@ -2069,7 +2119,7 @@ service cloud.firestore {
           || uidIs(docClientUid(moPath(orderId)))));
       allow create: if isLoggedIn()
         && reqOrderId() == orderId
-        && uidIs(tkNewGet('requestedBy', ''))
+        && uidIs(newStr('requestedBy'))
         && reqStatus() == 'requested'
         && docStatus(moPath(orderId)) == 'completed'
         && (uidIs(docProviderUid(moPath(orderId)))
@@ -2082,22 +2132,22 @@ service cloud.firestore {
       allow read: if isLoggedIn();
       allow create: if isLoggedIn()
         && reqKeys().hasOnly(['seq', 'updatedAt'])
-        && tkNewGet('seq', 0) is int
-        && tkNewGet('seq', 0) >= 0;
+        && newNum('seq') is int
+        && newNum('seq') >= 0;
       allow update: if isLoggedIn()
         && reqKeys().hasOnly(['seq', 'updatedAt'])
-        && tkNewGet('seq', 0) is int
-        && tkNewGet('seq', 0) > tkOldGet('seq', 0);
+        && newNum('seq') is int
+        && newNum('seq') > oldNum('seq');
       allow delete: if false;
     }
 
     match /marketplaceDisputes/{disputeId} {
       allow read: if ownerOrSa()
         || (isLoggedIn() && (
-          uidIs(tkOldGet('raisedByUid', ''))
+          uidIs(oldStr('raisedByUid'))
           || uidIs(resProviderUid())
           || uidIs(resClientUid())));
-      allow create: if loggedUidIs(tkNewGet('raisedByUid', ''))
+      allow create: if loggedUidIs(newStr('raisedByUid'))
         && reqStatus() == 'open';
       allow update: if isOwner();
       allow delete: if false;
@@ -2128,7 +2178,7 @@ service cloud.firestore {
 
     match /bypassFlags/{flagId} {
       allow read: if ownerOrSa();
-      allow create: if loggedUidIs(tkNewGet('senderUid', ''))
+      allow create: if loggedUidIs(newStr('senderUid'))
         && reqStatus() == 'pending';
       allow update: if isOwner();
       allow delete: if false;
@@ -2301,51 +2351,51 @@ service cloud.firestore {
     }
 
     function p1GigRatingOk(gigId) {
-      let rid = tkNewGet('lastRatedOrderId', '');
+      let rid = newStr('lastRatedOrderId');
       let rpath = /databases/$(database)/documents/gigRatings/$(rid);
       let newCount = reqRatingCount();
-      let oldCount = tkOldGet('ratingCount', 0);
-      let newSum = tkNewGet('avgRating', 0) * newCount;
-      let oldSum = tkOldGet('avgRating', 0) * oldCount;
-      return rid != '' && rid != tkOldGet('lastRatedOrderId', '')
+      let oldCount = oldNum('ratingCount');
+      let newSum = newNum('avgRating') * newCount;
+      let oldSum = oldNum('avgRating') * oldCount;
+      return rid != '' && rid != oldStr('lastRatedOrderId')
         && existsAfter(rpath)
         && afterDocGet(rpath, 'gigId', '') == gigId
         && uidIs(afterDocGet(rpath, 'clientUid', ''))
         && newCount == oldCount + 1
-        && newSum >= oldSum + afterDocGet(rpath, 'rating', 0) - (0.06 * newCount + 0.1)
-        && newSum <= oldSum + afterDocGet(rpath, 'rating', 0) + (0.06 * newCount + 0.1);
+        && newSum >= oldSum + afterRating(rpath) - (0.06 * newCount + 0.1)
+        && newSum <= oldSum + afterRating(rpath) + (0.06 * newCount + 0.1);
     }
     function p1PurohitRatingOk(purohitId) {
-      let rid = tkNewGet('lastReviewId', '');
+      let rid = newStr('lastReviewId');
       let rpath = /databases/$(database)/documents/reviews/$(rid);
       let newCount = reqRatingCount();
-      let oldCount = tkOldGet('ratingCount', 0);
-      let newSum = tkNewGet('ratingAggregate', 0) * newCount;
-      let oldSum = tkOldGet('ratingAggregate', 0) * oldCount;
-      return rid != '' && rid != tkOldGet('lastReviewId', '')
+      let oldCount = oldNum('ratingCount');
+      let newSum = newNum('ratingAggregate') * newCount;
+      let oldSum = oldNum('ratingAggregate') * oldCount;
+      return rid != '' && rid != oldStr('lastReviewId')
         && existsAfter(rpath)
         && uidIs(afterDocGet(rpath, 'reviewerUid', ''))
         && afterDocGet(rpath, 'reviewerKind', '') == 'devotee'
         && docGet(gigPath(afterDocGet(rpath, 'gigId', '')), 'assignedPurohitId', '') == purohitId
         && newCount == oldCount + 1
-        && newSum >= oldSum + afterDocGet(rpath, 'rating', 0) - (0.06 * newCount + 0.1)
-        && newSum <= oldSum + afterDocGet(rpath, 'rating', 0) + (0.06 * newCount + 0.1);
+        && newSum >= oldSum + afterRating(rpath) - (0.06 * newCount + 0.1)
+        && newSum <= oldSum + afterRating(rpath) + (0.06 * newCount + 0.1);
     }
     function p1JyotishRatingOk(jyotishId) {
-      let rid = tkNewGet('lastReviewId', '');
+      let rid = newStr('lastReviewId');
       let rpath = /databases/$(database)/documents/jyotishReviews/$(rid);
       let newCount = reqRatingCount();
-      let oldCount = tkOldGet('ratingCount', 0);
-      let newSum = tkNewGet('ratingAggregate', 0) * newCount;
-      let oldSum = tkOldGet('ratingAggregate', 0) * oldCount;
-      return rid != '' && rid != tkOldGet('lastReviewId', '')
+      let oldCount = oldNum('ratingCount');
+      let newSum = newNum('ratingAggregate') * newCount;
+      let oldSum = oldNum('ratingAggregate') * oldCount;
+      return rid != '' && rid != oldStr('lastReviewId')
         && existsAfter(rpath)
         && uidIs(afterDocGet(rpath, 'reviewerUid', ''))
         && afterDocGet(rpath, 'reviewerKind', '') == 'devotee'
         && docGet(/databases/$(database)/documents/jyotishConsultations/$(afterDocGet(rpath, 'consultationId', '')), 'assignedJyotishId', '') == jyotishId
         && newCount == oldCount + 1
-        && newSum >= oldSum + afterDocGet(rpath, 'rating', 0) - (0.06 * newCount + 0.1)
-        && newSum <= oldSum + afterDocGet(rpath, 'rating', 0) + (0.06 * newCount + 0.1);
+        && newSum >= oldSum + afterRating(rpath) - (0.06 * newCount + 0.1)
+        && newSum <= oldSum + afterRating(rpath) + (0.06 * newCount + 0.1);
     }
 
     function p1JyotishEndorsementOk(jyotishId) {
@@ -2395,19 +2445,19 @@ service cloud.firestore {
     }
 
     function p1CompletedGigOk() {
-      let gid = tkNewGet('lastCompletedGigId', '');
+      let gid = newStr('lastCompletedGigId');
       let gpath = gigPath(gid);
       return fieldPlusOne('completedGigs', 0)
-        && gid != '' && gid != tkOldGet('lastCompletedGigId', '')
+        && gid != '' && gid != oldStr('lastCompletedGigId')
         && exists(gpath)
         && uidIs(docGet(gpath, 'assignedPurohitUid', ''))
         && docStatus(gpath) in ORDER_DONE();
     }
     function p1CompletedConsultationOk() {
-      let cid = tkNewGet('lastCompletedConsultationId', '');
+      let cid = newStr('lastCompletedConsultationId');
       let cpath = /databases/$(database)/documents/jyotishConsultations/$(cid);
       return fieldPlusOne('completedConsultations', 0)
-        && cid != '' && cid != tkOldGet('lastCompletedConsultationId', '')
+        && cid != '' && cid != oldStr('lastCompletedConsultationId')
         && exists(cpath)
         && uidIs(docGet(cpath, 'assignedJyotishUid', ''))
         && docStatus(cpath) in ORDER_DONE();
@@ -2461,38 +2511,38 @@ service cloud.firestore {
       allow create: if isOwner()
         || (!isAnonymous()
           && loggedUidIs(reqUid())
-          && tkNewGet('type', '') in ['spend', 'topup_request']
+          && newStr('type') in ['spend', 'topup_request']
           && reqAmount() > 0)
         || (!isAnonymous()
-          && tkNewGet('type', '') in ['receive', 'commission']
+          && newStr('type') in ['receive', 'commission']
           && reqOrderId() != ''
           && (uidIs(docClientUid(moPath(reqOrderId())))
             || uidIs(docProviderUid(moPath(reqOrderId())))))
 
         || (isLoggedIn() && !isAnonymous()
-          && tkNewGet('type', '') == 'referral_credit'
+          && newStr('type') == 'referral_credit'
           && reqUid() != ''
-          && tkNewGet('creditId', '') != ''
+          && newStr('creditId') != ''
           && reqAmount() > 0
-          && exists(rcPath(tkNewGet('creditId', '')))
-          && docGet(rcPath(tkNewGet('creditId', '')), 'referrerUid', '') == reqUid()
-          && docStatus(rcPath(tkNewGet('creditId', ''))) == 'SETTLED'
-          && docGet(rcPath(tkNewGet('creditId', '')), 'creditAmount', 0) == reqAmount())
+          && exists(rcPath(newStr('creditId')))
+          && docGet(rcPath(newStr('creditId')), 'referrerUid', '') == reqUid()
+          && docStatus(rcPath(newStr('creditId'))) == 'SETTLED'
+          && docGet(rcPath(newStr('creditId')), 'creditAmount', 0) == reqAmount())
 
         || (!isAnonymous()
-          && tkNewGet('type', '') == 'p2p_receive'
-          && tkNewGet('requestId', '') != ''
+          && newStr('type') == 'p2p_receive'
+          && newStr('requestId') != ''
           && reqAmount() > 0
           && reqUid() != authUid()
-          && uidIs(docGet(p2pPath(tkNewGet('requestId', '')), 'senderId', ''))
-          && docGet(p2pPath(tkNewGet('requestId', '')), 'receiverId', '') == reqUid()
-          && docGet(p2pPath(tkNewGet('requestId', '')), 'amount', 0) == reqAmount()
-          && docGet(p2pPath(tkNewGet('requestId', '')), 'currency', '') == tkNewGet('currency', '')
-          && docStatus(p2pPath(tkNewGet('requestId', ''))) == 'accepted')
+          && uidIs(docGet(p2pPath(newStr('requestId')), 'senderId', ''))
+          && docGet(p2pPath(newStr('requestId')), 'receiverId', '') == reqUid()
+          && docGet(p2pPath(newStr('requestId')), 'amount', 0) == reqAmount()
+          && docGet(p2pPath(newStr('requestId')), 'currency', '') == newStr('currency')
+          && docStatus(p2pPath(newStr('requestId'))) == 'accepted')
 
         || (!isAnonymous()
           && loggedUidIs(reqUid())
-          && tkNewGet('type', '') == 'refund'
+          && newStr('type') == 'refund'
           && tkRefundLedgerOk());
       allow update, delete: if false;
     }
@@ -2504,7 +2554,7 @@ service cloud.firestore {
         && loggedUidIs(reqUid())
         && reqStatus() == 'pending'
         && reqAmount() > 0
-        && tkNewGet('currency', '') in ['BDT', 'INR', 'USD'];
+        && newStr('currency') in ['BDT', 'INR', 'USD'];
       allow update: if isOwner();
       allow delete: if false;
     }
@@ -2512,10 +2562,10 @@ service cloud.firestore {
     match /commissionPayments/{payId} {
       allow read: if ownerOrSa()
         || (isLoggedIn() && (
-          uidIs(tkOldGet('paidByUid', ''))
+          uidIs(oldStr('paidByUid'))
           || uidIs(resClientUid())
           || uidIs(resProviderUid())));
-      allow create: if loggedUidIs(tkNewGet('paidByUid', ''))
+      allow create: if loggedUidIs(newStr('paidByUid'))
         && reqStatus() == 'pending'
         && reqAmount() > 0
         && reqOrderId() != '';
@@ -2527,7 +2577,7 @@ service cloud.firestore {
       allow read: if ownerOrSa();
       allow create: if isLoggedIn()
         && reqOrderId() == orderId
-        && uidIs(tkNewGet('recordedBy', ''))
+        && uidIs(newStr('recordedBy'))
         && tkNewGet('amount', -1) >= 0
         && tkNewGet('amount', -1) <=
              docGet(moPath(orderId), 'commissionAmount', -1)
@@ -2546,21 +2596,21 @@ service cloud.firestore {
           && exists(/databases/$(database)/documents/crisisCoordinators/$(ws + '_' + authUid()));
       }
       allow read: if dpDoc() || tmDoc()
-        || (loggedUidIs(tkOldGet('senderUid', '')))
+        || (loggedUidIs(oldStr('senderUid')))
 
         || (isLoggedIn() && resStatus() == 'active'
           && exists(/databases/$(database)/documents/crisis_events/$(eventId)/notified/$(authUid())));
-      allow create: if loggedUidIs(tkNewGet('senderUid', ''))
+      allow create: if loggedUidIs(newStr('senderUid'))
         && (dwoNew() || tmNew() || newDocWs() == null);
       allow update: if (dwoDoc()
           || hrDoc(R_TRUSTEE())
 
-          || (loggedUidIs(tkOldGet('senderUid', ''))
+          || (loggedUidIs(oldStr('senderUid'))
             && diffKeys()
               .hasOnly(['status', 'resolvedAt', 'outcomeNote', 'updatedAt'])
             && reqStatus() in ['cancelled', 'resolved'])
 
-          || (loggedUidIs(tkOldGet('senderUid', ''))
+          || (loggedUidIs(oldStr('senderUid'))
             && diffKeys()
               .hasOnly(['voiceNoteUrl', 'updatedAt']))
 
@@ -2575,7 +2625,7 @@ service cloud.firestore {
               .hasOnly(['assignments', 'status', 'responderCount', 'updatedAt'])
             && reqStatus()
               in ['active', 'responding', 'acknowledged']
-            && tkNewGet('assignments', []) is list)
+            && newList('assignments') is list)
 
           || (tmDoc()
             && diffKeys()
@@ -2613,14 +2663,14 @@ service cloud.firestore {
     match /crisisCoordinators/{edgeId} {
       allow read: if isLoggedIn()
         && (uidIs(resUid())
-          || isTenantMember(tkOldGet('orgId', null)));
+          || isTenantMember(oldNull('orgId')));
       allow create, update: if isOrgTrustee(reqOrgId())
         && reqUid() != ''
         && (resource == null
-          || reqOrgId() == tkOldGet('orgId', ''))
+          || reqOrgId() == oldStr('orgId'))
         && edgeId == reqOrgId() + '_'
           + reqUid();
-      allow delete: if isOrgTrustee(tkOldGet('orgId', ''));
+      allow delete: if isOrgTrustee(oldStr('orgId'));
     }
 
     match /crisisAbuse/{uid} {
@@ -2681,8 +2731,8 @@ service cloud.firestore {
     function pollBallotOk(pollId) {
       let pdata = docData(pollPath(pollId));
       let kind = pdata.get('kind', 'choice');
-      let ranking = tkNewGet('ranking', []);
-      let allocs = tkNewGet('allocations', []);
+      let ranking = newList('ranking');
+      let allocs = newList('allocations');
       return (isTenantMember(pdata.get('workspaceId', null)) || demoWriteOk(pdata.get('workspaceId', null)))
         && pdata.get('status', '') == 'ACTIVE'
         && (pdata.get('targetAudience', 'ALL_MEMBERS') != 'MANAGERS'
@@ -2692,7 +2742,7 @@ service cloud.firestore {
         && (pdata.get('expiresAtTs', null) == null || request.time < pdata.get('expiresAtTs', null))
 
         && (((kind == 'choice' || kind == 'time')
-              && (tkNewGet('optionId', '') in pollOptKeys(pdata))
+              && (newStr('optionId') in pollOptKeys(pdata))
               && pollKeys('optionId'))
           || (kind == 'multi'
               && reqOptionIds() is list
@@ -2767,7 +2817,7 @@ service cloud.firestore {
     }
     function pollMultiVoteAnchorOk(pollId) {
       let vp = pollVotePath(pollId);
-      let oldOpts = tkOldGet('options', {});
+      let oldOpts = oldMap('options');
       let newOpts = reqOptions();
       return !exists(vp) && existsAfter(vp)
         && resStatus() == 'ACTIVE'
@@ -2785,7 +2835,7 @@ service cloud.firestore {
         && (afterOptionIds(vp).size() < 3 || pollMultiDeltaOk(oldOpts, newOpts, afterOptionIds(vp)[2]))
         && (afterOptionIds(vp).size() < 4 || pollMultiDeltaOk(oldOpts, newOpts, afterOptionIds(vp)[3]))
         && (afterOptionIds(vp).size() < 5 || pollMultiDeltaOk(oldOpts, newOpts, afterOptionIds(vp)[4]))
-        && tkNewGet('totalVotes', 0) == pollBaseTotal(resource.data) + 1
+        && newNum('totalVotes') == pollBaseTotal(resource.data) + 1
         && tkDiff(['options', 'totalVotes', 'updatedAt']);
     }
 
@@ -2798,8 +2848,8 @@ service cloud.firestore {
         && afterDocGet(vp, 'text', '') is string
         && afterDocGet(vp, 'text', '').size() >= 1
         && afterDocGet(vp, 'text', '').size() <= 280
-        && reqOptions() == tkOldGet('options', {})
-        && tkNewGet('totalVotes', 0) == pollBaseTotal(resource.data) + 1
+        && reqOptions() == oldMap('options')
+        && newNum('totalVotes') == pollBaseTotal(resource.data) + 1
         && tkDiff(['totalVotes', 'updatedAt']);
     }
 
@@ -2809,7 +2859,7 @@ service cloud.firestore {
         && resStatus() == 'ACTIVE'
         && reqStatus() == 'ACTIVE'
         && afterDocGet(vp, 'abstain', false) == true
-        && tkNewGet('totalVotes', 0) == pollBaseTotal(resource.data) + 1
+        && newNum('totalVotes') == pollBaseTotal(resource.data) + 1
         && fieldPlusOne('abstainVotes', 0)
         && tkDiff(['totalVotes', 'abstainVotes', 'updatedAt']);
     }
@@ -2827,8 +2877,8 @@ service cloud.firestore {
           || (kind == 'points'
              && afterDocGet(vp, 'allocations', []) is list
              && afterDocGet(vp, 'allocations', []).size() >= 1))
-        && reqOptions() == tkOldGet('options', {})
-        && tkNewGet('totalVotes', 0) == pollBaseTotal(resource.data) + 1
+        && reqOptions() == oldMap('options')
+        && newNum('totalVotes') == pollBaseTotal(resource.data) + 1
         && tkDiff(['totalVotes', 'updatedAt']);
     }
 
@@ -3111,17 +3161,17 @@ service cloud.firestore {
 
       allow delete: if hrDoc( R_TRUSTEE())
         && resStatus() == 'Pending Review'
-        && tkOldGet('votesInFavor', 0) + tkOldGet('votesAgainst', 0) <= 1
-        && tkOldGet('voters', {}).size() <= 1;
+        && oldNum('votesInFavor') + oldNum('votesAgainst') <= 1
+        && oldMap('voters').size() <= 1;
     }
 
     match /yatra_broadcasts/{bId} {
       allow read: if isSuperAdmin()
-        || (isDemoWs(tkOldGet('communityId', null)) && (request.auth == null || effTenant() == tkOldGet('communityId', null)))
-        || isTenantMember(tkOldGet('communityId', null));
-      allow create: if isLoggedIn() && (isDemoWs(tkNewGet('communityId', null))
-        || isTenantMember(tkNewGet('communityId', null)));
-      allow update: if isSuperAdmin() || (isTenantMember(tkOldGet('communityId', null))
+        || (isDemoWs(oldNull('communityId')) && (request.auth == null || effTenant() == oldNull('communityId')))
+        || isTenantMember(oldNull('communityId'));
+      allow create: if isLoggedIn() && (isDemoWs(newNull('communityId'))
+        || isTenantMember(newNull('communityId')));
+      allow update: if isSuperAdmin() || (isTenantMember(oldNull('communityId'))
         && sameField('communityId', null));
       allow delete: if isSuperAdmin();
     }
@@ -3137,16 +3187,16 @@ service cloud.firestore {
 
     match /chats/{chatId} {
       allow read: if isSuperAdmin() || (isLoggedIn() && (
-        (resource == null || (tkOldGet('participants', null) is list && authUid() in tkOldGet('participants', []))) ||
+        (resource == null || (oldNull('participants') is list && authUid() in oldList('participants'))) ||
         isChatOrgTrustee(resource.data)));
       allow create: if isSuperAdmin() || (isLoggedIn() && (
-        (tkNewGet('participants', null) is list && authUid() in tkNewGet('participants', [])) ||
-        (tkNewGet('type', '') == 'org' &&
-          tkNewGet('participants', null) is list &&
-          tkNewGet('participants', []).size() == 2 &&
+        (newNull('participants') is list && authUid() in newList('participants')) ||
+        (newStr('type') == 'org' &&
+          newNull('participants') is list &&
+          newList('participants').size() == 2 &&
           isOrgTrustee(chatOrgId(reqData())))));
       allow update: if isSuperAdmin() || (isLoggedIn() && (
-        (tkOldGet('participants', null) is list && authUid() in tkOldGet('participants', []) &&
+        (oldNull('participants') is list && authUid() in oldList('participants') &&
           !diffKeys().hasAny(['participants'])) ||
         (isChatOrgTrustee(resource.data) &&
           !diffKeys().hasAny(['participants', 'type', 'orgId']))));
@@ -3159,7 +3209,7 @@ service cloud.firestore {
         allow create: if isSuperAdmin() || (isLoggedIn() && (
           (docGet(chatPath(chatId), 'participants', null) is list &&
             authUid() in docGet(chatPath(chatId), 'participants', []) &&
-            uidIs(tkNewGet('senderId', ''))) ||
+            uidIs(newStr('senderId'))) ||
           isChatOrgTrustee(docData(chatPath(chatId)))));
         allow update, delete: if false;
       }
@@ -3168,12 +3218,12 @@ service cloud.firestore {
     match /upgrade_requests/{reqId} {
 
       allow create: if isLoggedIn() && (isSuperAdmin()
-        || isTenantMember(tkNewGet('communityId', ''))
-        || isDemoWs(tkNewGet('communityId', null)));
+        || isTenantMember(newStr('communityId'))
+        || isDemoWs(newNull('communityId')));
 
       allow read: if isSuperAdmin()
-        || hasRole(tkOldGet('communityId', ''), R_FINANCE())
-        || (isDemoWs(tkOldGet('communityId', null)) && isLoggedIn());
+        || hasRole(oldStr('communityId'), R_FINANCE())
+        || (isDemoWs(oldNull('communityId')) && isLoggedIn());
       allow update, delete: if isSuperAdmin();
     }
 
@@ -3181,8 +3231,8 @@ service cloud.firestore {
       allow read: if true;
       allow create, update: if isLoggedIn()
         && reqOrgId() == orgId
-        && tkNewGet('isLive', null) is bool
-        && tkNewGet('updatedAt', null) is number
+        && newNull('isLive') is bool
+        && newNull('updatedAt') is number
         && reqKeys().hasOnly([
           'orgId', 'isLive', 'videoId', 'title', 'startedAt',
           'updatedAt', 'nextPollAfter'
@@ -3193,13 +3243,13 @@ service cloud.firestore {
     match /sangamVideos/{videoId} {
       allow read: if true;
       allow create: if isLoggedIn()
-        && tkNewGet('youtubeId', '') is string
-        && tkNewGet('youtubeId', '').size() == 11
+        && newStr('youtubeId') is string
+        && newStr('youtubeId').size() == 11
         && reqTitle() is string
         && reqTitle().size() >= 1
         && reqTitle().size() <= 120
-        && uidIs(tkNewGet('sharedBy', ''))
-        && tkNewGet('category', '') in ['shared', 'seva_demo', 'live_event']
+        && uidIs(newStr('sharedBy'))
+        && newStr('category') in ['shared', 'seva_demo', 'live_event']
         && reqKeys().hasOnly([
           'youtubeId', 'title', 'thumbnailUrl', 'duration', 'sharedBy',
           'sharedByName', 'sharedBySanId', 'caption', 'category',
@@ -3209,7 +3259,7 @@ service cloud.firestore {
       allow update: if isLoggedIn()
         && bumpUpOk('reportCount');
       allow delete: if isSuperAdmin()
-        || (loggedUidIs(tkOldGet('sharedBy', '')));
+        || (loggedUidIs(oldStr('sharedBy')));
     }
 
     match /sangamStories/{storyId} {
@@ -3218,10 +3268,10 @@ service cloud.firestore {
         && reqAuthorName() is string
         && reqAuthorName().size() >= 1
         && reqAuthorName().size() <= 60
-        && tkNewGet('mediaType', '') in ['photo', 'text']
-        && tkNewGet('expiresAt', 0) is number
-        && tkNewGet('expiresAt', 0) > nowMs()
-        && tkNewGet('expiresAt', 0) <= nowMs() + 25 * 60 * 60 * 1000
+        && newStr('mediaType') in ['photo', 'text']
+        && newNum('expiresAt') is number
+        && newNum('expiresAt') > nowMs()
+        && newNum('expiresAt') <= nowMs() + 25 * 60 * 60 * 1000
         && reqKeys().hasOnly([
           'authorUid', 'authorName', 'authorAvatar', 'authorSanId',
           'mediaType', 'mediaUrl', 'text', 'backgroundId', 'caption',
@@ -3242,8 +3292,8 @@ service cloud.firestore {
     match /sangamShorts/{shortId} {
       allow read: if isLoggedIn();
       allow create: if isLoggedIn()
-        && tkNewGet('youtubeId', '') is string
-        && tkNewGet('youtubeId', '').size() == 11
+        && newStr('youtubeId') is string
+        && newStr('youtubeId').size() == 11
         && reqTitle() is string
         && reqTitle().size() >= 1
         && reqTitle().size() <= 120
@@ -3287,10 +3337,10 @@ service cloud.firestore {
       allow read: if true;
       allow create, update: if isSelf(uid)
         && reqUid() == uid
-        && tkNewGet('displayName', '') is string
-        && tkNewGet('displayName', '').size() >= 1
-        && tkNewGet('displayName', '').size() <= 80
-        && tkNewGet('sanId', '') is string
+        && newStr('displayName') is string
+        && newStr('displayName').size() >= 1
+        && newStr('displayName').size() <= 80
+        && newStr('sanId') is string
         && reqKeys().hasOnly([
           'uid', 'displayName', 'sanId', 'avatarUrl', 'bio',
           'isPublic', 'followerCount', 'followingCount', 'updatedAt',
@@ -3334,40 +3384,40 @@ service cloud.firestore {
     }
 
     match /chatGroups/{groupId} {      allow read: if isSuperAdmin() || (isLoggedIn() &&
-        tkOldGet('memberIds', null) is list &&
-        authUid() in tkOldGet('memberIds', []));
+        oldNull('memberIds') is list &&
+        authUid() in oldList('memberIds'));
 
       allow create: if isLoggedIn() &&
-        tkNewGet('memberIds', null) is list &&
-        authUid() in tkNewGet('memberIds', []) &&
-        tkNewGet('adminIds', null) is list &&
-        authUid() in tkNewGet('adminIds', []) &&
+        newNull('memberIds') is list &&
+        authUid() in newList('memberIds') &&
+        newNull('adminIds') is list &&
+        authUid() in newList('adminIds') &&
         reqName() is string &&
         reqName().size() >= 2 &&
         reqName().size() <= 60 &&
-        tkNewGet('inviteCode', '') is string &&
-        tkNewGet('inviteCode', '').size() == 8 &&
-        uidIs(tkNewGet('createdBy', ''));
+        newStr('inviteCode') is string &&
+        newStr('inviteCode').size() == 8 &&
+        uidIs(newStr('createdBy'));
 
       allow update: if isSuperAdmin() || (isLoggedIn() &&
-        tkOldGet('memberIds', null) is list &&
-        authUid() in tkOldGet('memberIds', []) && (
+        oldNull('memberIds') is list &&
+        authUid() in oldList('memberIds') && (
           tkDiff(['lastMessage', 'lastMessageAt', 'updatedAt', 'unreadCounts',
              'lastReadAt', 'lastDeliveredAt', 'typing', 'archivedBy']) ||
-          (authUid() in tkOldGet('adminIds', []) &&
+          (authUid() in oldList('adminIds') &&
             tkDiff(['lastMessage', 'lastMessageAt', 'updatedAt', 'unreadCounts',
                'lastReadAt', 'lastDeliveredAt', 'typing', 'archivedBy',
                'name', 'description', 'memberIds', 'adminIds', 'memberInfo', 'inviteCode']) &&
-            tkNewGet('memberIds', null) is list &&
-            tkNewGet('adminIds', null) is list &&
+            newNull('memberIds') is list &&
+            newNull('adminIds') is list &&
             sameField('createdBy', ''))
         ));
 
       allow delete: if isSuperAdmin() || (isLoggedIn() &&
-        tkOldGet('memberIds', null) is list &&
-        authUid() in tkOldGet('memberIds', []) && (
-          authUid() in tkOldGet('adminIds', []) ||
-          tkOldGet('memberIds', []).size() == 1));
+        oldNull('memberIds') is list &&
+        authUid() in oldList('memberIds') && (
+          authUid() in oldList('adminIds') ||
+          oldList('memberIds').size() == 1));
 
       match /messages/{messageId} {
         allow read: if isSuperAdmin() || (isLoggedIn() &&
@@ -3376,13 +3426,13 @@ service cloud.firestore {
         allow create: if isSuperAdmin() || (isLoggedIn() &&
           docGet(cgPath(groupId), 'memberIds', null) is list &&
           authUid() in docGet(cgPath(groupId), 'memberIds', []) &&
-          uidIs(tkNewGet('senderId', '')) &&
-          (tkNewGet('kind', '') != 'system' ||
-            tkNewGet('systemKind', '') in
+          uidIs(newStr('senderId')) &&
+          (newStr('kind') != 'system' ||
+            newStr('systemKind') in
               ['created', 'joined', 'left', 'added', 'removed', 'renamed', 'promoted']));
 
-        allow delete: if isSuperAdmin() || (loggedUidIs(tkOldGet('senderId', '')) &&
-          nowMs() - tkOldGet('createdAt', 0) < 5 * 60 * 1000);
+        allow delete: if isSuperAdmin() || (loggedUidIs(oldStr('senderId')) &&
+          nowMs() - oldNum('createdAt') < 5 * 60 * 1000);
         allow update: if false;
       }
 
@@ -3459,8 +3509,8 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isSuperAdmin()
         || (isLoggedIn()
-          && exists(/databases/$(database)/documents/purohits/$(purohitId))
-          && uidIs(docGet(/databases/$(database)/documents/purohits/$(purohitId), 'uid', '')));
+          && exists(purohitPath(purohitId))
+          && uidIs(docUid(/databases/$(database)/documents/purohits/$(purohitId))));
     }
 
     match /sanataniProfiles/{uid} {
@@ -3468,13 +3518,13 @@ service cloud.firestore {
       allow create: if loggedUidIs(uid)
         && uidIs(reqUid())
         && reqVerificationTier() == 'REGISTERED'
-        && tkNewGet('roles', {}) == {};
+        && newMap('roles') == {};
       allow update: if isSuperAdmin()
         || (loggedUidIs(uid)
           && uidIs(resUid())
           && uidIs(reqUid())
           && sameField('id', '')
-          && reqVerificationTier() == tkOldGet('verificationTier', '')
+          && reqVerificationTier() == oldStr('verificationTier')
           && (
             sameField('roles', {})
             || validPurohitAttach()
@@ -3483,25 +3533,25 @@ service cloud.firestore {
       allow delete: if false;
 
       function validPurohitAttach() {
-        let newRoles = tkNewGet('roles', {});
-        let oldRoles = tkOldGet('roles', {});
+        let newRoles = newMap('roles');
+        let oldRoles = oldMap('roles');
         let newPid = newRoles.get('purohitId', '');
         return newPid != ''
           && newPid != oldRoles.get('purohitId', '')
           && diffKeysOnly(newRoles, oldRoles, ['purohitId'])
-          && exists(/databases/$(database)/documents/purohits/$(newPid))
-          && uidIs(docGet(/databases/$(database)/documents/purohits/$(newPid), 'uid', ''));
+          && exists(purohitPath(newPid))
+          && uidIs(docUid(/databases/$(database)/documents/purohits/$(newPid)));
       }
 
       function validJyotishAttach() {
-        let newRoles = tkNewGet('roles', {});
-        let oldRoles = tkOldGet('roles', {});
+        let newRoles = newMap('roles');
+        let oldRoles = oldMap('roles');
         let newJid = newRoles.get('jyotishId', '');
         return newJid != ''
           && newJid != oldRoles.get('jyotishId', '')
           && diffKeysOnly(newRoles, oldRoles, ['jyotishId'])
-          && exists(/databases/$(database)/documents/jyotishProfiles/$(newJid))
-          && uidIs(docGet(/databases/$(database)/documents/jyotishProfiles/$(newJid), 'uid', ''));
+          && exists(jyotishProfilePath(newJid))
+          && uidIs(docUid(/databases/$(database)/documents/jyotishProfiles/$(newJid)));
       }
     }
 
@@ -3519,13 +3569,13 @@ service cloud.firestore {
 
     function applicationCreateOk(idField) {
       return loggedUidIs(reqUid())
-        && tkNewGet(idField, '') != ''
+        && newStr(idField) != ''
         && reqStatus() == 'PENDING'
-        && tkNewGet('tier', '') == ''
-        && tkNewGet('freeSevasRemaining', 0) == 0
-        && tkNewGet('boostUntil', '') == ''
-        && tkNewGet('reviewedBy', '') == ''
-        && tkNewGet('reviewNote', '') == '';
+        && newStr('tier') == ''
+        && newNum('freeSevasRemaining') == 0
+        && newStr('boostUntil') == ''
+        && newStr('reviewedBy') == ''
+        && newStr('reviewNote') == '';
     }
     match /purohitApplications/{appId} {
       allow read: if saOrOwner()
@@ -3549,7 +3599,7 @@ service cloud.firestore {
       return sameField('devoteeUid', '')
         && sameField('id', '')
         && sameField('createdAt', 0)
-        && reqReferredBy() == tkOldGet('referredBy', {});
+        && reqReferredBy() == oldMap('referredBy');
     }
     function isGigParty() {
       return partyOk('assignedPurohitUid');
@@ -3563,7 +3613,7 @@ service cloud.firestore {
     match /gigs/{gigId} {
       allow read: if true;
       allow create: if !isAnonymous()
-        && loggedUidIs(tkNewGet('devoteeUid', ''))
+        && loggedUidIs(newStr('devoteeUid'))
         && reqStatus() == 'OPEN'
         && gigReferralAnchorOk();
       allow update: if isSuperAdmin()
@@ -3572,7 +3622,7 @@ service cloud.firestore {
 
             || (resStatus() == 'OPEN'
               && reqStatus() == 'ASSIGNED'
-              && uidIs(tkNewGet('assignedPurohitUid', '')))));
+              && uidIs(newStr('assignedPurohitUid')))));
       allow delete: if false;
     }
 
@@ -3581,20 +3631,20 @@ service cloud.firestore {
       allow create: if isLoggedIn()
         && (isSuperAdmin() || roleIn(R_TRUSTEE_PAIR()))
         && reqOrgId() != ''
-        && tkNewGet('orgName', '') != ''
-        && tkNewGet('purohitId', '') != ''
+        && newStr('orgName') != ''
+        && newStr('purohitId') != ''
         && reqText() != '';
       allow update, delete: if isSuperAdmin();
     }
 
     function reviewPartyOk() {
-      let gigPath = /databases/$(database)/documents/gigs/$(tkNewGet('gigId', ''));
+      let gigPath = /databases/$(database)/documents/gigs/$(newStr('gigId'));
       return reviewPartyAt(gigPath, 'assignedPurohitUid');
     }
     match /reviews/{reviewId} {
       allow read: if true;
-      allow create: if loggedUidIs(tkNewGet('reviewerUid', ''))
-        && tkNewGet('gigId', '') != ''
+      allow create: if loggedUidIs(newStr('reviewerUid'))
+        && newStr('gigId') != ''
         && reqRating() >= 1
         && reqRating() <= 5
         && reviewPartyOk();
@@ -3604,17 +3654,17 @@ service cloud.firestore {
     match /purohitInvites/{inviteId} {
       allow read: if isSuperAdmin()
         || (isLoggedIn()
-          && (uidIs(tkOldGet('purohitUid', ''))
+          && (uidIs(oldStr('purohitUid'))
             || roleIn(R_TRUSTEE_PAIR())));
       allow create: if isSuperAdmin()
         || (isLoggedIn() && roleIn(R_TRUSTEE_PAIR())
           && reqOrgId() != ''
-          && tkNewGet('orgName', '') != ''
-          && tkNewGet('purohitId', '') != ''
-          && tkNewGet('purohitUid', '') != ''
+          && newStr('orgName') != ''
+          && newStr('purohitId') != ''
+          && newStr('purohitUid') != ''
           && reqStatus() == 'PENDING');
       allow update: if isSuperAdmin()
-        || (loggedUidIs(tkOldGet('purohitUid', ''))
+        || (loggedUidIs(oldStr('purohitUid'))
           && tkDiff(KEYS_STATUS_ONLY())
           && reqStatus() in DECISION_STATES());
       allow delete: if false;
@@ -3625,8 +3675,8 @@ service cloud.firestore {
         || sameField(f, '');
     }
     function jyotishProfileOwnedByCaller(jid) {
-      return exists(/databases/$(database)/documents/jyotishProfiles/$(jid))
-        && uidIs(docGet(/databases/$(database)/documents/jyotishProfiles/$(jid), 'uid', ''));
+      return exists(jyotishProfilePath(jid))
+        && uidIs(docUid(/databases/$(database)/documents/jyotishProfiles/$(jid)));
     }
 
     match /jyotishProfiles/{jyotishId} {
@@ -3721,7 +3771,7 @@ service cloud.firestore {
     match /jyotishConsultations/{consultationId} {
 
       allow read: if isSuperAdmin() || isConsultationParty();
-      allow create: if loggedUidIs(tkNewGet('devoteeUid', ''))
+      allow create: if loggedUidIs(newStr('devoteeUid'))
         && reqStatus() == 'OPEN'
         && consultationReferralAnchorOk();
       allow update: if isSuperAdmin()
@@ -3729,10 +3779,10 @@ service cloud.firestore {
           && (isConsultationParty()
 
             || (resStatus() == 'OPEN'
-              && tkOldGet('assignedJyotishUid', '') == ''
+              && oldStr('assignedJyotishUid') == ''
               && reqStatus() == 'ASSIGNED'
-              && uidIs(tkNewGet('assignedJyotishUid', ''))
-              && callerOwnsJyotishProfile(tkNewGet('assignedJyotishId', '')))));
+              && uidIs(newStr('assignedJyotishUid'))
+              && callerOwnsJyotishProfile(newStr('assignedJyotishId')))));
       allow delete: if false;
 
       match /messages/{messageId} {
@@ -3741,7 +3791,7 @@ service cloud.firestore {
         }
         allow read: if isMsgParty() || isSuperAdmin();
         allow create: if isMsgParty()
-          && uidIs(tkNewGet('senderUid', ''))
+          && uidIs(newStr('senderUid'))
           && reqText() != '';
         allow update, delete: if false;
       }
@@ -3752,11 +3802,11 @@ service cloud.firestore {
         }
         allow read: if isRemedyParty() || isSuperAdmin();
         allow create: if isRemedyParty()
-          && uidIs(tkNewGet('jyotishUid', ''))
-          && tkNewGet('consultationId', '') == consultationId
-          && tkNewGet('devoteeUid', '') == docDevoteeUid(/databases/$(database)/documents/jyotishConsultations/$(consultationId))
-          && tkNewGet('ritualName', '') != ''
-          && tkNewGet('remedyText', '') != ''
+          && uidIs(newStr('jyotishUid'))
+          && newStr('consultationId') == consultationId
+          && newStr('devoteeUid') == docDevoteeUid(/databases/$(database)/documents/jyotishConsultations/$(consultationId))
+          && newStr('ritualName') != ''
+          && newStr('remedyText') != ''
           && reqStatus() == 'PENDING';
         allow update: if isSuperAdmin()
           || (isRemedyParty()
@@ -3774,8 +3824,8 @@ service cloud.firestore {
     }
     function tenderShapeOk() {
       return reqKeys().hasOnly(TENDER_KEYS())
-        && tkNewGet('consultationType', '') != ''
-        && tkNewGet('topicSummary', '').size() <= 200
+        && newStr('consultationType') != ''
+        && newStr('topicSummary').size() <= 200
         && reqStatus() == 'OPEN';
     }
     function tenderAcceptedByCaller(consultationId) {
@@ -3786,11 +3836,11 @@ service cloud.firestore {
     match /jyotishTenders/{consultationId} {
       allow read: if isSuperAdmin()
         || (isLoggedIn() && resStatus() == 'OPEN' && callerHasJyotishProfile());
-      allow create: if loggedUidIs(tkNewGet('devoteeUid', ''))
+      allow create: if loggedUidIs(newStr('devoteeUid'))
         && tenderShapeOk();
       allow update: if false;
       allow delete: if isSuperAdmin()
-        || (loggedUidIs(tkOldGet('devoteeUid', '')))
+        || (loggedUidIs(oldStr('devoteeUid')))
         || (isLoggedIn() && tenderAcceptedByCaller(consultationId));
     }
 
@@ -3799,26 +3849,26 @@ service cloud.firestore {
       allow create: if isLoggedIn()
         && (isSuperAdmin() || roleIn(R_TRUSTEE_PAIR()))
         && reqOrgId() != ''
-        && tkNewGet('orgName', '') != ''
-        && tkNewGet('jyotishId', '') != ''
+        && newStr('orgName') != ''
+        && newStr('jyotishId') != ''
         && reqText() != '';
       allow update, delete: if isSuperAdmin();
     }
 
     function consultationReviewPartyOk() {
-      let cpath = /databases/$(database)/documents/jyotishConsultations/$(tkNewGet('consultationId', ''));
+      let cpath = /databases/$(database)/documents/jyotishConsultations/$(newStr('consultationId'));
       return reviewPartyAt(cpath, 'assignedJyotishUid');
     }
     match /jyotishReviews/{reviewId} {
       allow read: if true;
-      allow create: if loggedUidIs(tkNewGet('reviewerUid', ''))
-        && tkNewGet('consultationId', '') != ''
+      allow create: if loggedUidIs(newStr('reviewerUid'))
+        && newStr('consultationId') != ''
         && reqRating() >= 1
         && reqRating() <= 5
 
-        && reviewId == tkNewGet('consultationId', '')
+        && reviewId == newStr('consultationId')
           + '_' + request.auth.uid
-          + '_' + tkNewGet('reviewerKind', '')
+          + '_' + newStr('reviewerKind')
         && consultationReviewPartyOk();
       allow update, delete: if false;
     }
@@ -3826,17 +3876,17 @@ service cloud.firestore {
     match /jyotishInvites/{inviteId} {
       allow read: if isSuperAdmin()
         || (isLoggedIn()
-          && (uidIs(tkOldGet('jyotishUid', ''))
+          && (uidIs(oldStr('jyotishUid'))
             || roleIn(R_TRUSTEE_PAIR())));
       allow create: if isSuperAdmin()
         || (isLoggedIn() && roleIn(R_TRUSTEE_PAIR())
           && reqOrgId() != ''
-          && tkNewGet('orgName', '') != ''
-          && tkNewGet('jyotishId', '') != ''
-          && tkNewGet('jyotishUid', '') != ''
+          && newStr('orgName') != ''
+          && newStr('jyotishId') != ''
+          && newStr('jyotishUid') != ''
           && reqStatus() == 'PENDING');
       allow update: if isSuperAdmin()
-        || (loggedUidIs(tkOldGet('jyotishUid', ''))
+        || (loggedUidIs(oldStr('jyotishUid'))
           && tkDiff(KEYS_STATUS_ONLY())
           && reqStatus() in DECISION_STATES());
       allow delete: if false;
@@ -3877,15 +3927,15 @@ service cloud.firestore {
       return reqOrderType() == 'gig'
         && exists(/databases/$(database)/documents/gigs/$(reqOrderId()))
         && uidIs(reqGigDoc().data.get('devoteeUid', ''))
-        && reqGigDoc().data.get('referredBy', {}).get('referrerUid', '') == tkNewGet('referrerUid', '')
-        && reqGigDoc().data.get('referredBy', {}).get('direction', '') == tkNewGet('direction', '');
+        && reqGigDoc().data.get('referredBy', {}).get('referrerUid', '') == newStr('referrerUid')
+        && reqGigDoc().data.get('referredBy', {}).get('direction', '') == newStr('direction');
     }
     function attributionConsultationOk() {
       return reqOrderType() == 'consultation'
         && exists(/databases/$(database)/documents/jyotishConsultations/$(reqOrderId()))
         && uidIs(reqConsultDoc().data.get('devoteeUid', ''))
-        && reqConsultDoc().data.get('referredBy', {}).get('referrerUid', '') == tkNewGet('referrerUid', '')
-        && reqConsultDoc().data.get('referredBy', {}).get('direction', '') == tkNewGet('direction', '');
+        && reqConsultDoc().data.get('referredBy', {}).get('referrerUid', '') == newStr('referrerUid')
+        && reqConsultDoc().data.get('referredBy', {}).get('direction', '') == newStr('direction');
     }
     function attributionOrderOk() {
       return attributionGigOk() || attributionConsultationOk();
@@ -3912,8 +3962,8 @@ service cloud.firestore {
         && reqGigDoc().data.get('status', '') == 'DAKSHINA_RELEASED'
         && (uidIs(reqGigDoc().data.get('devoteeUid', ''))
           || uidIs(reqGigDoc().data.get('assignedPurohitUid', '')))
-        && reqGigDoc().data.get('referredBy', {}).get('referrerUid', '') == tkNewGet('referrerUid', '')
-        && reqGigDoc().data.get('referredBy', {}).get('direction', '') == tkNewGet('direction', '');
+        && reqGigDoc().data.get('referredBy', {}).get('referrerUid', '') == newStr('referrerUid')
+        && reqGigDoc().data.get('referredBy', {}).get('direction', '') == newStr('direction');
     }
     function creditConsultationOk() {
       return reqOrderType() == 'consultation'
@@ -3921,8 +3971,8 @@ service cloud.firestore {
         && reqConsultDoc().data.get('status', '') == 'DAKSHINA_RELEASED'
         && (uidIs(reqConsultDoc().data.get('devoteeUid', ''))
           || uidIs(reqConsultDoc().data.get('assignedJyotishUid', '')))
-        && reqConsultDoc().data.get('referredBy', {}).get('referrerUid', '') == tkNewGet('referrerUid', '')
-        && reqConsultDoc().data.get('referredBy', {}).get('direction', '') == tkNewGet('direction', '');
+        && reqConsultDoc().data.get('referredBy', {}).get('referrerUid', '') == newStr('referrerUid')
+        && reqConsultDoc().data.get('referredBy', {}).get('direction', '') == newStr('direction');
     }
     function creditOrderOk() {
       return creditGigOk() || creditConsultationOk();
@@ -3944,37 +3994,37 @@ service cloud.firestore {
           && tkNewGet('sevaValue', -1) == consultationSevaValue());
     }
     function creditRoundingOk() {
-      return tkNewGet('creditAmount', 0) * 10000 >= tkNewGet('sevaValue', 0) * tkNewGet('referralBps', 0) - 5000
-        && tkNewGet('creditAmount', 0) * 10000 <= tkNewGet('sevaValue', 0) * tkNewGet('referralBps', 0) + 5000;
+      return newNum('creditAmount') * 10000 >= newNum('sevaValue') * newNum('referralBps') - 5000
+        && newNum('creditAmount') * 10000 <= newNum('sevaValue') * newNum('referralBps') + 5000;
     }
     function creditMathOk() {
-      return tkNewGet('referralBps', 0) > 0
-        && tkNewGet('referralBps', 0) <= 5000
-        && tkNewGet('creditAmount', 0) > 0
-        && tkNewGet('creditAmount', 0) <= tkNewGet('platformCommission', 0)
-        && tkNewGet('platformCommission', 0) <= tkNewGet('sevaValue', 0)
+      return newNum('referralBps') > 0
+        && newNum('referralBps') <= 5000
+        && newNum('creditAmount') > 0
+        && newNum('creditAmount') <= newNum('platformCommission')
+        && newNum('platformCommission') <= newNum('sevaValue')
         && creditSevaValueOk()
         && creditRoundingOk();
     }
     function creditOrderParty() {
-      return (tkOldGet('orderType', '') == 'gig'
-          && (uidIs(docDevoteeUid(/databases/$(database)/documents/gigs/$(tkOldGet('orderId', ''))))
-            || uidIs(docGet(/databases/$(database)/documents/gigs/$(tkOldGet('orderId', '')), 'assignedPurohitUid', ''))))
-        || (tkOldGet('orderType', '') == 'consultation'
-          && (uidIs(docDevoteeUid(/databases/$(database)/documents/jyotishConsultations/$(tkOldGet('orderId', ''))))
-            || uidIs(docGet(/databases/$(database)/documents/jyotishConsultations/$(tkOldGet('orderId', '')), 'assignedJyotishUid', ''))));
+      return (oldStr('orderType') == 'gig'
+          && (uidIs(docDevoteeUid(/databases/$(database)/documents/gigs/$(oldStr('orderId'))))
+            || uidIs(docGet(/databases/$(database)/documents/gigs/$(oldStr('orderId')), 'assignedPurohitUid', ''))))
+        || (oldStr('orderType') == 'consultation'
+          && (uidIs(docDevoteeUid(/databases/$(database)/documents/jyotishConsultations/$(oldStr('orderId'))))
+            || uidIs(docGet(/databases/$(database)/documents/jyotishConsultations/$(oldStr('orderId')), 'assignedJyotishUid', ''))));
     }
 
     function referralCreditDocOk(uid) {
       return reqLastReferralCreditId() != ''
-        && reqLastReferralCreditId() != tkOldGet('lastReferralCreditId', '')
+        && reqLastReferralCreditId() != oldStr('lastReferralCreditId')
         && exists(/databases/$(database)/documents/referralCredits/$(reqLastReferralCreditId()))
         && reqCreditDoc().data.get('referrerUid', '') == uid
         && reqCreditDoc().data.get('status', '') == 'SETTLED'
-        && tkNewGet('balance', -1) == tkOldGet('balance', 0) + reqCreditDoc().data.get('creditAmount', 0)
-        && tkNewGet('totalReceived', -1) == tkOldGet('totalReceived', 0) + reqCreditDoc().data.get('creditAmount', 0)
-        && tkNewGet('totalToppedUp', -1) == tkOldGet('totalToppedUp', 0)
-        && tkNewGet('totalSpent', -1) == tkOldGet('totalSpent', 0)
+        && tkNewGet('balance', -1) == oldNum('balance') + reqCreditDoc().data.get('creditAmount', 0)
+        && tkNewGet('totalReceived', -1) == oldNum('totalReceived') + reqCreditDoc().data.get('creditAmount', 0)
+        && tkNewGet('totalToppedUp', -1) == oldNum('totalToppedUp')
+        && tkNewGet('totalSpent', -1) == oldNum('totalSpent')
         && tkDiff(['balance', 'totalReceived', 'totalToppedUp', 'totalSpent', 'updatedAt', 'lastReferralCreditId', 'currency', 'uid']);
     }
     function referralWalletCreditOk(uid) {
@@ -3994,25 +4044,25 @@ service cloud.firestore {
 
     match /jyotishReferrals/{referralId} {
       allow read: if true;
-      allow create: if loggedUidIs(tkNewGet('fromUid', ''))
-        && tkNewGet('toRoleId', '') != ''
-        && tkNewGet('toTier', '') != ''
-        && tkNewGet('toTier', '') != 'REGISTERED'
-        && tkNewGet('reason', '') != '';
+      allow create: if loggedUidIs(newStr('fromUid'))
+        && newStr('toRoleId') != ''
+        && newStr('toTier') != ''
+        && newStr('toTier') != 'REGISTERED'
+        && newStr('reason') != '';
       allow update, delete: if isSuperAdmin();
     }
 
     match /referralAttributions/{orderId} {
       allow read: if isSuperAdmin()
         || (isLoggedIn()
-          && (uidIs(tkOldGet('devoteeUid', ''))
-            || uidIs(tkOldGet('referrerUid', ''))));
+          && (uidIs(oldStr('devoteeUid'))
+            || uidIs(oldStr('referrerUid'))));
       allow create: if isLoggedIn()
         && reqOrderId() == orderId
-        && uidIs(tkNewGet('devoteeUid', ''))
+        && uidIs(newStr('devoteeUid'))
         && reqOrderType() in ['gig', 'consultation']
         && reqStatus() == 'OPEN'
-        && tkNewGet('referrerUid', '') != ''
+        && newStr('referrerUid') != ''
         && attributionOrderOk();
       allow update: if isSuperAdmin()
         || (isLoggedIn()
@@ -4026,32 +4076,32 @@ service cloud.firestore {
 
     match /referralClaims/{orderId} {
       allow read: if isSuperAdmin()
-        || (loggedUidIs(tkOldGet('sharerUid', '')));
+        || (loggedUidIs(oldStr('sharerUid')));
       allow create: if isLoggedIn()
         && reqOrderId() == orderId
-        && uidIs(tkNewGet('bookerUid', ''))
-        && tkNewGet('sharerUid', '') != ''
-        && tkNewGet('sharerUid', '') != request.auth.uid
-        && tkNewGet('sharerSanId', '') != ''
-        && tkNewGet('providerName', '') != ''
-        && tkNewGet('createdAt', 0) is number
+        && uidIs(newStr('bookerUid'))
+        && newStr('sharerUid') != ''
+        && newStr('sharerUid') != request.auth.uid
+        && newStr('sharerSanId') != ''
+        && newStr('providerName') != ''
+        && newNum('createdAt') is number
         && reqKeys().hasOnly(
           ['orderId', 'sharerUid', 'sharerSanId', 'bookerUid', 'providerName', 'createdAt'])
-        && exists(/databases/$(database)/documents/marketplaceOrders/$(orderId))
-        && uidIs(docClientUid(/databases/$(database)/documents/marketplaceOrders/$(orderId)))
-        && docGet(/databases/$(database)/documents/marketplaceOrders/$(orderId), 'referredBy', '') == tkNewGet('sharerSanId', '');
+        && exists(marketplaceOrderPath(orderId))
+        && uidIs(docClientUid(marketplaceOrderPath(orderId)))
+        && docGet(marketplaceOrderPath(orderId), 'referredBy', '') == newStr('sharerSanId');
       allow update, delete: if false;
     }
 
     match /referralCredits/{creditId} {
       allow read: if isSuperAdmin()
-        || (loggedUidIs(tkOldGet('referrerUid', '')))
+        || (loggedUidIs(oldStr('referrerUid')))
         || (isLoggedIn() && creditOrderParty());
       allow create: if isLoggedIn()
         && creditId == 'rc_' + reqOrderId()
         && reqOrderId() != ''
         && reqStatus() == 'SETTLED'
-        && tkNewGet('direction', '') in ['jyotish-to-purohit', 'purohit-to-jyotish']
+        && newStr('direction') in ['jyotish-to-purohit', 'purohit-to-jyotish']
         && creditOrderOk()
         && creditMathOk();
       allow update: if isSuperAdmin()
@@ -4062,25 +4112,25 @@ service cloud.firestore {
     }
 
     function sangamAuthorTierOk() {
-      let kind = tkNewGet('authorKind', '');
-      let tier = tkNewGet('authorTier', '');
-      let roleId = tkNewGet('authorRoleId', '');
+      let kind = newStr('authorKind');
+      let tier = newStr('authorTier');
+      let roleId = newStr('authorRoleId');
       return (kind == 'devotee' && (tier == '' || tier == null))
         || (kind == 'org' && (tier == '' || tier == null))
         || (kind == 'purohit' && roleId != '' && roleId != null
-          && exists(/databases/$(database)/documents/purohits/$(roleId))
-          && uidIs(docGet(/databases/$(database)/documents/purohits/$(roleId), 'uid', ''))
-          && tier == docGet(/databases/$(database)/documents/purohits/$(roleId), 'verificationTier', ''))
+          && exists(purohitPath(roleId))
+          && uidIs(docUid(/databases/$(database)/documents/purohits/$(roleId)))
+          && tier == docGet(purohitPath(roleId), 'verificationTier', ''))
         || (kind == 'jyotish' && roleId != '' && roleId != null
-          && exists(/databases/$(database)/documents/jyotishProfiles/$(roleId))
-          && uidIs(docGet(/databases/$(database)/documents/jyotishProfiles/$(roleId), 'uid', ''))
-          && tier == docGet(/databases/$(database)/documents/jyotishProfiles/$(roleId), 'verificationTier', ''));
+          && exists(jyotishProfilePath(roleId))
+          && uidIs(docUid(/databases/$(database)/documents/jyotishProfiles/$(roleId)))
+          && tier == docGet(jyotishProfilePath(roleId), 'verificationTier', ''));
     }
 
     function serviceCardOk() {
-      let kind = tkNewGet('kind', '');
-      let authorKind = tkNewGet('authorKind', '');
-      let card = tkNewGet('serviceCard', {});
+      let kind = newStr('kind');
+      let authorKind = newStr('authorKind');
+      let card = newMap('serviceCard');
 
       return kind != 'service_card'
         || ((authorKind == 'purohit' || authorKind == 'jyotish')
@@ -4113,7 +4163,7 @@ service cloud.firestore {
         && tkNewGet('commentCount', -1) == 0
         && tkNewGet('shareCount', -1) == 0
         && reqStatus() == 'active'
-        && tkNewGet('visibility', '') == 'public'
+        && newStr('visibility') == 'public'
         && reqText() != ''
         && sangamAuthorTierOk()
         && sangamPagePostOk()
@@ -4149,7 +4199,7 @@ service cloud.firestore {
     match /sangamComments/{commentId} {
       allow read: if true;
       allow create: if loggedUidIs(reqAuthorUid())
-        && tkNewGet('postId', '') != ''
+        && newStr('postId') != ''
         && reqKeys().hasOnly(
           ['postId', 'authorUid', 'authorName', 'authorSanId', 'authorKind', 'authorTier', 'text', 'createdAt'])
         && reqText() != ''
@@ -4160,12 +4210,12 @@ service cloud.firestore {
 
     match /sangamCircles/{circleId} {
       allow read: if true;
-      allow create: if loggedUidIs(tkNewGet('creatorUid', ''))
+      allow create: if loggedUidIs(newStr('creatorUid'))
         && reqName() != ''
         && reqKeys().hasOnly(
           ['name', 'topic', 'description', 'creatorUid', 'creatorName', 'memberCount', 'createdAt']);
       allow update: if isSuperAdmin()
-        || (loggedUidIs(tkOldGet('creatorUid', ''))
+        || (loggedUidIs(oldStr('creatorUid'))
           && tkDiff(['name', 'topic', 'description', 'updatedAt']))
 
         || (isLoggedIn()
@@ -4181,10 +4231,10 @@ service cloud.firestore {
 
     match /sangamEvents/{eventId} {
       allow read: if true;
-      allow create: if loggedUidIs(tkNewGet('creatorUid', ''))
+      allow create: if loggedUidIs(newStr('creatorUid'))
         && reqTitle() != ''
         && (reqOrgId() == ''
-          || tkNewGet('orgId', null) == null
+          || newNull('orgId') == null
           || isOrgTrustee(reqOrgId()))
 
         && (tkNewGet('isOfficial', false) != true
@@ -4196,7 +4246,7 @@ service cloud.firestore {
 
            'capacity', 'recurrence']);
       allow update: if isSuperAdmin()
-        || (loggedUidIs(tkOldGet('creatorUid', ''))
+        || (loggedUidIs(oldStr('creatorUid'))
           && tkDiff(
             ['title', 'kind', 'description', 'venue', 'startsAt', 'endsAt', 'updatedAt',
 
@@ -4205,29 +4255,29 @@ service cloud.firestore {
         || (isLoggedIn()
           && tkDiff(['rsvpCount'])
           && tkNewGet('rsvpCount', -1) >= 0
-          && ((reqRsvpCount() == tkOldGet('rsvpCount', 0) + 1
+          && ((reqRsvpCount() == oldNum('rsvpCount') + 1
                 && !exists(sangamRsvpPath(eventId))
                 && existsAfter(sangamRsvpPath(eventId))
                 && afterDocGet(sangamRsvpPath(eventId), 'state', 'going') == 'going'
                 && rsvpWithinCap())
-              || (reqRsvpCount() == tkOldGet('rsvpCount', 0) - 1
+              || (reqRsvpCount() == oldNum('rsvpCount') - 1
                 && exists(sangamRsvpPath(eventId))
                 && !existsAfter(sangamRsvpPath(eventId))
                 && docGet(sangamRsvpPath(eventId), 'state', 'going') == 'going')
-              || (reqRsvpCount() == tkOldGet('rsvpCount', 0) + 1
+              || (reqRsvpCount() == oldNum('rsvpCount') + 1
                 && exists(sangamRsvpPath(eventId))
                 && existsAfter(sangamRsvpPath(eventId))
                 && docGet(sangamRsvpPath(eventId), 'state', 'going') in ['interested', 'waitlisted']
                 && afterDocGet(sangamRsvpPath(eventId), 'state', '') == 'going'
                 && rsvpWithinCap())
-              || (reqRsvpCount() == tkOldGet('rsvpCount', 0) - 1
+              || (reqRsvpCount() == oldNum('rsvpCount') - 1
                 && exists(sangamRsvpPath(eventId))
                 && existsAfter(sangamRsvpPath(eventId))
                 && docGet(sangamRsvpPath(eventId), 'state', 'going') == 'going'
                 && afterDocGet(sangamRsvpPath(eventId), 'state', '') in ['interested', 'waitlisted'])));
 
       allow delete: if isSuperAdmin()
-        || (loggedUidIs(tkOldGet('creatorUid', '')));
+        || (loggedUidIs(oldStr('creatorUid')));
     }
 
     match /sangamEvents/{eventId}/rsvps/{uid} {
@@ -4237,24 +4287,24 @@ service cloud.firestore {
         && tkNewGet('state', 'going') in ['going', 'interested', 'waitlisted'];
       allow update: if isSelf(uid)
         && tkDiff(['state', 'at'])
-        && tkNewGet('state', '') in ['going', 'interested', 'waitlisted'];
+        && newStr('state') in ['going', 'interested', 'waitlisted'];
       allow delete: if isSelf(uid);
     }
 
     match /sangamFollows/{followId} {
       allow read: if true;
-      allow create: if loggedUidIs(tkNewGet('followerUid', ''))
+      allow create: if loggedUidIs(newStr('followerUid'))
         && reqKeys().hasOnly(
           ['followerUid', 'targetType', 'targetId', 'targetName', 'createdAt']);
       allow update: if false;
-      allow delete: if loggedUidIs(tkOldGet('followerUid', ''));
+      allow delete: if loggedUidIs(oldStr('followerUid'));
     }
 
     match /sangamReports/{reportId} {
       allow read: if saOrOwner()
-        || (loggedUidIs(tkOldGet('reporterUid', '')));
-      allow create: if loggedUidIs(tkNewGet('reporterUid', ''))
-        && tkNewGet('targetId', '') != ''
+        || (loggedUidIs(oldStr('reporterUid')));
+      allow create: if loggedUidIs(newStr('reporterUid'))
+        && newStr('targetId') != ''
         && reqKeys().hasOnly(
           ['reporterUid', 'reporterName', 'targetType', 'targetId', 'reason', 'details', 'status', 'createdAt'])
         && reqStatus() == 'open';
@@ -4310,16 +4360,16 @@ service cloud.firestore {
         && reqKeys().hasOnly(
           ['orgId', 'orgName', 'title', 'body', 'createdBy', 'createdByName',
            'audienceCount', 'createdAt', 'audience', 'audienceRole'])
-        && uidIs(tkNewGet('createdBy', ''))
+        && uidIs(newStr('createdBy'))
         && reqTitle() != ''
-        && tkNewGet('audienceCount', 0) is number
-        && tkNewGet('createdAt', 0) is number
+        && newNum('audienceCount') is number
+        && newNum('createdAt') is number
         && tkNewGet('audience', 'followers') in ['followers', 'members', 'staff']
-        && (tkNewGet('audienceRole', '') == ''
-          || tkNewGet('audience', '') == 'staff');
+        && (newStr('audienceRole') == ''
+          || newStr('audience') == 'staff');
       allow update: if false;
       allow delete: if isSuperAdmin()
-        || isOrgTrustee(tkOldGet('orgId', ''));
+        || isOrgTrustee(oldStr('orgId'));
     }
 
     match /platformNotices/{noticeId} {
@@ -4328,9 +4378,9 @@ service cloud.firestore {
         && reqKeys().hasOnly(
           ['title', 'body', 'kind', 'createdAt', 'expiresAt', 'active'])
         && reqTitle() != ''
-        && tkNewGet('kind', '') in ['info', 'important']
-        && tkNewGet('createdAt', 0) is number
-        && tkNewGet('expiresAt', 0) is number;
+        && newStr('kind') in ['info', 'important']
+        && newNum('createdAt') is number
+        && newNum('expiresAt') is number;
       allow update: if isSuperAdmin()
         && tkDiff( ['active']);
       allow delete: if isSuperAdmin();
@@ -4382,7 +4432,7 @@ service cloud.firestore {
     match /familyLinks/{docUid} {
       allow read: if isLoggedIn()
         && (authUid() == docUid
-          || (resource != null && authUid() in tkOldGet('linkedUids', [])));
+          || (resource != null && authUid() in oldList('linkedUids')));
       allow create, update: if isSelf(docUid)
         && reqKeys().hasOnly(
           ['linkedUids', 'consents', 'incomingInvites', 'outgoingInvites']);
@@ -4390,9 +4440,9 @@ service cloud.firestore {
 
       allow create: if isLoggedIn() && authUid() != docUid
         && reqKeys().hasOnly(['incomingInvites'])
-        && tkNewGet('incomingInvites', {}).keys().hasOnly([authUid()])
+        && newMap('incomingInvites').keys().hasOnly([authUid()])
         && familyLinkInviteContentOk(
-          tkNewGet('incomingInvites', {}).get(authUid(), null));
+          newMap('incomingInvites').get(authUid(), null));
 
       allow update: if isLoggedIn() && authUid() != docUid
         && familyLinkCrossUpdateOk();
@@ -4401,17 +4451,17 @@ service cloud.firestore {
     match /qrCodes/{region} {
       allow read: if true;
       allow create, update: if isOwner()
-        && tkNewGet('region', '') == region
+        && newStr('region') == region
         && reqKeys().hasOnly(
           ['imageData', 'region', 'uploadedAt', 'uploadedBy'])
-        && tkNewGet('imageData', '').matches('^data:image/(png|jpeg|webp);base64,');
+        && newStr('imageData').matches('^data:image/(png|jpeg|webp);base64,');
       allow delete: if isOwner();
     }
 
     match /vdaAliases/{aliasId} {
       allow read: if isLoggedIn();
       allow create: if loggedUidIs(reqUid())
-        && tkNewGet('alias', '') == aliasId
+        && newStr('alias') == aliasId
         && reqKeys().hasOnly(['alias', 'uid', 'sanId', 'createdAt']);
 
       allow update: if false;
@@ -4428,17 +4478,17 @@ service cloud.firestore {
 
     match /joinRequests/{requestId} {
       allow read: if isSuperAdmin()
-        || (loggedUidIs(tkOldGet('userUid', '')))
-        || (isLoggedIn() && isOrgTrustee(tkOldGet('orgId', '')));
-      allow create: if loggedUidIs(tkNewGet('userUid', ''))
+        || (loggedUidIs(oldStr('userUid')))
+        || (isLoggedIn() && isOrgTrustee(oldStr('orgId')));
+      allow create: if loggedUidIs(newStr('userUid'))
         && reqOrgId() != ''
         && reqStatus() == 'PENDING';
       allow update: if isSuperAdmin()
-        || (isLoggedIn() && isOrgTrustee(tkOldGet('orgId', ''))
+        || (isLoggedIn() && isOrgTrustee(oldStr('orgId'))
           && diffKeys()
             .hasOnly(['status', 'decidedBy', 'decidedByName', 'decidedAt'])
           && reqStatus() in ['APPROVED', 'REJECTED'])
-        || (loggedUidIs(tkOldGet('userUid', ''))
+        || (loggedUidIs(oldStr('userUid'))
           && resStatus() == 'REJECTED'
           && reqStatus() == 'PENDING'
           && diffKeys()
@@ -4448,29 +4498,29 @@ service cloud.firestore {
 
     function inviteMatchesMe() {
       return isLoggedIn() && (
-        uidIs(tkOldGet('invitedUid', '')) ||
+        uidIs(oldStr('invitedUid')) ||
         (request.auth.token.email != null
-          && tkOldGet('invitedEmail', '') == request.auth.token.email) ||
+          && oldStr('invitedEmail') == request.auth.token.email) ||
         (exists(usrPath(authUid()))
           && docGet(usrPath(authUid()), 'phone', '') != ''
           && docGet(usrPath(authUid()), 'phone', '')
-            == tkOldGet('invitedPhone', ''))
+            == oldStr('invitedPhone'))
       );
     }
     match /orgInvites/{inviteId} {
       allow read: if isSuperAdmin()
         || (isLoggedIn() && (inviteMatchesMe()
-          || isOrgTrustee(tkOldGet('orgId', ''))));
+          || isOrgTrustee(oldStr('orgId'))));
       allow create: if isLoggedIn()
         && reqOrgId() != ''
         && reqStatus() == 'PENDING'
-        && tkNewGet('expiresAt', 0) > nowMs()
+        && newNum('expiresAt') > nowMs()
         && reqRole() != ''
         && grantableRole(reqOrgId(), reqRole());
       allow update: if isSuperAdmin()
         || (isLoggedIn() && inviteMatchesMe()
           && resStatus() == 'PENDING'
-          && tkOldGet('expiresAt', 0) > nowMs()
+          && oldNum('expiresAt') > nowMs()
           && tkDiff(['status', 'decidedAt'])
           && reqStatus() in DECISION_STATES());
       allow delete: if false;
@@ -4503,7 +4553,7 @@ service cloud.firestore {
 
           || (uidIs(reqUid())
             && inviteAcceptOk(
-              tkNewGet('viaInviteId', ''),
+              newStr('viaInviteId'),
               reqWorkspaceId(),
               reqRole()))
 
@@ -4549,28 +4599,28 @@ service cloud.firestore {
 
     match /appGrowthScans/{scanId} {
       allow create: if reqKeys().hasOnly(['campaignId', 'platform', 'ts'])
-        && (tkNewGet('campaignId', null) == null
-          || (tkNewGet('campaignId', '') is string
-            && tkNewGet('campaignId', '').size() <= 64))
-        && tkNewGet('platform', '') in PLATFORMS()
-        && tkNewGet('ts', null) == request.time;
+        && (newNull('campaignId') == null
+          || (newStr('campaignId') is string
+            && newStr('campaignId').size() <= 64))
+        && newStr('platform') in PLATFORMS()
+        && newNull('ts') == request.time;
       allow read: if isOwner();
       allow update, delete: if false;
     }
     match /appGrowthInstalls/{installId} {
       allow create: if reqKeys().hasOnly(['campaignId', 'platform', 'ts'])
-        && (tkNewGet('campaignId', null) == null
-          || (tkNewGet('campaignId', '') is string
-            && tkNewGet('campaignId', '').size() <= 64))
-        && tkNewGet('platform', '') in PLATFORMS()
-        && tkNewGet('ts', null) == request.time;
+        && (newNull('campaignId') == null
+          || (newStr('campaignId') is string
+            && newStr('campaignId').size() <= 64))
+        && newStr('platform') in PLATFORMS()
+        && newNull('ts') == request.time;
       allow read: if isOwner();
       allow update, delete: if false;
     }
     match /appGrowthWaitlist/{entryId} {
       allow create: if reqKeys().hasOnly(['platform', 'ts'])
-        && tkNewGet('platform', '') in PLATFORMS()
-        && tkNewGet('ts', null) == request.time;
+        && newStr('platform') in PLATFORMS()
+        && newNull('ts') == request.time;
       allow read: if isOwner();
       allow update, delete: if false;
     }
@@ -4587,26 +4637,26 @@ service cloud.firestore {
 
     match /p2pRequests/{reqId} {
       allow read: if isLoggedIn()
-        && (uidIs(tkOldGet('senderId', ''))
-          || uidIs(tkOldGet('receiverId', '')));
-      allow create: if loggedUidIs(tkNewGet('senderId', ''))
+        && (uidIs(oldStr('senderId'))
+          || uidIs(oldStr('receiverId')));
+      allow create: if loggedUidIs(newStr('senderId'))
         && reqStatus() == 'pending';
       allow update: if isLoggedIn()
-        && (uidIs(tkOldGet('senderId', ''))
-          || uidIs(tkOldGet('receiverId', '')))
+        && (uidIs(oldStr('senderId'))
+          || uidIs(oldStr('receiverId')))
         && diffKeys()
           .hasOnly(['status', 'updatedAt', 'paidRef', 'paidVia', 'paidAt', 'settledAt', 'supersededBy'])
         && (
-          (uidIs(tkOldGet('receiverId', ''))
+          (uidIs(oldStr('receiverId'))
             && resStatus() == 'pending'
             && reqStatus() in ['accepted', 'declined', 'countered'])
-          || (uidIs(tkOldGet('senderId', ''))
+          || (uidIs(oldStr('senderId'))
             && resStatus() == 'accepted'
             && reqStatus() == 'paid')
-          || (uidIs(tkOldGet('receiverId', ''))
+          || (uidIs(oldStr('receiverId'))
             && resStatus() == 'paid'
             && reqStatus() == 'settled')
-          || (uidIs(tkOldGet('senderId', ''))
+          || (uidIs(oldStr('senderId'))
             && resStatus() == 'pending'
             && reqStatus() == 'cancelled'));
       allow delete: if false;
@@ -4625,7 +4675,7 @@ service cloud.firestore {
       allow read: if true;
       allow create: if isLoggedIn()
         && reqOrgId() != ''
-        && uidIs(tkNewGet('reportedBy', ''))
+        && uidIs(newStr('reportedBy'))
         && reqKeys().hasOnly(['id', 'orgId', 'zoneId',
           'zoneName', 'type', 'note', 'reportedBy', 'reporterName',
           'createdAt', 'expiresAt', 'serverAt'])
@@ -4639,42 +4689,42 @@ service cloud.firestore {
 match /fileVault/{fileId} {
       allow read: if isLoggedIn()
         && (tkOldGet('visibility', 'private') == 'public'
-          || uidIs(tkOldGet('ownerUid', ''))
-          || (tkOldGet('visibility', '') == 'crisis'
-            && isTenantMember(tkOldGet('tenantId', null))));
-      allow create: if loggedUidIs(tkNewGet('ownerUid', ''))
+          || uidIs(oldStr('ownerUid'))
+          || (oldStr('visibility') == 'crisis'
+            && isTenantMember(oldNull('tenantId'))));
+      allow create: if loggedUidIs(newStr('ownerUid'))
         && reqKeys().hasOnly(['data', 'contentType', 'fileName',
           'size', 'hash', 'category', 'visibility', 'ownerUid', 'createdAt',
           'localOnly', 'chunkCount', 'tenantId'])
         && (
 
-          (tkNewGet('chunkCount', 0) == 0
+          (newNum('chunkCount') == 0
             && tkNewGet('localOnly', false) != true
             && tkNewGet('size', 99999999) <= 1048576)
 
-          || (tkNewGet('chunkCount', 0) > 0
+          || (newNum('chunkCount') > 0
             && tkNewGet('chunkCount', 9999) <= 28
             && !reqKeys().hasAny(['data'])
             && tkNewGet('size', 99999999) <= 10485760)
 
           || tkNewGet('localOnly', false) == true);
       allow update: if false;
-      allow delete: if loggedUidIs(tkOldGet('ownerUid', ''));
+      allow delete: if loggedUidIs(oldStr('ownerUid'));
 
       match /chunks/{n} {
         allow read: if isLoggedIn()
           && (tkOldGet('visibility', 'private') == 'public'
-            || uidIs(tkOldGet('ownerUid', ''))
-            || (tkOldGet('visibility', '') == 'crisis'
-              && isTenantMember(tkOldGet('tenantId', null))));
-        allow create: if loggedUidIs(tkNewGet('ownerUid', ''))
-          && tkNewGet('visibility', '') in ['public', 'crisis']
-          && tkNewGet('data', '').size() <= 512000
+            || uidIs(oldStr('ownerUid'))
+            || (oldStr('visibility') == 'crisis'
+              && isTenantMember(oldNull('tenantId'))));
+        allow create: if loggedUidIs(newStr('ownerUid'))
+          && newStr('visibility') in ['public', 'crisis']
+          && newStr('data').size() <= 512000
           && tkNewGet('i', -1) >= 0
           && reqKeys().hasOnly(
             ['i', 'data', 'ownerUid', 'visibility', 'tenantId']);
         allow update: if false;
-        allow delete: if loggedUidIs(tkOldGet('ownerUid', ''));
+        allow delete: if loggedUidIs(oldStr('ownerUid'));
       }
     }
 
@@ -4684,17 +4734,17 @@ match /fileVault/{fileId} {
         && reqKeys().hasOnly(['lang', 'key', 'currentText',
           'suggestedText', 'uid', 'sanataniId', 'status', 'createdAt',
           'region', 'termKey'])
-        && tkNewGet('lang', '') in
+        && newStr('lang') in
           ['en', 'hi', 'bn', 'sa', 'ta', 'te', 'mr', 'gu', 'kn', 'ml']
-        && tkNewGet('key', '').size() > 0
-        && tkNewGet('key', '').size() <= 200
-        && tkNewGet('suggestedText', '').size() > 0
-        && tkNewGet('suggestedText', '').size() <= 2000
-        && tkNewGet('currentText', '').size() <= 2000
-        && isRegionId(tkNewGet('region', ''))
-        && (tkNewGet('termKey', '') == ''
-          || (tkNewGet('termKey', '').size() <= 40
-            && tkNewGet('termKey', '').matches('^[a-zA-Z]+$')));
+        && newStr('key').size() > 0
+        && newStr('key').size() <= 200
+        && newStr('suggestedText').size() > 0
+        && newStr('suggestedText').size() <= 2000
+        && newStr('currentText').size() <= 2000
+        && isRegionId(newStr('region'))
+        && (newStr('termKey') == ''
+          || (newStr('termKey').size() <= 40
+            && newStr('termKey').matches('^[a-zA-Z]+$')));
 
       allow read: if isLoggedIn()
         && (uidIs(resUid()) || isOwner());
@@ -4711,13 +4761,13 @@ match /fileVault/{fileId} {
         allow read: if isSelf(uid);
         allow create: if isSelf(uid)
           && request.resource.data.uid == uid
-          && tkNewGet('templeName', '').size() > 0
-          && tkNewGet('templeName', '').size() <= 120
+          && newStr('templeName').size() > 0
+          && newStr('templeName').size() <= 120
           && reqKeys().hasOnly(TIRTHA_VISIT_KEYS());
         allow update: if isSelf(uid)
           && request.resource.data.uid == uid
-          && tkNewGet('templeName', '').size() > 0
-          && tkNewGet('templeName', '').size() <= 120
+          && newStr('templeName').size() > 0
+          && newStr('templeName').size() <= 120
           && reqKeys().hasOnly(TIRTHA_VISIT_KEYS());
         allow delete: if isSelf(uid);
       }
@@ -4757,11 +4807,11 @@ match /fileVault/{fileId} {
         && reqKeys().hasOnly([
           'qrId', 'qrType', 'scannerHash', 'outcome', 'scannedAt', 'amount', 'currency'
         ])
-        && tkNewGet('qrType', '') == 'p2p'
-        && tkNewGet('outcome', '') in [
+        && newStr('qrType') == 'p2p'
+        && newStr('outcome') in [
           'parsed', 'invalid', 'expired', 'payment_completed', 'payment_failed'
         ]
-        && tkNewGet('scannerHash', '').matches('^[0-9a-f]{64}$');
+        && newStr('scannerHash').matches('^[0-9a-f]{64}$');
 
       allow read: if isOwner();
       allow update, delete: if false;
@@ -4770,7 +4820,7 @@ match /fileVault/{fileId} {
     match /qrScanStats/{qrId} {
 
       allow create: if isLoggedIn()
-        && tkNewGet('qrId', '') == qrId
+        && newStr('qrId') == qrId
         && reqKeys().hasOnly([
           'qrId', 'qrType', 'totalScans', 'uniqueScanners', 'scannerHashes',
           'parsed', 'invalid', 'expired', 'completions', 'failures',
@@ -4783,18 +4833,54 @@ match /fileVault/{fileId} {
             'parsed', 'invalid', 'expired', 'completions', 'failures',
             'lastScannedAt'
           ])
-          || (tkOldGet('receiverId', '') == ''
+          || (oldStr('receiverId') == ''
             && tkDiff([
               'totalScans', 'uniqueScanners', 'scannerHashes',
               'parsed', 'invalid', 'expired', 'completions', 'failures',
               'lastScannedAt', 'receiverId'
             ])))
-        && tkNewGet('totalScans', 0) >= tkOldGet('totalScans', 0)
+        && newNum('totalScans') >= oldNum('totalScans')
         && sameField('qrId', '')
         && sameField('qrType', '');
 
       allow read: if isOwner();
       allow delete: if false;
+    }
+
+    // Batch 6 (B2): client crash reports. Create-only, self-attributed,
+    // exact-shape; readable only by SuperAdmin/Owner; never mutable.
+    match /clientErrors/{errorId} {
+      allow create: if isLoggedIn()
+        && !isAnonymous()
+        && uidIs(tkNewGet('uid', ''))
+        && reqKeys().hasOnly([
+          'kind', 'message', 'stackTop', 'route',
+          'appVersion', 'lang', 'at', 'uid'
+        ])
+        && reqKeys().hasAll([
+          'kind', 'message', 'stackTop', 'route',
+          'appVersion', 'lang', 'at', 'uid'
+        ])
+        && tkNewGet('kind', '') in [
+          'window-error', 'unhandled-rejection', 'vite-preload-error'
+        ]
+        && tkNewGet('message', '') is string
+        && tkNewGet('message', '').size() >= 1
+        && tkNewGet('message', '').size() <= 300
+        && tkNewGet('stackTop', '') is string
+        && tkNewGet('stackTop', '').size() <= 900
+        && tkNewGet('route', '') is string
+        && tkNewGet('route', '').size() >= 1
+        && tkNewGet('route', '').size() <= 300
+        && tkNewGet('appVersion', '') is string
+        && tkNewGet('appVersion', '').size() >= 1
+        && tkNewGet('appVersion', '').size() <= 80
+        && tkNewGet('lang', '') is string
+        && tkNewGet('lang', '').size() >= 1
+        && tkNewGet('lang', '').size() <= 32
+        && tkNewGet('at', null) == request.time;
+      allow read: if saOrOwner();
+      allow update, delete: if false;
     }
 
   }

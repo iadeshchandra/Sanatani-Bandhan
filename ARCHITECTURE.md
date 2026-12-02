@@ -986,3 +986,20 @@ geometry only — no behaviour, data or rules changes.
   expectation: the failing signature drops by exactly that one
   test (13 suites / 256 tests at the Batch 8 baseline, plus any
   date-flaky swing).
+
+## Diet 4 rules + clientErrors block (2026-12-02)
+
+- firestore.rules slimmed by token-level factoring (Diet 4): 43,375 →
+  42,570 calibrated tokens, est. compiled ~246–247 KB (~9 KB headroom
+  under the 256,000 B compiled cap, up from ~5 KB). Verbatim-expansion
+  proof: the factored helpers expand token-for-token identical to the
+  Batch 0 file (47,826 = 47,826 significant tokens); the paired
+  full-jest gate with the file swapped in shows an identical failure
+  signature to the Batch 0 file.
+- The one semantic addition: `match /clientErrors/{errorId}` — the
+  error-reporting inbox for the Batch 6 client reporter. Create only
+  by a signed-in, non-anonymous user, for their own uid, in the exact
+  8-key shape with the client's own field caps and a server
+  timestamp; read by SuperAdmin/owner only; update/delete never.
+  Until this ship the reporter treated permission-denied as terminal
+  for the session; it is live from this deploy.
