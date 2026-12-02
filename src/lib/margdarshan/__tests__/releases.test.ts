@@ -48,16 +48,19 @@ const allItems = RELEASES.flatMap((r) =>
 );
 
 describe("What's New — the seed entries", () => {
-  it('carries the shipped arc: 75 releases, 171 items', () => {
+  it('carries the shipped arc: 76 releases, 172 items', () => {
     // ACCOUNT INTEGRITY PHASE 2 (2026-12-02): +1 release, +2 items
-    // (phone claim + family-link-by-phone restored). The new entry's
-    // version is the 'PENDING-STAMP' placeholder until the ship stamps
-    // it — the stamp-shaped assertion below goes green at that moment.
-    expect(RELEASES).toHaveLength(75);
-    expect(allItems).toHaveLength(171);
+    // (phone claim + family-link-by-phone restored).
+    // MAKER–CHECKER PHASE 1 (2026-12-02): +1 release, +1 item (the
+    // desk-layer gate reaches five more expense desks). The new
+    // entry's version is the 'PENDING-STAMP' placeholder until the
+    // ship stamps it — the stamp-shaped assertion below goes green
+    // at that moment.
+    expect(RELEASES).toHaveLength(76);
+    expect(allItems).toHaveLength(172);
     expect(
       RELEASES.reduce((n, r) => n + releaseItemCount(r), 0)
-    ).toBe(171);
+    ).toBe(172);
   });
 
   it('versions are unique, real-stamp shaped, and newest-first', () => {
