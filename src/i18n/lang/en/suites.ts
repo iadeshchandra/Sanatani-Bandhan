@@ -898,6 +898,7 @@ export const suites = {
     notes: "Notes",
     need: "Enter amount",
     added: "Expense recorded + posted to treasury",
+    toastPostFailed: "Treasury posting failed — record kept locally, retry later.",
     record: "Record + post to treasury",
     expenseLog: "Expense log"
   },
