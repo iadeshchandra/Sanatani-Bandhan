@@ -661,6 +661,7 @@ export const ritual: RitualFragment = {
       treasuryAutoPostedFuelExpense: "खजिन्यात आपोआप नोंदवले: इंधन खर्च",
       enterTheServiceCost: "सेवा खर्च नोंदवा",
       treasuryAutoPostedServiceExpense: "खजिन्यात आपोआप नोंदवले: सेवा खर्च",
+      toastPostFailed: "तिजोरी नोंदणी अयशस्वी — नोंद स्थानिक ठेवली आहे, नंतर पुन्हा प्रयत्न करा.",
       noVehiclesToExportYet: "निर्यातीसाठी अद्याप वाहने नाहीत",
       toastOdometerMin: "ओडोमीटर किमान {min} किमी असावा (शेवटची नोंदवलेली वाचन)",
       toastHeadFuelLog: "इंधन नोंद",

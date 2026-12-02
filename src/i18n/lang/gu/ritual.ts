@@ -659,6 +659,7 @@ export const ritual: RitualFragment = {
       serviceType: "સેવા પ્રકાર",
       treasuryAutoPostedFuelExpense: "ખજાના ઓટો-નોંધ: ઇંધણ ખર્ચ",
       treasuryAutoPostedServiceExpense: "ખજાના ઓટો-નોંધ: સેવા ખર્ચ",
+      toastPostFailed: "તિજોરી નોંધ નિષ્ફળ — રેકોર્ડ સ્થાનિક રાખ્યો છે, પછી ફરી પ્રયાસ કરો.",
       vehicleType: "વાહન પ્રકાર",
       vendorGarage: "વિક્રેતા / ગેરેજ",
       yearOfManufacture: "ઉત્પાદન વર્ષ",

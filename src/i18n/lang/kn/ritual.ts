@@ -661,6 +661,7 @@ export const ritual: RitualFragment = {
       treasuryAutoPostedFuelExpense: "ಖಜಾನೆ ಸ್ವಯಂ-ಪೋಸ್ಟ್: ಇಂಧನ ವೆಚ್ಚ",
       enterTheServiceCost: "ಸೇವಾ ವೆಚ್ಚವನ್ನು ನಮೂದಿಸಿ",
       treasuryAutoPostedServiceExpense: "ಖಜಾನೆ ಸ್ವಯಂ-ಪೋಸ್ಟ್: ಸೇವಾ ವೆಚ್ಚ",
+      toastPostFailed: "ಖಜಾನೆ ದಾಖಲಾತಿ ವಿಫಲ — ದಾಖಲೆ ಸ್ಥಳೀಯವಾಗಿ ಇರಿಸಲಾಗಿದೆ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
       noVehiclesToExportYet: "ರಫ್ತು ಮಾಡಲು ಇನ್ನೂ ಯಾವುದೇ ವಾಹನ ಇಲ್ಲ",
       toastOdometerMin: "ಓಡೋಮೀಟರ್ ≥ {min} ಕಿಮೀ ಇರಬೇಕು (ಕೊನೆಯದಾಗಿ ದಾಖಲಿಸಿದ ಓದುವಿಕೆ)",
       toastHeadFuelLog: "ಇಂಧನ ದಾಖಲೆ",
