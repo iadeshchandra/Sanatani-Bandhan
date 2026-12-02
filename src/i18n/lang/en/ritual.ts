@@ -660,6 +660,7 @@ export const ritual: RitualFragment = {
         treasuryAutoPostedFuelExpense: "Treasury auto-posted: Fuel Expense",
         enterTheServiceCost: "Enter the service cost",
         treasuryAutoPostedServiceExpense: "Treasury auto-posted: Service Expense",
+        toastPostFailed: "Treasury posting failed — record kept locally, retry later.",
         noVehiclesToExportYet: "No vehicles to export yet",
       
         toastOdometerMin: "Odometer must be ≥ {min} km (last recorded reading)",

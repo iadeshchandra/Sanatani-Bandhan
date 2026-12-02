@@ -661,6 +661,7 @@ export const ritual: RitualFragment = {
       treasuryAutoPostedFuelExpense: "ఖజానా స్వయంచాలకంగా పోస్ట్ చేసింది: ఇంధన ఖర్చు",
       enterTheServiceCost: "సేవా ఖర్చు నమోదు చేయండి",
       treasuryAutoPostedServiceExpense: "ఖజానా స్వయంచాలకంగా పోస్ట్ చేసింది: సేవా ఖర్చు",
+      toastPostFailed: "ఖజానా నమోదు విఫలం — రికార్డు స్థానికంగా ఉంచబడింది, తర్వాత మళ్లీ ప్రయత్నించండి.",
       noVehiclesToExportYet: "ఇంకా ఎగుమతికి వాహనాలు లేవు",
       toastOdometerMin: "ఓడోమీటర్ ≥ {min} కి.మీ ఉండాలి (చివరిగా నమోదైన రీడింగ్)",
       toastHeadFuelLog: "ఇంధన లాగ్",

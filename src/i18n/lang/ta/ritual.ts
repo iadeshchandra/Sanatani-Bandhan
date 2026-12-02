@@ -661,6 +661,7 @@ export const ritual: RitualFragment = {
       treasuryAutoPostedFuelExpense: "கருவூலம் தானாக பதிவு செய்யப்பட்டது: எரிபொருள் செலவு",
       enterTheServiceCost: "சேவை செலவை உள்ளிடவும்",
       treasuryAutoPostedServiceExpense: "கருவூலம் தானாக பதிவு செய்யப்பட்டது: சேவை செலவு",
+      toastPostFailed: "கருவூலப் பதிவு தோல்வி — பதிவு உள்ளூரில் வைக்கப்பட்டுள்ளது, பின்னர் முயலவும்.",
       noVehiclesToExportYet: "ஏற்றுமதி செய்ய வாகனங்கள் இன்னும் இல்லை",
       toastOdometerMin: "ஓடோமீட்டர் ≥ {min} கி.மீ இருக்க வேண்டும் (கடைசியாகப் பதிவான அளவீடு)",
       toastHeadFuelLog: "எரிபொருள் பதிவு",

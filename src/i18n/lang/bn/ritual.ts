@@ -660,6 +660,7 @@ export const ritual: RitualFragment = {
         treasuryAutoPostedFuelExpense: "কোষাগার স্বয়ংক্রিয় পোস্ট: জ্বালানি ব্যয়",
         enterTheServiceCost: "সার্ভিস খরচ লিখুন",
         treasuryAutoPostedServiceExpense: "কোষাগার স্বয়ংক্রিয় পোস্ট: সার্ভিস ব্যয়",
+        toastPostFailed: "কোষাগারে পোস্ট ব্যর্থ — রেকর্ড স্থানীয়ভাবে রাখা হয়েছে, পরে আবার চেষ্টা করুন।",
         noVehiclesToExportYet: "রপ্তানির জন্য এখনো কোনো যানবাহন নেই",
       
         toastOdometerMin: "ওডোমিটার ≥ {min} কিমি হতে হবে (সর্বশেষ নথিভুক্ত রিডিং)",
