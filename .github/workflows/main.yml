@@ -15,6 +15,65 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # =====================================================================
+  # Report-only gates (Batch 6). These jobs are intentionally NOT in
+  # build_and_deploy's needs: they have never run in CI, and an unproven
+  # gate must not freeze the release pipeline. Promoting them to blocking
+  # is a follow-up decision once their CI behaviour is known-stable.
+  # =====================================================================
+  checks:
+    name: Checks (tsc ratchet + unit tests) — report-only
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
+      - name: ⚙️ Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          # NOTE: no 'cache' here — the repo has no package-lock.json (uses bun.lock)
+
+      - name: 📦 Install Dependencies
+        run: npm install
+
+      - name: 🧭 TypeScript ratchet (baseline 185 — fail only on growth)
+        run: |
+          count=$(npx tsc --noEmit 2>&1 | grep -c 'error TS' || true)
+          echo "### TypeScript ratchet" >> "$GITHUB_STEP_SUMMARY"
+          echo "error TS lines: $count (pinned baseline: 185)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$count" -gt 185 ]; then
+            echo "::error title=tsc ratchet::error TS count grew: $count > 185 (baseline). Fix the new errors or raise the baseline deliberately."
+            exit 1
+          fi
+
+      - name: 🧪 Unit tests (emulator specs excluded — separate job)
+        run: npx jest --ci --testPathIgnorePatterns=/node_modules/ --testPathIgnorePatterns='\.rules\.spec\.ts$'
+
+  rules_emulator:
+    name: Rules specs (Firestore emulator) — report-only
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
+      - name: ☕ Setup Java 21 (Firestore emulator runtime)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: ⚙️ Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 📦 Install Dependencies
+        run: npm install
+
+      - name: 🛡️ Rules spec suite under the emulator
+        run: npx -y firebase-tools@15.29.0 emulators:exec --project demo-sanatanibandhan "npx jest tests/firestore.rules.spec.ts tests/membership.rules.spec.ts --ci"
+
   build_and_deploy:
     name: Build Web & Mobile APK, Deploy to Firebase
     runs-on: ubuntu-latest
@@ -54,13 +113,13 @@ jobs:
 
       # - name: 🔄 Sync Capacitor Android
       #   run: npx cap sync android
-
+      #
       # - name: 📱 Build Debug APK via Gradle
       #   run: |
       #     cd android
       #     chmod +x gradlew
       #     ./gradlew assembleDebug
-
+      #
       # - name: 📦 Upload APK Artifact
       #   uses: actions/upload-artifact@v4
       #   with:
@@ -68,41 +127,161 @@ jobs:
       #     path: android/app/build/outputs/apk/debug/app-debug.apk
       # ===== END DISABLED APK STEPS =====
 
-      - name: 🔥 Deploy Firestore Security Rules
+      - name: 🧰 Prepare rules read-back helper
         run: |
-          # Skip when firestore.rules is unchanged in this push: re-creating an
-          # identical rules release trips Google's 409 "Release already exists".
+          cat > "$RUNNER_TEMP/readback.py" <<'PYEOF'
+          import base64, hashlib, json, os, subprocess, sys, time
+          import urllib.parse, urllib.request
+
+          MODE = os.environ.get('READBACK_MODE', 'verify')  # verify | report
+          PROJECT = 'shda-6245c'
+
+          def b64(raw):
+              return base64.urlsafe_b64encode(raw).rstrip(b'=').decode()
+
+          def access_token(sa):
+              now = int(time.time())
+              header = {'alg': 'RS256', 'typ': 'JWT'}
+              claim = {'iss': sa['client_email'],
+                       'scope': 'https://www.googleapis.com/auth/cloud-platform',
+                       'aud': 'https://oauth2.googleapis.com/token',
+                       'iat': now, 'exp': now + 3600}
+              unsigned = b64(json.dumps(header).encode()) + '.' + b64(json.dumps(claim).encode())
+              key_path = os.path.join(os.environ['RUNNER_TEMP'], 'sa-key.pem')
+              with open(key_path, 'w') as fh:
+                  fh.write(sa['private_key'])
+              sig = subprocess.run(['openssl', 'dgst', '-sha256', '-sign', key_path],
+                                   input=unsigned.encode(), capture_output=True).stdout
+              jwt = unsigned + '.' + b64(sig)
+              body = urllib.parse.urlencode({
+                  'grant_type': 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+                  'assertion': jwt}).encode()
+              req = urllib.request.Request('https://oauth2.googleapis.com/token', data=body)
+              return json.load(urllib.request.urlopen(req))['access_token']
+
+          def get_json(token, url):
+              req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + token})
+              return json.load(urllib.request.urlopen(req))
+
+          def live_rules_hash(token):
+              rel = get_json(token, f'https://firebaserules.googleapis.com/v1/projects/{PROJECT}/releases/cloud.firestore')
+              ruleset = get_json(token, 'https://firebaserules.googleapis.com/v1/' + rel['rulesetName'])
+              for f in ruleset['source']['files']:
+                  if f['name'] == 'firestore.rules':
+                      return hashlib.sha256(f['content'].encode()).hexdigest(), rel['rulesetName']
+              raise RuntimeError('firestore.rules not found in deployed ruleset')
+
+          def main():
+              with open(os.path.join(os.environ['RUNNER_TEMP'], 'sa.json')) as fh:
+                  sa = json.load(fh)
+              local_hash = hashlib.sha256(open('firestore.rules', 'rb').read()).hexdigest()
+              token = access_token(sa)
+              attempts = 5 if MODE == 'verify' else 1
+              live_hash, ruleset_name = None, None
+              for i in range(attempts):
+                  try:
+                      live_hash, ruleset_name = live_rules_hash(token)
+                  except Exception as exc:  # API hiccup — retry in verify mode
+                      print(f'read-back attempt {i + 1} errored: {exc}')
+                  if live_hash == local_hash:
+                      break
+                  if i < attempts - 1:
+                      time.sleep(30)
+              summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
+              lines = ['### Rules state',
+                       f'- repo firestore.rules sha256: `{local_hash}`',
+                       f'- live ruleset: `{ruleset_name}`',
+                       f'- live firestore.rules sha256: `{live_hash}`',
+                       f'- state: **{"MATCH" if live_hash == local_hash else "MISMATCH"}**']
+              print('\n'.join(lines))
+              if summary_path:
+                  with open(summary_path, 'a') as fh:
+                      fh.write('\n'.join(lines) + '\n')
+              if MODE == 'verify' and live_hash != local_hash:
+                  print('::error title=Rules read-back mismatch::Deployed ruleset does not match the repo firestore.rules.')
+                  sys.exit(1)
+
+          main()
+          PYEOF
+          echo "read-back helper written"
+
+      - name: 🔥 Deploy Firestore Security Rules (attempt — read-back decides)
+        id: rules_deploy
+        run: |
+          # Skip when firestore.rules is unchanged in this push. Evidence
+          # (run #1585, read 2026-12-01): this comparison behaved
+          # correctly there — the failure was Google-side 503s in the
+          # deploy attempts, not the skip. The failure direction stays
+          # safe by design: any comparison failure falls through and
+          # DEPLOYS — never silently skips.
           if [ -z "${{ github.event.before }}" ] || [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
             echo "No previous commit to compare — deploying rules."
           else
             # actions/checkout is shallow (fetch-depth 1): fetch the previous
-            # commit explicitly so the diff below can see it. If anything about
-            # the comparison fails, fall through and DEPLOY the rules — the
-            # safe direction is deploying, never silently skipping.
+            # commit explicitly so the diff below can see it.
             git fetch --no-tags --depth=1 origin ${{ github.event.before }} || true
             if git diff --name-only ${{ github.event.before }} ${{ github.sha }} -- firestore.rules > /tmp/rulesdiff.txt 2>/dev/null && [ ! -s /tmp/rulesdiff.txt ]; then
-              echo "firestore.rules unchanged in this push — skipping rules deploy (live rules already match)."
+              echo "firestore.rules unchanged in this push — skipping rules deploy."
+              echo "attempted=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
           fi
+          echo "attempted=true" >> "$GITHUB_OUTPUT"
           echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > "$RUNNER_TEMP/sa.json"
           ok=0
           for i in 1 2 3; do
-            out=$(GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" npx -y firebase-tools@latest deploy --only firestore:rules --project shda-6245c --non-interactive 2>&1) && { ok=1; break; }
+            out=$(GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" npx -y firebase-tools@15.29.0 deploy --only firestore:rules --project shda-6245c --non-interactive 2>&1) && { ok=1; break; }
             echo "$out"
-            if echo "$out" | grep -q "already exists"; then
-              echo "Rules release already exists — live rules already match. Treating as success."
-              ok=1
-              break
-            fi
+            echo "$out" > "/tmp/rules-deploy-attempt-$i.log"
             echo "Rules deploy attempt $i failed; waiting 60s before retry..."
             sleep 60
           done
-          rm -f "$RUNNER_TEMP/sa.json"
+          # NOTE (Batch 6): the deploy command's output is no longer the
+          # arbiter — the read-back step below is. A 409 here ('release
+          # already exists') is neither auto-success nor auto-failure:
+          # if the identical ruleset is already live, read-back proves
+          # it and the stage is green; if not, read-back goes red.
+          echo "deploy_command_ok=$ok" >> "$GITHUB_OUTPUT"
           if [ "$ok" != "1" ]; then
-            echo "Rules deploy failed after 3 attempts."
+            if grep -qiE 'firebaserules.googleapis.com|UNAVAILABLE|503' /tmp/rules-deploy-attempt-*.log; then
+              echo "failure_class=GOOGLE-SIDE (firebaserules 503/UNAVAILABLE — retry later; not a file problem)" >> "$GITHUB_OUTPUT"
+            elif grep -qiE 'compilation error|compiler error|Parse error' /tmp/rules-deploy-attempt-*.log; then
+              echo "failure_class=OUR FILE (compiler error in firestore.rules)" >> "$GITHUB_OUTPUT"
+            else
+              echo "failure_class=UNKNOWN" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+      - name: 🔎 Verify deployed ruleset (read-back is the green light)
+        if: steps.rules_deploy.outputs.attempted == 'true'
+        env:
+          READBACK_MODE: verify
+        run: |
+          rc=0
+          python3 "$RUNNER_TEMP/readback.py" || rc=$?
+          if [ $rc -ne 0 ]; then
+            class="${{ steps.rules_deploy.outputs.failure_class }}"
+            [ -z "$class" ] && class="DEPLOY REPORTED SUCCESS BUT STATE MISMATCH"
+            echo "::error title=Rules deploy failed — $class::Read-back shows the live ruleset does not match the repo file. Hosting will not deploy from this run."
+            {
+              echo "### Rules deploy result"
+              echo "- classification: **$class**"
+              echo "- deploy command ok: ${{ steps.rules_deploy.outputs.deploy_command_ok }}"
+            } >> "$GITHUB_STEP_SUMMARY"
+            rm -f "$RUNNER_TEMP/sa.json" "$RUNNER_TEMP/sa-key.pem"
             exit 1
           fi
+          rm -f "$RUNNER_TEMP/sa.json" "$RUNNER_TEMP/sa-key.pem"
+
+      - name: 📋 Rules state (always reported, never silent)
+        if: always() && steps.rules_deploy.outputs.attempted != 'true'
+        continue-on-error: true
+        env:
+          READBACK_MODE: report
+        run: |
+          echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > "$RUNNER_TEMP/sa.json"
+          python3 "$RUNNER_TEMP/readback.py" || echo "::warning title=Rules state unknown::Could not read back the live ruleset on this run."
+          rm -f "$RUNNER_TEMP/sa.json" "$RUNNER_TEMP/sa-key.pem"
 
       # NOTE: Cloud Functions deploy step intentionally OMITTED.
       # Google removed function deploys from the free Spark plan (requires a
