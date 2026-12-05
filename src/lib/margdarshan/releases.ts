@@ -63,6 +63,21 @@ export interface ReleaseEntry {
 
 export const RELEASES: readonly ReleaseEntry[] = [
   {
+    version: 'PENDING-STAMP',
+    date: '2026-12-05',
+    sections: {
+      fixed: [
+        {
+          text: {
+            en: 'Google sign-in is fixed \u2014 the button now opens Google properly instead of showing a \u201cpage not found\u201d screen',
+            hi: 'Google sign-in \u0920\u0940\u0915 \u0939\u094b \u0917\u092f\u093e \u0939\u0948 \u2014 \u092c\u091f\u0928 \u0905\u092c \u201cpage not found\u201d \u0938\u094d\u0915\u094d\u0930\u0940\u0928 \u0926\u093f\u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u091c\u093e\u092f Google \u0915\u094b \u0920\u0940\u0915 \u0938\u0947 \u0916\u094b\u0932\u0924\u093e \u0939\u0948',
+            bn: 'Google sign-in \u09a0\u09bf\u0995 \u09b9\u09df\u09c7 \u0997\u09c7\u099b\u09c7 \u2014 \u09ac\u09cb\u09a4\u09be\u09ae \u098f\u0996\u09a8 \u201cpage not found\u201d \u09b8\u09cd\u0995\u09cd\u09b0\u09bf\u09a8 \u09a6\u09c7\u0996\u09be\u09a8\u09cb\u09b0 \u09ac\u09a6\u09b2\u09c7 Google \u09a0\u09bf\u0995\u09ad\u09be\u09ac\u09c7 \u0996\u09cb\u09b2\u09c7',
+          },
+        },
+      ],
+    },
+  },
+  {
     version: 'v2026.12.05-660b3bf',
     date: '2026-12-05',
     sections: {

@@ -48,7 +48,7 @@ const allItems = RELEASES.flatMap((r) =>
 );
 
 describe("What's New — the seed entries", () => {
-  it('carries the shipped arc: 77 releases, 173 items', () => {
+  it('carries the shipped arc: 78 releases, 174 items', () => {
     // ACCOUNT INTEGRITY PHASE 2 (2026-12-02): +1 release, +2 items
     // (phone claim + family-link-by-phone restored).
     // MAKER–CHECKER PHASE 1 (2026-12-02): +1 release, +1 item (the
@@ -59,11 +59,11 @@ describe("What's New — the seed entries", () => {
     // GOOGLE SIGN-IN DOMAIN (2026-12-05): +1 release, +1 item (the
     // sign-in screen shows sanatanibandhan.web.app). Same
     // PENDING-STAMP placeholder convention as above.
-    expect(RELEASES).toHaveLength(77);
-    expect(allItems).toHaveLength(173);
+    expect(RELEASES).toHaveLength(78);
+    expect(allItems).toHaveLength(174);
     expect(
       RELEASES.reduce((n, r) => n + releaseItemCount(r), 0)
-    ).toBe(173);
+    ).toBe(174);
   });
 
   it('versions are unique, real-stamp shaped, and newest-first', () => {

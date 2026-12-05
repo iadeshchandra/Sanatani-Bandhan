@@ -165,6 +165,15 @@ export default defineConfig(() => {
           // M-6: base-relative fallback — absolute '/index.html' 404s under
           // the GitHub Pages /Sanatani-Bandhan/ subpath.
           navigateFallback: `${base}index.html`,
+          // Google sign-in law (2026-12-05): the Firebase auth handler
+          // lives on the SAME origin as the app (authDomain is
+          // sanatanibandhan.web.app), so the SW must never answer /__/
+          // navigations with the SPA fallback — Workbox would serve
+          // index.html, the router would show its 404, and the Google
+          // popup would die before any prompt appears. The denylist
+          // lets every Firebase reserved path (/__/auth/handler,
+          // /__/firebase/*, ...) pass through to the network untouched.
+          navigateFallbackDenylist: [/^\/__\//],
           runtimeCaching: [
             {
               // Bulletproof updates: version.json must NEVER be served from
