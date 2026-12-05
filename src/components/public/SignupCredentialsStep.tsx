@@ -3,8 +3,13 @@ import { motion } from 'motion/react';
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { auth } from '../../firebase';
 import { GoogleSignInButton } from '../auth/GoogleSignInButton';
+import { AccountLinkingSheet } from '../auth/AccountLinkingSheet';
 import type { GoogleAuthResult } from '../../lib/googleAuth';
 import { friendlyAuthErrorKey } from '../../lib/friendlyAuthError';
+import {
+  extractCollision,
+  type AccountLinkingCollision,
+} from '../../lib/accountLinking';
 import { CheckCircle2 } from 'lucide-react';
 
 /**
@@ -40,6 +45,34 @@ export const SignupCredentialsStep: React.FC<SignupCredentialsStepProps> = ({ on
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  // Account Integrity Phase 3: a collision opens the linking sheet
+  // instead of the dead-end banner. The password inside the collision
+  // lives in memory only and is dropped when the sheet closes.
+  const [collision, setCollision] = useState<AccountLinkingCollision | null>(null);
+
+  const handleGoogleCollision = (err: unknown) => {
+    const found = extractCollision(err);
+    if (found) setCollision(found);
+  };
+
+  /** After a successful link, resume exactly where a fresh sign-up
+   *  would have continued — the parent mints the identity. */
+  const resumeAfterLink = () => {
+    const current = auth.currentUser;
+    const linkedEmail = collision?.email || '';
+    setCollision(null);
+    if (!current) {
+      setError(t('cred_failed'));
+      return;
+    }
+    onComplete({
+      uid: current.uid,
+      displayName:
+        displayName.trim() || current.displayName || '',
+      email: current.email || linkedEmail,
+      googleUser: null,
+    });
+  };
 
   const handleGoogleSuccess = (result: GoogleAuthResult) => {
     const current = auth.currentUser;
@@ -68,9 +101,9 @@ export const SignupCredentialsStep: React.FC<SignupCredentialsStepProps> = ({ on
       setError(t('cred_password_min'));
       return;
     }
+    const cleanEmail = email.trim().toLowerCase();
     setLoading(true);
     try {
-      const cleanEmail = email.trim().toLowerCase();
       const cred = await createUserWithEmailAndPassword(auth, cleanEmail, password);
       // QUEUED #41: persist the typed name onto the Firebase Auth profile
       // as well. Downstream session-identity resolution (e.g. /register-org)
@@ -88,7 +121,13 @@ export const SignupCredentialsStep: React.FC<SignupCredentialsStepProps> = ({ on
     } catch (err: any) {
       // World-Readiness B4 (G-E3): the shared friendlyAuthError mapper —
       // every Firebase code renders a dictionary sentence, never raw.
-      setError(t(friendlyAuthErrorKey(err)));
+      // Phase 3: an email collision opens the linking sheet instead.
+      const found = extractCollision(err, cleanEmail);
+      if (found) {
+        setCollision({ ...found, password });
+      } else {
+        setError(t(friendlyAuthErrorKey(err)));
+      }
     } finally {
       setLoading(false);
     }
@@ -112,6 +151,7 @@ export const SignupCredentialsStep: React.FC<SignupCredentialsStepProps> = ({ on
       <GoogleSignInButton
         onSuccess={handleGoogleSuccess}
         onError={(m) => setError(m)}
+        onAuthError={handleGoogleCollision}
       />
 
       <div className="flex items-center gap-4 py-4 opacity-70">
@@ -184,6 +224,13 @@ export const SignupCredentialsStep: React.FC<SignupCredentialsStepProps> = ({ on
         <CheckCircle2 size={13} className="text-emerald-600" />
         {t('cred_secure_note')}
       </p>
+
+      {/* Account Integrity Phase 3: the linking sheet for collisions. */}
+      <AccountLinkingSheet
+        collision={collision}
+        onClose={() => setCollision(null)}
+        onLinked={resumeAfterLink}
+      />
     </motion.div>
   );
 };

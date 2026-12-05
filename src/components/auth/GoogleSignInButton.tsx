@@ -39,6 +39,10 @@ interface GoogleSignInButtonProps {
   mode?: 'login' | 'signup' | 'purohit' | 'solo' | 'jyotish';
   onSuccess: (result: GoogleAuthResult) => void;
   onError?: (message: string) => void;
+  /** Account Integrity Phase 3: raw error passthrough for callers that
+   *  recover from a collision (the pending credential lives on the
+   *  error). `onError` still fires with the friendly string as before. */
+  onAuthError?: (err: unknown) => void;
   disabled?: boolean;
   className?: string;
 }
@@ -47,6 +51,7 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
   mode = 'login',
   onSuccess,
   onError,
+  onAuthError,
   disabled = false,
   className = '',
 }) => {
@@ -74,8 +79,10 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
       // World-Readiness B4 (G-E2/G-E3): Google failures render through the
       // one shared friendlyAuthError mapper, in the user's language —
       // the old googleErrorMessage was English-only and its default
-      // branch passed the raw SDK message through.
+      // branch passed the raw SDK message through. Phase 3 additionally
+      // hands the raw error to callers that recover from a collision.
       onError?.(t(friendlyAuthErrorKey(err)));
+      onAuthError?.(err);
     } finally {
       setBusy(false);
     }

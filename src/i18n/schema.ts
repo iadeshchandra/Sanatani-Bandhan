@@ -306,6 +306,10 @@ export interface TranslationSchema {
     // surfaces: the profile-save conflict message + the GodMode
     // Phone Registry release tool. Authored in all 10.
     phoneRegistry?: { [key: string]: string };
+    // ACCOUNT INTEGRITY PHASE 3 (2026-12-05) — the accountLinking
+    // surfaces: the email-collision linking sheet + the Profile
+    // tab's "Ways you sign in" row. Authored in all 10.
+    accountLinking?: { [key: string]: string };
     // FOUR PILLARS (2026-11-24) — the section headers inside Personal.
     pillars?: { [key: string]: string };
     // NOTIFICATION WAVE 3 (2026-11-24) — the Suchana centre's copy,

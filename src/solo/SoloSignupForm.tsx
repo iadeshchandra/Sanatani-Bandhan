@@ -16,11 +16,16 @@ import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
 import { SoloProvider, useSolo } from './SoloContext';
 import { useToast } from '../context/ToastContext';
 import { GoogleSignInButton } from '../components/auth/GoogleSignInButton';
+import { AccountLinkingSheet } from '../components/auth/AccountLinkingSheet';
 import type { GoogleAuthResult } from '../lib/googleAuth';
 import { CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { WARM_SUCCESS, pickLang } from '../lib/microcopy';
 import { friendlyAuthErrorKey } from '../lib/friendlyAuthError';
+import {
+  extractCollision,
+  type AccountLinkingCollision,
+} from '../lib/accountLinking';
 
 const inputCls =
   'w-full pl-4 pr-4 py-3.5 bg-temple-50 hover:bg-white border border-temple-200 hover:border-temple-300 rounded-xl text-sm font-medium text-temple-900 placeholder:text-temple-400 focus:bg-white focus:border-saffron-500 focus:ring-2 focus:ring-saffron-500/20 outline-none transition-all shadow-sm';
@@ -44,6 +49,54 @@ const InnerForm: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [googleUser, setGoogleUser] = useState<GoogleAuthResult | null>(null);
+  // Account Integrity Phase 3: a collision opens the linking sheet
+  // instead of the dead-end banner. The password inside the collision
+  // lives in memory only and is dropped when the sheet closes.
+  const [collision, setCollision] = useState<AccountLinkingCollision | null>(null);
+
+  const handleGoogleCollision = (err: unknown) => {
+    const found = extractCollision(err);
+    if (found) setCollision(found);
+  };
+
+  /** The post-auth tail, shared by a fresh sign-up and by a resume
+   *  after linking: mint the Sanatani ID, write the identity-only user
+   *  doc, enter the solo session. */
+  const finishSignup = async (fbUid: string, email: string) => {
+    // Mint the Universal Sanatani ID (get-or-create: never duplicates),
+    // enriched with the details the user just gave.
+    const enriched = await ensureProfile(fbUid, form.displayName.trim(), email, {
+      phone: form.phone.trim() || undefined,
+      city: form.city.trim() || undefined,
+      gotra: form.gotra.trim() || undefined,
+    });
+
+    // Identity-only user doc. No role — clients can never self-grant.
+    await setDoc(
+      doc(db, 'users', fbUid),
+      { uid: fbUid, email, createdAt: serverTimestamp() },
+      { merge: true }
+    ).catch(() => {});
+
+    enterSoloSession(enriched);
+    showToast(t3(WARM_SUCCESS.welcomeNew(enriched.id)), 'success');
+  };
+
+  /** After a successful link, resume exactly where a fresh sign-up
+   *  would have continued — with the now-single account. */
+  const resumeAfterLink = () => {
+    const current = auth.currentUser;
+    const linkedEmail = collision?.email || '';
+    setCollision(null);
+    if (!current) {
+      setError(t('auth.errGeneric'));
+      return;
+    }
+    setLoading(true);
+    finishSignup(current.uid, current.email || linkedEmail)
+      .catch((err: unknown) => setError(t(friendlyAuthErrorKey(err))))
+      .finally(() => setLoading(false));
+  };
 
   const handleGoogleSuccess = (result: GoogleAuthResult) => {
     setGoogleUser(result);
@@ -75,27 +128,22 @@ const InnerForm: React.FC = () => {
         }
         fbUid = current.uid;
       } else {
-        const cred = await createUserWithEmailAndPassword(auth, email, form.password);
-        fbUid = cred.user.uid;
+        try {
+          const cred = await createUserWithEmailAndPassword(auth, email, form.password);
+          fbUid = cred.user.uid;
+        } catch (createErr: unknown) {
+          // Account Integrity Phase 3: an email collision opens the
+          // linking sheet instead of the dead-end banner.
+          const found = extractCollision(createErr, email);
+          if (found) {
+            setCollision({ ...found, password: form.password });
+            return;
+          }
+          throw createErr;
+        }
       }
 
-      // Mint the Universal Sanatani ID (get-or-create: never duplicates),
-      // enriched with the details the user just gave.
-      const enriched = await ensureProfile(fbUid, form.displayName.trim(), email, {
-        phone: form.phone.trim() || undefined,
-        city: form.city.trim() || undefined,
-        gotra: form.gotra.trim() || undefined,
-      });
-
-      // Identity-only user doc. No role — clients can never self-grant.
-      await setDoc(
-        doc(db, 'users', fbUid),
-        { uid: fbUid, email, createdAt: serverTimestamp() },
-        { merge: true }
-      ).catch(() => {});
-
-      enterSoloSession(enriched);
-      showToast(t3(WARM_SUCCESS.welcomeNew(enriched.id)), 'success');
+      await finishSignup(fbUid, email);
     } catch (err: any) {
       // Never surface raw Firebase messages — warm, actionable copy.
       // World-Readiness B4 (G-E3): auth failures render through the one
@@ -126,7 +174,12 @@ const InnerForm: React.FC = () => {
       </div>
 
       {!googleUser ? (
-        <GoogleSignInButton mode="solo" onSuccess={handleGoogleSuccess} onError={(m) => setError(m)} />
+        <GoogleSignInButton
+          mode="solo"
+          onSuccess={handleGoogleSuccess}
+          onError={(m) => setError(m)}
+          onAuthError={handleGoogleCollision}
+        />
       ) : (
         <div className="bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl flex items-center gap-3">
           <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
@@ -182,6 +235,13 @@ const InnerForm: React.FC = () => {
         {loading ? t('auth.creatingAccount') : t('solo.signup.title')}
       </button>
       <p className="text-[11px] text-temple-400 text-center">{t('solo.signup.sanataniIdNote')}</p>
+
+      {/* Account Integrity Phase 3: the linking sheet for collisions. */}
+      <AccountLinkingSheet
+        collision={collision}
+        onClose={() => setCollision(null)}
+        onLinked={resumeAfterLink}
+      />
     </motion.form>
   );
 };

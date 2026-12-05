@@ -239,7 +239,12 @@ describe('surfaces + vibe dict completeness (en/hi/bn authored)', () => {
     // profile-save conflict message + the GodMode Phone Registry
     // release tool), in all 10 languages. en/hi/bn authored;
     // gu/kn/ml/mr/sa/ta/te are careful drafts (proofread follow-up).
-    expect(keysOf(en).length).toBe(2462);
+    // ACCOUNT INTEGRITY PHASE 3 (2026-12-05) raises the slice pin
+    // to 2480: +18 leaves — the surfaces.accountLinking bucket (the
+    // email-collision linking sheet + the Profile tab's "Ways you
+    // sign in" row), in all 10 languages. en/hi/bn authored;
+    // gu/kn/ml/mr/sa/ta/te are careful drafts (proofread follow-up).
+    expect(keysOf(en).length).toBe(2480);
     for (const bucket of Object.keys(en)) {
       for (const leaf of Object.keys(en[bucket])) {
         for (const dict of [en, hi, bn]) {

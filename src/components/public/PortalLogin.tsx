@@ -35,7 +35,12 @@ import { auth, db } from '../../services/firebaseClient';
 import { doc, setDoc, getDoc, getDocs, deleteDoc, serverTimestamp, query, where, collection, limit } from 'firebase/firestore';
 import type { UserRole } from '../../types';
 import { GoogleSignInButton } from '../auth/GoogleSignInButton';
+import { AccountLinkingSheet } from '../auth/AccountLinkingSheet';
 import type { GoogleAuthResult } from '../../lib/googleAuth';
+import {
+  extractCollision,
+  type AccountLinkingCollision,
+} from '../../lib/accountLinking';
 import { syncOrgPage } from '../../context/MembershipContext';
 
 const translations = {
@@ -741,6 +746,53 @@ export const PortalLogin: React.FC<PortalLoginProps> = ({ initialMode = 'login',
   // skipped — the Google-linked account is used for workspace creation.
   const [googleUser, setGoogleUser] = useState<GoogleAuthResult | null>(null);
 
+  // Account Integrity Phase 3: a collision opens the linking sheet
+  // instead of the dead-end banner. `linkContext` remembers which
+  // resume path the sheet's success must take. The password inside the
+  // collision lives in memory only and is dropped when the sheet closes.
+  const [linkCollision, setLinkCollision] = useState<AccountLinkingCollision | null>(null);
+  const [linkContext, setLinkContext] = useState<'login' | 'signup' | 'register' | null>(null);
+
+  const openLinkSheet = (err: unknown, context: 'login' | 'signup' | 'register', emailFallback?: string, password?: string) => {
+    const found = extractCollision(err, emailFallback);
+    if (!found) return false;
+    setLinkContext(context);
+    setLinkCollision(password ? { ...found, password } : found);
+    return true;
+  };
+  const closeLinkSheet = () => {
+    setLinkCollision(null);
+    setLinkContext(null);
+  };
+
+  /** After a successful link, resume the exact path the sign-in would
+   *  have taken — with the now-single account. */
+  const resumeAfterLink = () => {
+    const context = linkContext;
+    const linkedEmail = linkCollision?.email || '';
+    closeLinkSheet();
+    const current = auth.currentUser;
+    if (!current) {
+      setError(gt(friendlyAuthErrorKey({ code: 'auth/invalid-credential' })));
+      return;
+    }
+    if (context === 'login') {
+      void finalizeLogin(current, current.email || linkedEmail);
+    } else if (context === 'signup') {
+      void handleGoogleSignup({
+        uid: current.uid,
+        email: current.email || linkedEmail,
+        displayName: current.displayName || '',
+        photoURL: current.photoURL || '',
+        isNewUser: false,
+      });
+    } else if (context === 'register') {
+      // Re-run registration with the freshly linked session — the
+      // user-resolution branch below picks it up by email.
+      void handleRegister();
+    }
+  };
+
   /** Google on the LOGIN view: identical finalization to email login. */
   const handleGoogleLogin = async (result: GoogleAuthResult) => {
     clearErrors();
@@ -896,7 +948,8 @@ export const PortalLogin: React.FC<PortalLoginProps> = ({ initialMode = 'login',
     onSuccess();
   };
 
-  const handleRegister = async (e: React.FormEvent) => {    e.preventDefault();
+  const handleRegister = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
     clearErrors();
     setFieldErrors({});
     if (!navigator.onLine) return setError("Internet connection required to create a new workspace.");
@@ -968,6 +1021,15 @@ export const PortalLogin: React.FC<PortalLoginProps> = ({ initialMode = 'login',
           return setError("Google session expired — please tap “Sign up with Google” again.");
         }
         user = current;
+      } else if (
+        auth.currentUser &&
+        !auth.currentUser.isAnonymous &&
+        (auth.currentUser.email || '').toLowerCase() === effEmail.toLowerCase()
+      ) {
+        // Account Integrity Phase 3: the account was just linked in the
+        // sheet — reuse the freshly linked session instead of creating
+        // a second account with the same email.
+        user = auth.currentUser;
       } else {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         user = userCredential.user;
@@ -1058,6 +1120,10 @@ export const PortalLogin: React.FC<PortalLoginProps> = ({ initialMode = 'login',
       await syncOrgPage(newWorkspace);
       onSuccess();
     } catch (err: any) {
+      // Account Integrity Phase 3: an email collision opens the linking
+      // sheet instead of the dead-end banner. On link, registration
+      // re-runs and the branch above reuses the linked session.
+      if (openLinkSheet(err, 'register', effEmail, password)) return;
       handleError(err);
     } finally {
       setLoading(false);
@@ -1326,7 +1392,14 @@ export const PortalLogin: React.FC<PortalLoginProps> = ({ initialMode = 'login',
                       </div>
 
                       {/* Google sign-in — one tap for non-technical users. */}
-                      <GoogleSignInButton mode="login" onSuccess={handleGoogleLogin} onError={handleGoogleError} />
+                      <GoogleSignInButton
+                        mode="login"
+                        onSuccess={handleGoogleLogin}
+                        onError={handleGoogleError}
+                        onAuthError={(err) => {
+                          openLinkSheet(err, 'login');
+                        }}
+                      />
 
                       <div className="flex items-center gap-4 py-1 opacity-70">
                          <div className="h-px bg-temple-200 flex-1"></div>
@@ -1419,7 +1492,14 @@ export const PortalLogin: React.FC<PortalLoginProps> = ({ initialMode = 'login',
                       {/* Google-linked signup: link first, then complete the form — no password needed.
                           Unified signup (Step 1) already authenticated — skip entirely. */}
                       {(signupCreds || orgRegisterOnly) ? null : !googleUser ? (
-                        <GoogleSignInButton mode="signup" onSuccess={handleGoogleSignup} onError={handleGoogleError} />
+                        <GoogleSignInButton
+                          mode="signup"
+                          onSuccess={handleGoogleSignup}
+                          onError={handleGoogleError}
+                          onAuthError={(err) => {
+                            openLinkSheet(err, 'signup');
+                          }}
+                        />
                       ) : (
                         <div className="bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl flex items-center gap-3">
                           <CheckCircle2 size={18} className="text-emerald-700 shrink-0" />
@@ -1613,6 +1693,13 @@ export const PortalLogin: React.FC<PortalLoginProps> = ({ initialMode = 'login',
                   )}
                 </AnimatePresence>
               </div>
+
+              {/* Account Integrity Phase 3: the linking sheet for collisions. */}
+              <AccountLinkingSheet
+                collision={linkCollision}
+                onClose={closeLinkSheet}
+                onLinked={resumeAfterLink}
+              />
 
               {/* ============ TRUST STRIP ============ */}
               <div className="mt-7 pt-5 border-t border-brass-200 flex items-center justify-center gap-2 flex-wrap">
