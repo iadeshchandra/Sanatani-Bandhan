@@ -63,6 +63,21 @@ export interface ReleaseEntry {
 
 export const RELEASES: readonly ReleaseEntry[] = [
   {
+    version: 'PENDING-STAMP',
+    date: '2026-12-05',
+    sections: {
+      improved: [
+        {
+          text: {
+            en: 'Google sign-in now shows our own name \u2014 the sign-in screen says sanatanibandhan.web.app instead of the Firebase project address',
+            hi: 'Google sign-in \u0905\u092c \u0939\u092e\u093e\u0930\u093e \u0905\u092a\u0928\u093e \u0928\u093e\u092e \u0926\u093f\u0916\u093e\u0924\u093e \u0939\u0948 \u2014 sign-in \u0938\u094d\u0915\u094d\u0930\u0940\u0928 \u092a\u0930 Firebase \u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f \u0915\u0947 \u092a\u0924\u0947 \u0915\u0947 \u092c\u091c\u093e\u092f sanatanibandhan.web.app \u0932\u093f\u0916\u093e \u0939\u094b\u0924\u093e \u0939\u0948',
+            bn: 'Google sign-in \u098f\u0996\u09a8 \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09a8\u09bf\u099c\u09c7\u09b0 \u09a8\u09be\u09ae \u09a6\u09c7\u0996\u09be\u09af\u09bc \u2014 sign-in \u09b8\u09cd\u0995\u09cd\u09b0\u09bf\u09a8\u09c7 Firebase \u09aa\u09cd\u09b0\u099c\u09c7\u0995\u09cd\u099f\u09c7\u09b0 \u09a0\u09bf\u0995\u09be\u09a8\u09be\u09b0 \u09ac\u09a6\u09b2\u09c7 sanatanibandhan.web.app \u09b2\u09c7\u0996\u09be \u09a5\u09be\u0995\u09c7',
+          },
+        },
+      ],
+    },
+  },
+  {
     version: 'v2026.12.03-a19fe2f',
     date: '2026-12-03',
     sections: {

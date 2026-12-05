@@ -1070,3 +1070,8 @@ geometry only — no behaviour, data or rules changes.
   `src/lib/__tests__/phoneRegistry.test.ts` (in-memory transaction
   fake: normaliser, claim/refresh/conflict, demo refusal, release,
   lookup).
+
+## Google sign-in domain — authDomain on the brand domain (2026-12-05)
+- **Law:** Firebase Auth's `authDomain` is `sanatanibandhan.web.app`, so the Google sign-in prompt shows the brand domain, not the raw project address `shda-6245c.firebaseapp.com`. Permissions are unchanged (profile + email only) — this is the domain shown, not the permissions asked.
+- **Source of truth:** repo-root `firebase-applet-config.json` (`authDomain` field). `src/lib/firebase.ts` reads it directly; `src/services/firebaseClient.ts` prefers `import.meta.env.VITE_FIREBASE_AUTH_DOMAIN` and falls back to the JSON value. **The CI workflow injects `VITE_FIREBASE_AUTH_DOMAIN` from a GitHub secret — the secret must carry the same value, or the live build keeps the old domain despite the JSON change.**
+- **Why it is safe:** the auth handler is served on the brand domain — `https://sanatanibandhan.web.app/__/auth/handler` returns the genuine Firebase handler page — and `sanatanibandhan.web.app` is already an Authorized domain in Firebase Console → Authentication. Out of scope (separate parked console item): the email action-handler URL — password-reset / verify emails still point at the firebaseapp.com handler.
