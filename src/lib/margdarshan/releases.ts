@@ -63,7 +63,7 @@ export interface ReleaseEntry {
 
 export const RELEASES: readonly ReleaseEntry[] = [
   {
-    version: 'PENDING-STAMP',
+    version: 'v2026.12.05-fc3690f',
     date: '2026-12-05',
     sections: {
       fixed: [
