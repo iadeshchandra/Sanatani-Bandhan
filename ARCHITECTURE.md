@@ -1154,3 +1154,13 @@ geometry only — no behaviour, data or rules changes.
 - **NOT BUILT — owner/rules decisions (flags, design notes in the build record):** W3.5 Ask Purohitji sessions need a `purohitSessions` collection (FLAG 1); W3.7 mentor invite needs a `sadhanaShares` collection — consent both ways, nothing visible by default, revocable (FLAG 2).
 - **i18n:** +74 leaves × 10 (census 8,183 → 8,257; surfaces pin 2,712 → 2,786): bucket surfaces.wave3. en/hi/bn authored; the other 7 are drafts in the proofread queue. bn Devanagari letters 7 = 7.
 - **Files:** 40 paths (shipped as a dictionary merge onto the post-Wave-2 tree; PublicEventsPage three-way merged — both waves' additions kept). No rules change, no new collection, no seed file touched (anchors intact).
+
+## Rules programme — F1–F5 + Vivah pool (2026-12-08)
+
+- **purohitSessions + questions:** announced sessions, purohit-pinned; a question is public only when answered and not hidden; only the session's purohit answers (diff-limited); saOrOwner moderates.
+- **sadhanaShares:** devotee-owned shares; the named mentor reads only while unrevoked and writes nothing except appending one Ashirvad note in their own name; devotee revokes anytime. Consent = devotee create + revoke (no mentor-accept field by design).
+- **Group chats:** members may change exactly `pinnedMessages` + `reactions` on the group doc (≤3 pins, map-shaped reactions); group messages remain immutable.
+- **Circles:** `charter` + `joinQuestions` storable at create/creator-update; member-doc create pinned to `uid/at/joinAnswers`.
+- **orgPages `crowdNote`:** trustee-published typical-crowd note; added to the rules whitelist and `ORG_PUBLIC_FIELDS` together; write permission unchanged.
+- **vivahPool/{profileId}:** owner-published discovery docs, opt-in flag required, 15 display-safe fields pinned by `VIVAH_POOL_FIELDS()` — no contact field is storable; reads need a real account. Home `vivah_profiles` stay tenant-locked.
+- Every new write requires a real signed-in account; demo/anonymous gain nothing. Contract: `src/lib/__tests__/rulesProgramme.contract.test.ts`.
