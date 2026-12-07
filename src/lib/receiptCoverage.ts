@@ -61,6 +61,9 @@ export interface ReceiptTxLike {
   referenceNo?: string | null;
   /** Blueprint D — practice-mode row (lib/practiceMode). */
   isPractice?: boolean | null;
+  /** Best-Systems Wave 2 (W2.1) — cancel-with-reason stamp
+   *  (lib/txCancellation). */
+  cancelledAt?: number | null;
 }
 
 export type ReceiptCoverage =
@@ -71,7 +74,11 @@ export type ReceiptCoverage =
   /** Blueprint D: a practice row — no real receipt exists or is owed;
    *  it never consumes a sequence number and never counts as a
    *  coverage gap. */
-  | 'practice';
+  | 'practice'
+  /** Wave 2 (W2.1): a cancelled entry — its number stays consumed in
+   *  the series (never freed, never a gap), and no receipt is owed
+   *  for an entry that no longer stands. */
+  | 'cancelled';
 
 /** A record has a donor when an id or a real name is attached. */
 export function hasDonor(tx: ReceiptTxLike): boolean {
@@ -93,6 +100,10 @@ export function receiptCoverageFor(tx: ReceiptTxLike): ReceiptCoverage {
   // state — it must never read as a coverage gap ('missing') and
   // never inflate the covered count.
   if (tx.isPractice === true) return 'practice';
+  // Cancelled next: the entry no longer stands, so it is neither a
+  // coverage gap nor a live covered receipt — it is counted apart,
+  // and its number remains consumed in the series.
+  if (typeof tx.cancelledAt === 'number' && tx.cancelledAt > 0) return 'cancelled';
   if (tx.type !== 'Income') return 'not-income';
   if (!hasDonor(tx)) return 'anonymous';
   return receiptNumberFor(tx) ? 'covered' : 'missing';
@@ -105,6 +116,8 @@ export interface ReceiptCoverageCounts {
   notIncome: number;
   /** Blueprint D: practice rows, counted apart (never a gap). */
   practice: number;
+  /** Wave 2 (W2.1): cancelled entries, counted apart (never a gap). */
+  cancelled: number;
 }
 
 export function auditReceiptCoverage(
@@ -116,6 +129,7 @@ export function auditReceiptCoverage(
     anonymous: 0,
     notIncome: 0,
     practice: 0,
+    cancelled: 0,
   };
   for (const tx of txs) {
     const c = receiptCoverageFor(tx);

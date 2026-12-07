@@ -51,6 +51,13 @@ export interface AggregatableTx {
    * because every consumer computes through this fold.
    */
   isPractice?: boolean | null;
+  /**
+   * Wave 2 (W2.1) — cancel-with-reason stamp (lib/txCancellation).
+   * A cancelled row stays in storage and in the desk's list, but the
+   * fold skips it exactly like a practice row: cancelled money is
+   * not money, in any total, anywhere.
+   */
+  cancelledAt?: number | null;
 }
 
 export interface CategoryTotals {
@@ -118,6 +125,10 @@ function fold(agg: TreasuryAggregates, tx: AggregatableTx, sign: 1 | -1): void {
   // delete folds to nothing; an edit across the practice boundary is
   // remove-old + add-new, and each side obeys the same law).
   if (tx.isPractice === true) return;
+  // Wave 2 (W2.1): a cancelled entry is not money either — the same
+  // skip-at-the-fold law, so a cancellation removes the row from
+  // every total the fold feeds while the row itself stays on record.
+  if (typeof tx.cancelledAt === 'number' && tx.cancelledAt > 0) return;
   const amount = amt(tx);
   agg.count += sign;
   const cat = String(tx.category || '');

@@ -193,6 +193,30 @@ export const EventPassCard: React.FC<Props> = ({ event, rsvp, tr }) => {
         {t('surfaces.events.passShowAtGate')} · {t('surfaces.events.passRefreshNote')}
       </p>
 
+      {/* Wave 2 (W2.8): the pass explains itself — where to report,
+          the day's first timing, and the ID to carry, all from the
+          event record itself. A line renders only when its fact
+          exists; the pass never invents a venue or a time. Fully
+          readable offline: everything here is already on-device. */}
+      <div className="mt-3 rounded-xl bg-white/80 border border-orange-200 px-3.5 py-2.5 text-left space-y-1">
+        {event.venue && (
+          <p className="text-xs text-stone-700">
+            <span className="font-black text-stone-800">{t('surfaces.wave2.passReportAt')}: </span>
+            {event.venue}
+          </p>
+        )}
+        {(event.timings || []).length > 0 && (
+          <p className="text-xs text-stone-700">
+            <span className="font-black text-stone-800">{t('surfaces.wave2.passFirstTiming')}: </span>
+            {tr(event.timings[0].label)} · {event.timings[0].time}
+          </p>
+        )}
+        <p className="text-xs text-stone-700">
+          <span className="font-black text-stone-800">{t('surfaces.wave2.passIdToCarry')}: </span>
+          {t('surfaces.wave2.passIdInNameOf').replace('{name}', rsvp.name)}
+        </p>
+      </div>
+
       {/* NEXT-LEVEL A2 — persistence: the booking joins the
           devotee's own calendar, and the pass can be kept as an
           image. No wallet button: wallet passes need an issuer

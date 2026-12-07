@@ -52,6 +52,9 @@ import { CameraScanner } from '../common/CameraScanner';
 import { calculateDailyPanchang, PanchangData } from '../../utils/panchang';
 import { generatePoojaSankalpPDF } from '../../utils/pdfGenerator';
 import { LocalOnlyBadge } from '../common/LocalOnlyBadge';
+import { shapeSlotGrid, dateStrip } from '../../lib/slotGrid';
+import { appLocale } from '../../lib/format';
+import { todayLocalYmd } from '../../lib/localDate';
 
 // Default Temple Coordinates (Kashi Vishwanath / Varanasi)
 const DEFAULT_TEMPLE_LAT = 25.3176;
@@ -224,6 +227,18 @@ export const PoojaBookingDesk: React.FC = () => {
   const dailyPanchang: PanchangData = useMemo(() => {
     return calculateDailyPanchang(parsedSelectedDate, DEFAULT_TEMPLE_LAT, DEFAULT_TEMPLE_LON);
   }, [parsedSelectedDate]);
+
+  // Wave 2 (W2.5): the slot grid — the standard slots banded by
+  // their own start time, each carrying the count of bookings already
+  // standing on the chosen date (a fact from the loaded records; the
+  // desk model has no per-slot capacity, so no slot is ever marked
+  // full). The date strip is the next 7 days from today; the date
+  // input below it still reaches any date.
+  const slotGrid = useMemo(
+    () => shapeSlotGrid(STANDARD_TIME_SLOTS, puja_bookings, bookingDate),
+    [puja_bookings, bookingDate]
+  );
+  const dateStripDays = useMemo(() => dateStrip(todayLocalYmd(new Date()), 7), []);
 
   // Detect Rahu Kaal Overlap
   const isRahuKaalClash = useMemo(() => {
@@ -828,6 +843,31 @@ export const PoojaBookingDesk: React.FC = () => {
                     onChange={(e) => setBookingDate(e.target.value)}
                     className="w-full bg-white border border-amber-300 rounded-xl px-3.5 py-2.5 text-xs font-mono font-bold text-amber-900 focus:outline-none focus:border-amber-500"
                   />
+                  {/* Wave 2 (W2.5): the 7-day strip — one tap to the
+                      day; the input above still reaches any date. */}
+                  <div className="flex gap-1 mt-2">
+                    {dateStripDays.map((iso) => {
+                      const d = new Date(`${iso}T12:00:00`);
+                      const active = iso === bookingDate;
+                      return (
+                        <button
+                          key={iso}
+                          type="button"
+                          onClick={() => setBookingDate(iso)}
+                          className={`flex-1 rounded-lg border px-1 py-1.5 text-center cursor-pointer min-h-[44px] ${
+                            active
+                              ? 'bg-amber-600 border-amber-600 text-white'
+                              : 'bg-white border-amber-200 text-amber-900 hover:border-amber-400'
+                          }`}
+                        >
+                          <span className="block text-[9px] font-black uppercase tracking-wide">
+                            {d.toLocaleDateString(appLocale(), { weekday: 'short' })}
+                          </span>
+                          <span className="block text-xs font-black">{d.getDate()}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <div>
@@ -845,20 +885,49 @@ export const PoojaBookingDesk: React.FC = () => {
                   </div>
 
                   {!isCustomSlot ? (
-                    <select
-                      value={timeSlot}
-                      onChange={(e) => setTimeSlot(e.target.value)}
-                      className="w-full bg-white border border-amber-300 rounded-xl px-3.5 py-2.5 text-xs text-amber-900 focus:outline-none focus:border-amber-500 cursor-pointer font-mono"
-                    >
-                      {STANDARD_TIME_SLOTS.map((slot) => {
-                        const clash = checkRahuKaalOverlap(slot, dailyPanchang?.rahuKaal || '');
-                        return (
-                          <option key={slot} value={slot}>
-                            {slot} {clash ? '(⚠️ Rahu Kaal overlap)' : '(Shubh)'}
-                          </option>
-                        );
-                      })}
-                    </select>
+                    <div className="space-y-2">
+                      {slotGrid.map((band) => (
+                        <div key={band.band}>
+                          <p className="text-[9px] font-black uppercase tracking-widest text-temple-500 mb-1">
+                            {band.band === 'morning'
+                              ? t('surfaces.wave2.bandMorning')
+                              : band.band === 'afternoon'
+                                ? t('surfaces.wave2.bandAfternoon')
+                                : t('surfaces.wave2.bandEvening')}
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {band.cells.map((cell) => {
+                              const clash = checkRahuKaalOverlap(cell.slot, dailyPanchang?.rahuKaal || '');
+                              const active = timeSlot === cell.slot;
+                              return (
+                                <button
+                                  key={cell.slot}
+                                  type="button"
+                                  onClick={() => setTimeSlot(cell.slot)}
+                                  className={`rounded-lg border px-2.5 py-2 text-[11px] font-mono font-bold cursor-pointer min-h-[44px] ${
+                                    active
+                                      ? 'bg-amber-600 border-amber-600 text-white'
+                                      : 'bg-white border-amber-300 text-amber-900 hover:border-amber-500'
+                                  }`}
+                                >
+                                  {cell.slot}
+                                  {cell.bookedCount > 0 && (
+                                    <span className={`block text-[9px] font-sans font-bold ${active ? 'text-amber-100' : 'text-temple-500'}`}>
+                                      {cell.bookedCount} {t('surfaces.wave2.slotBooked')}
+                                    </span>
+                                  )}
+                                  {clash && (
+                                    <span className={`block text-[9px] font-sans font-bold ${active ? 'text-amber-100' : 'text-rose-600'}`}>
+                                      ⚠️ Rahu Kaal
+                                    </span>
+                                  )}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   ) : (
                     <input
                       type="text"

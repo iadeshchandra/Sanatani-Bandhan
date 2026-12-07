@@ -258,7 +258,15 @@ describe('surfaces + vibe dict completeness (en/hi/bn authored)', () => {
     // preferences shield, biodata + ceremony bridge), in all 10
     // languages. en/hi/bn authored; gu/kn/ml/mr/sa/ta/te are careful
     // drafts (proofread follow-up).
-    expect(keysOf(en).length).toBe(2646);
+    // BEST-SYSTEMS WAVE 2 (2026-12-07) raises the slice pin to
+    // 2712: +66 leaves — the surfaces.wave2 bucket (money & booking:
+    // cancel-with-reason, the devotee statement, approval stages,
+    // the day-ahead card, the slot grid, the availability calendar,
+    // pass review + reporting lines, booking steppers, the passes
+    // shelf and the top-up review), in all 10 languages. en/hi/bn
+    // authored; gu/kn/ml/mr/sa/ta/te are careful drafts (proofread
+    // follow-up).
+    expect(keysOf(en).length).toBe(2712);
     for (const bucket of Object.keys(en)) {
       for (const leaf of Object.keys(en[bucket])) {
         for (const dict of [en, hi, bn]) {

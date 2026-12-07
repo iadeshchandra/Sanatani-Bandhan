@@ -35,6 +35,7 @@ import type { CeremonyPlan } from '../samskara/types';
 import type { Festival, Task } from '../utsav/types';
 import type { SangamPost, SangamEvent } from '../sangam/types';
 import { PANJIKA_FESTIVALS } from './panjikaFestivals';
+import { isTxCancelled as isCancelledTx } from './txCancellation';
 
 export interface IntelText {
   en: string;
@@ -270,14 +271,16 @@ function treasuryInsights(snap: ModuleSnapshot, now: Date): Insight[] {
       return d !== null && d >= startOfDay(cutoff);
     });
     const expenses = recent
-      .filter((t) => str(t.type).toLowerCase() === 'expense')
+      .filter((t) => str(t.type).toLowerCase() === 'expense' && !isCancelledTx(t))
       .reduce((s, t) => s + num(t.amount), 0);
     const monthlyAvg = expenses / 3;
-    const balance = treasury.reduce(
-      (s, t) =>
-        s + (str(t.type).toLowerCase() === 'income' ? num(t.amount) : -num(t.amount)),
-      0
-    );
+    const balance = treasury
+      .filter((t) => !isCancelledTx(t))
+      .reduce(
+        (s, t) =>
+          s + (str(t.type).toLowerCase() === 'income' ? num(t.amount) : -num(t.amount)),
+        0
+      );
     if (monthlyAvg > 0 && balance < monthlyAvg) {
       out.push({
         id: 'treasury-low-balance',

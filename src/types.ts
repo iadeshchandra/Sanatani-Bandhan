@@ -494,6 +494,13 @@ export interface TreasuryTransaction extends TenantScoped {
   /** Blueprint D — practice-mode row (lib/practiceMode): excluded
    *  from every total at the aggregates fold; never receipted. */
   isPractice?: boolean;
+  /** Best-Systems Wave 2 (W2.1, GullySystem) — cancel-with-reason,
+   *  never delete: a cancelled entry stays in the ledger with its
+   *  receipt number consumed, is excluded from every total, and
+   *  carries who cancelled it, when, and why (lib/txCancellation). */
+  cancelledAt?: number;
+  cancelledBy?: string;
+  cancellationReason?: string;
 }
 
 export type TreasuryLedger = TreasuryTransaction;

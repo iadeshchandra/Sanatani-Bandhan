@@ -319,6 +319,13 @@ export interface TranslationSchema {
     // en/hi/bn authored; ta/te/mr/gu/kn/ml/sa are careful drafts
     // (proofread follow-up).
     needsAttention?: { [key: string]: string };
+    // BEST-SYSTEMS WAVE 2 (2026-12-07) — money & booking flows:
+    // cancel-with-reason, the devotee statement, approval stages,
+    // the day-ahead card, the slot grid, the availability calendar,
+    // pass review + reporting lines, booking steppers, the passes
+    // shelf and the top-up review. en/hi/bn authored; the other
+    // seven are careful drafts (proofread follow-up).
+    wave2?: { [key: string]: string };
     common?: { [key: string]: string };
     soloToday?: { [key: string]: string };
     panchangNowNext?: { [key: string]: string };

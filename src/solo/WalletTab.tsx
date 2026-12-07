@@ -55,6 +55,15 @@ const TXN_LABEL_KEY: Record<string, string> = {
 export const TopupFlow: React.FC<{ currency: WalletCurrency; onDone: () => void; onBack: () => void }> = ({ currency, onDone, onBack }) => {
   const { showToast } = useToast();
   const { t } = useLanguage();
+  const { firebaseUser } = useAuthWorkspace();
+  // Wave 2 (W2.12): the review step's identity — the claim lands in
+  // the signed-in member's OWN wallet, and the review says whose,
+  // largely, before anything is filed.
+  const myName =
+    (firebaseUser as { displayName?: string } | null)?.displayName ||
+    (firebaseUser as { email?: string } | null)?.email ||
+    '';
+  const [reviewing, setReviewing] = useState(false);
   const [region, setRegion] = useState<PayRegion>('BD');
   const [methods, setMethods] = useState<PaymentMethodDoc[]>([]);
   const [methodId, setMethodId] = useState('');
@@ -103,14 +112,22 @@ export const TopupFlow: React.FC<{ currency: WalletCurrency; onDone: () => void;
   const method = methods.find((m) => m.id === methodId);
   const amt = Math.round(Number(amount));
 
-  const submit = async () => {
-    if (!amt || amt <= 0) { showToast(t('solo.wallet.enterAmount'), 'error'); return; }
+  // Wave 2 (W2.12): validation runs first; only a valid claim
+  // reaches the identity-forward review step, and only the review's
+  // confirm files it — one filing path, never two.
+  const validate = (): boolean => {
+    if (!amt || amt <= 0) { showToast(t('solo.wallet.enterAmount'), 'error'); return false; }
     if (amt < limits.min || amt > limits.max) {
       showToast(t('solo.wallet.amountBetween').replace('{min}', fmtWallet(limits.min, currency)).replace('{max}', fmtWallet(limits.max, currency)), 'error');
-      return;
+      return false;
     }
-    if (!methodId) { showToast(t('solo.wallet.chooseMethod'), 'error'); return; }
-    if (!trxId.trim()) { showToast(t('solo.wallet.enterTrxId'), 'error'); return; }
+    if (!methodId) { showToast(t('solo.wallet.chooseMethod'), 'error'); return false; }
+    if (!trxId.trim()) { showToast(t('solo.wallet.enterTrxId'), 'error'); return false; }
+    return true;
+  };
+
+  const submit = async () => {
+    if (!validate()) return;
     setWorking(true);
     try {
       const { reference: ref } = await fileTopupClaim({
@@ -133,6 +150,42 @@ export const TopupFlow: React.FC<{ currency: WalletCurrency; onDone: () => void;
     showToast(`${t('solo.wallet.newReference')}: ${ref}`, 'success');
   };
 
+  if (reviewing) {
+    return (
+      <div className="space-y-3">
+        <button type="button" onClick={() => setReviewing(false)} className={btnG}>
+          <ChevronLeft className="w-4 h-4 inline" /> {t('surfaces.wave2.topupReviewBack')}
+        </button>
+        <Card className="text-center">
+          <p className="text-[11px] font-black uppercase tracking-widest text-stone-400">
+            {t('surfaces.wave2.topupReviewTitle')}
+          </p>
+          <p className="text-3xl font-black text-stone-900 mt-2">{fmtWallet(amt, currency)}</p>
+          <p className="text-sm text-stone-600 mt-1">{t('surfaces.wave2.topupReviewTo')}</p>
+          {myName && <p className="text-lg font-black text-amber-800 mt-1">{myName}</p>}
+          <div className="mt-4 space-y-1.5 text-left text-sm">
+            <p className="flex justify-between gap-3">
+              <span className="text-stone-500">{t('solo.wallet.paymentMethod')}</span>
+              <span className="font-bold text-stone-800">{method?.label || ''}</span>
+            </p>
+            <p className="flex justify-between gap-3">
+              <span className="text-stone-500">{t('solo.wallet.yourReference')}</span>
+              <span className="font-mono font-bold text-stone-800">{reference}</span>
+            </p>
+            <p className="flex justify-between gap-3">
+              <span className="text-stone-500">{t('solo.wallet.trxIdLabel')}</span>
+              <span className="font-mono font-bold text-stone-800 break-all">{trxId.trim()}</span>
+            </p>
+          </div>
+          <Btn variant="primary" className="w-full min-h-[48px] mt-4" disabled={working} onClick={submit}>
+            {working ? t('solo.wallet.submitting') : t('surfaces.wave2.topupReviewConfirm')}
+          </Btn>
+          <p className="text-[10px] text-stone-400 mt-2">{t('solo.wallet.creditedNote')}</p>
+        </Card>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-3">
       <button type="button" onClick={onBack} className={btnG}><ChevronLeft className="w-4 h-4 inline" /> {t('common.back')}</button>
@@ -153,8 +206,8 @@ export const TopupFlow: React.FC<{ currency: WalletCurrency; onDone: () => void;
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 font-black text-stone-500">{sym}</span>
             <input
-              type="number" min={limits.min} max={limits.max}
-              value={amount} onChange={(e) => setAmount(e.target.value)}
+              type="text" inputMode="numeric" autoComplete="off"
+              value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^0-9]/g, ''))}
               className={`${inputCls} pl-8`} placeholder={String(limits.min)}
             />
           </div>
@@ -241,8 +294,9 @@ export const TopupFlow: React.FC<{ currency: WalletCurrency; onDone: () => void;
               : t('solo.wallet.trxIdEnterAmountFirst')}
           </p>
         </Field>
-        <Btn variant="primary" className="w-full min-h-[48px]" disabled={working} onClick={submit}>
-          {working ? t('solo.wallet.submitting') : t('solo.wallet.submitTopUp').replace('{reference}', reference)}
+        <Btn variant="primary" className="w-full min-h-[48px]" disabled={working}
+          onClick={() => { if (validate()) setReviewing(true); }}>
+          {t('surfaces.wave2.topupReviewCta')}
         </Btn>
         <p className="text-[10px] text-stone-400 mt-2 text-center">{t('solo.wallet.creditedNote')}</p>
       </Card>

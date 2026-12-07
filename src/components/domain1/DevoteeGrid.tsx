@@ -23,6 +23,7 @@ import {
   MessageCircle,
   HeartPulse,
   Printer,
+  Share2,
   AlertTriangle,
   LayoutGrid,
   List,
@@ -47,6 +48,9 @@ import { SampleBadge } from '../common/SampleBadge';
 import { isSampleRecord } from '../../lib/sampleData';
 import { todayLocalYmd } from '../../lib/localDate';
 import { useData } from '../../context/DataContext';
+import { shapeDevoteeStatement, buildStatementText } from '../../lib/devoteeStatement';
+import { receiptNumberFor } from '../../lib/receiptCoverage';
+import { isTxCancelled } from '../../lib/txCancellation';
 import { WindowedNotice } from '../common/WindowedNotice';
 import { RecordHistory } from '../audit/RecordHistory';
 import { useScopedData } from '../../hooks/useScopedData';
@@ -82,7 +86,7 @@ export const DevoteeGrid: React.FC = () => {
   const canViewFinancials = checkPermission(['TRUSTEE', 'MANAGER', 'ACCOUNTANT', 'SUPER_ADMIN', 'SUPER_ADMIN', 'SUPER_ADMIN']);
   const canRegister = checkPermission(['TRUSTEE', 'MANAGER', 'ACCOUNTANT', 'PUROHIT', 'VOLUNTEER', 'SUPER_ADMIN', 'SUPER_ADMIN', 'SUPER_ADMIN']);
 
-  const { treasury, poojas, addDevotee: addDevoteeCtx, updateDevotee, deleteDevotee, recordsForBranch, activeBranchId, devotees: ctxDevotees } = useData();
+  const { treasury, poojas, addDevotee: addDevoteeCtx, updateDevotee, deleteDevotee, recordsForBranch, activeBranchId, devotees: ctxDevotees, sevaSubscriptions } = useData();
   const [devotees, setDevotees] = useState<DevoteeMember[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -333,6 +337,59 @@ export const DevoteeGrid: React.FC = () => {
     if (!selectedDevotee) return [];
     return treasury.filter(t => t.devoteeId === selectedDevotee.id).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   }, [treasury, selectedDevotee]);
+
+  // Wave 2 (W2.2): the party-first statement header — the devotee's
+  // running totals over the SAME rows the table below lists, shaped
+  // by lib/devoteeStatement (cancelled and practice rows never count;
+  // active commitments stated, never netted). The share text is
+  // built from this same shape, so what is shared is what is shown.
+  const selectedDevoteeStatement = useMemo(() => {
+    if (!selectedDevotee) return null;
+    const displayName = selectedDevotee.fullName || selectedDevotee.name || '';
+    const subs = (sevaSubscriptions || []).filter(
+      (s) => s.devoteeId === selectedDevotee.id || (displayName !== '' && s.devoteeName === displayName)
+    );
+    return shapeDevoteeStatement(selectedDevoteeDonations, subs, new Date().getFullYear());
+  }, [selectedDevotee, selectedDevoteeDonations, sevaSubscriptions]);
+
+  const shareDevoteeStatement = async () => {
+    if (!selectedDevotee || !selectedDevoteeStatement) return;
+    const text = buildStatementText({
+      devoteeName: selectedDevotee.fullName || selectedDevotee.name || '',
+      orgName: activeWorkspace?.name || '',
+      statement: selectedDevoteeStatement,
+      entries: selectedDevoteeDonations
+        .filter((d) => d.type === 'Income' && !isTxCancelled(d))
+        .map((d) => ({
+          date: (d.date || '').slice(0, 10),
+          label: d.category || '',
+          amount: Number(d.amount || 0),
+          receiptNo: receiptNumberFor(d),
+        })),
+      formatAmount: (n) => inr(n),
+      lines: {
+        title: t('surfaces.wave2.statementTitle'),
+        totalGiven: t('surfaces.wave2.statementTotalGiven'),
+        givenThisYear: t('surfaces.wave2.statementGivenThisYear'),
+        receiptsIssued: t('surfaces.wave2.statementReceiptsIssued'),
+        lastGift: t('surfaces.wave2.statementLastGift'),
+        commitments: t('surfaces.wave2.statementCommitment'),
+        perMonth: t('surfaces.wave2.perMonth'),
+        perQuarter: t('surfaces.wave2.perQuarter'),
+        perYear: t('surfaces.wave2.perYear'),
+      },
+    });
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        await navigator.share({ title: t('surfaces.wave2.statementTitle'), text });
+      } else if (typeof navigator !== 'undefined' && navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        showToast(t('surfaces.wave2.statementCopied'), 'success');
+      }
+    } catch {
+      /* the human dismissed the share sheet — nothing to report */
+    }
+  };
 
   const selectedDevoteeTimeline = useMemo(() => {
     if (!selectedDevotee) return [];
@@ -1579,6 +1636,12 @@ export const DevoteeGrid: React.FC = () => {
                     </div>
                     <div className="flex items-center gap-2">
                       <button
+                        onClick={shareDevoteeStatement}
+                        className="px-3 py-1.5 bg-white hover:bg-temple-50 text-temple-700 text-xs font-semibold rounded-lg border border-temple-200 flex items-center gap-1.5 transition-colors"
+                      >
+                        <Share2 className="w-4 h-4" /> {t('surfaces.wave2.shareStatement')}
+                      </button>
+                      <button
                         onClick={() => generateAnnualDonationSummaryPDF(selectedDevotee, selectedDevoteeDonations, activeWorkspace)}
                         className="px-3 py-1.5 bg-temple-50 hover:bg-temple-100 text-temple-700 text-xs font-semibold rounded-lg border border-temple-200 flex items-center gap-1.5 transition-colors"
                       >
@@ -1592,6 +1655,42 @@ export const DevoteeGrid: React.FC = () => {
                       </button>
                     </div>
                   </div>
+                  {/* Wave 2 (W2.2): the statement header — running
+                      totals over the entries below, from
+                      lib/devoteeStatement. Commitments are stated as
+                      what they are, never netted against giving. */}
+                  {selectedDevoteeStatement && (
+                    <div className="bg-amber-50/60 border border-amber-200 rounded-xl p-4">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div>
+                          <p className="text-[10px] font-black uppercase tracking-wider text-temple-500">{t('surfaces.wave2.statementTotalGiven')}</p>
+                          <p className="text-lg font-black text-temple-900">{inr(selectedDevoteeStatement.totalGiven)}</p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] font-black uppercase tracking-wider text-temple-500">{t('surfaces.wave2.statementGivenThisYear')}</p>
+                          <p className="text-lg font-black text-temple-900">{inr(selectedDevoteeStatement.givenThisYear)}</p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] font-black uppercase tracking-wider text-temple-500">{t('surfaces.wave2.statementReceiptsIssued')}</p>
+                          <p className="text-lg font-black text-temple-900">{selectedDevoteeStatement.receiptsIssued} / {selectedDevoteeStatement.giftCount}</p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] font-black uppercase tracking-wider text-temple-500">{t('surfaces.wave2.statementLastGift')}</p>
+                          <p className="text-lg font-black text-temple-900">{selectedDevoteeStatement.lastGiftDate ? new Date(`${selectedDevoteeStatement.lastGiftDate}T12:00:00`).toLocaleDateString(appLocale()) : '—'}</p>
+                        </div>
+                      </div>
+                      {selectedDevoteeStatement.activeCommitments.length > 0 && (
+                        <div className="mt-3 pt-3 border-t border-amber-200/70 flex flex-wrap gap-2">
+                          {selectedDevoteeStatement.activeCommitments.map((c, i) => (
+                            <span key={i} className="text-[11px] font-bold text-amber-800 bg-white border border-amber-200 rounded-full px-2.5 py-1">
+                              {t('surfaces.wave2.statementCommitment')}: {inr(c.amount)}
+                              {c.interval === 'Monthly' ? ` ${t('surfaces.wave2.perMonth')}` : c.interval === 'Quarterly' ? ` ${t('surfaces.wave2.perQuarter')}` : c.interval === 'Annually' ? ` ${t('surfaces.wave2.perYear')}` : ''}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
                   <div className="bg-white border border-temple-200 rounded-xl overflow-hidden">
                     <table className="w-full text-left text-sm whitespace-nowrap">
                       <thead className="bg-temple-50 text-temple-700 border-b border-temple-200 uppercase tracking-wider text-[10px]">

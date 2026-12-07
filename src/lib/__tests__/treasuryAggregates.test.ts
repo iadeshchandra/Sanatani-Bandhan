@@ -144,6 +144,25 @@ describe('delta folds == full-set recompute (the summary-maintenance proof)', ()
   });
 });
 
+describe('Wave 2 (W2.1) — cancelled rows never enter the money truth', () => {
+  it('a cancelled income row contributes nothing: no total, no count, no donor lifetime', () => {
+    const cancelledT1 = { ...T1, cancelledAt: 1760000000000 };
+    const agg = computeTreasuryAggregates([cancelledT1, T3]);
+    expect(agg.totalIncome).toBe(0);
+    expect(agg.count).toBe(1); // only T3 counts
+    expect(agg.byDevoteeIncome['dev-102']).toBeUndefined();
+    expect(agg.eligible80GIncome).toBe(0);
+  });
+
+  it('cancelling via a delta update removes the row from the totals', () => {
+    let agg = computeTreasuryAggregates([T1]);
+    expect(agg.totalIncome).toBe(5100);
+    agg = applyTxUpdate(agg, T1, { ...T1, cancelledAt: 1760000000000 });
+    expect(agg.totalIncome).toBe(0);
+    expect(agg.count).toBe(0);
+  });
+});
+
 describe('buildSummaryDoc — the rules-pending summary shape', () => {
   it('carries the full-set aggregates and the true treasury count', () => {
     const doc = buildSummaryDoc(

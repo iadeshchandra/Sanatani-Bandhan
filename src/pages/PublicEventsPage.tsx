@@ -25,6 +25,11 @@ import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
 import { PublicLanguageButton } from '../components/public/PublicLanguageButton';
 import { pickLang } from '../lib/microcopy';
 import type { FestivalEventDoc } from '../lib/festival';
+import {
+  availabilityByDay,
+  monthGrid,
+  type DayAvailability,
+} from '../lib/availabilityCalendar';
 import type { SangamEvent } from '../sangam/types';
 import {
   DISCOVERY_FETCH_LIMIT,
@@ -72,6 +77,14 @@ export const PublicEventsPage: React.FC = () => {
   // three public collections) and the panchang strip's date filter.
   const [follows, setFollows] = useState<FollowState>(EMPTY_FOLLOWS);
   const [dateFilter, setDateFilter] = useState('');
+  // Wave 2 (W2.6): the raw published festival docs, kept alongside
+  // the discovery cards — the availability calendar reads their real
+  // counters (tierCaps/tierSold, slotBooked) and release moments.
+  const [festivalDocs, setFestivalDocs] = useState<FestivalEventDoc[]>([]);
+  const [calCursor, setCalCursor] = useState(() => {
+    const now = new Date();
+    return { y: now.getFullYear(), m: now.getMonth() + 1 };
+  });
 
   const uid = (firebaseUser as { uid?: string } | null)?.uid || '';
   useEffect(() => {
@@ -130,6 +143,7 @@ export const PublicEventsPage: React.FC = () => {
         })(),
       ]);
       if (cancelled) return;
+      setFestivalDocs(festivals);
       setCards(
         buildDiscoveryCards({ festivals, sangamEvents, orgPages }, localTodayISO(), pickLang(language))
       );
@@ -358,6 +372,121 @@ export const PublicEventsPage: React.FC = () => {
                 {t('surfaces.events.observancesClear')}
               </button>
             )}
+          </section>
+        )}
+        {/* Wave 2 (W2.6, TTD): the colour-coded availability month.
+            Every colour derives from the published counters — a day
+            is "filling" only when ≥75% of its metered places are
+            booked, "full" only when none remain, and "opens later"
+            is the announced release moment, published in advance
+            (transparency, never urgency). Tapping a day filters the
+            list below to that date. */}
+        {!loading && festivalDocs.length > 0 && (
+          <section className="mt-6 bg-white border border-orange-100 rounded-3xl p-4 shadow-sm">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-xs font-black uppercase tracking-[0.18em] text-orange-700">
+                {t('surfaces.wave2.availabilityTitle')}
+              </h2>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  aria-label={t('surfaces.wave2.prevMonth')}
+                  onClick={() =>
+                    setCalCursor((c) => (c.m === 1 ? { y: c.y - 1, m: 12 } : { y: c.y, m: c.m - 1 }))
+                  }
+                  className="w-9 h-9 rounded-full border border-orange-200 text-orange-700 font-black min-h-[44px] min-w-[44px]"
+                >
+                  ‹
+                </button>
+                <span className="text-sm font-black text-stone-800 min-w-[120px] text-center">
+                  {new Date(calCursor.y, calCursor.m - 1, 1).toLocaleDateString(locale, {
+                    month: 'long',
+                    year: 'numeric',
+                  })}
+                </span>
+                <button
+                  type="button"
+                  aria-label={t('surfaces.wave2.nextMonth')}
+                  onClick={() =>
+                    setCalCursor((c) => (c.m === 12 ? { y: c.y + 1, m: 1 } : { y: c.y, m: c.m + 1 }))
+                  }
+                  className="w-9 h-9 rounded-full border border-orange-200 text-orange-700 font-black min-h-[44px] min-w-[44px]"
+                >
+                  ›
+                </button>
+              </div>
+            </div>
+            <div className="grid grid-cols-7 gap-1 text-center">
+              {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => (
+                <span key={d} className="text-[10px] font-black uppercase text-stone-400 py-1">
+                  {d}
+                </span>
+              ))}
+              {monthGrid(calCursor.y, calCursor.m, availabilityByDay(festivalDocs, Date.now()))
+                .flat()
+                .map((cell, i) => {
+                  if (!cell.iso || cell.day === null) return <span key={i} />;
+                  const stateCls: Record<DayAvailability, string> = {
+                    available: 'bg-emerald-100 text-emerald-900 border-emerald-200',
+                    filling: 'bg-amber-200 text-amber-900 border-amber-300',
+                    full: 'bg-rose-100 text-rose-800 border-rose-200',
+                    'not-released': 'bg-stone-100 text-stone-500 border-dashed border-stone-300',
+                    event: 'bg-orange-50 text-orange-900 border-orange-100',
+                    none: 'bg-white text-stone-400 border-transparent',
+                  };
+                  const active = dateFilter === cell.iso;
+                  return (
+                    <button
+                      key={cell.iso}
+                      type="button"
+                      disabled={cell.state === 'none'}
+                      onClick={() => setDateFilter(active ? '' : cell.iso!)}
+                      aria-pressed={active}
+                      className={`rounded-xl border py-2 text-sm font-bold min-h-[44px] transition-all ${stateCls[cell.state]} ${
+                        active ? 'ring-2 ring-orange-500' : ''
+                      } ${cell.state === 'none' ? 'cursor-default' : 'cursor-pointer hover:shadow'}`}
+                    >
+                      {cell.day}
+                    </button>
+                  );
+                })}
+            </div>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-3 text-[11px] font-bold text-stone-600">
+              <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-emerald-200 border border-emerald-300" />{t('surfaces.wave2.availAvailable')}</span>
+              <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-amber-300 border border-amber-400" />{t('surfaces.wave2.availFilling')}</span>
+              <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-rose-200 border border-rose-300" />{t('surfaces.wave2.availFull')}</span>
+              <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-stone-200 border border-dashed border-stone-400" />{t('surfaces.wave2.availNotReleased')}</span>
+              <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-orange-100 border border-orange-200" />{t('surfaces.wave2.availEventOnly')}</span>
+            </div>
+            {(() => {
+              const now = Date.now();
+              const releases = festivalDocs
+                .filter((e) => (e.ticketTiers || []).length > 0 && (e.ticketReleaseAtMs || 0) > now)
+                .sort((a, b) => (a.ticketReleaseAtMs || 0) - (b.ticketReleaseAtMs || 0))
+                .slice(0, 4);
+              if (releases.length === 0) return null;
+              return (
+                <div className="mt-4 pt-3 border-t border-orange-100">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-stone-500 mb-1.5">
+                    {t('surfaces.wave2.releaseCalendarTitle')}
+                  </p>
+                  <ul className="space-y-1">
+                    {releases.map((e) => (
+                      <li key={e.id} className="text-xs text-stone-700 flex items-baseline justify-between gap-3">
+                        <span className="font-bold truncate">{pickLang(language)(e.name)}</span>
+                        <span className="text-stone-500 whitespace-nowrap">
+                          {t('surfaces.wave2.releaseOpensOn')}{' '}
+                          {new Date(e.ticketReleaseAtMs!).toLocaleDateString(locale, {
+                            day: 'numeric',
+                            month: 'short',
+                          })}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })()}
           </section>
         )}
         {loading ? (

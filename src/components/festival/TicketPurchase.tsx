@@ -257,6 +257,27 @@ export const TicketPurchaseSection: React.FC<SectionProps> = ({ event, uid, buye
                   {x.kind === 'free' ? tr('ticketFree') : money(u.unit)}
                 </span>
               </span>
+              {/* Wave 2 (W2.7): the party total on the card itself —
+                  the SAME computeQuote object the checkout below
+                  renders, so card, detail and payment can never show
+                  different totals. Unit price stays on the line above. */}
+              {x.kind === 'paid' && (
+                <span className="block text-[11px] font-bold text-orange-800 mt-1">
+                  {t('surfaces.wave2.partyTotal')} ({qty}):{' '}
+                  {money(
+                    active && quote
+                      ? quote.total
+                      : computeQuote({
+                          tier: x,
+                          qty,
+                          codeTerms: undefined,
+                          feeBearer: event.ticketFeeBearer ?? 'organiser',
+                          currency,
+                          nowMs: Date.now(),
+                        }).total
+                  )}
+                </span>
+              )}
               <span className="block text-[11px] text-stone-500 mt-0.5">
                 {x.kind === 'addon' ? tr('ticketAddonNote') : tr('ticketPassNote')}
                 {u.earlyBirdApplied && x.earlyBird ? ` · ${tr('ticketEarlyUntil')} ${x.earlyBird.untilDate}` : ''}
@@ -388,6 +409,44 @@ export const TicketPurchaseSection: React.FC<SectionProps> = ({ event, uid, buye
                   </div>
                   {unit?.earlyBirdApplied && tier.earlyBird && (
                     <p className="text-[11px] text-stone-500 mt-1">{tr('ticketEarlyUntil')} {tier.earlyBird.untilDate}</p>
+                  )}
+                </div>
+              )}
+
+              {/* Wave 2 (W2.11): review-and-confirm — the party
+                  restated before any payment: every name as it will
+                  be printed on the pass, the tier, the date and the
+                  total. The name fields above stay editable until
+                  the confirm tap, so a typo is corrected here, not
+                  discovered at the gate. */}
+              {quote && (
+                <div className="rounded-2xl bg-amber-50/70 border border-amber-200 px-3.5 py-3 mb-3">
+                  <p className="text-xs font-black uppercase tracking-wider text-amber-800 mb-1.5">
+                    {t('surfaces.wave2.reviewTitle')}
+                  </p>
+                  <p className="text-sm font-bold text-stone-800">
+                    {tier.name[language === 'bn' ? 'bn' : language === 'hi' ? 'hi' : 'en'] || tier.name.en}
+                    {' · '}
+                    {new Date(`${(event.dateISO || '').slice(0, 10)}T12:00:00`).toLocaleDateString(
+                      language === 'en' ? 'en-IN' : language
+                    )}
+                  </p>
+                  {!isAddon && (
+                    <p className="text-sm text-stone-700 mt-0.5">
+                      {names.map((n) => n.trim()).filter(Boolean).join(', ') || '—'}
+                    </p>
+                  )}
+                  {isAddon && (
+                    <p className="text-sm text-stone-700 mt-0.5">
+                      {t('surfaces.wave2.reviewQty')}: {qty}
+                    </p>
+                  )}
+                  <p className="text-sm mt-1">
+                    <span className="text-stone-600">{tr('ticketLineTotal')}: </span>
+                    <span className="font-black text-orange-800">{money(quote.total)}</span>
+                  </p>
+                  {!isAddon && (
+                    <p className="text-[11px] text-stone-500 mt-1.5">{t('surfaces.wave2.reviewNamesHint')}</p>
                   )}
                 </div>
               )}

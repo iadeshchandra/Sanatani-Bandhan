@@ -14,7 +14,8 @@ import {
 } from 'recharts';
 import { KpiCardSkeleton, TableSkeleton } from '../common/DeskSkeletons';
 import { EmptyState } from '../common/EmptyState';
-import { Button, Chip, DeskHero, StickySummaryBar } from '../common/ui';
+import { Button, Chip, DeskHero, Modal, StatusChip, StickySummaryBar } from '../common/ui';
+import { isTxCancelled, isTxCancellable, buildCancellation } from '../../lib/txCancellation';
 import { Segmented } from '../common/ui/Segmented';
 import { OfflineSevakStatus } from '../common/OfflineSevakStatus';
 import { DataExportButton } from '../common/DataExportButton';
@@ -246,6 +247,11 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
   }, [openBahiKhataFromDoor]);
   // F-TREAS-1: overflow menu for the secondary actions (toolbar shows ≤4).
   const [showMoreActions, setShowMoreActions] = useState(false);
+  // Wave 2 (W2.1): cancel-with-reason — the entry being cancelled and
+  // the reason being written for it. The row is never deleted; the
+  // cancellation stamp + reason stay on the record forever.
+  const [cancelTx, setCancelTx] = useState<TreasuryTransaction | null>(null);
+  const [cancelReason, setCancelReason] = useState('');
   // FIX BATCH F3 — More-menu dismissal that no ancestor can trap.
   // The menu's only dismissal used to be its fixed transparent
   // backdrop: a `position: fixed` element is trapped by any
@@ -283,7 +289,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
     };
   }, [showMoreActions]);
   const { t, safeTranslate } = useLanguage();
-  const { donations, addTreasuryTransaction, addDevotee, recordsForBranch, activeBranchId, collectionWindows, treasuryExactTotals } = useData();
+  const { donations, addTreasuryTransaction, addDevotee, recordsForBranch, activeBranchId, collectionWindows, treasuryExactTotals, updateTreasuryTransaction } = useData();
   const { showToast } = useToast();
   // QUEUED #51 (D10a): every amount/label in this desk renders in the
   // workspace's OWN operating currency (Settings → Operating Currency) —
@@ -489,6 +495,9 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
       // (badged) but never in its totals — the same law the
       // aggregates fold enforces everywhere else.
       if (tx.isPractice) continue;
+      // Wave 2 (W2.1): a cancelled entry stays visible in the list
+      // (struck through, with its reason) but never counts as money.
+      if (isTxCancelled(tx)) continue;
       if (tx.type === 'Income') {
         income += Number(tx.amount || 0);
       } else if (tx.type === 'Expense') {
@@ -532,6 +541,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
     let weekEntries = 0;
     for (const tx of allLedgerRecords) {
       if (tx.isPractice) continue;
+      if (isTxCancelled(tx)) continue;
       const day = (tx.date || '').slice(0, 10);
       const amount = Number(tx.amount || 0);
       if (day === today) {
@@ -656,6 +666,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
     let expense = 0;
     for (const tx of filteredTransactions) {
       if (tx.isPractice) continue;
+      if (isTxCancelled(tx)) continue;
       if (tx.type === 'Income') income += Number(tx.amount || 0);
       else if (tx.type === 'Expense') expense += Number(tx.amount || 0);
     }
@@ -1825,13 +1836,14 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
               <tbody className="divide-y divide-stone-200 font-medium">
                 {filteredTransactions.map((tx, idx) => {
                     const isIncome = tx.type === 'Income';
+                    const cancelled = isTxCancelled(tx);
                     const fund = getTransactionFund(tx);
                     const entityName = tx.devoteeName || tx.vendorName || '-';
 
                     return (
                       <tr
                         key={`${tx.id}-${idx}`}
-                        className="hover:bg-stone-100/40 transition-colors"
+                        className={`hover:bg-stone-100/40 transition-colors ${cancelled ? 'opacity-60' : ''}`}
                       >
                         {/* Date */}
                         <td className="py-3 px-4 tnum text-temple-700 whitespace-nowrap">
@@ -1928,10 +1940,24 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
                           <span
                             className={`font-black text-sm sm:text-base ${
                               isIncome ? 'text-emerald-600' : 'text-rose-600'
-                            }`}
+                            } ${cancelled ? 'line-through' : ''}`}
                           >
                             <Money value={`${isIncome ? '+' : '-'} ${fmtAmount(tx.amount || 0)}`} />
                           </span>
+                          {/* Wave 2 (W2.1): a cancelled entry keeps its
+                              place in the ledger — struck through, with
+                              the reason on the record — and never
+                              counts in any total. */}
+                          {cancelled && (
+                            <div className="mt-1 space-y-0.5">
+                              <StatusChip status="Cancelled" />
+                              {tx.cancellationReason && (
+                                <p className="text-[10px] text-temple-600 whitespace-normal max-w-[200px] ml-auto">
+                                  {tx.cancellationReason}
+                                </p>
+                              )}
+                            </div>
+                          )}
                           {tx.is80GEligible && eightyGReceiptGate(tx, activeWorkspace).mode === 'official' && (
                             <div className="text-[9px] text-amber-700 mt-0.5">
                               80G Tax Deductible
@@ -1969,6 +1995,26 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
                             >
                               <span>{t('org.audit.history.button')}</span>
                             </Button>
+
+                            {/* Wave 2 (W2.1): cancel-with-reason — the
+                                only correction path for a settled entry.
+                                Practice rows are excluded (they are
+                                removed from the Practice desk, not
+                                cancelled as money). */}
+                            {isTxCancellable(tx) && (
+                              <Button
+                                variant="secondary"
+                                tone="dark"
+                                size="sm"
+                                onClick={() => {
+                                  setCancelTx(tx);
+                                  setCancelReason('');
+                                }}
+                                title={t('surfaces.wave2.cancelEntryHint')}
+                              >
+                                <span>{t('surfaces.wave2.cancelEntry')}</span>
+                              </Button>
+                            )}
 
                             {/* Thermal print slip */}
                             <Button
@@ -2058,6 +2104,56 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
             </div>
           </div>
         )}
+
+        {/* Wave 2 (W2.1): CANCEL ENTRY MODAL — a reason is required
+            (the law lives in lib/txCancellation.buildCancellation, not
+            only in this form). The entry is stamped, never deleted. */}
+        <Modal
+          isOpen={!!cancelTx}
+          onClose={() => setCancelTx(null)}
+          title={t('surfaces.wave2.cancelEntryTitle')}
+          subtitle={cancelTx ? `${cancelTx.category || ''} · ${fmtAmount(cancelTx.amount || 0)}` : undefined}
+          size="sm"
+          footer={
+            <div className="flex gap-2 justify-end">
+              <Button variant="ghost" size="sm" onClick={() => setCancelTx(null)}>
+                {t('surfaces.wave2.keepEntry')}
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                disabled={!buildCancellation(cancelReason, 'x', 1)}
+                onClick={() => {
+                  if (!cancelTx) return;
+                  const stamp = buildCancellation(
+                    cancelReason,
+                    resolveActorName([firebaseUser?.displayName], firebaseUser?.email || ''),
+                    Date.now()
+                  );
+                  if (!stamp) return;
+                  updateTreasuryTransaction(cancelTx.id, stamp);
+                  setCancelTx(null);
+                  setCancelReason('');
+                  showToast(t('surfaces.wave2.entryCancelled'), 'success');
+                }}
+              >
+                {t('surfaces.wave2.confirmCancelEntry')}
+              </Button>
+            </div>
+          }
+        >
+          <p className="text-sm text-temple-700 mb-3">{t('surfaces.wave2.cancelEntryExplain')}</p>
+          <label className="block text-xs font-bold text-temple-700 mb-1">
+            {t('surfaces.wave2.cancelReasonLabel')}
+          </label>
+          <textarea
+            value={cancelReason}
+            onChange={(e) => setCancelReason(e.target.value)}
+            rows={3}
+            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-temple-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            placeholder={t('surfaces.wave2.cancelReasonPlaceholder')}
+          />
+        </Modal>
 
         {/* RECORD HISTORY MODAL — Blueprint A: who did what to this
             voucher, from the hash-chained audit stream. */}

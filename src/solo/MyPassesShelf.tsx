@@ -23,6 +23,15 @@
  *    no PIN and no secret, and the sheet says exactly that.
  *  - A member with no passes sees the warm empty line — never a
  *    sample pass.
+ *
+ * Wave 2 (W2.13) — ONE PASS MODEL: the member's pooja bookings join
+ * the shelf through the same pass shape (lib/passModel), read by a
+ * direct query on pooja_bookings where userId == the member (the
+ * PersonalizedReminderService precedent), fail-soft like the ticket
+ * query. Honest limits, stated plainly: a pooja booking carries no
+ * gate token, so its sheet shows the booking facts + status stepper
+ * and draws NO QR; and a desk-booked record taken without an
+ * account carries no userId, so it cannot appear here.
  */
 import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -40,10 +49,16 @@ import type { FestivalEventDoc, Lang3, RsvpEntry } from '../lib/festival';
 import { generateIdentityPassValue } from '../utils/qrUtils';
 import { displaySanataniId } from '../lib/passId';
 import { EventPassCard } from '../components/festival/EventPassCard';
+import type { PoojaBooking } from '../types';
+import { passFromPoojaBooking, sortPassViews, type PassView } from '../lib/passModel';
+import { bookingProgressOf } from '../lib/bookingSteps';
+import { StatusChip, StatusStepper } from '../components/common/ui';
+import { appLocale } from '../lib/format';
 
 type SheetState =
   | { kind: 'smart' }
   | { kind: 'event'; held: HeldPass; rsvp: RsvpEntry | null; rsvpTried: boolean }
+  | { kind: 'pooja'; booking: PoojaBooking }
   | null;
 
 export const MyPassesShelf: React.FC = () => {
@@ -54,6 +69,7 @@ export const MyPassesShelf: React.FC = () => {
   const uid = firebaseUser?.uid || '';
 
   const [tickets, setTickets] = useState<EventTicket[] | null>(null);
+  const [bookings, setBookings] = useState<PoojaBooking[] | null>(null);
   const [eventsById, setEventsById] = useState<ReadonlyMap<string, FestivalEventDoc>>(new Map());
   const [sheet, setSheet] = useState<SheetState>(null);
 
@@ -64,6 +80,18 @@ export const MyPassesShelf: React.FC = () => {
       query(collection(db, 'event_tickets'), where('buyerUid', '==', uid)),
       (snap) => setTickets(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<EventTicket, 'id'>) }))),
       () => setTickets([]),
+    );
+    return unsub;
+  }, [uid]);
+
+  /* My pooja bookings — the same fail-soft posture as the ticket
+     query: an unreachable collection contributes nothing. */
+  useEffect(() => {
+    if (!uid) { setBookings([]); return; }
+    const unsub = onSnapshot(
+      query(collection(db, 'pooja_bookings'), where('userId', '==', uid)),
+      (snap) => setBookings(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<PoojaBooking, 'id'>) }))),
+      () => setBookings([]),
     );
     return unsub;
   }, [uid]);
@@ -102,6 +130,21 @@ export const MyPassesShelf: React.FC = () => {
   );
   const upcoming = held.filter((h) => h.startMs === null || h.startMs >= todayStartMs);
   const past = held.filter((h) => h.startMs !== null && h.startMs < todayStartMs);
+
+  const bookingPasses = useMemo(
+    () =>
+      sortPassViews(
+        (bookings || [])
+          .filter((b) => b.status !== 'Cancelled')
+          .map((b) => passFromPoojaBooking(b)),
+        todayStartMs,
+      ),
+    [bookings, todayStartMs],
+  );
+  const bookingById = useMemo(
+    () => new Map((bookings || []).map((b) => [b.id, b])),
+    [bookings],
+  );
 
   const pickLang = (l: Lang3): string =>
     currentLang === 'bn' ? l.bn : currentLang === 'hi' ? l.hi : l.en;
@@ -170,6 +213,32 @@ export const MyPassesShelf: React.FC = () => {
     );
   };
 
+  const poojaRow = (pv: PassView) => {
+    const booking = bookingById.get(pv.id);
+    if (!booking) return null;
+    return (
+      <button
+        key={pv.id}
+        type="button"
+        onClick={() => setSheet({ kind: 'pooja', booking })}
+        className="w-full rounded-2xl bg-white border border-amber-200 p-4 flex items-center gap-3 text-left shadow-sm hover:border-amber-400 hover:shadow-md transition-all min-h-[64px]"
+      >
+        <div className="text-2xl shrink-0" aria-hidden>🪔</div>
+        <div className="flex-1 min-w-0">
+          <div className="text-sm font-extrabold text-stone-800 truncate">{pv.title}</div>
+          <div className="text-[11px] text-stone-500 mt-0.5 truncate">
+            {[pv.dateISO, pv.detail].filter(Boolean).join(' · ')}
+          </div>
+        </div>
+        <StatusChip status={pv.status} />
+        <span className="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-amber-700">
+          {t('surfaces.passes.viewPass')}
+          <ChevronRight className="w-4 h-4" />
+        </span>
+      </button>
+    );
+  };
+
   return (
     <div className="space-y-3">
       <h3 className="font-extrabold text-stone-900 flex items-center gap-2 px-1">
@@ -205,11 +274,11 @@ export const MyPassesShelf: React.FC = () => {
 
       {tickets === null ? (
         <p className="text-sm text-stone-400 px-1">{t('surfaces.passes.loading')}</p>
-      ) : held.length === 0 ? (
+      ) : held.length === 0 && bookingPasses.length === 0 ? (
         <div className="rounded-2xl bg-white border border-dashed border-amber-300 p-4">
           <p className="text-sm text-stone-500 leading-relaxed">{t('surfaces.passes.empty')}</p>
         </div>
-      ) : (
+      ) : held.length === 0 ? null : (
         <>
           {upcoming.length > 0 && (
             <div className="space-y-2">
@@ -232,6 +301,17 @@ export const MyPassesShelf: React.FC = () => {
         </>
       )}
 
+      {/* Wave 2 (W2.13): the member's pooja bookings on the same
+          shelf, through the same pass shape. */}
+      {bookings !== null && bookingPasses.length > 0 && (
+        <div className="space-y-2">
+          <p className="text-[11px] font-black text-stone-400 uppercase tracking-widest px-1">
+            {t('surfaces.wave2.myPoojaBookings')}
+          </p>
+          {bookingPasses.map(poojaRow)}
+        </div>
+      )}
+
       {sheet &&
         createPortal(
           <div className="fixed inset-0 z-[9000] bg-temple-50 flex flex-col">
@@ -241,6 +321,11 @@ export const MyPassesShelf: React.FC = () => {
                   <>
                     <QrCode className="w-5 h-5 text-amber-700" />
                     {t('surfaces.passes.smartPass')}
+                  </>
+                ) : sheet.kind === 'pooja' ? (
+                  <>
+                    <Ticket className="w-5 h-5 text-amber-700" />
+                    {sheet.booking.poojaName}
                   </>
                 ) : (
                   <>
@@ -275,6 +360,59 @@ export const MyPassesShelf: React.FC = () => {
                   </div>
                   <p className="text-[11px] text-temple-600 max-w-sm mx-auto leading-relaxed">
                     {t('surfaces.passes.tokenNote')}
+                  </p>
+                </div>
+              )}
+
+              {sheet.kind === 'pooja' && (
+                <div className="bg-white rounded-3xl border border-temple-200 shadow-xl p-5 space-y-4">
+                  <div>
+                    <h3 className="text-lg font-black text-temple-950">{sheet.booking.poojaName}</h3>
+                    <p className="text-xs text-stone-500 mt-0.5">
+                      {[sheet.booking.devoteeName, sheet.booking.bookingDate, sheet.booking.timeSlot]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </p>
+                    <div className="mt-2">
+                      <StatusChip status={sheet.booking.status} />
+                    </div>
+                  </div>
+                  {(() => {
+                    const progress = bookingProgressOf(sheet.booking as any);
+                    const stepLabels: Record<string, string> = {
+                      booked: t('surfaces.wave2.stepBooked'),
+                      confirmed: t('surfaces.wave2.stepConfirmed'),
+                      'in-progress': t('surfaces.wave2.stepInProgress'),
+                      completed: t('surfaces.wave2.stepCompleted'),
+                    };
+                    return (
+                      <StatusStepper
+                        steps={progress.steps.map((st) => ({
+                          id: st.id,
+                          label: stepLabels[st.id],
+                          state: st.state,
+                          atLabel: st.atMs
+                            ? new Date(st.atMs).toLocaleString(appLocale(), {
+                                day: 'numeric',
+                                month: 'short',
+                                hour: 'numeric',
+                                minute: '2-digit',
+                              })
+                            : null,
+                        }))}
+                        branchNote={
+                          progress.branch === 'standby'
+                            ? t('surfaces.wave2.stepStandbyNote')
+                            : progress.branch === 'cancelled'
+                              ? `${t('surfaces.wave2.stepCancelledNote')}${progress.cancellationReason ? ` · ${progress.cancellationReason}` : ''}`
+                              : null
+                        }
+                        branchTone={progress.branch === 'cancelled' ? 'rose' : 'amber'}
+                      />
+                    );
+                  })()}
+                  <p className="text-[11px] text-temple-600 leading-relaxed">
+                    {t('surfaces.wave2.poojaPassNote')}
                   </p>
                 </div>
               )}

@@ -10,6 +10,8 @@ import {
 } from 'lucide-react';
 import { TreasuryTransaction, PoojaBookingRecord, PitruRecord, SevadarDutyShift, FamilyHousehold, DevoteeMember } from '../../types';
 import { MySpaceModal } from '../common/MySpaceModal';
+import { StatusStepper } from '../common/ui';
+import { bookingProgressOf } from '../../lib/bookingSteps';
 import { DevoteeQRPass } from './DevoteeQRPass';
 import { DonationHistoryModal } from './DonationHistoryModal';
 import { TaxReceiptsWidget } from './TaxReceiptsWidget';
@@ -213,6 +215,46 @@ export const DevoteePortal: React.FC = () => {
                     <div className="bg-temple-50 rounded-xl p-3 border border-temple-100">
                        <p className="text-sm font-bold text-temple-900">{pooja.poojaName}</p>
                        <p className="text-xs text-temple-500 mt-1">{t('devotee.portal.status')}: <span className="font-semibold text-temple-700">{pooja.status}</span></p>
+                       {/* Wave 2 (W2.9): the booking's own stepper —
+                           states from the record's status, times only
+                           where the record carries them (created /
+                           last updated). Reads fully offline. */}
+                       {(() => {
+                         const progress = bookingProgressOf(pooja as any);
+                         const stepLabels: Record<string, string> = {
+                           booked: t('surfaces.wave2.stepBooked'),
+                           confirmed: t('surfaces.wave2.stepConfirmed'),
+                           'in-progress': t('surfaces.wave2.stepInProgress'),
+                           completed: t('surfaces.wave2.stepCompleted'),
+                         };
+                         return (
+                           <div className="mt-2.5">
+                             <StatusStepper
+                               steps={progress.steps.map((st) => ({
+                                 id: st.id,
+                                 label: stepLabels[st.id],
+                                 state: st.state,
+                                 atLabel: st.atMs
+                                   ? new Date(st.atMs).toLocaleString(appLocale(), {
+                                       day: 'numeric',
+                                       month: 'short',
+                                       hour: 'numeric',
+                                       minute: '2-digit',
+                                     })
+                                   : null,
+                               }))}
+                               branchNote={
+                                 progress.branch === 'standby'
+                                   ? t('surfaces.wave2.stepStandbyNote')
+                                   : progress.branch === 'cancelled'
+                                     ? `${t('surfaces.wave2.stepCancelledNote')}${progress.cancellationReason ? ` · ${progress.cancellationReason}` : ''}`
+                                     : null
+                               }
+                               branchTone={progress.branch === 'cancelled' ? 'rose' : 'amber'}
+                             />
+                           </div>
+                         );
+                       })()}
                     </div>
                   </div>
                 ))}

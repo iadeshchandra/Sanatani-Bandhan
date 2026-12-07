@@ -26,7 +26,9 @@ import {
   Bell,
   Wallet,
   Package,
+  Sunrise,
 } from 'lucide-react';
+import { appLocale } from '../../lib/format';
 import { useAuthWorkspace } from '../../context/AuthWorkspaceContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useWorkspaceTaxonomy } from '../../hooks/useWorkspaceTaxonomy';
@@ -37,6 +39,8 @@ import { Chip } from '../common/ui/Chip';
 import { resolveHerdCount } from '../../lib/herdCount';
 import { is80GPending } from '../../lib/treasuryDisplay';
 import { computeAttentionItems, attentionTotal } from '../../lib/needsAttention';
+import { isTxCancelled } from '../../lib/txCancellation';
+import { shapeDayAhead, tomorrowISO, dayAheadIsEmpty } from '../../lib/dayAhead';
 import { isDemoWorkspaceId } from '../../lib/workspaceKind';
 
 /**
@@ -316,10 +320,10 @@ export const KpiGrid: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavi
   // Branch-aware: KPIs follow the active branch filter via matchesActiveBranch
   // (treasury/devotees/poojaBookings are already branch-filtered in context).
   const windowedIncome = treasury
-    .filter((tx) => tx.type === 'Income')
+    .filter((tx) => tx.type === 'Income' && !isTxCancelled(tx))
     .reduce((acc, curr) => acc + curr.amount, 0);
   const windowedExpense = treasury
-    .filter((tx) => tx.type === 'Expense')
+    .filter((tx) => tx.type === 'Expense' && !isTxCancelled(tx))
     .reduce((acc, curr) => acc + curr.amount, 0);
   // QUEUED #59 (A4-7): mirror TreasuryLedgerDesk's honesty rule — in
   // windowed mode the loaded array is only a window, so the KPI reads
@@ -487,10 +491,10 @@ export const TrusteeDayBand: React.FC<{
   // (QUEUED #59 A4-7): exact server totals under windowing when they
   // exist; the pill says which of the two the number really is.
   const windowedIncome = treasury
-    .filter((tx) => tx.type === 'Income')
+    .filter((tx) => tx.type === 'Income' && !isTxCancelled(tx))
     .reduce((acc, curr) => acc + curr.amount, 0);
   const windowedExpense = treasury
-    .filter((tx) => tx.type === 'Expense')
+    .filter((tx) => tx.type === 'Expense' && !isTxCancelled(tx))
     .reduce((acc, curr) => acc + curr.amount, 0);
   const treasuryWindowed = collectionWindows.treasury.windowed;
   const useExactTotals = treasuryWindowed && treasuryExactTotals != null;
@@ -508,11 +512,11 @@ export const TrusteeDayBand: React.FC<{
   yesterdayDate.setDate(yesterdayDate.getDate() - 1);
   const yesterday = todayISO(yesterdayDate);
   const todaysIncome = treasury.filter(
-    (tx) => tx.type === 'Income' && (tx.date || '').slice(0, 10) === today
+    (tx) => tx.type === 'Income' && !isTxCancelled(tx) && (tx.date || '').slice(0, 10) === today
   );
   const collectionsToday = todaysIncome.reduce((a, c) => a + (c.amount || 0), 0);
   const collectionsYesterday = treasury
-    .filter((tx) => tx.type === 'Income' && (tx.date || '').slice(0, 10) === yesterday)
+    .filter((tx) => tx.type === 'Income' && !isTxCancelled(tx) && (tx.date || '').slice(0, 10) === yesterday)
     .reduce((a, c) => a + (c.amount || 0), 0);
 
   return (
@@ -688,8 +692,8 @@ export const BranchComparisonPanel: React.FC = () => {
       <div className="divide-y divide-temple-100">
         {visible.map((b) => {
           const bTx = recordsForBranch(treasury, b.id);
-          const bIncome = bTx.filter((t) => t.type === 'Income').reduce((a, c) => a + c.amount, 0);
-          const bExpense = bTx.filter((t) => t.type === 'Expense').reduce((a, c) => a + c.amount, 0);
+          const bIncome = bTx.filter((t) => t.type === 'Income' && !isTxCancelled(t)).reduce((a, c) => a + c.amount, 0);
+          const bExpense = bTx.filter((t) => t.type === 'Expense' && !isTxCancelled(t)).reduce((a, c) => a + c.amount, 0);
           const bDevotees = recordsForBranch(devotees, b.id).length;
           const bBookings = recordsForBranch(poojaBookings, b.id).length;
           return (
@@ -1323,7 +1327,7 @@ export const AccountantHome: React.FC<{ onNavigate: (id: string) => void; onOpen
   const today = todayISO();
 
   const todaysIncome = useMemo(
-    () => treasury.filter((tx) => tx.type === 'Income' && (tx.date || '').slice(0, 10) === today),
+    () => treasury.filter((tx) => tx.type === 'Income' && !isTxCancelled(tx) && (tx.date || '').slice(0, 10) === today),
     [treasury, today]
   );
   const todaysTotal = todaysIncome.reduce((a, c) => a + (c.amount || 0), 0);
@@ -1653,6 +1657,81 @@ export const NeedsAttentionPanel: React.FC<{ onNavigate: (id: string) => void }>
 };
 
 /* ------------------------------------------------------------------ */
+/* DayAheadCard — Wave 2 (W2.4, Prasadom): tomorrow on the home.       */
+/* Booked facts only: tomorrow's confirmed bookings, the standby      */
+/* count standing apart, and the annadanam already sponsored for      */
+/* tomorrow (the sponsor's own stated count, labelled as such).       */
+/* Renders nothing when tomorrow holds nothing — no forecast, ever.   */
+/* ------------------------------------------------------------------ */
+
+const DayAheadCard: React.FC = () => {
+  const { t } = useLanguage();
+  const { poojaBookings, annadanamList } = useData();
+  const view = useMemo(
+    () => shapeDayAhead(poojaBookings, annadanamList || [], tomorrowISO()),
+    [poojaBookings, annadanamList]
+  );
+  if (dayAheadIsEmpty(view)) return null;
+  const dateLabel = new Date(`${view.dateISO}T12:00:00`).toLocaleDateString(appLocale(), {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  });
+  return (
+    <section className="rounded-card bg-white border border-amber-100 shadow-card p-4">
+      <div className="flex items-center gap-2 mb-1">
+        <Sunrise className="w-4 h-4 text-amber-600" />
+        <h3 className="text-sm font-black text-temple-900">{t('surfaces.wave2.dayAheadTitle')}</h3>
+      </div>
+      <p className="text-[11px] text-temple-500 mb-3">
+        {t('surfaces.wave2.dayAheadFor')} {dateLabel}
+      </p>
+      {view.bookings.length > 0 && (
+        <ul className="space-y-1.5">
+          {view.bookings.slice(0, 6).map((b, i) => (
+            <li key={i} className="flex items-baseline gap-2 text-sm">
+              <span className="text-[11px] font-bold text-amber-700 whitespace-nowrap">{b.timeSlot}</span>
+              <span className="font-bold text-temple-900 truncate">{b.poojaName}</span>
+              {b.devoteeName && <span className="text-temple-500 text-xs truncate">· {b.devoteeName}</span>}
+            </li>
+          ))}
+          {view.bookings.length > 6 && (
+            <li className="text-[11px] text-temple-500">
+              +{view.bookings.length - 6} {t('surfaces.wave2.dayAheadMore')}
+            </li>
+          )}
+        </ul>
+      )}
+      {view.standbyCount > 0 && (
+        <p className="mt-2 text-[11px] font-bold text-amber-700">
+          {view.standbyCount} {t('surfaces.wave2.dayAheadStandby')}
+        </p>
+      )}
+      {view.meals.length > 0 && (
+        <div className="mt-3 pt-3 border-t border-amber-100">
+          <p className="text-[10px] font-black uppercase tracking-wider text-temple-500 mb-1.5">
+            {t('surfaces.wave2.dayAheadKitchen')}
+          </p>
+          <ul className="space-y-1">
+            {view.meals.map((m, i) => (
+              <li key={i} className="text-sm text-temple-800">
+                <span className="font-bold">{m.mealType}</span>
+                {m.sponsorName && <span className="text-temple-500 text-xs"> · {m.sponsorName}</span>}
+                {m.devoteesSponsoredFor > 0 && (
+                  <span className="text-temple-500 text-xs">
+                    {' '}· {m.devoteesSponsoredFor} {t('surfaces.wave2.dayAheadSponsoredFor')}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+};
+
+/* ------------------------------------------------------------------ */
 /* TrusteeHome — KPIs, branches, approvals, donor alerts.              */
 /* ------------------------------------------------------------------ */
 
@@ -1660,7 +1739,7 @@ export const TrusteeHome: React.FC<{ onNavigate: (id: string) => void; onOpenQui
   onNavigate,
 }) => {
   const { t } = useLanguage();
-  const { treasury, poojaBookings, donations } = useData();
+  const { treasury, poojaBookings, donations, annadanamList } = useData();
   const { activeWorkspace, firebaseUser, checkPermission } = useAuthWorkspace();
 
   // Maker–checker queue (Blueprint B): approval requests awaiting a
@@ -1721,6 +1800,9 @@ export const TrusteeHome: React.FC<{ onNavigate: (id: string) => void; onOpenQui
           life as this home's inline section; it now serves every
           Organisation home from one computation). */}
       <NeedsAttentionPanel onNavigate={onNavigate} />
+
+      {/* Wave 2 (W2.4): tomorrow, from booked facts. */}
+      <DayAheadCard />
 
       {lapsedDonors.length > 0 && (
         <>
