@@ -266,7 +266,14 @@ describe('surfaces + vibe dict completeness (en/hi/bn authored)', () => {
     // shelf and the top-up review), in all 10 languages. en/hi/bn
     // authored; gu/kn/ml/mr/sa/ta/te are careful drafts (proofread
     // follow-up).
-    expect(keysOf(en).length).toBe(2712);
+    // BEST-SYSTEMS WAVE 3 (2026-12-07) raises the slice pin to
+    // 2786: +74 leaves — the surfaces.wave3 bucket (social structure
+    // & family: communities umbrella, group join gate + charter,
+    // chat kit, Margdarshan board structure, day-first social home,
+    // family book, My Tithi evening-before, discovery saved lists),
+    // in all 10 languages. en/hi/bn authored; gu/kn/ml/mr/sa/ta/te
+    // are careful drafts (proofread follow-up).
+    expect(keysOf(en).length).toBe(2786);
     for (const bucket of Object.keys(en)) {
       for (const leaf of Object.keys(en[bucket])) {
         for (const dict of [en, hi, bn]) {

@@ -9,10 +9,13 @@ import React, { useMemo, useState } from 'react';
 import { Card, T, Btn, Field, inputCls, useLocaleText } from './ui';
 import { useSoloStore, uid } from './soloStore';
 import { useToast } from '../context/ToastContext';
+import { useLanguage } from '../context/LanguageContext';
 import { drikTithiAt } from '../lib/drikPanchang';
 import { nextTithiAnniversary, type UserSamskara } from '../lib/panjikaIntelligence';
 
 const KINDS: Array<{ id: UserSamskara['kind']; en: string; bn: string; hi: string }> = [
+  // WAVE 3 (W3.9): janma — the birth tithi, one's own or a family member's.
+  { id: 'janma', en: 'Janma (birth tithi)', bn: 'জন্মতিথি', hi: 'जन्मतिथि' },
   { id: 'vivah', en: 'Vivah (wedding)', bn: 'বিবাহ', hi: 'विवाह' },
   { id: 'annaprason', en: 'Annaprason', bn: 'অন্নপ্রাশন', hi: 'अन्नप्राशन' },
   { id: 'upanayan', en: 'Upanayan', bn: 'উপনয়ন', hi: 'उपनयन' },
@@ -39,12 +42,20 @@ function todayISO(): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
+function tomorrowISO(): string {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 export const MySamskaras: React.FC = () => {
   const { state, add, remove } = useSoloStore();
   const { showToast } = useToast();
   const { tr } = useLocaleText();
+  const { t } = useLanguage();
   const [kind, setKind] = useState<UserSamskara['kind']>('vivah');
   const [label, setLabel] = useState('');
+  const [person, setPerson] = useState('');
   const [dateISO, setDateISO] = useState('');
 
   const list = useMemo(() => {
@@ -75,8 +86,10 @@ export const MySamskaras: React.FC = () => {
       paksha,
       label: label.trim() || `${kindLabel?.en || kind}`,
       dateISO,
+      ...(person.trim() ? { person: person.trim().slice(0, 60) } : {}),
     } as UserSamskara);
     setLabel('');
+    setPerson('');
     setDateISO('');
     showToast(tr('solo.samskara.saved', 'Samskara saved — blessings will find you each year 🌸', 'সংস্কার সংরক্ষিত 🌸', 'संस्कार सहेजा गया 🌸'), 'success');
   };
@@ -95,7 +108,17 @@ export const MySamskaras: React.FC = () => {
           {list.map(({ s, next }) => (
             <li key={s.id} className="flex items-center justify-between gap-2 rounded-xl border border-amber-100 bg-amber-50/60 px-3 py-2.5">
               <div>
-                <div className="text-sm font-bold text-stone-800">{s.label}</div>
+                <div className="text-sm font-bold text-stone-800">
+                  {s.label}
+                  {s.person && <span className="text-stone-500 font-semibold"> · {s.person}</span>}
+                  {/* WAVE 3 (W3.9): the evening-before marker — when the
+                      anniversary is tomorrow, the row says so today. */}
+                  {next === tomorrowISO() && (
+                    <span className="ml-2 inline-block rounded-full bg-amber-600 text-white text-[10px] font-black px-2 py-0.5 align-middle">
+                      🌇 {t('surfaces.wave3.tithiTomorrow')}
+                    </span>
+                  )}
+                </div>
                 <div className="text-xs text-stone-500">
                   {s.paksha} {tithiName(s.tithiIndex)}
                   {next && <span className="text-amber-700 font-semibold"> · {next}</span>}
@@ -114,13 +137,17 @@ export const MySamskaras: React.FC = () => {
         </ul>
       )}
 
-      <div className="grid sm:grid-cols-3 gap-2">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-2">
         <Field label={<T k="solo.labels.samskara" />}>
           <select value={kind} onChange={(e) => setKind(e.target.value as UserSamskara['kind'])} className={inputCls}>
             {KINDS.map((k) => (
               <option key={k.id} value={k.id}>{k.en}</option>
             ))}
           </select>
+        </Field>
+        {/* WAVE 3 (W3.9): whose observance — family tithis belong to a person. */}
+        <Field label={t('surfaces.wave3.tithiPersonLabel')}>
+          <input value={person} onChange={(e) => setPerson(e.target.value)} placeholder={t('surfaces.wave3.tithiPersonPlaceholder')} className={inputCls} />
         </Field>
         <Field label={<T k="solo.labels.label" />}>
           <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. Our wedding" className={inputCls} />

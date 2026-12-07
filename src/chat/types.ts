@@ -21,6 +21,25 @@ export interface ChatParticipant {
   orgLogoUrl?: string;
 }
 
+/** WAVE 3 (W3.3) — a reply quote snapshot, carried on the NEW message at
+ *  create (messages are immutable; the quote is a snapshot, never a join). */
+export interface ReplySnapshot {
+  messageId: string;
+  senderName: string;
+  /** Excerpt of the quoted message (≤140 chars; '' for non-text kinds). */
+  text: string;
+}
+
+/** WAVE 3 (W3.3) — a pinned message snapshot on the thread doc, so the
+ *  pinned strip renders offline without a message lookup. */
+export interface PinnedMessageSnapshot {
+  messageId: string;
+  senderName: string;
+  text: string;
+  pinnedBy: string;
+  pinnedAt: number;
+}
+
 export interface ChatThread {
   id: string;
   type: ChatType;
@@ -29,6 +48,12 @@ export interface ChatThread {
   participantInfo: Record<string, ChatParticipant>;
   lastMessage?: string;
   lastMessageAt?: number;
+  /** WAVE 3 (W3.3) — messageId -> reaction entries ("emoji|uid").
+   *  Lives on the thread doc: DM/org thread updates are participant-legal
+   *  for every field except `participants`. */
+  reactions?: Record<string, string[]>;
+  /** WAVE 3 (W3.3) — pinned message snapshots (≤3), thread-doc carried. */
+  pinnedMessages?: PinnedMessageSnapshot[];
   /** uid -> unread count */
   unreadCounts?: Record<string, number>;
   /** uid -> timestamp of last read */
@@ -84,6 +109,8 @@ export interface ChatMessage {
   receiptMeta?: ReceiptMeta;
   /** For voice-note messages: the vault pointer + duration */
   voiceMeta?: VoiceMeta;
+  /** WAVE 3 (W3.3) — the message this one replies to (snapshot). */
+  replyTo?: ReplySnapshot;
   createdAt: number;
   /** Delivery states */
   deliveredAt?: number;

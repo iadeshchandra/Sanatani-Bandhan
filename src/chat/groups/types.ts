@@ -28,6 +28,14 @@ export interface GroupChat {
   id: string;
   name: string;
   description?: string;
+  /** WAVE 3 (W3.2) — the group's own rules charter (≤10 short rules),
+   *  authored by the creator at create and shown BEFORE anyone joins.
+   *  Stored on the group doc at create (create has no field whitelist;
+   *  the charter is immutable afterwards under the update tkDiff). */
+  charter?: string[];
+  /** WAVE 3 (W3.2) — up to 3 membership questions asked at the join
+   *  gate; answers ride on the joiner's member doc (`joinAnswers`). */
+  joinQuestions?: string[];
   type: GroupType;
   createdBy: string;
   createdAt: number;

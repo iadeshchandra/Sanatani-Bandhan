@@ -106,6 +106,11 @@ export const VoiceBoard: React.FC<{
   const [tab, setTab] = useState<'board' | 'mine'>('board');
   const [filter, setFilter] = useState<SuggestionStatus | 'all'>('all');
   const [sort, setSort] = useState<BoardSort>('top');
+  // WAVE 3 (W3.4): board search + kind filter — pure narrowing of the
+  // items already visible on the public board; the read-free law and
+  // who can post are untouched.
+  const [query, setQuery] = useState('');
+  const [kindFilter, setKindFilter] = useState<SuggestionKind | 'all'>('all');
   const [busyIds, setBusyIds] = useState<Set<string>>(new Set());
 
   const [formOpen, setFormOpen] = useState(false);
@@ -164,10 +169,18 @@ export const VoiceBoard: React.FC<{
   );
   const usingFallback = loadError || (liveItems !== null && liveItems.length === 0);
   const boardItems = usingFallback ? fallback : liveItems || [];
-  const visibleBoard = useMemo(
-    () => sortBoard(filterBoard(boardItems, filter), sort),
-    [boardItems, filter, sort]
-  );
+  const visibleBoard = useMemo(() => {
+    let items = sortBoard(filterBoard(boardItems, filter), sort);
+    if (kindFilter !== 'all') items = items.filter((s) => s.kind === kindFilter);
+    const q = query.trim().toLowerCase();
+    if (q) {
+      items = items.filter(
+        (s) =>
+          s.title.toLowerCase().includes(q) || s.body.toLowerCase().includes(q)
+      );
+    }
+    return items;
+  }, [boardItems, filter, sort, kindFilter, query]);
   const visibleMine = useMemo(
     () => sortBoard(mine, 'new'),
     [mine]
@@ -557,6 +570,19 @@ export const VoiceBoard: React.FC<{
 
       {tab === 'board' && formOpen && engagement && (
         <div className="space-y-3 rounded-3xl border border-amber-200 bg-white p-5 shadow-sm">
+          {/* WAVE 3 (W3.4): the board's own short charter, stated in the
+              composer before writing — one voice, real experiences,
+              kindness. Structure only; posting rights unchanged. */}
+          <div className="rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3">
+            <p className="text-[11px] font-black uppercase tracking-widest text-amber-800">
+              📜 {t('surfaces.wave3.boardCharterTitle')}
+            </p>
+            <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-6 text-stone-700">
+              <li>{t('surfaces.wave3.boardCharter1')}</li>
+              <li>{t('surfaces.wave3.boardCharter2')}</li>
+              <li>{t('surfaces.wave3.boardCharter3')}</li>
+            </ul>
+          </div>
           <p className="text-xs font-black uppercase tracking-widest text-amber-700/70">
             {t('marg.voiceFormKindLabel')}
           </p>
@@ -606,6 +632,32 @@ export const VoiceBoard: React.FC<{
               {t('marg.voiceCancel')}
             </button>
           </div>
+        </div>
+      )}
+
+      {/* WAVE 3 (W3.4): board search + kind filter, above the pipeline
+          filter — find a topic before filing a duplicate of it. */}
+      {tab === 'board' && (
+        <div className="space-y-2">
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t('surfaces.wave3.boardSearchPlaceholder')}
+            aria-label={t('surfaces.wave3.boardSearchPlaceholder')}
+            className="min-h-[48px] w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2.5 text-sm font-medium text-stone-800 outline-none placeholder:text-stone-400 focus:border-orange-300 focus:ring-2 focus:ring-orange-100"
+          />
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t('surfaces.wave3.boardKindFilter')}>
+            {chip(t('surfaces.wave3.boardKindAll'), kindFilter === 'all', () => setKindFilter('all'), 'k-all')}
+            {SUGGESTION_KINDS.map((k) =>
+              chip(t(KIND_KEY[k]), kindFilter === k, () => setKindFilter(k), `kf-${k}`)
+            )}
+          </div>
+          {query.trim() && visibleBoard.length === 0 && (
+            <p className="text-sm leading-6 text-stone-500">
+              {t('surfaces.wave3.boardSearchEmpty')}
+            </p>
+          )}
         </div>
       )}
 

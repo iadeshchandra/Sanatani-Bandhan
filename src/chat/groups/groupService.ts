@@ -68,6 +68,8 @@ function toGroupChat(id: string, data: DocumentData): GroupChat {
     id,
     name: data.name ?? 'Group',
     description: data.description,
+    charter: Array.isArray(data.charter) ? data.charter.filter((r: unknown) => typeof r === 'string') : undefined,
+    joinQuestions: Array.isArray(data.joinQuestions) ? data.joinQuestions.filter((q: unknown) => typeof q === 'string') : undefined,
     type: (data.type as GroupType) ?? 'custom',
     createdBy: data.createdBy ?? '',
     createdAt: toMillis(data.createdAt) ?? Date.now(),
@@ -97,6 +99,10 @@ function toGroupMessage(id: string, groupId: string, data: DocumentData): GroupM
     kind: (data.kind as MessageKind) ?? 'text',
     text: data.text ?? '',
     blessingMeta: data.blessingMeta,
+    // Same WAVE 3 mapper fix as chatService: voiceMeta + the new replyTo
+    // must survive the read path.
+    voiceMeta: data.voiceMeta,
+    replyTo: data.replyTo,
     createdAt: toMillis(data.createdAt) ?? Date.now(),
     deliveredAt: toMillis(data.deliveredAt),
     readBy: data.readBy ?? [],
@@ -113,6 +119,25 @@ export interface CreateGroupInput {
   type: GroupType;
   /** Additional members beyond the creator (creator is auto-added as admin). */
   members: ChatParticipant[];
+  /** WAVE 3 (W3.2) — optional rules charter (≤10 short rules). */
+  charter?: string[];
+  /** WAVE 3 (W3.2) — optional membership questions (≤3). */
+  joinQuestions?: string[];
+}
+
+/** WAVE 3 (W3.2) — charter/question hygiene, shared by create + UI. */
+export function cleanCharter(rules: readonly string[] | undefined): string[] {
+  return (rules ?? [])
+    .map((r) => r.trim().slice(0, 120))
+    .filter((r) => r.length > 0)
+    .slice(0, 10);
+}
+
+export function cleanJoinQuestions(questions: readonly string[] | undefined): string[] {
+  return (questions ?? [])
+    .map((q) => q.trim().slice(0, 140))
+    .filter((q) => q.length > 0)
+    .slice(0, 3);
 }
 
 /**
@@ -143,9 +168,13 @@ export async function createGroup(
   for (const id of memberIds) unreadCounts[id] = 0;
 
   const inviteCode = generateInviteCode();
+  const charter = cleanCharter(input.charter);
+  const joinQuestions = cleanJoinQuestions(input.joinQuestions);
   await setDoc(groupDoc(groupId), {
     name,
     ...(input.description?.trim() ? { description: input.description.trim().slice(0, 280) } : {}),
+    ...(charter.length > 0 ? { charter } : {}),
+    ...(joinQuestions.length > 0 ? { joinQuestions } : {}),
     type: input.type,
     createdBy: creatorUid,
     createdAt: now,
@@ -186,28 +215,49 @@ export async function createGroup(
 }
 
 /**
+ * WAVE 3 (W3.2) — look up a group by invite code WITHOUT joining, so
+ * the join gate can show the group's charter + membership questions
+ * BEFORE the joiner commits. Returns null when the code finds nothing.
+ */
+export async function lookupGroupByCode(inviteCode: string): Promise<GroupChat | null> {
+  const code = inviteCode.trim().toUpperCase();
+  if (!/^[A-Z2-9]{8}$/.test(code)) throw new Error('groups: invalid invite code');
+  const q = query(groupsCol(), where('inviteCode', '==', code), limit(1));
+  const snap = await getDocs(q);
+  if (snap.empty) return null;
+  const gdoc = snap.docs[0];
+  return toGroupChat(gdoc.id, gdoc.data());
+}
+
+/**
  * Join via invite code. The code is looked up server-side; the joiner must
  * be authenticated and not already a member. A warm "joined" system
- * message announces the arrival.
+ * message announces the arrival. WAVE 3 (W3.2): when the group asks
+ * membership questions, the joiner's answers ride on their member doc
+ * (`joinAnswers` — the member-doc create carries no field whitelist).
  */
 export async function joinGroupViaCode(
   uid: string,
   userInfo: ChatParticipant,
   inviteCode: string,
+  answers?: string[],
 ): Promise<string> {
   const code = inviteCode.trim().toUpperCase();
   if (!/^[A-Z2-9]{8}$/.test(code)) throw new Error('groups: invalid invite code');
   if (!uid) throw new Error('groups: uid required');
 
-  const q = query(groupsCol(), where('inviteCode', '==', code), limit(1));
-  const snap = await getDocs(q);
-  if (snap.empty) throw new Error('groups: invite not found');
-  const gdoc = snap.docs[0];
-  const group = toGroupChat(gdoc.id, gdoc.data());
+  const group = await lookupGroupByCode(code);
+  if (!group) throw new Error('groups: invite not found');
   if (isGroupMember(group, uid)) return group.id; // idempotent
 
   const now = Date.now();
-  await setDoc(memberDoc(group.id, uid), { uid, role: 'member', joinedAt: now });
+  const joinAnswers = (answers ?? []).map((a) => a.trim().slice(0, 300)).slice(0, 3);
+  await setDoc(memberDoc(group.id, uid), {
+    uid,
+    role: 'member',
+    joinedAt: now,
+    ...(joinAnswers.some((a) => a.length > 0) ? { joinAnswers } : {}),
+  });
   await updateDoc(groupDoc(group.id), {
     memberIds: [...group.memberIds, uid],
     memberInfo: { ...group.memberInfo, [uid]: userInfo },
@@ -446,6 +496,10 @@ export interface GroupSendMeta {
   senderAvatar?: string;
   /** Voice-note attachment payload. */
   voiceMeta?: GroupMessage['voiceMeta'];
+  /** WAVE 3 (W3.3) — reply quote snapshot (rides at create; group
+   *  messages are immutable and the group doc is field-pinned, so
+   *  groups get reply-to only — reactions/pins need a rules change). */
+  replyTo?: GroupMessage['replyTo'];
 }
 
 /** Send a group message. Unread bumps for every other member. */
@@ -476,6 +530,7 @@ export async function sendGroupMessage(
     text: trimmed,
     ...(meta?.blessingMeta ? { blessingMeta: meta.blessingMeta } : {}),
     ...(meta?.voiceMeta ? { voiceMeta: meta.voiceMeta } : {}),
+    ...(meta?.replyTo ? { replyTo: meta.replyTo } : {}),
     createdAt: now,
     deliveredAt: now,
     readBy: [senderId],

@@ -16,9 +16,19 @@
  * OrgDirectory behaviour — never a crash.
  */
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
 import { collection, getDocs, limit, query, where } from 'firebase/firestore';
-import { ArrowLeft, BadgeCheck, CalendarDays, Loader2, MapPin, Pin, Sparkles, Ticket } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, Bookmark, CalendarDays, Loader2, MapPin, Navigation, Pin, Sparkles, Ticket, X } from 'lucide-react';
+import {
+  createList,
+  isSaved,
+  loadSavedLists,
+  toggleSavedPlace,
+  totalSaved,
+  type SavedList,
+} from '../lib/savedLists';
+import { mapsSearchUrl } from '../lib/orgPublic';
 import { db } from '../lib/firebase';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
@@ -85,6 +95,11 @@ export const PublicEventsPage: React.FC = () => {
     const now = new Date();
     return { y: now.getFullYear(), m: now.getMonth() + 1 };
   });
+  // WAVE 3 (W3.11): the bottom-sheet card + the person's own saved
+  // lists (device-local snapshots — they read correctly offline).
+  const [sheetCard, setSheetCard] = useState<DiscoveryCard | null>(null);
+  const [lists, setLists] = useState<SavedList[]>(() => loadSavedLists());
+  const [newListName, setNewListName] = useState('');
 
   const uid = (firebaseUser as { uid?: string } | null)?.uid || '';
   useEffect(() => {
@@ -160,6 +175,15 @@ export const PublicEventsPage: React.FC = () => {
 
   const orgs = useMemo(() => orgOptions(cards), [cards]);
   const kinds = useMemo(() => kindOptions(cards), [cards]);
+  // WAVE 3 (W3.11): chip counts — each kind chip states how many of
+  // the currently org-filtered results it will show (real facets,
+  // counted from the loaded cards, never estimated).
+  const kindCounts = useMemo(() => {
+    const base = org ? filterCards(cards, { orgName: org }) : cards;
+    const m = new Map<DiscoveryKind, number>();
+    for (const c of base) m.set(c.kind, (m.get(c.kind) ?? 0) + 1);
+    return m;
+  }, [cards, org]);
   const visible = useMemo(() => {
     const base = filterCards(cards, { orgName: org || undefined, kind: kind || undefined });
     return dateFilter ? cardsCoveringDate(base, dateFilter) : base;
@@ -240,14 +264,18 @@ export const PublicEventsPage: React.FC = () => {
     );
     const cls =
       'block w-full text-left bg-white rounded-2xl border border-orange-100 shadow-sm p-4 min-h-[44px]';
-    return card.href ? (
-      <Link key={card.id} to={card.href} className={`${cls} hover:shadow transition-shadow`}>
+    // WAVE 3 (W3.11): tapping a card opens its bottom-sheet (details,
+    // directions, save-to-lists); the sheet carries the page door that
+    // the card itself used to be.
+    return (
+      <button
+        key={card.id}
+        type="button"
+        onClick={() => setSheetCard(card)}
+        className={`${cls} hover:shadow transition-shadow cursor-pointer`}
+      >
         {inner}
-      </Link>
-    ) : (
-      <div key={card.id} className={cls}>
-        {inner}
-      </div>
+      </button>
     );
   };
 
@@ -299,7 +327,7 @@ export const PublicEventsPage: React.FC = () => {
                         kind === k ? 'bg-white text-amber-800 shadow' : 'bg-white/15 text-white hover:bg-white/25'
                       }`}
                     >
-                      {t(KIND_KEY[k])}
+                      {t(KIND_KEY[k])} · {kindCounts.get(k) ?? 0}
                     </button>
                   ))}
                 </div>
@@ -523,7 +551,178 @@ export const PublicEventsPage: React.FC = () => {
             {renderGroup(t('surfaces.events.discoverComingUp'), groups.comingUp)}
           </>
         )}
+
+        {/* WAVE 3 (W3.11): the person's own saved lists — snapshots
+            kept on this device, readable offline. */}
+        {!loading && totalSaved(lists) > 0 && (
+          <section className="mt-10">
+            <h2 className="text-xs font-black uppercase tracking-[0.18em] text-orange-700 mb-3">
+              <Bookmark size={13} className="inline -mt-0.5 mr-1" />
+              {t('surfaces.wave3.savedListsTitle')}
+            </h2>
+            <div className="space-y-4">
+              {lists.filter((l) => l.places.length > 0).map((l) => (
+                <div key={l.id}>
+                  <div className="text-sm font-black text-stone-800 mb-2">{l.name}</div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {l.places.map((p) => {
+                      const row = (
+                        <>
+                          <div className="font-black text-stone-900 leading-snug">{p.name}</div>
+                          {p.area && (
+                            <p className="flex items-center gap-1.5 text-sm text-stone-500 mt-1">
+                              <MapPin size={14} className="shrink-0" /> {p.area}
+                            </p>
+                          )}
+                        </>
+                      );
+                      const cls = 'block w-full text-left bg-white rounded-2xl border border-orange-100 shadow-sm p-4 min-h-[44px]';
+                      return p.href ? (
+                        <Link key={p.key} to={p.href} className={cls}>{row}</Link>
+                      ) : (
+                        <div key={p.key} className={cls}>{row}</div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
+
+      {/* WAVE 3 (W3.11): the bottom-sheet card (portal law — rendered
+          on document.body). Details, directions, the page door, and
+          save-to-lists for this place. */}
+      {sheetCard &&
+        createPortal(
+          <div className="fixed inset-0 z-[130] flex items-end justify-center" role="dialog" aria-label={sheetCard.title}>
+            <button
+              type="button"
+              aria-label={t('surfaces.wave3.sheetClose')}
+              onClick={() => setSheetCard(null)}
+              className="absolute inset-0 bg-stone-950/50 backdrop-blur-[2px] cursor-default"
+            />
+            <div className="relative w-full sm:max-w-xl bg-[#fffdf8] rounded-t-3xl shadow-2xl p-5 pb-7 max-h-[86dvh] overflow-y-auto">
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="text-lg font-black text-stone-900 leading-snug">{sheetCard.title}</h3>
+                <button
+                  type="button"
+                  onClick={() => setSheetCard(null)}
+                  aria-label={t('surfaces.wave3.sheetClose')}
+                  className="shrink-0 w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 mt-2">
+                <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-[10px] font-black uppercase tracking-wide">
+                  {t(KIND_KEY[sheetCard.kind])}
+                </span>
+                {sheetCard.orgName && (
+                  <span className="text-xs font-bold text-stone-500">{sheetCard.orgName}</span>
+                )}
+              </div>
+              <p className="flex items-center gap-1.5 text-sm text-stone-700 mt-3">
+                <CalendarDays size={15} className="text-orange-600 shrink-0" />
+                {fmtDate(sheetCard.startISO, locale)}
+                {sheetCard.endISO !== sheetCard.startISO && <> – {fmtDate(sheetCard.endISO, locale)}</>}
+              </p>
+              {sheetCard.place && (
+                <p className="flex items-center gap-1.5 text-sm text-stone-500 mt-1">
+                  <MapPin size={15} className="shrink-0" /> {sheetCard.place}
+                </p>
+              )}
+
+              <div className="flex flex-wrap gap-2 mt-4">
+                {sheetCard.place && (
+                  <a
+                    href={mapsSearchUrl(sheetCard.place, sheetCard.orgName)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-amber-50 text-sm font-bold px-4 py-2.5 min-h-[44px]"
+                  >
+                    <Navigation size={15} /> {t('surfaces.wave3.sheetDirections')}
+                  </a>
+                )}
+                {sheetCard.href && (
+                  <Link
+                    to={sheetCard.href}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-amber-300 text-amber-800 text-sm font-bold px-4 py-2.5 min-h-[44px]"
+                  >
+                    {t('surfaces.wave3.sheetOpenPage')} ›
+                  </Link>
+                )}
+              </div>
+
+              <div className="mt-5">
+                <div className="text-[11px] font-black uppercase tracking-widest text-amber-800 mb-2">
+                  <Bookmark size={12} className="inline -mt-0.5 mr-1" />
+                  {t('surfaces.wave3.sheetSaveTo')}
+                </div>
+                <div className="space-y-2">
+                  {lists.map((l) => {
+                    const saved = isSaved(lists, l.id, sheetCard.id);
+                    return (
+                      <button
+                        key={l.id}
+                        type="button"
+                        aria-pressed={saved}
+                        onClick={() =>
+                          setLists((prev) =>
+                            toggleSavedPlace(
+                              prev,
+                              l.id,
+                              {
+                                key: sheetCard.id,
+                                name: sheetCard.title,
+                                area: sheetCard.place ?? '',
+                                kind: sheetCard.kind,
+                                href: sheetCard.href,
+                              },
+                              Date.now(),
+                            ),
+                          )
+                        }
+                        className={`w-full flex items-center gap-2 rounded-xl border px-3.5 py-2.5 min-h-[48px] text-sm font-bold transition-colors ${
+                          saved
+                            ? 'bg-amber-100 border-amber-400 text-amber-900'
+                            : 'bg-white border-stone-200 text-stone-600 hover:border-amber-300'
+                        }`}
+                      >
+                        <span aria-hidden>{saved ? '✓' : '＋'}</span>
+                        <span className="flex-1 text-left">{l.name}</span>
+                        <span className="text-xs text-stone-400">{l.places.length}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="flex gap-2 mt-2.5">
+                  <input
+                    value={newListName}
+                    onChange={(e) => setNewListName(e.target.value)}
+                    placeholder={t('surfaces.wave3.newListPlaceholder')}
+                    maxLength={60}
+                    className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500 min-h-[48px]"
+                  />
+                  <button
+                    type="button"
+                    disabled={!newListName.trim()}
+                    onClick={() => {
+                      setLists((prev) => createList(newListName, Date.now()));
+                      setNewListName('');
+                    }}
+                    className="rounded-xl bg-amber-100 hover:bg-amber-200 disabled:opacity-50 text-amber-900 text-sm font-bold px-4 min-h-[48px]"
+                  >
+                    {t('surfaces.wave3.newListCreate')}
+                  </button>
+                </div>
+                <p className="text-[11px] text-stone-400 mt-2">{t('surfaces.wave3.savedListsNote')}</p>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };

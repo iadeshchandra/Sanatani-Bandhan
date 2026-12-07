@@ -174,7 +174,7 @@ const InnerSangam: React.FC = () => {
         ))}
       </nav>
 
-      {tab === 'feed' && <FeedTab author={author} pageContext={postingAs} highlightPostId={deepPostId} />}
+      {tab === 'feed' && <FeedTab author={author} pageContext={postingAs} highlightPostId={deepPostId} onOpenEvents={() => setTab('events')} />}
       {tab === 'watch' && (
         <Suspense fallback={<div className="flex justify-center py-12"><div className="w-8 h-8 border-2 border-orange-200 border-t-orange-600 rounded-full animate-spin" /></div>}>
           <WatchTab author={author} focusVideoId={deepVideoId} />

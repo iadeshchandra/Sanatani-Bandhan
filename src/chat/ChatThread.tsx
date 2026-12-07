@@ -14,10 +14,22 @@ import {
   clearTyping,
   markDelivered,
   markRead,
+  pinMessage,
   sendMessage,
   setTyping,
+  toggleReaction,
+  unpinMessage,
   type ChatThreadLive,
 } from "./chatService";
+import {
+  REACTION_EMOJIS,
+  buildPinSnapshot,
+  buildReplySnapshot,
+  hasReacted,
+  isPinned,
+  summarizeReactions,
+} from "./chatKit";
+import { useLanguage } from "../context/LanguageContext";
 import { markChatOpen, useChatMessages } from "./useChat";
 import { MessageListSkeleton } from "./ChatSkeletons";
 import { BlessingCard, BLESSING_OCCASIONS } from "./BlessingCard";
@@ -40,7 +52,54 @@ import { CounterpartProfileSheet } from "./CounterpartProfileSheet";
 import { sevaOrderStage } from "../sangam/sevaBooking";
 import { getSevaBazarOrder } from "../lib/sevaBazarOrders";
 import { formatMoney } from "./types";
-import type { ChatMessage, ChatParticipant, ReceiptMeta } from "./types";
+import type { ChatMessage, ChatParticipant, ReceiptMeta, ReplySnapshot } from "./types";
+
+/* ------------------------------------------------------------------ */
+/* WAVE 3 (W3.3) — reply quote + reaction chips                        */
+/* ------------------------------------------------------------------ */
+
+/** The quoted-message block inside a bubble (snapshot, tone-aware). */
+const QuoteBlock: React.FC<{ replyTo: ReplySnapshot; mine: boolean }> = ({ replyTo, mine }) => (
+  <div
+    className={`mb-1.5 rounded-lg px-2.5 py-1.5 text-xs leading-snug border-l-4 ${
+      mine
+        ? "bg-white/15 border-amber-200/80 text-amber-50"
+        : "bg-amber-50 border-amber-500 text-stone-600"
+    }`}
+  >
+    <span className="font-extrabold block truncate">{replyTo.senderName}</span>
+    {replyTo.text && <span className="block truncate opacity-90">{replyTo.text}</span>}
+  </div>
+);
+
+/** Aggregate reaction chips under a bubble — counts only, never names. */
+const ReactionChips: React.FC<{
+  list: string[] | undefined;
+  uid: string;
+  onToggle: (emoji: string, mine: boolean) => void;
+}> = ({ list, uid, onToggle }) => {
+  const summary = summarizeReactions(list, uid);
+  if (summary.length === 0) return null;
+  return (
+    <div className="flex flex-wrap gap-1 mt-1">
+      {summary.map((r) => (
+        <button
+          key={r.emoji}
+          type="button"
+          onClick={() => onToggle(r.emoji, r.mine)}
+          aria-pressed={r.mine}
+          className={`min-h-[32px] px-2 rounded-full text-xs font-bold border transition-colors ${
+            r.mine
+              ? "bg-amber-100 border-amber-400 text-amber-900"
+              : "bg-white border-stone-200 text-stone-600 hover:border-amber-300"
+          }`}
+        >
+          {r.emoji} {r.count}
+        </button>
+      ))}
+    </div>
+  );
+};
 
 /* ------------------------------------------------------------------ */
 /* Message state                                                       */
@@ -236,6 +295,11 @@ export const ChatThread: React.FC<{
   const [voiceOpen, setVoiceOpen] = useState(false);
   // Step 5 (safety): for direct chats, either party blocking the other quiets the thread.
   const [chatBlocked, setChatBlocked] = useState(false);
+  // WAVE 3 (W3.3): reply target + the message whose react palette is open.
+  const { t } = useLanguage();
+  const [replyTarget, setReplyTarget] = useState<ReplySnapshot | null>(null);
+  const [paletteFor, setPaletteFor] = useState<string | null>(null);
+  const [pinNote, setPinNote] = useState('');
   const bottomRef = useRef<HTMLDivElement>(null);
   const typingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -370,14 +434,55 @@ export const ChatThread: React.FC<{
     setSending(true);
     setDraft("");
     setTyping(chatId, uid, false);
+    const reply = replyTarget;
+    setReplyTarget(null);
     try {
-      await sendMessage(chatId, uid, "text", text);
+      await sendMessage(chatId, uid, "text", text, reply ? { replyTo: reply } : undefined);
     } catch {
       // Send failed — restore the draft so no word is lost.
       setDraft(text);
+      setReplyTarget(reply);
     } finally {
       setSending(false);
     }
+  };
+
+  /* WAVE 3 (W3.3) — chat-kit actions. All writes follow the existing
+   * best-effort discipline: the kit never blocks the conversation. */
+  const nameOf = (senderId: string): string =>
+    thread?.participantInfo[senderId]?.displayName ??
+    (senderId === uid ? (thread?.participantInfo[uid]?.displayName ?? 'You') : 'Sanatani');
+
+  const startReply = (m: ChatMessage) => {
+    setReplyTarget(buildReplySnapshot(m, nameOf(m.senderId)));
+    setPaletteFor(null);
+  };
+
+  const doToggleReaction = async (m: ChatMessage, emoji: string) => {
+    const mine = hasReacted(thread?.reactions?.[m.id], emoji, uid);
+    try {
+      await toggleReaction(chatId, m.id, emoji, uid, mine);
+    } catch { /* best-effort — the chip simply stays as it was */ }
+    setPaletteFor(null);
+  };
+
+  const doPin = async (m: ChatMessage) => {
+    try {
+      const ok = await pinMessage(
+        chatId,
+        buildPinSnapshot(m, nameOf(m.senderId), uid, Date.now()),
+      );
+      if (!ok) {
+        setPinNote(t('surfaces.wave3.pinFull'));
+        setTimeout(() => setPinNote(''), 3000);
+      }
+    } catch { /* best-effort */ }
+  };
+
+  const doUnpin = async (messageId: string) => {
+    try {
+      await unpinMessage(chatId, messageId);
+    } catch { /* best-effort */ }
   };
 
   const sendBlessing = async (occasionKey: string) => {
@@ -505,6 +610,36 @@ export const ChatThread: React.FC<{
         />
       )}
 
+      {/* WAVE 3 (W3.3): pinned messages strip — snapshots from the
+          thread doc, so it renders fully offline. */}
+      {(thread?.pinnedMessages?.length ?? 0) > 0 && (
+        <div className="shrink-0 bg-amber-50 border-b border-amber-200 px-4 py-2 space-y-1">
+          <div className="text-[10px] font-black uppercase tracking-widest text-amber-800">
+            📌 {t('surfaces.wave3.pinnedTitle')}
+          </div>
+          {thread!.pinnedMessages!.map((p) => (
+            <div key={p.messageId} className="flex items-center gap-2 text-xs text-stone-700">
+              <span className="flex-1 min-w-0 truncate">
+                <span className="font-bold">{p.senderName}:</span> {p.text}
+              </span>
+              <button
+                type="button"
+                onClick={() => void doUnpin(p.messageId)}
+                aria-label={t('surfaces.wave3.unpin')}
+                className="shrink-0 min-w-[32px] min-h-[32px] rounded-lg text-stone-400 hover:text-rose-600 font-bold"
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+      {pinNote && (
+        <div className="shrink-0 bg-amber-100 border-b border-amber-200 px-4 py-1.5 text-xs font-bold text-amber-900">
+          {pinNote}
+        </div>
+      )}
+
       {/* Messages */}
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
         {loading ? (
@@ -538,7 +673,7 @@ export const ChatThread: React.FC<{
                   </div>
                 )}
                 <div
-                  className={`flex ${mine ? "justify-end" : "justify-start"}`}
+                  className={`flex flex-col ${mine ? "items-end" : "items-start"}`}
                 >
                   {m.kind === "blessing" && m.blessingMeta ? (
                     <div className={`max-w-[80%] ${mine ? "ml-auto" : ""}`}>
@@ -603,6 +738,7 @@ export const ChatThread: React.FC<{
                             : "bg-white border border-stone-200/70 rounded-bl-md"
                         }`}
                       >
+                        {m.replyTo && <QuoteBlock replyTo={m.replyTo} mine={mine} />}
                         <VoicePlayer meta={m.voiceMeta} mine={mine} lang={lang} />
                       </div>
                       <div
@@ -622,6 +758,7 @@ export const ChatThread: React.FC<{
                           : "bg-white text-stone-900 border border-stone-200/70 rounded-bl-md"
                       }`}
                     >
+                      {m.replyTo && <QuoteBlock replyTo={m.replyTo} mine={mine} />}
                       <div className="whitespace-pre-wrap break-words">
                         {m.text}
                       </div>
@@ -634,6 +771,62 @@ export const ChatThread: React.FC<{
                         )}
                       </div>
                     </div>
+                  )}
+                  {/* WAVE 3 (W3.3): reaction chips + the quiet action row
+                      on free-form messages (text + voice). Structured
+                      cards (blessing/request/receipt) keep their own
+                      actions and stay untouched. */}
+                  {(m.kind === "text" || m.kind === "voice") && (
+                    <>
+                      <ReactionChips
+                        list={thread?.reactions?.[m.id]}
+                        uid={uid}
+                        onToggle={(emoji) => void doToggleReaction(m, emoji)}
+                      />
+                      <div className="flex items-center gap-1 mt-0.5">
+                        <button
+                          type="button"
+                          onClick={() => startReply(m)}
+                          className="min-h-[32px] px-2 rounded-lg text-[11px] font-bold text-stone-400 hover:text-amber-800 hover:bg-amber-50"
+                        >
+                          ↩ {t('surfaces.wave3.reply')}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPaletteFor(paletteFor === m.id ? null : m.id)}
+                          aria-expanded={paletteFor === m.id}
+                          className="min-h-[32px] px-2 rounded-lg text-[11px] font-bold text-stone-400 hover:text-amber-800 hover:bg-amber-50"
+                        >
+                          🙏 {t('surfaces.wave3.react')}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void (isPinned(thread?.pinnedMessages, m.id) ? doUnpin(m.id) : doPin(m))}
+                          className="min-h-[32px] px-2 rounded-lg text-[11px] font-bold text-stone-400 hover:text-amber-800 hover:bg-amber-50"
+                        >
+                          📌 {isPinned(thread?.pinnedMessages, m.id) ? t('surfaces.wave3.unpin') : t('surfaces.wave3.pin')}
+                        </button>
+                      </div>
+                      {paletteFor === m.id && (
+                        <div className="flex gap-1 mt-1">
+                          {REACTION_EMOJIS.map((emoji) => (
+                            <button
+                              key={emoji}
+                              type="button"
+                              onClick={() => void doToggleReaction(m, emoji)}
+                              aria-pressed={hasReacted(thread?.reactions?.[m.id], emoji, uid)}
+                              className={`w-11 h-11 min-h-[44px] min-w-[44px] rounded-full text-xl border flex items-center justify-center transition-colors ${
+                                hasReacted(thread?.reactions?.[m.id], emoji, uid)
+                                  ? "bg-amber-100 border-amber-400"
+                                  : "bg-white border-stone-200 hover:border-amber-300"
+                              }`}
+                            >
+                              {emoji}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </>
                   )}
                 </div>
               </React.Fragment>
@@ -664,6 +857,25 @@ export const ChatThread: React.FC<{
           </p>
         </div>
       ) : (
+      <>
+      {/* WAVE 3 (W3.3): the reply quote bar above the composer. */}
+      {replyTarget && (
+        <div className="shrink-0 bg-amber-50 border-t border-amber-200 px-4 py-2 flex items-center gap-2">
+          <span aria-hidden>↩</span>
+          <span className="flex-1 min-w-0 text-xs text-stone-600 truncate">
+            <span className="font-bold text-stone-800">{replyTarget.senderName}</span>
+            {replyTarget.text ? ` · ${replyTarget.text}` : ''}
+          </span>
+          <button
+            type="button"
+            onClick={() => setReplyTarget(null)}
+            aria-label={t('surfaces.wave3.cancelReply')}
+            className="shrink-0 min-w-[32px] min-h-[32px] rounded-lg text-stone-400 hover:text-rose-600 font-bold"
+          >
+            ✕
+          </button>
+        </div>
+      )}
       <div className="shrink-0 bg-white border-t border-stone-200 px-2 py-2 flex items-end gap-1.5">
         <button
           type="button"
@@ -724,6 +936,7 @@ export const ChatThread: React.FC<{
           ➤
         </button>
       </div>
+      </>
       )}
 
       {blessingOpen && (

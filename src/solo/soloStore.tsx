@@ -27,6 +27,8 @@ const emptyState = (): SoloPersonalState => ({
   giving: [],
   reminders: [],
   samskaras: [],
+  familyMembers: [],
+  familyExpenses: [],
 });
 
 function loadState(uid: string): SoloPersonalState {

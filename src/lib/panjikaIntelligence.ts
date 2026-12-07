@@ -589,13 +589,18 @@ export function getTodayDigest(now: Date = new Date()): DigestToday {
 
 export interface UserSamskara {
   id: string;
-  kind: 'vivah' | 'annaprason' | 'upanayan' | 'namkaran' | 'other';
+  /** WAVE 3 (W3.9): 'janma' — a birth tithi (one's own or a family
+   *  member's), the most-asked personal observance. */
+  kind: 'vivah' | 'annaprason' | 'upanayan' | 'namkaran' | 'janma' | 'other';
   /** Drik tithi index 0..29 prevailing at sunrise on the samskara day. */
   tithiIndex: number;
   paksha: 'Shukla' | 'Krishna';
   label: string;
   /** Gregorian ISO of the original event (for "N years"). */
   dateISO: string;
+  /** WAVE 3 (W3.9): whose observance this is (e.g. "Mother", a name) —
+   *  family tithis belong to a person, not just an event kind. */
+  person?: string;
 }
 
 const KIND_BLESSING: Record<UserSamskara['kind'], Lang3> = {
@@ -611,6 +616,9 @@ const KIND_BLESSING: Record<UserSamskara['kind'], Lang3> = {
   namkaran: L('May the name carry dharma always. ✨',
     'নাম সর্বদা ধর্ম বহন করুক। ✨',
     'नाम सदा धर्म धारण करे। ✨'),
+  janma: L('May this birth tithi bring health, light and long life. 🎂',
+    'এই জন্মতিথি স্বাস্থ্য, আলো ও দীর্ঘায়ু আনুক। 🎂',
+    'यह जन्मतिथि स्वास्थ्य, प्रकाश और दीर्घायु लाए। 🎂'),
   other: L('A sacred anniversary returns. 🌼',
     'এক পবিত্র বার্ষিকী ফিরে এলো। 🌼',
     'एक पवित्र वर्षगांठ लौटी है। 🌼'),
@@ -629,6 +637,33 @@ export function nextTithiAnniversary(s: UserSamskara, fromISO: string): string |
   return null;
 }
 
+export interface TithiEveObservance {
+  samskara: UserSamskara;
+  /** The anniversary date itself (tomorrow, relative to the query). */
+  dateISO: string;
+}
+
+/**
+ * WAVE 3 (W3.9) — the evening-before surface: the samskaras whose next
+ * tithi anniversary falls TOMORROW. Pure over the same engine (never
+ * an invented tithi): an observance appears here exactly when
+ * nextTithiAnniversary says tomorrow is the day, so the evening card
+ * and the anniversary itself can never disagree.
+ */
+export function tithiEveObservances(
+  samskaras: UserSamskara[],
+  todayISO: string
+): TithiEveObservance[] {
+  const tomorrow = addDaysISO(todayISO, 1);
+  const out: TithiEveObservance[] = [];
+  for (const s of samskaras) {
+    if (nextTithiAnniversary(s, todayISO) === tomorrow) {
+      out.push({ samskara: s, dateISO: tomorrow });
+    }
+  }
+  return out;
+}
+
 export function anniversaryReminders(
   samskaras: UserSamskara[],
   fromISO: string,
@@ -641,11 +676,26 @@ export function anniversaryReminders(
     const daysUntil = diffDays(fromISO, next);
     if (daysUntil > leadDays + 30) continue;
     const years = Math.max(0, Number(next.slice(0, 4)) - Number(s.dateISO.slice(0, 4)));
+    // WAVE 3 (W3.9): a family tithi belongs to a person — the reminder
+    // names them ("Mother's birth tithi returns…") instead of the bare
+    // kind. Kind-only wording remains the fallback.
+    const personTitle = s.person
+      ? L(
+          s.kind === 'janma'
+            ? `${s.person}'s birth tithi returns in ${daysUntil} days`
+            : `${s.person}'s ${s.kind} tithi returns in ${daysUntil} days`,
+          s.kind === 'janma'
+            ? `${s.person}-এর জন্মতিথি ${daysUntil} দিনে ফিরছে`
+            : `${s.person}-এর ${s.kind} তিথি ${daysUntil} দিনে ফিরছে`,
+          s.kind === 'janma'
+            ? `${s.person} की जन्मतिथि ${daysUntil} दिनों में लौट रही है`
+            : `${s.person} की ${s.kind} तिथि ${daysUntil} दिनों में लौट रही है`)
+      : null;
     const base: ReminderDef = {
       eventType: 'tithi_anniversary',
       role: 'devotee',
       leadDays,
-      title: L(
+      title: personTitle ?? L(
         `Your ${s.kind} tithi returns in ${daysUntil} days`,
         `আপনার ${s.kind} তিথি ${daysUntil} দিনে ফিরছে`,
         `आपकी ${s.kind} तिथि ${daysUntil} दिनों में लौट रही है`),

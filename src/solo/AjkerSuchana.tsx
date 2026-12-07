@@ -13,9 +13,10 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { T, useLocaleText } from './ui';
 import {
   generateReminders, blessingOfDay, getTodayDigest, loadIntelConfig,
-  anniversaryReminders,
+  anniversaryReminders, tithiEveObservances,
   type GeneratedReminder, type IntelConfig, type IntelRole, type Lang3,
 } from '../lib/panjikaIntelligence';
+import { useLanguage } from '../context/LanguageContext';
 import { generateAllInsights, type Insight } from '../lib/appIntelligence';
 import {
   mergeSuchana, suchanaForRole, type SuchanaItem,
@@ -60,6 +61,7 @@ export const AjkerSuchana: React.FC<{
   uid?: string | null;
 }> = ({ goTab, role = 'solo', onViewAll, uid }) => {
   const { lang } = useLocaleText();
+  const { t } = useLanguage();
   const [expanded, setExpanded] = useState(false);
   const [config, setConfig] = useState<IntelConfig | null>(null);
   const { state } = useSoloStore();
@@ -114,6 +116,16 @@ export const AjkerSuchana: React.FC<{
   }, [role, reminders, rawInsights]);
 
   const shown = expanded ? items : items.slice(0, 3);
+
+  /* WAVE 3 (W3.9) — the evening-before surface: personal tithi
+   * observances whose anniversary is TOMORROW, computed by the same
+   * engine (tithiEveObservances), so the card appears exactly one day
+   * ahead and never invents a date. */
+  const eveObservances = useMemo(() => {
+    try {
+      return tithiEveObservances(state.samskaras || [], todayISO);
+    } catch { return []; }
+  }, [state.samskaras, todayISO]);
 
   /**
    * Phase 3 — Suchana → NotificationCenter. "Needs care" insights
@@ -184,6 +196,22 @@ export const AjkerSuchana: React.FC<{
 
       {/* Suchana list */}
       <div className="bg-amber-50/80 p-4 space-y-2.5">
+        {/* WAVE 3 (W3.9): tomorrow's tithi observances, surfaced the
+            evening before so the family can prepare. */}
+        {eveObservances.map(({ samskara: s }) => (
+          <div
+            key={`eve-${s.id}`}
+            className="rounded-2xl bg-gradient-to-br from-amber-100 to-orange-50 border border-amber-300 p-3.5 shadow-sm"
+          >
+            <div className="text-sm font-bold text-stone-800">
+              <span aria-hidden className="mr-1.5">🌇</span>
+              {t('surfaces.wave3.tithiEveTitle')}
+            </div>
+            <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+              {s.person ? `${s.person} — ` : ''}{s.label} · {t('surfaces.wave3.tithiEveBody')}
+            </p>
+          </div>
+        ))}
         {shown.length === 0 ? (
           <p className="text-sm text-stone-600 italic text-center py-2">
             {pickLang(blessing, lang)}

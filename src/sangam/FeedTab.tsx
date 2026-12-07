@@ -15,6 +15,7 @@ import { subscribeStories } from './stories/storyService';
 import { rankFeed, emptyUserSignals, type UserSignals, type FeedWeights, DEFAULT_FEED_WEIGHTS } from '../ranking/feed';
 import { loadUserSignals, loadRankingConfig, trackInteraction } from '../ranking/storage';
 import { FestivalMomentsRail } from './FestivalMomentsRail';
+import { TodayCommunitiesCard } from './TodayCommunitiesCard';
 import { activeMomentWindows } from './festivalMoments';
 import { LiveAartiCard } from './LiveAartiCard';
 import { DarshanViewer } from '../darshan/DarshanViewer';
@@ -617,7 +618,7 @@ const Composer: React.FC<{ author: AuthorInfo; pageContext?: { orgId: string; or
   );
 };
 
-export const FeedTab: React.FC<{ author: AuthorInfo; pageContext?: { orgId: string; orgName: string }; highlightPostId?: string }> = ({ author, pageContext, highlightPostId }) => {
+export const FeedTab: React.FC<{ author: AuthorInfo; pageContext?: { orgId: string; orgName: string }; highlightPostId?: string; onOpenEvents?: () => void }> = ({ author, pageContext, highlightPostId, onOpenEvents }) => {
   const { posts, online, lastSyncedAt, follows } = useSangam();
   const { firebaseUser } = useAuthWorkspace();
   const { t } = useLanguage();
@@ -780,6 +781,12 @@ export const FeedTab: React.FC<{ author: AuthorInfo; pageContext?: { orgId: stri
 
   return (
     <div className="space-y-4">
+      {/* WAVE 3 (W3.6): day-first — the pillar opens on TODAY (tithi +
+          today's community gatherings) before any feed content. The
+          feed's ranked default below is the owner's recorded choice
+          and is untouched. */}
+      <TodayCommunitiesCard onOpenEvents={onOpenEvents} />
+
       {/* 🪔 Today's moments — 24h stories */}
       <StoriesRail
         uid={author.uid}

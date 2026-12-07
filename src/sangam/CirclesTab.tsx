@@ -3,6 +3,7 @@ import { useSangam, type AuthorInfo } from './sangamStore';
 import { Card, Btn, Field, inputCls, Modal, AuthorLine, EmptyState, useLocaleText, T } from './ui';
 import { CreateGroupSheet } from '../chat/groups/CreateGroupSheet';
 import { JoinGroupSheet } from '../chat/groups/JoinGroupSheet';
+import { CommunitiesUmbrella } from './CommunitiesUmbrella';
 import { useToast } from '../context/ToastContext';
 import type { ChatParticipant } from '../chat/types';
 
@@ -52,6 +53,13 @@ export const CirclesTab: React.FC<{ author: AuthorInfo }> = ({ author }) => {
 
   return (
     <div className="space-y-4">
+      {/* WAVE 3 (W3.1): the communities umbrella — every community the
+          person belongs to (orgs, chat groups, joined circles) grouped
+          in one place at the head of the Circles tab. */}
+      <CommunitiesUmbrella
+        author={author}
+        onOpenCircleChat={(c) => setGroupCircle(c)}
+      />
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-lg font-extrabold text-stone-800"><T en="Satsang Circles" bn="সৎসঙ্গ বৃত্ত" hi="सत्संग मंडल" /></h2>
         <div className="flex gap-2 shrink-0">

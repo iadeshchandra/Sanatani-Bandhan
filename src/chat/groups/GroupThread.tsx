@@ -28,6 +28,23 @@ import { uploadFile } from '../../lib/fileVault';
 import { buildVoiceMeta, isValidVoiceMeta } from '../voice';
 import { groupTypeIcon, typingLabel, type GroupMessage, type GroupType } from './types';
 import { gt } from './i18n';
+import { buildReplySnapshot } from '../chatKit';
+import { useLanguage } from '../../context/LanguageContext';
+import type { ReplySnapshot } from '../types';
+
+/** WAVE 3 (W3.3) — the quoted-message block inside a group bubble. */
+const GroupQuoteBlock: React.FC<{ replyTo: ReplySnapshot; mine: boolean }> = ({ replyTo, mine }) => (
+  <div
+    className={`mb-1.5 rounded-lg px-2.5 py-1.5 text-xs leading-snug border-l-4 ${
+      mine
+        ? 'bg-white/15 border-amber-200/80 text-amber-50'
+        : 'bg-amber-50 border-amber-500 text-stone-600'
+    }`}
+  >
+    <span className="font-extrabold block truncate">{replyTo.senderName}</span>
+    {replyTo.text && <span className="block truncate opacity-90">{replyTo.text}</span>}
+  </div>
+);
 
 /* ------------------------------------------------------------------ */
 /* Message state                                                       */
@@ -151,9 +168,13 @@ export const GroupThread: React.FC<{
   onInfo: () => void;
 }> = ({ uid, groupId, group, onBack, onInfo }) => {
   const { lang } = useLocaleText();
+  const { t } = useLanguage();
   const { messages, loading } = useGroupMessages(groupId);
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
+  // WAVE 3 (W3.3): reply target (groups get reply-to; reactions/pins on
+  // the group doc are field-pinned by rules — see wave3 NOTES flag).
+  const [replyTarget, setReplyTarget] = useState<ReplySnapshot | null>(null);
   const [blessingOpen, setBlessingOpen] = useState(false);
   const [voiceOpen, setVoiceOpen] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -210,10 +231,16 @@ export const GroupThread: React.FC<{
     setSending(true);
     setDraft('');
     setGroupTyping(groupId, uid, false);
+    const reply = replyTarget;
+    setReplyTarget(null);
     try {
-      await sendGroupMessage(groupId, uid, 'text', text, { senderAvatar: me?.photoUrl });
+      await sendGroupMessage(groupId, uid, 'text', text, {
+        senderAvatar: me?.photoUrl,
+        ...(reply ? { replyTo: reply } : {}),
+      });
     } catch {
       setDraft(text);
+      setReplyTarget(reply);
     } finally {
       setSending(false);
     }
@@ -383,6 +410,7 @@ export const GroupThread: React.FC<{
                             : 'bg-white border border-stone-200/70 rounded-bl-md'
                         }`}
                       >
+                        {m.replyTo && <GroupQuoteBlock replyTo={m.replyTo} mine={mine} />}
                         <VoicePlayer meta={m.voiceMeta} mine={mine} lang={lang} />
                         <div className={`text-[10px] mt-1 flex items-center gap-1 ${mine ? 'justify-end text-amber-100/80' : 'text-stone-400'}`}>
                           {formatChatTime(m.createdAt, lang)}
@@ -397,6 +425,7 @@ export const GroupThread: React.FC<{
                             : 'bg-white text-stone-900 border border-stone-200/70 rounded-bl-md'
                         }`}
                       >
+                        {m.replyTo && <GroupQuoteBlock replyTo={m.replyTo} mine={mine} />}
                         <div className="whitespace-pre-wrap break-words">{m.text}</div>
                         <div
                           className={`text-[10px] mt-1 flex items-center gap-1 ${mine ? 'justify-end text-amber-100/80' : 'text-stone-400'}`}
@@ -404,6 +433,19 @@ export const GroupThread: React.FC<{
                           {formatChatTime(m.createdAt, lang)}
                           {mine && <StateTicks state={messageState(m, group, uid)} />}
                         </div>
+                      </div>
+                    )}
+                    {/* WAVE 3 (W3.3): the quiet reply affordance on
+                        free-form messages. */}
+                    {(m.kind === 'text' || m.kind === 'voice') && (
+                      <div className={`flex ${mine ? 'justify-end' : ''}`}>
+                        <button
+                          type="button"
+                          onClick={() => setReplyTarget(buildReplySnapshot(m, m.senderName))}
+                          className="min-h-[32px] px-2 rounded-lg text-[11px] font-bold text-stone-400 hover:text-amber-800 hover:bg-amber-50"
+                        >
+                          ↩ {t('surfaces.wave3.reply')}
+                        </button>
                       </div>
                     )}
                   </div>
@@ -418,6 +460,25 @@ export const GroupThread: React.FC<{
       {/* Typing indicator line */}
       {typingText && (
         <div className="px-4 pb-1 text-xs text-amber-700 italic shrink-0">{typingText}</div>
+      )}
+
+      {/* WAVE 3 (W3.3): the reply quote bar above the composer. */}
+      {replyTarget && (
+        <div className="shrink-0 bg-amber-50 border-t border-amber-200 px-4 py-2 flex items-center gap-2">
+          <span aria-hidden>↩</span>
+          <span className="flex-1 min-w-0 text-xs text-stone-600 truncate">
+            <span className="font-bold text-stone-800">{replyTarget.senderName}</span>
+            {replyTarget.text ? ` · ${replyTarget.text}` : ''}
+          </span>
+          <button
+            type="button"
+            onClick={() => setReplyTarget(null)}
+            aria-label={t('surfaces.wave3.cancelReply')}
+            className="shrink-0 min-w-[32px] min-h-[32px] rounded-lg text-stone-400 hover:text-rose-600 font-bold"
+          >
+            ✕
+          </button>
+        </div>
       )}
 
       {/* Input bar — blessings + text. (Money requests stay 1:1 for now.) */}

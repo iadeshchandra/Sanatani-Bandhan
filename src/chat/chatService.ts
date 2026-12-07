@@ -16,6 +16,8 @@
 import { db } from '../firebase';
 import {
   addDoc,
+  arrayRemove,
+  arrayUnion,
   collection,
   deleteField,
   doc,
@@ -37,7 +39,9 @@ import type {
   ChatThread,
   ChatType,
   MessageKind,
+  PinnedMessageSnapshot,
 } from './types';
+import { applyPin, reactionEntry, removePin } from './chatKit';
 
 /**
  * Live thread with the delivery-ack field used for ✓✓ "delivered" state.
@@ -82,6 +86,8 @@ function toChatThread(id: string, data: DocumentData): ChatThread {
     createdAt: toMillis(data.createdAt) ?? Date.now(),
     updatedAt: toMillis(data.updatedAt) ?? Date.now(),
     archivedBy: data.archivedBy ?? [],
+    reactions: data.reactions ?? {},
+    pinnedMessages: data.pinnedMessages ?? [],
   } as ChatThread;
 }
 
@@ -104,6 +110,10 @@ function toChatMessage(id: string, chatId: string, data: DocumentData): ChatMess
     blessingMeta: data.blessingMeta,
     requestId: data.requestId,
     receiptMeta: data.receiptMeta,
+    // voiceMeta was written at send but never mapped back (found in the
+    // WAVE 3 audit — voice notes lost their player on reload); mapped now.
+    voiceMeta: data.voiceMeta,
+    replyTo: data.replyTo,
     createdAt: toMillis(data.createdAt) ?? Date.now(),
     deliveredAt: toMillis(data.deliveredAt),
     readBy: data.readBy ?? [],
@@ -186,6 +196,8 @@ export interface SendMeta {
   receiptMeta?: ChatMessage['receiptMeta'];
   /** Voice-note attachment payload. */
   voiceMeta?: ChatMessage['voiceMeta'];
+  /** WAVE 3 (W3.3) — reply quote snapshot. */
+  replyTo?: ChatMessage['replyTo'];
 }
 
 /**
@@ -213,6 +225,7 @@ export async function sendMessage(
     ...(meta?.requestId ? { requestId: meta.requestId } : {}),
     ...(meta?.receiptMeta ? { receiptMeta: meta.receiptMeta } : {}),
     ...(meta?.voiceMeta ? { voiceMeta: meta.voiceMeta } : {}),
+    ...(meta?.replyTo ? { replyTo: meta.replyTo } : {}),
     createdAt: now,
     deliveredAt: now, // written to cloud/local → at least sent
     readBy: [senderId],
@@ -290,6 +303,51 @@ export async function setArchived(chatId: string, uid: string, archived: boolean
   const current: string[] = Array.isArray(snap.data()?.archivedBy) ? snap.data()!.archivedBy : [];
   const next = archived ? Array.from(new Set([...current, uid])) : current.filter((u) => u !== uid);
   await updateDoc(chatDoc(chatId), { archivedBy: next });
+}
+
+/* ------------------------------------------------------------------ */
+/* WAVE 3 (W3.3) — reactions + pinned messages (thread-doc carried)    */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Toggle my reaction on a message. Reactions live on the thread doc as
+ * `reactions.{messageId}` — an array of "emoji|uid" strings — written
+ * with arrayUnion/arrayRemove so two people reacting at once can never
+ * clobber each other. `mine` is the caller's current state (from the
+ * live thread), so the write is a single atomic step.
+ */
+export async function toggleReaction(
+  chatId: string,
+  messageId: string,
+  emoji: string,
+  uid: string,
+  mine: boolean,
+): Promise<void> {
+  const entry = reactionEntry(emoji, uid);
+  await updateDoc(chatDoc(chatId), {
+    [`reactions.${messageId}`]: mine ? arrayRemove(entry) : arrayUnion(entry),
+  });
+}
+
+/**
+ * Pin a message snapshot on the thread (≤3 — chatKit.applyPin decides).
+ * Returns false when nothing changed (already pinned / cap reached) so
+ * the UI can say so instead of pretending.
+ */
+export async function pinMessage(chatId: string, snap: PinnedMessageSnapshot): Promise<boolean> {
+  const docSnap = await getDoc(chatDoc(chatId));
+  const current = (docSnap.data()?.pinnedMessages ?? []) as PinnedMessageSnapshot[];
+  const next = applyPin(current, snap);
+  if (next === current) return false;
+  await updateDoc(chatDoc(chatId), { pinnedMessages: next });
+  return true;
+}
+
+/** Remove one pin from the thread. */
+export async function unpinMessage(chatId: string, messageId: string): Promise<void> {
+  const docSnap = await getDoc(chatDoc(chatId));
+  const current = (docSnap.data()?.pinnedMessages ?? []) as PinnedMessageSnapshot[];
+  await updateDoc(chatDoc(chatId), { pinnedMessages: removePin(current, messageId) });
 }
 
 /* ------------------------------------------------------------------ */

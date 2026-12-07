@@ -259,6 +259,11 @@ export interface TranslationSchema {
     yatraDesk?: { [key: string]: string };
     vivahDesk?: { [key: string]: string };
     vivahUpgrade?: { [key: string]: string };
+    // Best-Systems WAVE 3 (2026-12-07): social structure & family —
+    // communities umbrella, group join gate, chat kit, Margdarshan
+    // board structure, day-first social home, family book, My Tithi,
+    // discovery saved lists.
+    wave3?: { [key: string]: string };
     panchangSolo?: { [key: string]: string };
     panchangDesk?: { [key: string]: string };
     landing?: { [key: string]: string };

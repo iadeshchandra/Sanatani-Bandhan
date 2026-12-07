@@ -8,6 +8,7 @@ import React, { useState } from 'react';
 import { db } from '../../firebase';
 import { collection, getDocs, limit, query, where } from 'firebase/firestore';
 import { Modal, T, useLocaleText } from '../../solo/ui';
+import { useLanguage } from '../../context/LanguageContext';
 import type { ChatParticipant } from '../types';
 import { createGroup } from './groupService';
 import { GROUP_TYPES, groupTypeIcon, groupTypeLabel, validGroupName, type GroupType } from './types';
@@ -73,8 +74,13 @@ export const CreateGroupSheet: React.FC<{
   onCreated: (groupId: string) => void;
 }> = ({ uid, selfInfo, prefill, onClose, onCreated }) => {
   const { lang } = useLocaleText();
+  const { t } = useLanguage();
   const [name, setName] = useState(prefill?.name ?? '');
   const [description, setDescription] = useState('');
+  // WAVE 3 (W3.2): the join gate — a short rules charter (one rule per
+  // line) + up to 3 membership questions, both optional.
+  const [charterText, setCharterText] = useState('');
+  const [questions, setQuestions] = useState<string[]>(['', '', '']);
   const [type, setType] = useState<GroupType>(prefill?.type ?? 'custom');
   const [members, setMembers] = useState<ChatParticipant[]>([]);
   const [sanataniId, setSanataniId] = useState('');
@@ -141,6 +147,8 @@ export const CreateGroupSheet: React.FC<{
         description: description.trim() || undefined,
         type,
         members,
+        charter: charterText.split('\n'),
+        joinQuestions: questions,
       });
       // Read back the invite code for the reveal.
       const { getGroup } = await import('./groupService');
@@ -267,6 +275,43 @@ export const CreateGroupSheet: React.FC<{
                 ))}
               </div>
             )}
+          </div>
+
+          {/* WAVE 3 (W3.2) — the join gate: charter + questions.
+              Optional; shown to every future joiner BEFORE they join. */}
+          <div>
+            <label className="text-sm font-bold text-stone-800 block mb-1.5">
+              📜 {t('surfaces.wave3.charterLabel')}
+            </label>
+            <p className="text-xs text-stone-500 mb-2">{t('surfaces.wave3.charterHint')}</p>
+            <textarea
+              value={charterText}
+              onChange={(e) => setCharterText(e.target.value)}
+              placeholder={t('surfaces.wave3.charterPlaceholder')}
+              rows={4}
+              maxLength={1200}
+              className="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-[15px] text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            />
+          </div>
+          <div>
+            <div className="text-sm font-bold text-stone-800 mb-1.5">
+              🙏 {t('surfaces.wave3.questionsLabel')}
+            </div>
+            <p className="text-xs text-stone-500 mb-2">{t('surfaces.wave3.questionsHint')}</p>
+            <div className="space-y-2">
+              {questions.map((q, i) => (
+                <input
+                  key={i}
+                  value={q}
+                  onChange={(e) =>
+                    setQuestions((prev) => prev.map((x, j) => (j === i ? e.target.value : x)))
+                  }
+                  placeholder={t('surfaces.wave3.questionPlaceholder').replace('{n}', String(i + 1))}
+                  maxLength={140}
+                  className="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-[15px] text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500 min-h-[48px]"
+                />
+              ))}
+            </div>
           </div>
 
           <button

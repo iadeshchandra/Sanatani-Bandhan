@@ -8,7 +8,14 @@ import React, { useState } from 'react';
 import { db } from '../../firebase';
 import { collection, getDocs, limit, query, where } from 'firebase/firestore';
 import { Modal, T, useLocaleText } from '../../solo/ui';
+import { useLanguage } from '../../context/LanguageContext';
 import { ChatAvatar } from '../ChatList';
+
+/** WAVE 3 (W3.2) — charter heading from the wave3 dictionary bucket. */
+const CharterTitle: React.FC = () => {
+  const { t } = useLanguage();
+  return <>{t('surfaces.wave3.charterTitle')}</>;
+};
 import type { ChatParticipant } from '../types';
 import {
   addGroupMember,
@@ -185,6 +192,21 @@ export const GroupInfoSheet: React.FC<{
           </div>
         </div>
         {group.description && <p className="text-sm text-stone-600 leading-relaxed">{group.description}</p>}
+
+        {/* WAVE 3 (W3.2): the group's rules charter — what every
+            joiner agreed to at the gate. */}
+        {(group.charter?.length ?? 0) > 0 && (
+          <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+            <div className="text-xs font-black uppercase tracking-widest text-amber-800 mb-2">
+              📜 <CharterTitle />
+            </div>
+            <ol className="list-decimal ml-5 space-y-1.5 text-sm text-stone-700 leading-relaxed">
+              {group.charter!.map((rule, i) => (
+                <li key={i}>{rule}</li>
+              ))}
+            </ol>
+          </div>
+        )}
 
         {error && <p className="text-sm text-red-600 font-semibold">{error}</p>}
 

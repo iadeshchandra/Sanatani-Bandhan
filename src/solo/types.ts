@@ -127,4 +127,9 @@ export interface SoloPersonalState {
   reminders: PersonalReminder[];
   /** Personal samskara dates for the tithi-anniversary engine. */
   samskaras: UserSamskara[];
+  /** WAVE 3 (W3.8): the device-local family expense book (lib/familyBook).
+   *  Private by construction — it lives in the solo store on this
+   *  device and is never synced or shared. */
+  familyMembers: import('../lib/familyBook').FamilyMember[];
+  familyExpenses: import('../lib/familyBook').FamilyExpense[];
 }
