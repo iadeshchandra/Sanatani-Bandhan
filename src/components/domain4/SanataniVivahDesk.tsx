@@ -5,7 +5,7 @@ import { db } from '../../firebase';
 import { 
   Heart, ShieldCheck, Lock, MapPin, Briefcase, Star, Search, Filter,
   MessageCircle, UserCircle, CheckCircle2, AlertTriangle, Loader2,
-  Image as ImageIcon, X, Clock, UserPlus, EyeOff
+  Image as ImageIcon, X, Clock, UserPlus, EyeOff, Send
 } from 'lucide-react';
 import { useAuthWorkspace } from '../../context/AuthWorkspaceContext';
 import { DirectMessageChat } from '../common/DirectMessageChat';
@@ -21,13 +21,53 @@ import {
   demoVivahProfilesKey,
   loadDemoVivahConnections,
   loadDemoVivahProfiles,
+  removeDemoVivahProfile,
   seedDemoVivahProfiles,
   upsertDemoVivahConnection,
   upsertDemoVivahProfile,
 } from '../../lib/demoVivah';
+import {
+  NAKSHATRA_NAMES,
+  RASHI_NAMES,
+  ageFromDob,
+  approvedEndorsements,
+  buildGunaMilanCard,
+  canInitiateContact,
+  hasFragments,
+  isClaimableBy,
+  isDormant,
+  isGuardianManaged,
+  isProfileLive,
+  isUnderReview,
+  operatorRelation,
+  pendingEndorsements,
+  profileFragments,
+  reviewStatusOf,
+  visibleInBrowse,
+  withAttestation,
+  withEndorsement,
+  withEndorsementStatus,
+  type VivahAttestationKind,
+  type VivahFragmentKey,
+  type VivahProfileLike,
+} from '../../lib/vivahUpgrade';
+import {
+  loadVivahPrivate,
+  saveVivahPrivate,
+  loadVivahDeskSettings,
+  saveVivahDeskSettings,
+  toggleShortlist,
+  setPrivateNote,
+  type VivahPrivateState,
+} from '../../lib/vivahPrivate';
+import { openVivahaPlanning } from '../../lib/vivahCeremonyBridge';
+import { generateVivahBiodataPDF } from '../../lib/vivahBiodataPdf';
+import { VerificationBadges, EndorsementsBlock, GunaMilanCardView, ATTESTATION_LABEL_KEY } from './VivahUpgradePanels';
+
+const VU = 'surfaces.vivahUpgrade';
 
 export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isOnline?: boolean }) {
-  const { currentDevotee, activeWorkspace } = useAuthWorkspace();
+  const { currentDevotee, activeWorkspace, effectiveRole, checkPermission } = useAuthWorkspace();
   const { addNotification } = useNotifications();
   const { t, language } = useLanguage();
   const { checkGate } = usePlanGate();
@@ -74,6 +114,45 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
     photoUrl: ''
   });
 
+  /* ---- Vivah upgrade state ---- */
+  const isDemo = !!workspaceId && isDemoWorkspaceId(workspaceId);
+  const isDeskAdmin = isDemo || effectiveRole === 'Trustee' || effectiveRole === 'SuperAdmin' || checkPermission(['TRUSTEE', 'SuperAdmin']);
+  // The profile this session operates: my own, or one I guard.
+  const operatedProfile = useMemo(
+    () => profiles.find(p => operatorRelation(p as VivahProfileLike, currentUser?.id) !== null) || null,
+    [profiles, currentUser]
+  );
+  const myRelation = operatedProfile ? operatorRelation(operatedProfile as VivahProfileLike, currentUser?.id) : null;
+  const iAmGuardian = myRelation === 'guardian';
+
+  const [privateState, setPrivateState] = useState<VivahPrivateState>({ shortlist: [], notes: {} });
+  const [sevakName, setSevakName] = useState('');
+  const [connectTarget, setConnectTarget] = useState<any>(null);
+  const [connectFragment, setConnectFragment] = useState<VivahFragmentKey | ''>('');
+  const [connectNote, setConnectNote] = useState('');
+  const [showMilan, setShowMilan] = useState(false);
+  const [returnNote, setReturnNote] = useState('');
+  const [verifyTargetUid, setVerifyTargetUid] = useState('');
+  const [formExtras, setFormExtras] = useState({
+    birthTime: '', birthPlace: '', nakshatra: '', rashi: '',
+    createdFor: 'SELF', managedByName: '', managedByRelation: '', candidateUid: '',
+    fragPractice: '', fragHome: '', fragValues: '',
+    prefMinAge: '', prefMaxAge: '', prefLocations: '', prefEducation: '', prefManglikOk: true, prefNiceToHave: '',
+    openToAlliedInstitutions: false,
+  });
+
+  useEffect(() => {
+    if (workspaceId && currentUser?.id) {
+      setPrivateState(loadVivahPrivate(workspaceId, currentUser.id));
+      setSevakName(loadVivahDeskSettings(workspaceId).sevakName || '');
+    }
+  }, [workspaceId, currentUser?.id]);
+
+  const updatePrivate = (next: VivahPrivateState) => {
+    setPrivateState(next);
+    if (workspaceId && currentUser?.id) saveVivahPrivate(workspaceId, currentUser.id, next);
+  };
+
   const showToast = (message: string, type: 'success'|'error'|'offline' = 'success') => {
     setToast({ message, type });
     setTimeout(() => setToast(null), 4000);
@@ -95,7 +174,25 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
         photoUrl: myProfile.photoUrl || ''
       });
     }
-  }, [myProfile]);
+    const src: any = operatedProfile || myProfile;
+    if (src) {
+      setFormExtras({
+        birthTime: src.birthTime || '', birthPlace: src.birthPlace || '',
+        nakshatra: src.nakshatra || '', rashi: src.rashi || '',
+        createdFor: src.createdFor || 'SELF',
+        managedByName: src.managedByName || '', managedByRelation: src.managedByRelation || '',
+        candidateUid: src.candidateUid || '',
+        fragPractice: src.fragments?.practice || '', fragHome: src.fragments?.home || '', fragValues: src.fragments?.values || '',
+        prefMinAge: src.preferences?.mustHave?.minAge?.toString() || '',
+        prefMaxAge: src.preferences?.mustHave?.maxAge?.toString() || '',
+        prefLocations: (src.preferences?.mustHave?.locations || []).join(', '),
+        prefEducation: (src.preferences?.mustHave?.educationKeywords || []).join(', '),
+        prefManglikOk: src.preferences?.mustHave?.manglikOk !== false,
+        prefNiceToHave: src.preferences?.niceToHaveNote || '',
+        openToAlliedInstitutions: !!src.openToAlliedInstitutions,
+      });
+    }
+  }, [myProfile, operatedProfile]);
 
   useEffect(() => {
     if (!workspaceId) { setLoading(false); return; }
@@ -162,16 +259,74 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
     return () => { unsubProf(); unsubConn(); };
   }, [workspaceId, currentUser?.id, retryNonce]);
 
+  /** The upgrade fields, built from the extended form state. */
+  const buildExtras = () => {
+    const splitList = (s: string) => s.split(',').map(x => x.trim()).filter(Boolean);
+    const extras: any = {
+      birthTime: formExtras.birthTime || '',
+      birthPlace: formExtras.birthPlace.trim(),
+      nakshatra: formExtras.nakshatra || '',
+      rashi: formExtras.rashi || '',
+      createdFor: formExtras.createdFor,
+      fragments: {
+        practice: formExtras.fragPractice.trim(),
+        home: formExtras.fragHome.trim(),
+        values: formExtras.fragValues.trim(),
+      },
+      preferences: {
+        mustHave: {
+          ...(formExtras.prefMinAge ? { minAge: Number(formExtras.prefMinAge) } : {}),
+          ...(formExtras.prefMaxAge ? { maxAge: Number(formExtras.prefMaxAge) } : {}),
+          locations: splitList(formExtras.prefLocations),
+          educationKeywords: splitList(formExtras.prefEducation),
+          manglikOk: formExtras.prefManglikOk,
+        },
+        niceToHaveNote: formExtras.prefNiceToHave.trim(),
+      },
+      openToAlliedInstitutions: formExtras.openToAlliedInstitutions,
+      // Screening (upgrade item 7): every save enters the desk queue
+      // before the profile is fully visible — unless the saver IS the
+      // desk. Until approval, only masked essentials show.
+      reviewStatus: isDeskAdmin ? 'APPROVED' : 'PENDING',
+    };
+    if (formExtras.createdFor !== 'SELF') {
+      extras.managedByUid = currentUser?.id || '';
+      extras.managedByName = formExtras.managedByName.trim() || currentUser?.name || '';
+      extras.managedByRelation = formExtras.managedByRelation.trim();
+      extras.candidateUid = formExtras.candidateUid.trim();
+    }
+    return extras;
+  };
+
+  /** Patch one profile document on whichever plane is active. */
+  const patchProfile = async (profileUid: string, patch: Record<string, any>) => {
+    if (workspaceId && isDemoWorkspaceId(workspaceId)) {
+      setProfiles((prev) => {
+        const target = prev.find(p => p.uid === profileUid);
+        if (!target) return prev;
+        const next = upsertDemoVivahProfile(prev, { ...target, ...patch });
+        try { localStorage.setItem(demoVivahProfilesKey(workspaceId), JSON.stringify(next)); } catch { /* in-memory copy still applies */ }
+        return next;
+      });
+      return;
+    }
+    const batch = writeBatch(db);
+    batch.set(doc(db, `communities/${workspaceId}/vivah_profiles/${profileUid}`), patch, { merge: true });
+    await batch.commit();
+  };
+
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!profileForm.gotra.trim()) return showToast(t('surfaces.vivahDesk.gotraRequired'), 'error');
-    
+
     setSubmitting(true);
     try {
+      const extras = buildExtras();
       // Batch 1.5: demo profiles live on the device-local plane — the
       // local save IS the durable write, so the success toast is true.
       if (workspaceId && isDemoWorkspaceId(workspaceId)) {
-        const mine = { uid: currentUser?.id || '', ...profileForm, updatedAt: Date.now() };
+        const existing: any = profiles.find(p => p.uid === currentUser?.id) || {};
+        const mine = { ...existing, uid: currentUser?.id || '', ...profileForm, ...extras, updatedAt: Date.now() };
         setProfiles((prev) => {
           const next = upsertDemoVivahProfile(prev, mine);
           try { localStorage.setItem(demoVivahProfilesKey(workspaceId), JSON.stringify(next)); } catch { /* in-memory copy still applies */ }
@@ -186,9 +341,10 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
       batch.set(docRef, {
         uid: currentUser?.id,
         ...profileForm,
+        ...extras,
         updatedAt: Date.now()
       }, { merge: true });
-      
+
       await batch.commit();
       showToast(t('surfaces.vivahDesk.profileUpdated'), 'success');
       setActiveTab('BROWSE');
@@ -200,9 +356,18 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
     }
   };
 
-  const handleConnect = async (targetUid: string) => {
+  const handleConnect = async (targetUid: string, fragment?: { key: VivahFragmentKey; text: string; note: string }) => {
     if (!checkGate('devotees', 10)) return; // Requires standard plan to connect
-    if (!myProfile) return showToast(t('surfaces.vivahDesk.createProfileFirst'), 'error');
+    if (!operatedProfile) return showToast(t('surfaces.vivahDesk.createProfileFirst'), 'error');
+    // Guardian law: a guardian shortlists and notes — sending the
+    // interest is the candidate's own step.
+    if (iAmGuardian) return showToast(t(`${VU}.guardianConnectNote`), 'error');
+    // Preferences-as-shield + sagotra: one generic, dignified refusal.
+    // The failing criterion is never disclosed to the sender.
+    const target = profiles.find(p => p.uid === targetUid);
+    if (target && !canInitiateContact(operatedProfile as VivahProfileLike, target as VivahProfileLike)) {
+      return showToast(t(`${VU}.shieldBlocked`), 'error');
+    }
     // Batch 1.5: demo connections live on the device-local plane and
     // work offline, exactly as the demo promises — no internet gate.
     if (workspaceId && isDemoWorkspaceId(workspaceId)) {
@@ -212,6 +377,7 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
         toId: targetUid,
         status: 'PENDING',
         updatedAt: Date.now(),
+        ...(fragment ? { fragmentKey: fragment.key, fragmentText: fragment.text, fragmentNote: fragment.note } : {}),
       };
       const stored = upsertDemoVivahConnection(
         loadDemoVivahConnections(localStorage.getItem(demoVivahConnectionsKey(workspaceId))),
@@ -233,7 +399,8 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
         fromId: currentUser?.id,
         toId: targetUid,
         status: 'PENDING',
-        updatedAt: Date.now()
+        updatedAt: Date.now(),
+        ...(fragment ? { fragmentKey: fragment.key, fragmentText: fragment.text, fragmentNote: fragment.note } : {})
       });
       
       await batch.commit();
@@ -244,7 +411,7 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
     }
   };
 
-  const handleConnectionResponse = async (targetUid: string, action: 'ACCEPTED' | 'REJECTED') => {
+  const handleConnectionResponse = async (targetUid: string, action: 'ACCEPTED' | 'REJECTED' | 'FAMILIES_AGREED') => {
     // Batch 1.5: demo responses settle on the device-local plane.
     if (workspaceId && isDemoWorkspaceId(workspaceId)) {
       const stored = loadDemoVivahConnections(localStorage.getItem(demoVivahConnectionsKey(workspaceId)));
@@ -254,24 +421,186 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
         try { localStorage.setItem(demoVivahConnectionsKey(workspaceId), JSON.stringify(next)); } catch { /* in-memory map below still applies */ }
         setConnections(demoVivahConnectionMap(next, currentUser?.id));
       }
-      showToast(action === 'ACCEPTED' ? t('surfaces.vivahDesk.requestAccepted') : t('surfaces.vivahDesk.requestRejected'), 'success');
+      showToast(action === 'ACCEPTED' ? t('surfaces.vivahDesk.requestAccepted') : action === 'FAMILIES_AGREED' ? t(`${VU}.familiesAgreed`) : t('surfaces.vivahDesk.requestRejected'), 'success');
       return;
     }
     try {
       const batch = writeBatch(db);
       const connId = [currentUser?.id, targetUid].sort().join('_');
       const docRef = doc(db, `communities/${workspaceId}/vivah_connections/${connId}`);
-      
+
       batch.update(docRef, {
         status: action,
         updatedAt: Date.now()
       });
-      
+
       await batch.commit();
-      showToast(action === 'ACCEPTED' ? t('surfaces.vivahDesk.requestAccepted') : t('surfaces.vivahDesk.requestRejected'), 'success');
+      showToast(action === 'ACCEPTED' ? t('surfaces.vivahDesk.requestAccepted') : action === 'FAMILIES_AGREED' ? t(`${VU}.familiesAgreed`) : t('surfaces.vivahDesk.requestRejected'), 'success');
     } catch (err: any) {
       console.error(err);
       showToast(friendlyError(err, t, 'save'), 'error');
+    }
+  };
+
+  /* ---- Vivah upgrade handlers ---- */
+
+  const handleEndorse = async (profile: any, note: string) => {
+    if (!currentUser?.id) return;
+    if (operatorRelation(profile as VivahProfileLike, currentUser.id) !== null) {
+      return showToast(t(`${VU}.endorseOwnError`), 'error');
+    }
+    try {
+      await patchProfile(profile.uid, {
+        endorsements: withEndorsement(profile as VivahProfileLike, {
+          uid: currentUser.id,
+          name: currentUser?.name || currentUser?.fullName || '',
+          note,
+          status: 'PENDING',
+          at: Date.now(),
+        }),
+      });
+      showToast(t(`${VU}.endorseSent`), 'success');
+    } catch (err: any) {
+      showToast(friendlyError(err, t, 'save'), 'error');
+    }
+  };
+
+  const handleAttest = async (profile: any, kind: VivahAttestationKind) => {
+    try {
+      await patchProfile(profile.uid, {
+        verifications: withAttestation(profile as VivahProfileLike, {
+          kind,
+          byUid: currentUser?.id || '',
+          byName: sevakName || currentUser?.name || currentUser?.fullName || '',
+          institution: activeWorkspace?.name || '',
+          at: Date.now(),
+        }),
+      });
+      showToast(t(`${VU}.attestationDoneToast`).replace('{check}', t(ATTESTATION_LABEL_KEY[kind])).replace('{name}', profile.name || ''), 'success');
+    } catch (err: any) {
+      showToast(friendlyError(err, t, 'save'), 'error');
+    }
+  };
+
+  const handleReview = async (profile: any, approve: boolean) => {
+    try {
+      await patchProfile(profile.uid, approve
+        ? { reviewStatus: 'APPROVED', reviewNote: '' }
+        : { reviewStatus: 'RETURNED', reviewNote: returnNote.trim() });
+      setReturnNote('');
+      showToast(approve ? t(`${VU}.profileApprovedToast`) : t(`${VU}.profileReturnedToast`), 'success');
+    } catch (err: any) {
+      showToast(friendlyError(err, t, 'save'), 'error');
+    }
+  };
+
+  const handleEndorsementReview = async (profile: any, endorserUid: string, approve: boolean) => {
+    try {
+      await patchProfile(profile.uid, {
+        endorsements: withEndorsementStatus(profile as VivahProfileLike, endorserUid, approve ? 'APPROVED' : 'REJECTED'),
+      });
+    } catch (err: any) {
+      showToast(friendlyError(err, t, 'save'), 'error');
+    }
+  };
+
+  const handleCloseProfile = async (profile: any) => {
+    try {
+      await patchProfile(profile.uid, { closedAt: Date.now(), closedReason: 'married' });
+      showToast(t(`${VU}.profileClosedToast`), 'success');
+    } catch (err: any) {
+      showToast(friendlyError(err, t, 'save'), 'error');
+    }
+  };
+
+  /** Hand-over: the candidate claims a guardian-managed profile.
+   *  A fresh doc opens under the candidate's own uid (theirs alone
+   *  from now on); the guardian's copy is retired. */
+  const handleClaimProfile = async (profile: any) => {
+    if (!currentUser?.id || !workspaceId) return;
+    const claimed: any = {
+      ...profile,
+      uid: currentUser.id,
+      createdFor: 'SELF',
+      managedByUid: '', managedByName: '', managedByRelation: '', candidateUid: '',
+      reviewStatus: 'PENDING',
+      updatedAt: Date.now(),
+    };
+    try {
+      if (isDemoWorkspaceId(workspaceId)) {
+        setProfiles((prev) => {
+          const next = upsertDemoVivahProfile(removeDemoVivahProfile(prev, profile.uid), claimed);
+          try { localStorage.setItem(demoVivahProfilesKey(workspaceId), JSON.stringify(next)); } catch { /* in-memory copy still applies */ }
+          return next;
+        });
+      } else {
+        const batch = writeBatch(db);
+        batch.set(doc(db, `communities/${workspaceId}/vivah_profiles/${currentUser.id}`), claimed, { merge: true });
+        batch.delete(doc(db, `communities/${workspaceId}/vivah_profiles/${profile.uid}`));
+        await batch.commit();
+      }
+      showToast(t(`${VU}.claimDoneToast`), 'success');
+      setActiveTab('MY_PROFILE');
+    } catch (err: any) {
+      showToast(friendlyError(err, t, 'save'), 'error');
+    }
+  };
+
+  /** The ceremony bridge: families agreed → a Vivaha planning record
+   *  opens in this workspace's Samskara One (device-local, like the
+   *  suite itself). */
+  const handleOpenVivahaPlanning = async (targetProfile: any, conn: any) => {
+    if (!workspaceId || !operatedProfile) return;
+    const result = openVivahaPlanning(
+      workspaceId,
+      { name: operatedProfile.name || '', gotra: operatedProfile.gotra, gender: operatedProfile.gender },
+      { name: targetProfile.name || '', gotra: targetProfile.gotra, gender: targetProfile.gender },
+      activeWorkspace?.name
+    );
+    if (!result) return showToast(t('surfaces.vivahDesk.loadErrorMsg'), 'error');
+    // Mark the connection so the button settles into "Open Samskara One".
+    try {
+      if (isDemoWorkspaceId(workspaceId)) {
+        const stored = loadDemoVivahConnections(localStorage.getItem(demoVivahConnectionsKey(workspaceId)));
+        const existing = stored.find((c) => c.id === demoVivahConnectionId(currentUser?.id || '', targetProfile.uid));
+        if (existing) {
+          const next = upsertDemoVivahConnection(stored, { ...existing, vivahaPlanOpenedAt: Date.now(), updatedAt: Date.now() });
+          try { localStorage.setItem(demoVivahConnectionsKey(workspaceId), JSON.stringify(next)); } catch { /* in-memory map still applies */ }
+          setConnections(demoVivahConnectionMap(next, currentUser?.id));
+        }
+      } else {
+        const batch = writeBatch(db);
+        const connId = [currentUser?.id, targetProfile.uid].sort().join('_');
+        batch.update(doc(db, `communities/${workspaceId}/vivah_connections/${connId}`), { vivahaPlanOpenedAt: Date.now(), updatedAt: Date.now() });
+        await batch.commit();
+      }
+    } catch { /* the plan itself is open — the marker is bookkeeping */ }
+    showToast(t(`${VU}.vivahPlanningOpened`), 'success');
+  };
+
+  const openSamskaraOne = () => {
+    try {
+      window.dispatchEvent(new CustomEvent('sanatani:navigate', { detail: { module: 'samskara-one' } }));
+    } catch { /* non-DOM environment */ }
+  };
+
+  const handleShareBiodata = async (profile: any, revealed: boolean) => {
+    try {
+      const milan = revealed && operatedProfile && profile.uid !== operatedProfile.uid
+        ? buildGunaMilanCard(operatedProfile as VivahProfileLike, profile as VivahProfileLike)
+        : null;
+      const pdf = await generateVivahBiodataPDF(profile as VivahProfileLike, {
+        revealed,
+        institutionName: activeWorkspace?.name,
+        milan,
+        milanPartnerName: revealed && milan ? (operatedProfile?.name || '') : undefined,
+        hiddenLabel: t('surfaces.vivahDesk.hiddenUntilConnected'),
+      });
+      pdf.save(`vivah-biodata-${(profile.name || 'profile').replace(/\s+/g, '-').toLowerCase()}.pdf`);
+      showToast(t(`${VU}.biodataReady`), 'success');
+    } catch (err: any) {
+      console.error(err);
+      showToast(t(`${VU}.biodataFailed`), 'error');
     }
   };
 
@@ -347,12 +676,48 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
           <button onClick={() => setActiveTab('MY_PROFILE')} className={`flex-1 sm:w-40 py-3 rounded-lg text-[10px] font-black tracking-widest uppercase transition-all flex items-center justify-center gap-2 whitespace-nowrap px-4 ${activeTab === 'MY_PROFILE' ? 'bg-white text-temple-900 shadow-md border border-temple-100' : 'text-temple-500 hover:text-temple-800'}`}>
             <UserCircle size={14}/> {t('surfaces.vivahDesk.tabMyProfile')}
           </button>
+          {isDeskAdmin && (
+            <button onClick={() => setActiveTab('DESK')} className={`flex-1 sm:w-40 py-3 rounded-lg text-[10px] font-black tracking-widest uppercase transition-all flex items-center justify-center gap-2 whitespace-nowrap px-4 relative ${activeTab === 'DESK' ? 'bg-white text-temple-900 shadow-md border border-temple-100' : 'text-temple-500 hover:text-temple-800'}`}>
+              <ShieldCheck size={14}/> {t(`${VU}.deskTab`)}
+              {profiles.filter(p => isUnderReview(p as VivahProfileLike)).length > 0 && (
+                <span className="absolute -top-1 -right-1 bg-amber-600 text-white w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black shadow-sm">{profiles.filter(p => isUnderReview(p as VivahProfileLike)).length}</span>
+              )}
+            </button>
+          )}
         </div>
       </div>
 
       {/* Tab Contents */}
       {activeTab === 'MY_PROFILE' && (
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto space-y-6">
+          {/* Hand-over claim banner (upgrade item 4): a profile a
+              guardian created for ME is waiting to become mine. */}
+          {profiles.filter(p => isClaimableBy(p as VivahProfileLike, currentUser?.id)).map(p => (
+            <div key={p.uid} className="bg-rose-50 border border-rose-200 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 animate-in fade-in">
+              <div className="flex-1">
+                <h4 className="text-base font-black text-temple-900">{t(`${VU}.claimBannerTitle`)}</h4>
+                <p className="text-xs font-medium text-temple-600 mt-1 leading-relaxed">
+                  {t(`${VU}.claimBannerBody`).replace('{name}', p.managedByName || '')}
+                </p>
+              </div>
+              <button type="button" onClick={() => handleClaimProfile(p)} className="px-6 py-3.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-black uppercase tracking-widest shrink-0">
+                {t(`${VU}.claimAction`)}
+              </button>
+            </div>
+          ))}
+
+          {/* Screening state of my own profile (upgrade item 7). */}
+          {operatedProfile && reviewStatusOf(operatedProfile as VivahProfileLike) === 'PENDING' && (
+            <div className="bg-amber-50 border border-amber-200 rounded-2xl px-5 py-4">
+              <p className="text-xs font-bold text-amber-800 leading-relaxed">{t(`${VU}.underReviewBanner`)}</p>
+            </div>
+          )}
+          {operatedProfile && reviewStatusOf(operatedProfile as VivahProfileLike) === 'RETURNED' && (
+            <div className="bg-rose-50 border border-rose-200 rounded-2xl px-5 py-4">
+              <p className="text-xs font-bold text-rose-800 leading-relaxed">{t(`${VU}.returnedBanner`).replace('{note}', operatedProfile.reviewNote || '')}</p>
+            </div>
+          )}
+
           <form onSubmit={handleSaveProfile} className="bg-white p-6 sm:p-10 rounded-3xl border border-temple-200 shadow-sm space-y-8 animate-in fade-in">
             <div>
               <h3 className="text-xl font-black text-temple-900 border-b border-temple-100 pb-2 mb-6">{t('surfaces.vivahDesk.formIdentityTitle')}</h3>
@@ -441,10 +806,249 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
               </div>
             </div>
 
+            {/* Birth & Kundli (upgrade item 2 inputs). Nakshatra/rashi
+                are taken from the family's own kundli — never
+                "computed" from an unverified chart here — and the
+                milan card derives them from birth date+time when both
+                profiles carry those. */}
+            <div>
+              <h3 className="text-xl font-black text-temple-900 border-b border-temple-100 pb-2 mb-6">{t(`${VU}.birthSectionTitle`)}</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.birthTimeLabel`)}</label>
+                  <input type="time" value={formExtras.birthTime} onChange={e=>setFormExtras({...formExtras, birthTime: e.target.value})} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500 transition-all" />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.birthPlaceLabel`)}</label>
+                  <input type="text" value={formExtras.birthPlace} onChange={e=>setFormExtras({...formExtras, birthPlace: e.target.value})} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500 transition-all" />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.nakshatraLabel`)}</label>
+                  <select value={formExtras.nakshatra} onChange={e=>setFormExtras({...formExtras, nakshatra: e.target.value})} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500 transition-all">
+                    <option value="">{t(`${VU}.selectPlaceholder`)}</option>
+                    {NAKSHATRA_NAMES.map(n => <option key={n} value={n}>{n}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.rashiLabel`)}</label>
+                  <select value={formExtras.rashi} onChange={e=>setFormExtras({...formExtras, rashi: e.target.value})} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500 transition-all">
+                    <option value="">{t(`${VU}.selectPlaceholder`)}</option>
+                    {RASHI_NAMES.map(r => <option key={r} value={r}>{r}</option>)}
+                  </select>
+                </div>
+              </div>
+              <p className="text-[11px] font-medium text-temple-400 mt-3">{t(`${VU}.kundliPrivacyNote`)}</p>
+            </div>
+
+            {/* Who manages this profile (upgrade item 4). */}
+            <div>
+              <h3 className="text-xl font-black text-temple-900 border-b border-temple-100 pb-2 mb-6">{t(`${VU}.formManagedTitle`)}</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.createdForLabel`)}</label>
+                  <select value={formExtras.createdFor} onChange={e=>setFormExtras({...formExtras, createdFor: e.target.value})} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500 transition-all">
+                    <option value="SELF">{t(`${VU}.createdFor_self`)}</option>
+                    <option value="SON">{t(`${VU}.createdFor_son`)}</option>
+                    <option value="DAUGHTER">{t(`${VU}.createdFor_daughter`)}</option>
+                    <option value="BROTHER">{t(`${VU}.createdFor_brother`)}</option>
+                    <option value="SISTER">{t(`${VU}.createdFor_sister`)}</option>
+                    <option value="RELATIVE">{t(`${VU}.createdFor_relative`)}</option>
+                  </select>
+                </div>
+                {formExtras.createdFor !== 'SELF' && (
+                  <>
+                    <div>
+                      <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.guardianNameLabel`)}</label>
+                      <input type="text" value={formExtras.managedByName} onChange={e=>setFormExtras({...formExtras, managedByName: e.target.value})} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500 transition-all" />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.guardianRelationLabel`)}</label>
+                      <input type="text" value={formExtras.managedByRelation} onChange={e=>setFormExtras({...formExtras, managedByRelation: e.target.value})} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500 transition-all" />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.candidateIdLabel`)}</label>
+                      <input type="text" value={formExtras.candidateUid} onChange={e=>setFormExtras({...formExtras, candidateUid: e.target.value})} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500 transition-all" />
+                    </div>
+                  </>
+                )}
+              </div>
+              {formExtras.createdFor !== 'SELF' && (
+                <p className="text-[11px] font-medium text-temple-400 mt-3">{t(`${VU}.candidateIdHint`)}</p>
+              )}
+            </div>
+
+            {/* Fragments — three short answers in the family register. */}
+            <div>
+              <h3 className="text-xl font-black text-temple-900 border-b border-temple-100 pb-2 mb-6">{t(`${VU}.formFragmentsTitle`)}</h3>
+              <div className="space-y-5">
+                {([['fragPractice', 'practice'], ['fragHome', 'home'], ['fragValues', 'values']] as const).map(([field, key]) => (
+                  <div key={field}>
+                    <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.fragment_${key}`)}</label>
+                    <textarea rows={2} value={formExtras[field]} onChange={e=>setFormExtras({...formExtras, [field]: e.target.value})} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500 transition-all" />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Preferences — must-haves are also a shield (item 6). */}
+            <div>
+              <h3 className="text-xl font-black text-temple-900 border-b border-temple-100 pb-2 mb-6">{t(`${VU}.prefsTitle`)}</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.prefMinAge`)}</label>
+                  <input type="number" min={18} max={90} value={formExtras.prefMinAge} onChange={e=>setFormExtras({...formExtras, prefMinAge: e.target.value})} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500 transition-all" />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.prefMaxAge`)}</label>
+                  <input type="number" min={18} max={99} value={formExtras.prefMaxAge} onChange={e=>setFormExtras({...formExtras, prefMaxAge: e.target.value})} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500 transition-all" />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.prefLocations`)}</label>
+                  <input type="text" value={formExtras.prefLocations} onChange={e=>setFormExtras({...formExtras, prefLocations: e.target.value})} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500 transition-all" />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.prefEducation`)}</label>
+                  <input type="text" value={formExtras.prefEducation} onChange={e=>setFormExtras({...formExtras, prefEducation: e.target.value})} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500 transition-all" />
+                </div>
+                <label className="flex items-center gap-3 text-sm font-bold text-temple-700 cursor-pointer">
+                  <input type="checkbox" checked={formExtras.prefManglikOk} onChange={e=>setFormExtras({...formExtras, prefManglikOk: e.target.checked})} className="w-5 h-5 accent-amber-600" />
+                  {t(`${VU}.prefManglikOk`)}
+                </label>
+                <div>
+                  <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.prefNiceToHave`)}</label>
+                  <input type="text" value={formExtras.prefNiceToHave} onChange={e=>setFormExtras({...formExtras, prefNiceToHave: e.target.value})} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500 transition-all" />
+                </div>
+              </div>
+              <p className="text-[11px] font-medium text-temple-400 mt-3">{t(`${VU}.prefsShieldNote`)}</p>
+            </div>
+
+            {/* Allied-institution discovery opt-in (item 9/14). */}
+            <div className="bg-temple-50 border border-temple-200 rounded-2xl p-5">
+              <label className="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" checked={formExtras.openToAlliedInstitutions} onChange={e=>setFormExtras({...formExtras, openToAlliedInstitutions: e.target.checked})} className="w-5 h-5 accent-amber-600 mt-0.5" />
+                <span>
+                  <span className="block text-sm font-black text-temple-800">{t(`${VU}.alliedLabel`)}</span>
+                  <span className="block text-[11px] font-medium text-temple-500 mt-1 leading-relaxed">{t(`${VU}.alliedHint`)}</span>
+                </span>
+              </label>
+            </div>
+
             <button type="submit" disabled={submitting} className="w-full py-5 bg-cta hover:bg-cta-hover text-white rounded-2xl text-sm font-black uppercase tracking-widest shadow-xl transition-all flex justify-center items-center gap-2">
               {submitting ? <Loader2 size={18} className="animate-spin"/> : <CheckCircle2 size={18}/>} {t('surfaces.vivahDesk.saveProfile')}
             </button>
           </form>
+
+          {/* My own biodata + close-profile (items 3 & 16). */}
+          {operatedProfile && (
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button type="button" onClick={() => handleShareBiodata(operatedProfile, true)} className="flex-1 py-4 bg-white hover:bg-temple-50 text-temple-800 border border-temple-300 rounded-2xl text-xs font-black uppercase tracking-widest transition-colors">
+                {t(`${VU}.shareBiodata`)}
+              </button>
+              {!operatedProfile.closedAt && (
+                <button type="button" onClick={() => handleCloseProfile(operatedProfile)} className="flex-1 py-4 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-2xl text-xs font-black uppercase tracking-widest transition-colors">
+                  {t(`${VU}.closeProfileMarried`)}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* DESK TAB — trust & mediation layer (items 1, 5, 7, 11, 16). */}
+      {activeTab === 'DESK' && isDeskAdmin && (
+        <div className="max-w-4xl mx-auto space-y-6 animate-in fade-in">
+          <div className="bg-white rounded-3xl border border-temple-200 shadow-sm p-6 sm:p-8 space-y-6">
+            <h3 className="text-xl font-black text-temple-900">{t(`${VU}.deskTitle`)}</h3>
+            <div>
+              <label className="block text-[10px] font-black text-temple-500 uppercase tracking-widest mb-2">{t(`${VU}.deskSevakLabel`)}</label>
+              <input
+                type="text"
+                value={sevakName}
+                onChange={(e) => { setSevakName(e.target.value); if (workspaceId) saveVivahDeskSettings(workspaceId, { sevakName: e.target.value }); }}
+                placeholder={t(`${VU}.deskSevakPlaceholder`)}
+                className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500"
+              />
+            </div>
+          </div>
+
+          {/* Screening queue */}
+          <div className="bg-white rounded-3xl border border-temple-200 shadow-sm p-6 sm:p-8 space-y-4">
+            <h4 className="text-sm font-black uppercase tracking-widest text-temple-700">{t(`${VU}.deskQueueTitle`)}</h4>
+            {profiles.filter(p => isUnderReview(p as VivahProfileLike)).length === 0 ? (
+              <p className="text-xs font-medium text-temple-500 italic">{t(`${VU}.deskQueueEmpty`)}</p>
+            ) : profiles.filter(p => isUnderReview(p as VivahProfileLike)).map(p => (
+              <div key={p.uid} className="border border-temple-100 rounded-2xl p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm font-black text-temple-900">{p.name} <span className="text-temple-400 font-bold">· {p.gotra} · {p.location || ''}</span></p>
+                  <span className="text-[9px] font-black uppercase tracking-widest bg-amber-100 text-amber-800 px-2 py-1 rounded border border-amber-200">{reviewStatusOf(p as VivahProfileLike)}</span>
+                </div>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input type="text" value={returnNote} onChange={(e) => setReturnNote(e.target.value)} placeholder={t(`${VU}.deskReturnPlaceholder`)} className="flex-1 p-3 bg-temple-50 border border-temple-200 rounded-xl text-xs font-bold outline-none focus:border-temple-500" />
+                  <button type="button" onClick={() => handleReview(p, true)} className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-[10px] font-black uppercase tracking-widest">{t(`${VU}.deskApprove`)}</button>
+                  <button type="button" onClick={() => handleReview(p, false)} className="px-5 py-3 bg-temple-100 hover:bg-temple-200 text-temple-700 rounded-xl text-[10px] font-black uppercase tracking-widest">{t(`${VU}.deskReturn`)}</button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Verification checks */}
+          <div className="bg-white rounded-3xl border border-temple-200 shadow-sm p-6 sm:p-8 space-y-4">
+            <h4 className="text-sm font-black uppercase tracking-widest text-temple-700">{t(`${VU}.deskVerifyTitle`)}</h4>
+            <p className="text-[11px] font-medium text-temple-500 leading-relaxed">{t(`${VU}.deskVerifyHint`)}</p>
+            <select value={verifyTargetUid} onChange={(e) => setVerifyTargetUid(e.target.value)} className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500">
+              <option value="">{t(`${VU}.selectPlaceholder`)}</option>
+              {profiles.filter(p => isProfileLive(p as VivahProfileLike)).map(p => <option key={p.uid} value={p.uid}>{p.name} — {p.gotra}</option>)}
+            </select>
+            {(() => {
+              const target = profiles.find(p => p.uid === verifyTargetUid);
+              if (!target) return null;
+              return (
+                <div className="space-y-3">
+                  <VerificationBadges profile={target as VivahProfileLike} detail />
+                  <div className="flex flex-wrap gap-2">
+                    {(['known-family', 'gotra', 'photo'] as VivahAttestationKind[]).map(kind => (
+                      <button key={kind} type="button" onClick={() => handleAttest(target, kind)} className="px-4 py-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-[10px] font-black uppercase tracking-widest">
+                        {t(ATTESTATION_LABEL_KEY[kind])}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+
+          {/* Endorsement approvals */}
+          <div className="bg-white rounded-3xl border border-temple-200 shadow-sm p-6 sm:p-8 space-y-4">
+            <h4 className="text-sm font-black uppercase tracking-widest text-temple-700">{t(`${VU}.deskEndorsementsTitle`)}</h4>
+            {profiles.flatMap(p => pendingEndorsements(p as VivahProfileLike).map(e => ({ p, e }))).length === 0 ? (
+              <p className="text-xs font-medium text-temple-500 italic">{t(`${VU}.deskQueueEmpty`)}</p>
+            ) : profiles.flatMap(p => pendingEndorsements(p as VivahProfileLike).map(e => ({ p, e }))).map(({ p, e }) => (
+              <div key={`${p.uid}-${e.uid}`} className="border border-temple-100 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                <div className="flex-1">
+                  <p className="text-sm font-bold text-temple-800">“{e.note}”</p>
+                  <p className="text-[11px] font-bold text-temple-500 mt-0.5">{e.name} → {p.name}</p>
+                </div>
+                <button type="button" onClick={() => handleEndorsementReview(p, e.uid, true)} className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-[10px] font-black uppercase tracking-widest">{t(`${VU}.deskApprove`)}</button>
+                <button type="button" onClick={() => handleEndorsementReview(p, e.uid, false)} className="px-4 py-2.5 bg-temple-100 hover:bg-temple-200 text-temple-700 rounded-xl text-[10px] font-black uppercase tracking-widest">{t('surfaces.vivahDesk.decline')}</button>
+              </div>
+            ))}
+          </div>
+
+          {/* Activity hygiene — display only, no nudges (item 16). */}
+          <div className="bg-white rounded-3xl border border-temple-200 shadow-sm p-6 sm:p-8 space-y-4">
+            <h4 className="text-sm font-black uppercase tracking-widest text-temple-700">{t(`${VU}.deskDormantTitle`)}</h4>
+            {profiles.filter(p => isProfileLive(p as VivahProfileLike) && isDormant(p as VivahProfileLike)).length === 0 ? (
+              <p className="text-xs font-medium text-temple-500 italic">{t(`${VU}.deskQueueEmpty`)}</p>
+            ) : profiles.filter(p => isProfileLive(p as VivahProfileLike) && isDormant(p as VivahProfileLike)).map(p => (
+              <p key={p.uid} className="text-sm font-bold text-temple-700">{p.name} <span className="text-temple-400">· {p.gotra}</span></p>
+            ))}
+            <h4 className="text-sm font-black uppercase tracking-widest text-temple-700 pt-2">{t(`${VU}.deskClosedTitle`)}</h4>
+            {profiles.filter(p => !!(p as VivahProfileLike).closedAt).length === 0 ? (
+              <p className="text-xs font-medium text-temple-500 italic">{t(`${VU}.deskQueueEmpty`)}</p>
+            ) : profiles.filter(p => !!(p as VivahProfileLike).closedAt).map(p => (
+              <p key={p.uid} className="text-sm font-bold text-temple-700">{p.name} <span className="text-temple-400">· {p.gotra}</span></p>
+            ))}
+          </div>
         </div>
       )}
 
@@ -480,11 +1084,51 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
             </div>
           </div>
 
+          {operatedProfile?.preferences?.mustHave && (
+            <p className="text-[11px] font-bold text-temple-500 flex items-center gap-1.5">
+              <ShieldCheck size={12} className="text-emerald-600" /> {t(`${VU}.mustHavesApplied`)}
+            </p>
+          )}
+
+          {/* My shortlist — device-local and private (upgrade item 9:
+              the candidate's private room). Notes live only here. */}
+          {privateState.shortlist.length > 0 && (
+            <div className="bg-white rounded-3xl border border-amber-200 shadow-sm p-5 space-y-3">
+              <h4 className="text-xs font-black uppercase tracking-widest text-temple-700">{t(`${VU}.shortlistTitle`)}</h4>
+              <p className="text-[11px] font-medium text-temple-400">{t(`${VU}.privateRoomNote`)}</p>
+              {privateState.shortlist.map(uid => {
+                const p = profiles.find(x => x.uid === uid);
+                if (!p) return null;
+                const conn = connections[uid];
+                const revealed = conn?.status === 'ACCEPTED' || conn?.status === 'FAMILIES_AGREED';
+                return (
+                  <div key={uid} className="flex flex-col sm:flex-row sm:items-center gap-3 border border-temple-100 rounded-2xl p-3">
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-black text-temple-900 truncate">{revealed ? p.name : (p.name?.charAt(0) + '********')}</p>
+                      <p className="text-[11px] font-bold text-temple-500">{t('surfaces.vivahDesk.gotraWord')}: {p.gotra}</p>
+                    </div>
+                    <input
+                      type="text"
+                      defaultValue={privateState.notes[uid] || ''}
+                      onBlur={(e) => updatePrivate(setPrivateNote(privateState, uid, e.target.value))}
+                      placeholder={t(`${VU}.privateNotePlaceholder`)}
+                      className="flex-1 p-2.5 bg-temple-50 border border-temple-200 rounded-xl text-xs font-bold outline-none focus:border-temple-500"
+                    />
+                    <button type="button" onClick={() => updatePrivate(toggleShortlist(privateState, uid))} className="px-3 py-2.5 bg-temple-100 hover:bg-temple-200 text-temple-700 rounded-xl text-[10px] font-black uppercase tracking-widest shrink-0">
+                      {t(`${VU}.shortlisted`)} ✕
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-in fade-in">
             {profiles
-              .filter(p => p.uid !== currentUser?.id)
-              // Core Filter: Enforce Sagotra Prohibition
-              .filter(p => !myProfile?.gotra || (p.gotra?.toLowerCase() !== myProfile.gotra?.toLowerCase()))
+              // Upgrade visibility law (lib/vivahUpgrade.visibleInBrowse):
+              // live profiles only; sagotra silently excluded; my own
+              // must-haves silently applied.
+              .filter(p => visibleInBrowse(operatedProfile as VivahProfileLike | null, p as VivahProfileLike))
               // Advanced Filters
               .filter(p => !filterCity || p.location?.toLowerCase().includes(filterCity.toLowerCase()))
               .filter(p => !filterGotra || p.gotra?.toLowerCase().includes(filterGotra.toLowerCase()))
@@ -500,7 +1144,7 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                 const maskedLocation = isConnected ? profile.location : t('surfaces.vivahDesk.hiddenUntilConnected');
 
                 return (
-                  <div key={`${profile.uid}-${idx}`} onClick={() => setSelectedProfile(profile)} className="bg-white rounded-3xl border border-temple-200 shadow-sm overflow-hidden flex flex-col group relative cursor-pointer hover:border-rose-200 transition-colors">
+                  <div key={`${profile.uid}-${idx}`} onClick={() => { setSelectedProfile(profile); setShowMilan(false); }} className="bg-white rounded-3xl border border-temple-200 shadow-sm overflow-hidden flex flex-col group relative cursor-pointer hover:border-rose-200 transition-colors">
                     
                     {/* Privacy Badge overlay */}
                     {!isConnected && (
@@ -531,6 +1175,27 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                     <div className="p-6 flex-1 flex flex-col">
                       <div className="flex justify-between items-start mb-2">
                         <h3 className="text-xl font-black text-temple-900 tracking-tight">{maskedName}</h3>
+                        <button
+                          type="button"
+                          aria-label={t(`${VU}.shortlist`)}
+                          onClick={(e) => { e.stopPropagation(); updatePrivate(toggleShortlist(privateState, profile.uid)); }}
+                          className={`shrink-0 px-2.5 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest border transition-colors ${privateState.shortlist.includes(profile.uid) ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-white text-temple-500 border-temple-200 hover:bg-temple-50'}`}
+                        >
+                          {privateState.shortlist.includes(profile.uid) ? t(`${VU}.shortlisted`) : t(`${VU}.shortlist`)}
+                        </button>
+                      </div>
+                      <div className="mb-3 space-y-1.5">
+                        <VerificationBadges profile={profile as VivahProfileLike} />
+                        {approvedEndorsements(profile as VivahProfileLike).length > 0 && (
+                          <p className="text-[10px] font-bold text-amber-700">
+                            {t(`${VU}.endorsedByLine`).replace('{names}', approvedEndorsements(profile as VivahProfileLike).map(e => e.name).join(', '))}
+                          </p>
+                        )}
+                        {isGuardianManaged(profile as VivahProfileLike) && (
+                          <p className="text-[10px] font-bold text-temple-500">
+                            {t(`${VU}.managedByLabel`).replace('{relation}', profile.managedByRelation || '').replace('{name}', profile.managedByName || '')}
+                          </p>
+                        )}
                       </div>
                       <p className="text-xs font-bold text-temple-500 mb-5 flex items-center gap-1.5">
                         <span>{profile.dob || t('surfaces.vivahDesk.ageNa')}</span> 
@@ -559,8 +1224,8 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                         </div>
                       </div>
                       
-                      <button 
-                        onClick={(e) => { e.stopPropagation(); status ? null : handleConnect(profile.uid); }}
+                      <button
+                        onClick={(e) => { e.stopPropagation(); if (status) return; if (hasFragments(profile as VivahProfileLike)) { setConnectTarget(profile); setConnectFragment(''); setConnectNote(''); } else { handleConnect(profile.uid); } }}
                         disabled={status === 'PENDING' || status === 'REJECTED'}
                         className={`w-full py-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all border flex items-center justify-center gap-2 
                           ${status === 'PENDING' ? 'bg-temple-100 text-temple-500 border-temple-200 cursor-not-allowed' 
@@ -583,6 +1248,25 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                 </div>
               )}
           </div>
+
+          {/* Under-review essentials: a profile in the desk queue
+              shows ONLY masked essentials (report item 7) — no photo,
+              no fragments, no connect. Sagotra still excludes silently. */}
+          {profiles.filter(p => isUnderReview(p as VivahProfileLike) && p.uid !== operatedProfile?.uid && !(operatedProfile && operatedProfile.gotra && p.gotra?.toLowerCase() === operatedProfile.gotra?.toLowerCase())).length > 0 && (
+            <div className="space-y-2">
+              {profiles
+                .filter(p => isUnderReview(p as VivahProfileLike) && p.uid !== operatedProfile?.uid && !(operatedProfile && operatedProfile.gotra && p.gotra?.toLowerCase() === operatedProfile.gotra?.toLowerCase()))
+                .map(p => (
+                  <div key={p.uid} className="bg-white rounded-2xl border border-dashed border-amber-300 px-5 py-3.5 flex items-center justify-between gap-3">
+                    <p className="text-sm font-black text-temple-700">
+                      {(p.name?.charAt(0) || '') + '********'}
+                      <span className="ml-2 text-[11px] font-bold text-temple-400">{t('surfaces.vivahDesk.gotraWord')}: {p.gotra}</span>
+                    </p>
+                    <span className="text-[9px] font-black uppercase tracking-widest bg-amber-100 text-amber-800 px-2 py-1 rounded border border-amber-200 shrink-0">{t(`${VU}.underReviewChip`)}</span>
+                  </div>
+                ))}
+            </div>
+          )}
         </div>
       )}
 
@@ -603,41 +1287,66 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                 if (!targetProfile) return null;
 
                 const isIncoming = conn.toId === currentUser?.id;
-                const status = conn.status; // 'PENDING' | 'ACCEPTED' | 'REJECTED'
+                const status = conn.status; // 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'FAMILIES_AGREED'
+                const revealed = status === 'ACCEPTED' || status === 'FAMILIES_AGREED';
 
                 return (
                   <div key={targetId} className="bg-white p-5 sm:p-6 rounded-3xl border border-temple-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div className="flex items-center gap-4 w-full sm:w-auto">
                       <div className="w-16 h-16 rounded-2xl bg-temple-100 overflow-hidden shrink-0">
-                        {targetProfile.photoUrl && status === 'ACCEPTED' ? (
+                        {targetProfile.photoUrl && revealed ? (
                           <img src={targetProfile.photoUrl || undefined} className="w-full h-full object-cover"/>
                         ) : (
                           <div className="w-full h-full flex items-center justify-center bg-temple-200"><UserCircle size={32} className="text-temple-500"/></div>
                         )}
                       </div>
                       <div>
-                        <h4 className="font-black text-temple-900 text-lg">{status === 'ACCEPTED' ? targetProfile.name : (targetProfile.name.charAt(0) + '********')}</h4>
+                        <h4 className="font-black text-temple-900 text-lg">{revealed ? targetProfile.name : (targetProfile.name.charAt(0) + '********')}</h4>
                         <p className="text-xs font-bold text-temple-500 mt-0.5">{t('surfaces.vivahDesk.gotraLocationLine').replace('{gotra}', targetProfile.gotra || '').replace('{location}', targetProfile.location || '')}</p>
-                        
-                        <div className="mt-2">
+
+                        <div className="mt-2 flex flex-wrap gap-1.5">
                           {status === 'PENDING' && isIncoming && <span className="text-[9px] font-black uppercase tracking-widest bg-saffron-100 text-saffron-800 px-2 py-1 rounded border border-saffron-200">{t('surfaces.vivahDesk.receivedRequest')}</span>}
                           {status === 'PENDING' && !isIncoming && <span className="text-[9px] font-black uppercase tracking-widest bg-temple-100 text-temple-600 px-2 py-1 rounded border border-temple-200">{t('surfaces.vivahDesk.sentRequest')}</span>}
                           {status === 'ACCEPTED' && <span className="text-[9px] font-black uppercase tracking-widest bg-emerald-100 text-emerald-800 px-2 py-1 rounded border border-emerald-200">{t('surfaces.vivahDesk.connectedWord')}</span>}
+                          {status === 'FAMILIES_AGREED' && <span className="text-[9px] font-black uppercase tracking-widest bg-rose-100 text-rose-800 px-2 py-1 rounded border border-rose-200">{t(`${VU}.familiesAgreedBadge`)}</span>}
                         </div>
+                        {conn.fragmentNote && (
+                          <p className="text-[11px] font-medium text-temple-600 italic mt-2 max-w-sm">
+                            {isIncoming ? t(`${VU}.receivedFragmentNote`) : t(`${VU}.fragmentInterestLabel`)} “{conn.fragmentNote}”
+                          </p>
+                        )}
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 w-full sm:w-auto">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
                       {status === 'PENDING' && isIncoming && (
                         <>
                           <button onClick={() => handleConnectionResponse(targetId, 'ACCEPTED')} className="flex-1 sm:flex-none py-3 px-6 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-widest rounded-xl transition-colors">{t('surfaces.vivahDesk.accept')}</button>
                           <button onClick={() => handleConnectionResponse(targetId, 'REJECTED')} className="flex-1 sm:flex-none py-3 px-6 bg-temple-100 hover:bg-temple-200 text-temple-700 text-xs font-black uppercase tracking-widest rounded-xl transition-colors">{t('surfaces.vivahDesk.decline')}</button>
                         </>
                       )}
-                      {status === 'ACCEPTED' && (
+                      {revealed && iAmGuardian && (
+                        <p className="text-[11px] font-bold text-temple-500 max-w-[220px]">{t(`${VU}.guardianChatNote`)}</p>
+                      )}
+                      {revealed && !iAmGuardian && (
                          <button onClick={() => setActiveChatProfile(targetProfile)} className="w-full sm:w-auto py-3 px-6 bg-cta hover:bg-cta-hover text-white text-xs font-black uppercase tracking-widest rounded-xl transition-colors flex items-center justify-center gap-2">
                            <MessageCircle size={16}/> {t('surfaces.vivahDesk.message')}
                          </button>
+                      )}
+                      {status === 'ACCEPTED' && (
+                        <button onClick={() => handleConnectionResponse(targetId, 'FAMILIES_AGREED')} className="w-full sm:w-auto py-3 px-6 bg-rose-600 hover:bg-rose-700 text-white text-xs font-black uppercase tracking-widest rounded-xl transition-colors">
+                          {t(`${VU}.familiesAgreed`)}
+                        </button>
+                      )}
+                      {status === 'FAMILIES_AGREED' && !conn.vivahaPlanOpenedAt && (
+                        <button onClick={() => handleOpenVivahaPlanning(targetProfile, conn)} className="w-full sm:w-auto py-3 px-6 bg-rose-600 hover:bg-rose-700 text-white text-xs font-black uppercase tracking-widest rounded-xl transition-colors">
+                          {t(`${VU}.openVivahPlanning`)}
+                        </button>
+                      )}
+                      {status === 'FAMILIES_AGREED' && !!conn.vivahaPlanOpenedAt && (
+                        <button onClick={openSamskaraOne} className="w-full sm:w-auto py-3 px-6 bg-temple-900 hover:bg-temple-800 text-white text-xs font-black uppercase tracking-widest rounded-xl transition-colors">
+                          {t(`${VU}.openSamskara`)}
+                        </button>
                       )}
                     </div>
                   </div>
@@ -654,7 +1363,7 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
             {(() => {
               const conn = connections[selectedProfile.uid];
               const status = conn?.status;
-              const isConnected = status === 'ACCEPTED';
+              const isConnected = status === 'ACCEPTED' || status === 'FAMILIES_AGREED';
               const maskedName = isConnected ? selectedProfile.name : (selectedProfile.name?.charAt(0) + '********');
               const maskedProfession = isConnected ? selectedProfile.profession : 'Hidden until connected';
               const maskedLocation = isConnected ? selectedProfile.location : 'Hidden until connected';
@@ -721,24 +1430,129 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                       </p>
                     </div>
 
-                    <button 
+                    {/* Fragments — the candidate's own chosen words,
+                        public by their choice (upgrade item 8). */}
+                    {hasFragments(selectedProfile as VivahProfileLike) && (
+                      <div className="mb-8">
+                        <h4 className="text-[10px] font-black uppercase tracking-widest text-temple-500 mb-2">{t(`${VU}.fragmentsTitle`)}</h4>
+                        <div className="space-y-2">
+                          {profileFragments(selectedProfile as VivahProfileLike).map(f => (
+                            <div key={f.key} className="bg-amber-50 border border-amber-100 rounded-xl px-4 py-3">
+                              <p className="text-[10px] font-black uppercase tracking-wide text-amber-700">{t(`${VU}.fragment_${f.key}`)}</p>
+                              <p className="text-sm font-bold text-temple-800 mt-0.5">“{f.text}”</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Trust layer: verification badges + endorsements. */}
+                    <div className="mb-8 space-y-5">
+                      <VerificationBadges profile={selectedProfile as VivahProfileLike} detail />
+                      <EndorsementsBlock
+                        profile={selectedProfile as VivahProfileLike}
+                        canEndorse={!!currentUser?.id && operatorRelation(selectedProfile as VivahProfileLike, currentUser.id) === null}
+                        onEndorse={(note) => handleEndorse(selectedProfile, note)}
+                      />
+                    </div>
+
+                    {/* Explained Guna Milan (upgrade item 2) — computed
+                        on-device from both profiles' birth details. */}
+                    {operatedProfile && operatedProfile.uid !== selectedProfile.uid && (
+                      <div className="mb-8">
+                        {!showMilan ? (
+                          <button type="button" onClick={() => setShowMilan(true)} className="w-full py-3.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 border border-amber-300 text-xs font-black uppercase tracking-widest transition-colors">
+                            {t(`${VU}.viewMilan`)}
+                          </button>
+                        ) : (
+                          <GunaMilanCardView
+                            card={buildGunaMilanCard(operatedProfile as VivahProfileLike, selectedProfile as VivahProfileLike)}
+                            nameA={operatedProfile.name || ''}
+                            nameB={isConnected ? (selectedProfile.name || '') : (selectedProfile.name?.charAt(0) + '********')}
+                          />
+                        )}
+                      </div>
+                    )}
+
+                    {isConnected && (
+                      <button type="button" onClick={() => handleShareBiodata(selectedProfile, true)} className="w-full py-3.5 mb-3 rounded-xl bg-white hover:bg-temple-50 text-temple-800 border border-temple-300 text-xs font-black uppercase tracking-widest transition-colors">
+                        {t(`${VU}.shareBiodata`)}
+                      </button>
+                    )}
+
+                    <button
                       onClick={() => {
-                        if (!status) handleConnect(selectedProfile.uid);
-                        else if (status === 'ACCEPTED') setActiveChatProfile(selectedProfile);
+                        if (!status) {
+                          if (hasFragments(selectedProfile as VivahProfileLike)) { setConnectTarget(selectedProfile); setConnectFragment(''); setConnectNote(''); setSelectedProfile(null); }
+                          else handleConnect(selectedProfile.uid);
+                        }
+                        else if (isConnected && !iAmGuardian) setActiveChatProfile(selectedProfile);
                       }}
-                      disabled={!!status}
-                      className={`w-full py-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all border flex items-center justify-center gap-2 
-                        ${status === 'PENDING' ? 'bg-temple-100 text-temple-500 border-temple-200 cursor-not-allowed' 
-                        : status === 'ACCEPTED' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
+                      disabled={status === 'PENDING' || status === 'REJECTED'}
+                      className={`w-full py-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all border flex items-center justify-center gap-2
+                        ${status === 'PENDING' ? 'bg-temple-100 text-temple-500 border-temple-200 cursor-not-allowed'
+                        : isConnected ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                         : 'bg-cta hover:bg-cta-hover text-white border-transparent shadow-md hover:shadow-xl hover:-translate-y-0.5'}`}
                     >
-                      {status === 'PENDING' ? <Clock size={16}/> : status === 'ACCEPTED' ? <MessageCircle size={16}/> : <UserPlus size={16}/>}
-                      {status === 'PENDING' ? t('surfaces.vivahDesk.requestPending') : status === 'ACCEPTED' ? t('surfaces.vivahDesk.sendMessage') : t('surfaces.vivahDesk.connect')}
+                      {status === 'PENDING' ? <Clock size={16}/> : isConnected ? <MessageCircle size={16}/> : <UserPlus size={16}/>}
+                      {status === 'PENDING' ? t('surfaces.vivahDesk.requestPending') : isConnected ? (iAmGuardian ? t(`${VU}.guardianChatNote`) : t('surfaces.vivahDesk.sendMessage')) : t('surfaces.vivahDesk.connect')}
                     </button>
                   </div>
                 </>
               );
             })()}
+          </div>
+        </div>, document.body
+      )}
+
+      {/* FRAGMENT CONNECT SHEET — an interest is sent attached to a
+          specific fragment of the receiver's profile, with a line
+          about it. No bare "hi" (upgrade item 8). Portal law. */}
+      {connectTarget && createPortal(
+        <div className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-temple-950/60 backdrop-blur-sm animate-in fade-in">
+          <div className="bg-white rounded-t-3xl sm:rounded-3xl border border-temple-200 shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[calc(100dvh-1rem)] sm:max-h-[90vh]">
+            <div className="p-6 border-b border-temple-100 flex items-start justify-between gap-4">
+              <div>
+                <h3 className="text-lg font-black text-temple-900">{t(`${VU}.connectSheetTitle`)}</h3>
+                <p className="text-xs font-medium text-temple-500 mt-1 leading-relaxed">{t(`${VU}.connectSheetBody`)}</p>
+              </div>
+              <button onClick={() => setConnectTarget(null)} className="p-2 rounded-full hover:bg-temple-100 text-temple-700 min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label={t('surfaces.vivahDesk.closeLabel')}>
+                <X size={20} />
+              </button>
+            </div>
+            <div className="p-6 space-y-3 overflow-y-auto">
+              {profileFragments(connectTarget as VivahProfileLike).map(f => (
+                <button
+                  key={f.key}
+                  type="button"
+                  onClick={() => setConnectFragment(f.key)}
+                  className={`w-full text-left rounded-2xl border px-4 py-3 transition-colors ${connectFragment === f.key ? 'bg-amber-50 border-amber-400' : 'bg-white border-temple-200 hover:border-amber-300'}`}
+                >
+                  <p className="text-[10px] font-black uppercase tracking-wide text-amber-700">{t(`${VU}.fragment_${f.key}`)}</p>
+                  <p className="text-sm font-bold text-temple-800 mt-0.5">“{f.text}”</p>
+                </button>
+              ))}
+              <textarea
+                value={connectNote}
+                onChange={(e) => setConnectNote(e.target.value)}
+                placeholder={t(`${VU}.connectNotePlaceholder`)}
+                rows={3}
+                className="w-full p-4 bg-temple-50 border border-temple-200 rounded-xl text-sm font-bold outline-none focus:border-temple-500"
+              />
+              <button
+                type="button"
+                onClick={async () => {
+                  const frag = profileFragments(connectTarget as VivahProfileLike).find(f => f.key === connectFragment);
+                  if (!frag || connectNote.trim().length < 4) return showToast(t(`${VU}.connectNoteRequired`), 'error');
+                  const target = connectTarget;
+                  setConnectTarget(null);
+                  await handleConnect(target.uid, { key: frag.key, text: frag.text, note: connectNote.trim() });
+                }}
+                className="w-full py-4 bg-cta hover:bg-cta-hover text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
+              >
+                <Send size={15} /> {t(`${VU}.connectSheetSend`)}
+              </button>
+            </div>
           </div>
         </div>, document.body
       )}

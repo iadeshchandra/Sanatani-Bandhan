@@ -38,14 +38,62 @@ export interface DemoVivahProfile {
   photoUrl: string;
   phone?: string;
   updatedAt?: number;
+  /* Vivah upgrade fields (lib/vivahUpgrade) — optional, so stored
+     profiles from before the upgrade parse unchanged. */
+  birthTime?: string;
+  birthPlace?: string;
+  nakshatra?: string;
+  rashi?: string;
+  createdFor?: string;
+  managedByUid?: string;
+  managedByName?: string;
+  managedByRelation?: string;
+  candidateUid?: string;
+  fragments?: { practice?: string; home?: string; values?: string };
+  preferences?: {
+    mustHave?: {
+      minAge?: number;
+      maxAge?: number;
+      locations?: string[];
+      manglikOk?: boolean;
+      educationKeywords?: string[];
+    };
+    niceToHaveNote?: string;
+  };
+  verifications?: Array<{
+    kind: 'known-family' | 'gotra' | 'photo';
+    byUid: string;
+    byName: string;
+    institution: string;
+    at: number;
+  }>;
+  endorsements?: Array<{
+    uid: string;
+    name: string;
+    note: string;
+    status: 'PENDING' | 'APPROVED' | 'REJECTED';
+    at: number;
+  }>;
+  reviewStatus?: 'PENDING' | 'APPROVED' | 'RETURNED';
+  reviewNote?: string;
+  openToAlliedInstitutions?: boolean;
+  closedAt?: number;
+  closedReason?: string;
 }
 
 export interface DemoVivahConnection {
   id: string;
   fromId: string;
   toId: string;
-  status: string; // 'PENDING' | 'ACCEPTED' | 'REJECTED'
+  status: string; // 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'FAMILIES_AGREED'
   updatedAt: number;
+  /* Fragment-based interest (Vivah upgrade): the fragment of the
+     receiver's profile the sender responded to, and their line. */
+  fragmentKey?: string;
+  fragmentText?: string;
+  fragmentNote?: string;
+  /* Set when the ceremony bridge has opened a Vivaha plan. */
+  vivahaPlanOpenedAt?: number;
 }
 
 /** The profiles key — the SAME key the desk already caches Firestore
@@ -66,12 +114,33 @@ export function seedDemoVivahProfiles(): DemoVivahProfile[] {
     {
       uid: 'sys-demo-1', name: 'Aarushi Sharma', gender: 'FEMALE', dob: '1995-04-12',
       height: '5\'4"', gotra: 'Bharadwaj', dosha: 'None', profession: 'Software Engineer',
-      location: 'Bangalore', bio: 'Looking for a compatible partner.', photoUrl: '',
+      education: 'B.Tech, Computer Science', location: 'Bangalore',
+      bio: 'Looking for a compatible partner.', photoUrl: '',
+      birthTime: '06:25', birthPlace: 'Jaipur', nakshatra: 'Rohini', rashi: 'Vrishabha (Taurus)',
+      fragments: {
+        practice: 'I keep a short morning japa before work, even on busy days.',
+        home: 'Sunday is for family lunch and an evening walk together.',
+        values: 'A home where elders are consulted and festivals are celebrated simply.',
+      },
+      verifications: [
+        { kind: 'known-family', byUid: 'demo-sevak', byName: 'Ramesh Chandra (Vivah Sevak)', institution: 'Demo Samaj', at: 1735689600000 },
+        { kind: 'gotra', byUid: 'demo-sevak', byName: 'Ramesh Chandra (Vivah Sevak)', institution: 'Demo Samaj', at: 1735689600000 },
+      ],
+      endorsements: [
+        { uid: 'demo-endorser-1', name: 'Kamala Devi', note: 'We have known the family for twenty years; a household of great warmth.', status: 'APPROVED', at: 1735689600000 },
+      ],
+      reviewStatus: 'APPROVED',
     },
     {
       uid: 'sys-demo-2', name: 'Vikram Singh', gender: 'MALE', dob: '1992-08-25',
       height: '5\'11"', gotra: 'Kashyap', dosha: 'Manglik', profession: 'Doctor',
-      location: 'Delhi', bio: 'Family oriented.', photoUrl: '',
+      education: 'MBBS, MD', location: 'Delhi', bio: 'Family oriented.', photoUrl: '',
+      birthTime: '21:40', birthPlace: 'Delhi', nakshatra: 'Shravana', rashi: 'Makara (Capricorn)',
+      fragments: {
+        practice: 'Tuesday Hanuman Chalisa with my father, wherever I am posted.',
+        values: 'Seva first — I volunteer at the mandir clinic every month.',
+      },
+      reviewStatus: 'APPROVED',
     },
   ];
 }
@@ -108,6 +177,15 @@ export function upsertDemoVivahProfile(
   const idx = profiles.findIndex((p) => p.uid === profile.uid);
   if (idx === -1) return [...profiles, profile];
   return profiles.map((p, i) => (i === idx ? profile : p));
+}
+
+/** Remove one profile by uid (guardian hand-over retires the
+ *  guardian's copy once the candidate claims their own). Pure. */
+export function removeDemoVivahProfile(
+  profiles: readonly DemoVivahProfile[],
+  uid: string
+): DemoVivahProfile[] {
+  return profiles.filter((p) => p.uid !== uid);
 }
 
 /** The connection doc id — the desk's sorted-pair join, so a pair

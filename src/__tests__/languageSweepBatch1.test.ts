@@ -251,7 +251,14 @@ describe('surfaces + vibe dict completeness (en/hi/bn authored)', () => {
     // plus 3 leaves in surfaces.treasury (the sticky totals strip +
     // drill-down), in all 10 languages. en/hi/bn authored;
     // gu/kn/ml/mr/sa/ta/te are careful drafts (proofread follow-up).
-    expect(keysOf(en).length).toBe(2514);
+    // VIVAH UPGRADE (2026-12-07) raises the slice pin to 2646: +132
+    // leaves — the surfaces.vivahUpgrade bucket (the Vivah desk's
+    // trust layer: verification badges, endorsements, screening
+    // queue, explained Guna Milan card, fragments, guardian role,
+    // preferences shield, biodata + ceremony bridge), in all 10
+    // languages. en/hi/bn authored; gu/kn/ml/mr/sa/ta/te are careful
+    // drafts (proofread follow-up).
+    expect(keysOf(en).length).toBe(2646);
     for (const bucket of Object.keys(en)) {
       for (const leaf of Object.keys(en[bucket])) {
         for (const dict of [en, hi, bn]) {

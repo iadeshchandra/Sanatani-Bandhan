@@ -302,6 +302,63 @@ function taraDirectionScore(fromNak: number, toNak: number): number {
 }
 
 /* ------------------------------------------------------------------ */
+/* Table accessors (Vivah upgrade — the explained Guna Milan card      */
+/* names the underlying values per koota and the dosha checks; these   */
+/* expose the SAME tables the engine scores from, never copies).       */
+/* ------------------------------------------------------------------ */
+
+/** Gana class of a nakshatra index (Deva / Manushya / Rakshasa). */
+export function ganaOfNakshatra(nakshatraIndex: number): 'Deva' | 'Manushya' | 'Rakshasa' {
+  return GANA[nakshatraIndex];
+}
+
+/** Nadi of a nakshatra index (Adi / Madhya / Antya). */
+export function nadiOfNakshatra(nakshatraIndex: number): 'Adi' | 'Madhya' | 'Antya' {
+  return NADI[nakshatraIndex];
+}
+
+/** Yoni animal of a nakshatra index. */
+export function yoniOfNakshatra(nakshatraIndex: number): string {
+  return YONI_ANIMAL[nakshatraIndex];
+}
+
+/** Varna name of a Moon rashi index. */
+export function varnaOfRashi(rashiIndex: number): 'Brahmin' | 'Kshatriya' | 'Vaishya' | 'Shudra' {
+  return (['Shudra', 'Vaishya', 'Kshatriya', 'Brahmin'] as const)[VARNA_RANK[rashiIndex] - 1];
+}
+
+/** Lord of a rashi index (the Graha Maitri table's planet). */
+export function lordOfRashi(rashiIndex: number): string {
+  return RASHI_LORD[rashiIndex];
+}
+
+/** True when the pair's rashi relationship is a Bhakoot dosha pair
+ *  (6-8, 5-9, 2-12) — the same test the engine scores 0 on. */
+export function bhakootDoshaBetween(rashiA: number, rashiB: number): boolean {
+  const posAB = ((rashiB - rashiA) % 12 + 12) % 12 + 1;
+  const posBA = ((rashiA - rashiB) % 12 + 12) % 12 + 1;
+  const pair = [Math.min(posAB, posBA), Math.max(posAB, posBA)].join('-');
+  return pair === '6-8' || pair === '5-9' || pair === '2-12';
+}
+
+/**
+ * The widely-taught Bhakoot cancellation: when the two Moon-sign
+ * lords are the same planet, mutual friends, or friend-and-neutral,
+ * many traditions treat the Bhakoot dosha as cancelled. The score is
+ * NEVER adjusted — this is a note beside the score, exactly as the
+ * published digests present it.
+ */
+export function bhakootCancelledByLords(rashiA: number, rashiB: number): boolean {
+  const lordA = RASHI_LORD[rashiA];
+  const lordB = RASHI_LORD[rashiB];
+  if (lordA === lordB) return true;
+  const ab = planetRelation(lordA, lordB);
+  const ba = planetRelation(lordB, lordA);
+  if (ab === 'enemy' || ba === 'enemy') return false;
+  return ab === 'friend' || ba === 'friend';
+}
+
+/* ------------------------------------------------------------------ */
 /* The computation                                                     */
 /* ------------------------------------------------------------------ */
 

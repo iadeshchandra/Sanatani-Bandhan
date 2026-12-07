@@ -258,6 +258,7 @@ export interface TranslationSchema {
     yatraCommand?: { [key: string]: string };
     yatraDesk?: { [key: string]: string };
     vivahDesk?: { [key: string]: string };
+    vivahUpgrade?: { [key: string]: string };
     panchangSolo?: { [key: string]: string };
     panchangDesk?: { [key: string]: string };
     landing?: { [key: string]: string };
