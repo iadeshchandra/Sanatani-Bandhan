@@ -56,6 +56,12 @@ export interface OrgPage {
    * Shape: { name, time: "HH:MM", days?: 0-6 } (see src/darshan/types.ts).
    */
   aartiSchedules?: { name: string; time: string; days?: number[] }[];
+  /**
+   * Trustee-published typical-crowd note in the temple's own words
+   * (e.g. "Saturdays are very crowded after 10 am"). Free text only —
+   * never a computed or inferred crowd level. Rules Programme F5.
+   */
+  crowdNote?: string;
   /** Public gallery image URLs (Storage `orgGallery/{orgId}/…`). */
   galleryUrls?: string[];
   /** Trustee-published upcoming events (max 10). */

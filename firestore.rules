@@ -3406,6 +3406,10 @@ service cloud.firestore {
         authUid() in oldList('memberIds') && (
           tkDiff(['lastMessage', 'lastMessageAt', 'updatedAt', 'unreadCounts',
              'lastReadAt', 'lastDeliveredAt', 'typing', 'archivedBy']) ||
+          (tkDiff(['pinnedMessages', 'reactions'])
+            && tkNewGet('pinnedMessages', []) is list
+            && tkNewGet('pinnedMessages', []).size() <= 3
+            && tkNewGet('reactions', {}) is map) ||
           (authUid() in oldList('adminIds') &&
             tkDiff(['lastMessage', 'lastMessageAt', 'updatedAt', 'unreadCounts',
                'lastReadAt', 'lastDeliveredAt', 'typing', 'archivedBy',
@@ -4215,10 +4219,10 @@ service cloud.firestore {
       allow create: if loggedUidIs(newStr('creatorUid'))
         && reqName() != ''
         && reqKeys().hasOnly(
-          ['name', 'topic', 'description', 'creatorUid', 'creatorName', 'memberCount', 'createdAt']);
+          ['name', 'topic', 'description', 'creatorUid', 'creatorName', 'memberCount', 'createdAt', 'charter', 'joinQuestions']);
       allow update: if isSuperAdmin()
         || (loggedUidIs(oldStr('creatorUid'))
-          && tkDiff(['name', 'topic', 'description', 'updatedAt']))
+          && tkDiff(['name', 'topic', 'description', 'updatedAt', 'charter', 'joinQuestions']))
 
         || (isLoggedIn()
           && bumpToggleOk('memberCount'));
@@ -4227,7 +4231,9 @@ service cloud.firestore {
 
     match /sangamCircles/{circleId}/members/{uid} {
       allow read: if true;
-      allow create, delete: if isSelf(uid);
+      allow create: if isSelf(uid)
+        && reqKeys().hasOnly(['uid', 'at', 'joinAnswers']);
+      allow delete: if isSelf(uid);
       allow update: if false;
     }
 
@@ -4332,7 +4338,7 @@ service cloud.firestore {
            'pincode', 'phone', 'website', 'darshanTimings', 'galleryUrls',
            'upcomingEvents', 'autoShareEvents', 'registrationNo', 'eightyGRegistered',
            'eightyGURN', 'twelveARegistered', 'verified', 'pinnedAarti',
-           'aartiSchedules', 'updatedAt'])
+           'aartiSchedules', 'crowdNote', 'updatedAt'])
         && reqOrgId() == orgId
 
         && (resource == null
@@ -4883,6 +4889,160 @@ match /fileVault/{fileId} {
         && tkNewGet('at', null) == request.time;
       allow read: if saOrOwner();
       allow update, delete: if false;
+    }
+
+    // ── Rules Programme (2026-12-07) ─────────────────────────────
+    // F1: Ask Purohitji sessions. Mirrors the suggestions board's
+    // discipline: sessions are public announcements; questions are
+    // public ONLY once answered and never when hidden; asking takes
+    // a signed-in real (non-anonymous) account.
+    function SESS_STATES() {
+      return ['announced', 'collecting', 'answered', 'closed'];
+    }
+    function sessPurohitUid(sessionId) {
+      return docGet(/databases/$(database)/documents/purohitSessions/$(sessionId), 'purohitUid', '');
+    }
+
+    match /purohitSessions/{sessionId} {
+      allow read: if true;
+      allow create: if isLoggedIn() && !isAnonymous()
+        && loggedUidIs(tkNewGet('purohitUid', ''))
+        && tkNewGet('state', '') == 'announced'
+        && tkNewGet('purohitName', '') is string
+        && tkNewGet('purohitName', '').size() >= 1
+        && tkNewGet('purohitName', '').size() <= 80
+        && tkNewGet('topic', '') is string
+        && tkNewGet('topic', '').size() >= 1
+        && tkNewGet('topic', '').size() <= 140
+        && reqKeys().hasOnly(
+          ['purohitUid', 'purohitName', 'purohitTier', 'topic', 'startsAt',
+           'state', 'createdAt', 'updatedAt']);
+      allow update: if saOrOwner()
+        || (loggedUidIs(tkOldGet('purohitUid', ''))
+          && tkDiff(['state', 'topic', 'startsAt', 'updatedAt'])
+          && tkNewGet('state', '') in SESS_STATES()
+          && tkNewGet('topic', '').size() >= 1
+          && tkNewGet('topic', '').size() <= 140);
+      allow delete: if saOrOwner()
+        || loggedUidIs(tkOldGet('purohitUid', ''));
+
+      match /questions/{questionId} {
+        allow read: if saOrOwner()
+          || loggedUidIs(tkOldGet('askerUid', ''))
+          || loggedUidIs(sessPurohitUid(sessionId))
+          || (tkOldGet('hidden', false) == false
+            && tkOldGet('answerText', '') != '');
+        allow create: if isLoggedIn() && !isAnonymous()
+          && loggedUidIs(tkNewGet('askerUid', ''))
+          && tkNewGet('hidden', true) == false
+          && tkNewGet('answerText', null) == null
+          && tkNewGet('answeredAt', null) == null
+          && tkNewGet('text', '') is string
+          && tkNewGet('text', '').size() >= 1
+          && tkNewGet('text', '').size() <= 1000
+          && tkNewGet('askerName', '') is string
+          && tkNewGet('askerName', '').size() <= 80
+          && reqKeys().hasOnly(
+            ['askerUid', 'askerName', 'text', 'answerText', 'answeredAt',
+             'hidden', 'createdAt', 'updatedAt']);
+        allow update: if saOrOwner()
+          || (loggedUidIs(sessPurohitUid(sessionId))
+            && tkDiff(['answerText', 'answeredAt', 'hidden', 'updatedAt'])
+            && tkNewGet('answerText', '') is string
+            && tkNewGet('answerText', '').size() <= 4000);
+        allow delete: if saOrOwner()
+          || loggedUidIs(tkOldGet('askerUid', ''));
+      }
+    }
+
+    // F2: Sadhana mentor shares. The devotee owns the share; the
+    // named mentor reads only while it is not revoked, and the
+    // mentor's ONLY write is appending one Ashirvad note of their
+    // own (byUid pinned to the caller, list grows by exactly one).
+    function shareCategoriesOk() {
+      let c = tkNewGet('categories', {});
+      return c is map
+        && c.get('japa', false) is bool
+        && c.get('vrata', false) is bool
+        && c.get('sankalpa', false) is bool;
+    }
+    function shareNoteAppendOk() {
+      let n = tkNewGet('ashirvadNotes', []);
+      let o = tkOldGet('ashirvadNotes', []);
+      return tkDiff(['ashirvadNotes'])
+        && n is list && o is list
+        && n.size() == o.size() + 1
+        && n.size() <= 100
+        && n[o.size()] is map
+        && n[o.size()].get('byUid', '') == authUid()
+        && n[o.size()].get('text', '') is string
+        && n[o.size()].get('text', '').size() >= 1
+        && n[o.size()].get('text', '').size() <= 500;
+    }
+
+    match /sadhanaShares/{shareId} {
+      allow read: if saOrOwner()
+        || loggedUidIs(tkOldGet('devoteeUid', ''))
+        || (loggedUidIs(tkOldGet('mentorUid', ''))
+          && tkOldGet('revoked', false) == false);
+      allow create: if isLoggedIn() && !isAnonymous()
+        && loggedUidIs(tkNewGet('devoteeUid', ''))
+        && tkNewGet('mentorUid', '') is string
+        && tkNewGet('mentorUid', '').size() >= 1
+        && tkNewGet('mentorUid', '') != tkNewGet('devoteeUid', '')
+        && shareCategoriesOk()
+        && tkNewGet('revoked', true) == false
+        && tkNewGet('ashirvadNotes', []).size() == 0
+        && reqKeys().hasOnly(
+          ['devoteeUid', 'mentorUid', 'categories', 'revoked',
+           'ashirvadNotes', 'createdAt', 'updatedAt']);
+      allow update: if saOrOwner()
+        || (isLoggedIn() && !isAnonymous()
+          && loggedUidIs(tkOldGet('devoteeUid', ''))
+          && tkDiff(['categories', 'revoked', 'updatedAt'])
+          && shareCategoriesOk()
+          && tkNewGet('revoked', false) is bool)
+        || (isLoggedIn() && !isAnonymous()
+          && loggedUidIs(tkOldGet('mentorUid', ''))
+          && tkOldGet('revoked', false) == false
+          && shareNoteAppendOk());
+      allow delete: if saOrOwner()
+        || loggedUidIs(tkOldGet('devoteeUid', ''));
+    }
+
+    // Vivah pool: cross-institution discovery docs. A profile owner
+    // publishes a display-safe card about their OWN Vivah profile;
+    // the field list is pinned so NO contact field (phone, email or
+    // any other) can ever be stored here. The home workspace's
+    // vivah_profiles stay tenant-locked under /communities.
+    function VIVAH_POOL_FIELDS() {
+      return ['uid', 'profileId', 'displayName', 'ageBand', 'gotra',
+        'rashi', 'nakshatra', 'locationText', 'photoUrl', 'verifiedByOrgId',
+        'verifiedByOrgName', 'sourceWorkspaceId', 'openToAlliedInstitutions',
+        'createdAt', 'updatedAt'];
+    }
+
+    match /vivahPool/{profileId} {
+      allow read: if saOrOwner()
+        || loggedUidIs(tkOldGet('uid', ''))
+        || (isLoggedIn() && !isAnonymous()
+          && tkOldGet('openToAlliedInstitutions', false) == true);
+      allow create: if isLoggedIn() && !isAnonymous()
+        && loggedUidIs(tkNewGet('uid', ''))
+        && tkNewGet('profileId', '') == profileId
+        && tkNewGet('openToAlliedInstitutions', false) == true
+        && tkNewGet('displayName', '') is string
+        && tkNewGet('displayName', '').size() >= 1
+        && tkNewGet('displayName', '').size() <= 80
+        && reqKeys().hasOnly(VIVAH_POOL_FIELDS());
+      allow update: if saOrOwner()
+        || (isLoggedIn() && !isAnonymous()
+          && loggedUidIs(tkOldGet('uid', ''))
+          && tkNewGet('uid', '') == tkOldGet('uid', '')
+          && tkNewGet('profileId', '') == profileId
+          && reqKeys().hasOnly(VIVAH_POOL_FIELDS()));
+      allow delete: if saOrOwner()
+        || loggedUidIs(tkOldGet('uid', ''));
     }
 
     // Account Integrity Phase 2: one phone number, one real account.

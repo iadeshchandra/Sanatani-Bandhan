@@ -77,6 +77,7 @@ export const ORG_PUBLIC_FIELDS = [
   'eightyGURN',
   'twelveARegistered',
   'verified',
+  'crowdNote',
   'updatedAt',
 ] as const;
 // NOTE: `followerCount` / `memberCount` on the OrgPage type are live-computed
