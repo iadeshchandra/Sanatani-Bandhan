@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Search, User } from 'lucide-react';
+import { Search, User, UserPlus } from 'lucide-react';
 import { useData } from '../../context/DataContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface MemberSearchSelectProps {
   value: string;
@@ -9,6 +10,14 @@ interface MemberSearchSelectProps {
   className?: string;
   allowFreeText?: boolean;
   name?: string;
+  /**
+   * Wave 1 (Tally Alt+C pattern): create-on-the-fly. When provided and
+   * the typed name matches no member exactly, the dropdown offers an
+   * "Add … as a new member" row; the CALLER mints the real record
+   * (this component owns no write). Without it, the typed name stays
+   * free text, exactly as before.
+   */
+  onCreateNew?: (name: string) => void;
 }
 
 export const MemberSearchSelect: React.FC<MemberSearchSelectProps> = ({
@@ -17,9 +26,11 @@ export const MemberSearchSelect: React.FC<MemberSearchSelectProps> = ({
   onChange,
   placeholder = "Search member...",
   className = "",
-  allowFreeText = true
+  allowFreeText = true,
+  onCreateNew
 }) => {
   const { devotees } = useData();
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState(value);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -49,6 +60,15 @@ export const MemberSearchSelect: React.FC<MemberSearchSelectProps> = ({
     return nameMatch || phoneMatch || gotraMatch;
   });
 
+  // Create-on-the-fly offer: only for a real typed name with no exact
+  // member match (a partial match must never shadow the person being
+  // added, and an exact match must never mint a duplicate).
+  const trimmedTerm = safeSearchTerm.trim();
+  const hasExactMatch = devotees.some(
+    (d) => (d.fullName || '').trim().toLowerCase() === trimmedTerm.toLowerCase()
+  );
+  const showCreateRow = !!onCreateNew && trimmedTerm.length > 0 && !hasExactMatch;
+
   return (
     <div className={`relative ${className}`} ref={wrapperRef}>
       {name && <input type="hidden" name={name} value={searchTerm} />}
@@ -72,6 +92,26 @@ export const MemberSearchSelect: React.FC<MemberSearchSelectProps> = ({
       
       {isOpen && (searchTerm || devotees.length > 0) && (
         <div className="absolute z-50 w-full mt-1 bg-white border border-temple-200 rounded-xl shadow-xl max-h-48 overflow-y-auto">
+          {showCreateRow && (
+            <div className="p-1 border-b border-temple-100">
+              <button
+                type="button"
+                onClick={() => {
+                  onCreateNew!(trimmedTerm);
+                  setSearchTerm(trimmedTerm);
+                  setIsOpen(false);
+                }}
+                className="w-full text-left px-3 py-2 rounded-lg hover:bg-saffron-50 flex items-center gap-2"
+              >
+                <div className="w-6 h-6 rounded-full bg-saffron-500/20 text-saffron-600 flex items-center justify-center shrink-0">
+                  <UserPlus className="w-3 h-3" />
+                </div>
+                <p className="text-xs font-bold text-saffron-800 truncate">
+                  {t('surfaces.common.addNewMember').replace('{name}', trimmedTerm)}
+                </p>
+              </button>
+            </div>
+          )}
           {filteredDevotees.length > 0 ? (
             <div className="p-1">
               {filteredDevotees.map((d) => (
@@ -95,7 +135,7 @@ export const MemberSearchSelect: React.FC<MemberSearchSelectProps> = ({
                 </button>
               ))}
             </div>
-          ) : (
+          ) : showCreateRow ? null : (
             <div className="p-3 text-xs text-temple-500 text-center">
               {allowFreeText ? 'Will be saved as new name' : 'No members found'}
             </div>

@@ -9,6 +9,7 @@ import { applyServiceCardDensity, serviceCardCooldownRemainingMs, cooldownMessag
 import { SevaNoticeTab } from '../components/purohit/tabs/SevaNoticeTab';
 import { GUIDES, useGuide, TourPill, TourLink, CoachMark } from '../components/guide';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
+import { useLanguage } from '../context/LanguageContext';
 import { StoriesRail, CreateStorySheet, groupStoriesByAuthor, type Story } from './stories';
 import { subscribeStories } from './stories/storyService';
 import { rankFeed, emptyUserSignals, type UserSignals, type FeedWeights, DEFAULT_FEED_WEIGHTS } from '../ranking/feed';
@@ -619,6 +620,7 @@ const Composer: React.FC<{ author: AuthorInfo; pageContext?: { orgId: string; or
 export const FeedTab: React.FC<{ author: AuthorInfo; pageContext?: { orgId: string; orgName: string }; highlightPostId?: string }> = ({ author, pageContext, highlightPostId }) => {
   const { posts, online, lastSyncedAt, follows } = useSangam();
   const { firebaseUser } = useAuthWorkspace();
+  const { t } = useLanguage();
   const guideUid = ((firebaseUser as { uid?: string } | null)?.uid || 'anon') as string;
   const sevabazarGuide = useGuide('sevabazar', guideUid);
   const { tr, lang } = useLocaleText();
@@ -878,6 +880,17 @@ export const FeedTab: React.FC<{ author: AuthorInfo; pageContext?: { orgId: stri
             )}
           </div>
         ))
+      )}
+      {/* Wave 1: the stopping cue. The loaded feed is finite and fully
+          rendered above — when the reader reaches this line they have
+          genuinely seen everything, and the feed says so instead of
+          pulling them further. (The same cue the NotificationPanel
+          already uses.) */}
+      {visible.length > 0 && (
+        <div className="py-6 text-center">
+          <p className="text-sm font-black text-temple-800">{t('surfaces.sangam.allCaughtUpTitle')}</p>
+          <p className="text-xs text-temple-500 mt-1">{t('surfaces.sangam.allCaughtUpBody')}</p>
+        </div>
       )}
       {/* Quick Guide: Seva Bazar notices — invitational only, never auto-plays. */}
       {sevabazarGuide.pillVisible && (

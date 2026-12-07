@@ -14,7 +14,7 @@ import {
 } from 'recharts';
 import { KpiCardSkeleton, TableSkeleton } from '../common/DeskSkeletons';
 import { EmptyState } from '../common/EmptyState';
-import { Button, Chip, DeskHero } from '../common/ui';
+import { Button, Chip, DeskHero, StickySummaryBar } from '../common/ui';
 import { Segmented } from '../common/ui/Segmented';
 import { OfflineSevakStatus } from '../common/OfflineSevakStatus';
 import { DataExportButton } from '../common/DataExportButton';
@@ -283,7 +283,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
     };
   }, [showMoreActions]);
   const { t, safeTranslate } = useLanguage();
-  const { donations, addTreasuryTransaction, recordsForBranch, activeBranchId, collectionWindows, treasuryExactTotals } = useData();
+  const { donations, addTreasuryTransaction, addDevotee, recordsForBranch, activeBranchId, collectionWindows, treasuryExactTotals } = useData();
   const { showToast } = useToast();
   // QUEUED #51 (D10a): every amount/label in this desk renders in the
   // workspace's OWN operating currency (Settings → Operating Currency) —
@@ -644,6 +644,66 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
       return true;
     });
   }, [allLedgerRecords, filterType, dateRangeInvalid, startDate, endDate, selectedFundId, selectedCategory, searchTerm]);
+
+  // Wave 1 (Khatabook/Sheets + Tally patterns): the sticky totals strip
+  // describes the FILTERED list — the entries actually on screen — and
+  // follows the desk's totals law (practice rows never count, exactly
+  // as financialKPIs above). Tapping a headline total drills into its
+  // entries: the type filter narrows the list and the view scrolls to
+  // it, so a total and its entries can never drift apart.
+  const filteredTotals = useMemo(() => {
+    let income = 0;
+    let expense = 0;
+    for (const tx of filteredTransactions) {
+      if (tx.isPractice) continue;
+      if (tx.type === 'Income') income += Number(tx.amount || 0);
+      else if (tx.type === 'Expense') expense += Number(tx.amount || 0);
+    }
+    return { income, expense, net: income - expense };
+  }, [filteredTransactions]);
+
+  const drillToType = (type: 'Income' | 'Expense') => {
+    setFilterType(type);
+    requestAnimationFrame(() => {
+      document
+        .getElementById('treasury-ledger-totals')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
+  // Wave 1 (Tally Alt+C pattern): mint a missing donor from inside the
+  // voucher form — a real member record (the BulkImportDesk minimal
+  // shape), selected immediately. Donors only: a payee/vendor is not a
+  // member and keeps the free-text path. A quota refusal (demo) leaves
+  // the typed name untouched and says so.
+  const handleCreateDonorOnFly = async (name: string) => {
+    const trimmed = name.trim();
+    if (!trimmed || !activeWorkspace?.id) return;
+    try {
+      const res: unknown = await (addDevotee as any)({
+        workspaceId: activeWorkspace.id,
+        fullName: trimmed,
+        phone: '',
+        email: '',
+        role: 'DEVOTEE',
+        sevaIndex: 300,
+        sevaTier: 'Vishesh',
+        gotra: '',
+        address: '',
+        activeStatus: 'Active',
+        totalDonated: 0,
+        volunteerHours: 0,
+      });
+      if (res === false) {
+        showToast(t('surfaces.common.memberAddFailed'), 'error');
+        return;
+      }
+      setVoucherEntityName(trimmed);
+      showToast(t('surfaces.common.memberAdded'), 'success');
+    } catch {
+      /* the typed name still saves with the voucher as free text */
+    }
+  };
 
   // Unique categories for filtering
   const availableCategories = useMemo(() => {
@@ -1330,9 +1390,16 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
             retry; DEMO workspaces never see it). */}
         <ApprovalsPanel />
 
-        {/* Quiet secondary row — inflow / outflow, demoted (F-TREAS-1) */}
+        {/* Quiet secondary row — inflow / outflow, demoted (F-TREAS-1).
+            Wave 1 (Tally drill-down): both totals are buttons — a tap
+            narrows the ledger to that type and scrolls to the entries
+            behind the total. */}
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-card border border-amber-100 bg-white px-4 py-3 shadow-card">
+          <button
+            type="button"
+            onClick={() => drillToType('Income')}
+            className="rounded-card border border-amber-100 bg-white px-4 py-3 shadow-card text-left cursor-pointer transition-colors hover:border-emerald-300"
+          >
             <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-temple-500">
               <ArrowDownLeft className="w-3.5 h-3.5 text-emerald-500/70" />
               <span className="truncate">{t('org.finance.treasury.totalIncomeInflow')}</span>
@@ -1343,8 +1410,13 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
             <p className="text-[10px] text-temple-500 mt-0.5 truncate">
               {t('org.finance.treasury.pranamiSevaAnnadanamHundiCollections')}
             </p>
-          </div>
-          <div className="rounded-card border border-amber-100 bg-white px-4 py-3 shadow-card">
+            <p className="text-[10px] text-saffron-700 font-bold mt-1">{t('surfaces.treasury.seeEntries')}</p>
+          </button>
+          <button
+            type="button"
+            onClick={() => drillToType('Expense')}
+            className="rounded-card border border-amber-100 bg-white px-4 py-3 shadow-card text-left cursor-pointer transition-colors hover:border-rose-300"
+          >
             <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-temple-500">
               <ArrowUpRight className="w-3.5 h-3.5 text-rose-500/70" />
               <span className="truncate">{t('org.finance.treasury.totalExpensesOutflow')}</span>
@@ -1355,7 +1427,8 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
             <p className="text-[10px] text-temple-500 mt-0.5 truncate">
               {t('org.finance.treasury.sevadarHonorariumGheeUtilitiesMaintenanc')}
             </p>
-          </div>
+            <p className="text-[10px] text-saffron-700 font-bold mt-1">{t('surfaces.treasury.seeEntries')}</p>
+          </button>
         </div>
 
         {/* TREASURY FLOW ANALYTICS — 8-month Income vs Expense + Trust-fund income mix.
@@ -1680,6 +1753,34 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
             </div>
           </div>
         </div>
+
+        {/* Wave 1: sticky totals strip for the list below — pinned
+            while the ledger scrolls; its figures describe the filtered
+            entries on screen (practice rows excluded, the desk's totals
+            law). Also the drill-down scroll target. */}
+        {!loading && filteredTransactions.length > 0 && (
+            <StickySummaryBar
+              id="treasury-ledger-totals"
+              items={[
+                { label: t('surfaces.treasury.entriesShown'), value: String(filteredTransactions.length) },
+                {
+                  label: t('org.finance.treasury.totalIncomeInflow'),
+                  value: `+ ${fmtAmount(filteredTotals.income)}`,
+                  tone: 'positive',
+                },
+                {
+                  label: t('org.finance.treasury.totalExpensesOutflow'),
+                  value: `- ${fmtAmount(filteredTotals.expense)}`,
+                  tone: 'negative',
+                },
+                {
+                  label: t('surfaces.treasury.netShown'),
+                  value: fmtAmount(filteredTotals.net),
+                  tone: filteredTotals.net >= 0 ? 'positive' : 'negative',
+                },
+              ]}
+            />
+        )}
 
         {/* HIGH-DENSITY PROFESSIONAL DATA TABLE */}
         {loading ? (
@@ -2140,6 +2241,7 @@ export const TreasuryLedgerDesk: React.FC<TreasuryLedgerDeskProps> = ({ onOpenQu
                   <MemberSearchSelect
                     value={voucherEntityName}
                     onChange={(name) => setVoucherEntityName(name)}
+                    onCreateNew={voucherType === 'Income' ? handleCreateDonorOnFly : undefined}
                     placeholder={
                       voucherType === 'Expense'
                         ? 'Vendor or Payee (e.g. Ramesh Purohit, Shiv Florist)'

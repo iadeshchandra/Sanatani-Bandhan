@@ -3,6 +3,7 @@ import { useSoloStore, uid, todayISO } from './soloStore';
 import { Card, T, Btn, Field, inputCls, Empty, useLocaleText } from './ui';
 import { useToast } from '../context/ToastContext';
 import { calculatePanchang } from '../utils/panchang';
+import { NowNextPanchangCard } from './NowNextPanchangCard';
 import type { ReminderKind } from './types';
 
 /* PanchangTab — today's panchang + personal reminders.
@@ -67,6 +68,9 @@ export const PanchangTab: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      {/* Wave 1: now & next — the running tithi / nakshatra / choghadiya
+          with live countdowns, above the day's static grid. */}
+      <NowNextPanchangCard />
       {/* Today's panchang */}
       <Card>
         <h2 className="text-lg font-extrabold text-stone-900 mb-3">

@@ -310,6 +310,18 @@ export interface TranslationSchema {
     // surfaces: the email-collision linking sheet + the Profile
     // tab's "Ways you sign in" row. Authored in all 10.
     accountLinking?: { [key: string]: string };
+    // BEST-SYSTEMS WAVE 1 (2026-12-07) — the design-system layer's
+    // copy: the Needs Attention queue (needsAttention), shared member
+    // picker + status advance (common), the Personal home's daily
+    // hero + one-question card (soloToday), the now-&-next panchang
+    // card (panchangNowNext) and the feed's caught-up cue (sangam).
+    // en/hi/bn authored; ta/te/mr/gu/kn/ml/sa are careful drafts
+    // (proofread follow-up).
+    needsAttention?: { [key: string]: string };
+    common?: { [key: string]: string };
+    soloToday?: { [key: string]: string };
+    panchangNowNext?: { [key: string]: string };
+    sangam?: { [key: string]: string };
     // FOUR PILLARS (2026-11-24) — the section headers inside Personal.
     pillars?: { [key: string]: string };
     // NOTIFICATION WAVE 3 (2026-11-24) — the Suchana centre's copy,

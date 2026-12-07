@@ -138,9 +138,9 @@ for (const [code, frags] of Object.entries(FRAGMENTS)) {
 }
 
 describe('full-dictionary census (Batch 3)', () => {
-  it('every language carries exactly 7,951 leaves', () => {
+  it('every language carries exactly 7,985 leaves', () => {
     for (const [code, m] of Object.entries(perLang)) {
-      expect({ code, leaves: m.size }).toEqual({ code, leaves: 7951 });
+      expect({ code, leaves: m.size }).toEqual({ code, leaves: 7985 });
     }
   });
   it('every language has the identical leaf-path set as en', () => {

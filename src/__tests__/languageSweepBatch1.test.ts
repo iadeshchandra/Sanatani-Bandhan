@@ -244,7 +244,14 @@ describe('surfaces + vibe dict completeness (en/hi/bn authored)', () => {
     // email-collision linking sheet + the Profile tab's "Ways you
     // sign in" row), in all 10 languages. en/hi/bn authored;
     // gu/kn/ml/mr/sa/ta/te are careful drafts (proofread follow-up).
-    expect(keysOf(en).length).toBe(2480);
+    // BEST-SYSTEMS WAVE 1 (2026-12-07) raises the slice pin to
+    // 2514: +34 leaves — the new surfaces.needsAttention (2),
+    // surfaces.common (4), surfaces.soloToday (13),
+    // surfaces.panchangNowNext (10) and surfaces.sangam (2) buckets,
+    // plus 3 leaves in surfaces.treasury (the sticky totals strip +
+    // drill-down), in all 10 languages. en/hi/bn authored;
+    // gu/kn/ml/mr/sa/ta/te are careful drafts (proofread follow-up).
+    expect(keysOf(en).length).toBe(2514);
     for (const bucket of Object.keys(en)) {
       for (const leaf of Object.keys(en[bucket])) {
         for (const dict of [en, hi, bn]) {

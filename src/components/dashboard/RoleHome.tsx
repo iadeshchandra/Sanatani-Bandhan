@@ -25,6 +25,7 @@ import {
   UserCheck,
   Bell,
   Wallet,
+  Package,
 } from 'lucide-react';
 import { useAuthWorkspace } from '../../context/AuthWorkspaceContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -35,6 +36,7 @@ import { Button } from '../common/ui/Button';
 import { Chip } from '../common/ui/Chip';
 import { resolveHerdCount } from '../../lib/herdCount';
 import { is80GPending } from '../../lib/treasuryDisplay';
+import { computeAttentionItems, attentionTotal } from '../../lib/needsAttention';
 import { isDemoWorkspaceId } from '../../lib/workspaceKind';
 
 /**
@@ -1214,6 +1216,9 @@ export const PriestHome: React.FC<{ onNavigate: (id: string) => void }> = ({ onN
       {/* Clean Dashboard D6: the Priest Day Band opens the surface,
           above the Today's Pujas title — glance only. */}
       <PriestDayBand todaysBookings={todaysBookings} nextBooking={nextBooking} />
+      {/* Wave 1: the shared Needs Attention queue (standby bookings and
+          pending payments are this home's working queue). */}
+      <NeedsAttentionPanel onNavigate={onNavigate} />
       <RoleSectionTitle icon={Flame} title={t('surfaces.roleHome.todaySPujas')} hint={`${todaysBookings.length} booking${todaysBookings.length === 1 ? '' : 's'}`} />
 
       {nextBooking ? (
@@ -1514,8 +1519,136 @@ export const AccountantHome: React.FC<{ onNavigate: (id: string) => void; onOpen
           onClick={() => onNavigate('treasury-ledger')}
         />
       </div>
+      {/* Wave 1: the shared Needs Attention queue (pending payments,
+          80G receipts and low stock are this home's working queue). */}
+      <NeedsAttentionPanel onNavigate={onNavigate} />
       <LunarClosingCard onOpenTreasury={() => onNavigate('treasury-ledger')} />
     </div>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* NeedsAttentionPanel — the shared "Needs your attention" queue       */
+/* (Wave 1, Zoho pattern). One computation (lib/needsAttention) for    */
+/* every Organisation home: approvals awaiting a decider (Trustee/     */
+/* SuperAdmin only, and only when the count is KNOWN — the hook fails  */
+/* quiet to null and the item vanishes rather than guessing), standby  */
+/* bookings, pending payments, 80G receipts pending, low stock. Each   */
+/* row drills into the desk that clears it. "Unreconciled entries" is  */
+/* deliberately absent: no reconciled flag exists in the data model    */
+/* and auditVerified has no earning path, so the count would be        */
+/* fabricated.                                                         */
+/* ------------------------------------------------------------------ */
+
+export const NeedsAttentionPanel: React.FC<{ onNavigate: (id: string) => void }> = ({
+  onNavigate,
+}) => {
+  const { t } = useLanguage();
+  const { poojaBookings, treasury, inventory_items } = useData();
+  const { activeWorkspace, firebaseUser, checkPermission } = useAuthWorkspace();
+  const pendingApprovals = usePendingApprovalsCount(activeWorkspace?.id, firebaseUser?.uid);
+  const canDecide = checkPermission(['TRUSTEE', 'SuperAdmin']);
+
+  const items = useMemo(
+    () =>
+      computeAttentionItems({
+        pendingApprovals,
+        canDecideApprovals: canDecide,
+        bookings: poojaBookings,
+        treasury,
+        inventory: inventory_items,
+      }),
+    [pendingApprovals, canDecide, poojaBookings, treasury, inventory_items]
+  );
+  const total = attentionTotal(items);
+  const item = (id: string) => items.find((i) => i.id === id);
+  const approvals = item('approvals');
+  const standby = item('standbyBookings');
+  const pendingPay = item('pendingPayments');
+  const receipts80g = item('receipts80g');
+  const lowStock = item('lowStock');
+
+  return (
+    <>
+      <RoleSectionTitle
+        icon={Bell}
+        title={t('surfaces.roleHome.needsYourAttention')}
+        hint={total > 0 ? `${total} open` : 'All clear'}
+      />
+      {total === 0 ? (
+        <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex items-center gap-3">
+          <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
+          <p className="text-sm font-bold text-emerald-800">{t('surfaces.roleHome.everythingIsSettledNoPendingApprovals')}</p>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-3">
+          {approvals && (
+            <button
+              type="button"
+              onClick={() => onNavigate(approvals.deskId)}
+              className="w-full rounded-xl bg-amber-50 border border-amber-200 p-4 flex items-center gap-3 text-left cursor-pointer hover:border-amber-300 transition-colors min-h-[44px]"
+            >
+              <span className="w-10 h-10 rounded-lg bg-white border border-amber-200 shadow-sm flex items-center justify-center shrink-0">
+                <ClipboardList className="w-5 h-5 text-amber-600" />
+              </span>
+              <span className="flex-1 min-w-0">
+                <span className="block text-sm font-bold text-amber-900">
+                  {approvals.count} approval{approvals.count === 1 ? '' : 's'} awaiting your decision
+                </span>
+                <span className="block text-[11px] text-amber-700 font-medium">
+                  Maker–checker queue — review and decide in the Treasury
+                </span>
+              </span>
+              <span className="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded shrink-0">
+                Decide
+              </span>
+            </button>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {standby && (
+              <ActionCard
+                icon={Clock}
+                title={t('surfaces.roleHome.standbyBookings')}
+                value={standby.count}
+                badge="Review"
+                badgeTone="amber"
+                onClick={() => onNavigate(standby.deskId)}
+              />
+            )}
+            {pendingPay && (
+              <ActionCard
+                icon={AlertCircle}
+                title={t('surfaces.roleHome.paymentsPending')}
+                value={pendingPay.count}
+                badge="Follow up"
+                badgeTone="rose"
+                onClick={() => onNavigate(pendingPay.deskId)}
+              />
+            )}
+            {receipts80g && (
+              <ActionCard
+                icon={Receipt}
+                title="80G receipts pending"
+                value={receipts80g.count}
+                badge="Issue"
+                badgeTone="amber"
+                onClick={() => onNavigate(receipts80g.deskId)}
+              />
+            )}
+            {lowStock && (
+              <ActionCard
+                icon={Package}
+                title={t('surfaces.needsAttention.lowStock')}
+                value={lowStock.count}
+                badge={t('surfaces.needsAttention.restock')}
+                badgeTone="amber"
+                onClick={() => onNavigate(lowStock.deskId)}
+              />
+            )}
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 
@@ -1547,14 +1680,8 @@ export const TrusteeHome: React.FC<{ onNavigate: (id: string) => void; onOpenQui
     () => poojaBookings.filter((b) => b.status === 'Standby'),
     [poojaBookings]
   );
-  const pendingPayments = useMemo(
-    () => poojaBookings.filter((b) => b.paymentStatus === 'Pending' && b.status !== 'Cancelled'),
-    [poojaBookings]
-  );
-  const pending80GCount = useMemo(
-    () => treasury.filter((tx) => is80GPending(tx)).length,
-    [treasury]
-  );
+  // (Pending payments + 80G-pending counts moved into the shared
+  // NeedsAttentionPanel computation — lib/needsAttention.)
 
   // Donors whose last gift is 180+ days old — genuine win-back candidates.
   // (donations here are income-side treasury transactions.)
@@ -1575,9 +1702,6 @@ export const TrusteeHome: React.FC<{ onNavigate: (id: string) => void; onOpenQui
       .slice(0, 3);
   }, [donations]);
 
-  const attentionCount =
-    standbyBookings.length + pendingPayments.length + pending80GCount + approvalsAwaiting;
-
   return (
     <div className="flex flex-col gap-4">
       {/* F2: attention figures below derive from the loaded treasury
@@ -1593,70 +1717,10 @@ export const TrusteeHome: React.FC<{ onNavigate: (id: string) => void; onOpenQui
       <UtsavReadinessCard onPlan={() => onNavigate('utsav-one')} />
       <BranchComparisonPanel />
 
-      <RoleSectionTitle icon={Bell} title={t('surfaces.roleHome.needsYourAttention')} hint={attentionCount > 0 ? `${attentionCount} open` : 'All clear'} />
-      {attentionCount === 0 ? (
-        <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex items-center gap-3">
-          <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
-          <p className="text-sm font-bold text-emerald-800">{t('surfaces.roleHome.everythingIsSettledNoPendingApprovals')}</p>
-        </div>
-      ) : (
-        <div className="flex flex-col gap-3">
-          {approvalsAwaiting > 0 && (
-            <button
-              type="button"
-              onClick={() => onNavigate('treasury')}
-              className="w-full rounded-xl bg-amber-50 border border-amber-200 p-4 flex items-center gap-3 text-left cursor-pointer hover:border-amber-300 transition-colors min-h-[44px]"
-            >
-              <span className="w-10 h-10 rounded-lg bg-white border border-amber-200 shadow-sm flex items-center justify-center shrink-0">
-                <ClipboardList className="w-5 h-5 text-amber-600" />
-              </span>
-              <span className="flex-1 min-w-0">
-                <span className="block text-sm font-bold text-amber-900">
-                  {approvalsAwaiting} approval{approvalsAwaiting === 1 ? '' : 's'} awaiting your decision
-                </span>
-                <span className="block text-[11px] text-amber-700 font-medium">
-                  Maker–checker queue — review and decide in the Treasury
-                </span>
-              </span>
-              <span className="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded shrink-0">
-                Decide
-              </span>
-            </button>
-          )}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {standbyBookings.length > 0 && (
-            <ActionCard
-              icon={Clock}
-              title={t('surfaces.roleHome.standbyBookings')}
-              value={standbyBookings.length}
-              badge="Review"
-              badgeTone="amber"
-              onClick={() => onNavigate('poojaBooking')}
-            />
-          )}
-          {pendingPayments.length > 0 && (
-            <ActionCard
-              icon={AlertCircle}
-              title={t('surfaces.roleHome.paymentsPending')}
-              value={pendingPayments.length}
-              badge="Follow up"
-              badgeTone="rose"
-              onClick={() => onNavigate('poojaBooking')}
-            />
-          )}
-          {pending80GCount > 0 && (
-            <ActionCard
-              icon={Receipt}
-              title="80G receipts pending"
-              value={pending80GCount}
-              badge="Issue"
-              badgeTone="amber"
-              onClick={() => onNavigate('taxReceipts')}
-            />
-          )}
-        </div>
-        </div>
-      )}
+      {/* Wave 1: the shared Needs Attention queue (this panel began
+          life as this home's inline section; it now serves every
+          Organisation home from one computation). */}
+      <NeedsAttentionPanel onNavigate={onNavigate} />
 
       {lapsedDonors.length > 0 && (
         <>

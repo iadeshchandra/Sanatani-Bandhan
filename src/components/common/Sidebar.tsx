@@ -78,6 +78,7 @@ import { PLAN_PRICING } from '../../config/planPricing';
 import { OfflineSyncManager } from '../../services/OfflineSyncManager';
 import { getPinnedDesks, togglePinnedDesk, getRecentDesks, recordDeskVisit } from './ui/deskHistory';
 import { doorById, doorsForVisibleDesks, doorMatchesSearch, type DeskDoor } from '../../lib/deskDoors';
+import { DESK_FAMILIES, DESK_FAMILY, type DeskFamilyId } from '../../lib/deskFamilies';
 import { APP_VERSION } from '../../lib/appVersion';
 import { openDeskPanel } from '../../lib/deskPanel';
 import { UpsellModal } from './UpsellModal';
@@ -444,13 +445,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedDomainFilter, setSelectedDomainFilter] = useState<number | null>(null);
-  const [collapsedDomains, setCollapsedDomains] = useState<Record<number, boolean>>({});
+  // Wave 1 (Zoho Spaces pattern): the nav groups and filters by the
+  // plain-language desk FAMILIES (lib/deskFamilies — the same taxonomy
+  // the Desk Directory renders), not the 7 technical domains. The
+  // catalog's `domain` field stays as data (search still matches it);
+  // it no longer shapes the navigation.
+  const [selectedFamilyFilter, setSelectedFamilyFilter] = useState<DeskFamilyId | null>(null);
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   // C-6: module id of the plan-locked desk the user tapped → upgrade upsell.
   const [upgradeModuleId, setUpgradeModuleId] = useState<string | null>(null);
 
-  const toggleDomain = (domainNum: number) => {
-    setCollapsedDomains(prev => ({ ...prev, [domainNum]: !prev[domainNum] }));
+  const toggleGroup = (groupId: string) => {
+    setCollapsedGroups(prev => ({ ...prev, [groupId]: !prev[groupId] }));
   };
 
   // Pinned favorites + recent desks (persisted to IndexedDB; RBAC filtering still applies)
@@ -536,7 +542,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       // 1. Presence check — since the 2026-10-23 redesign this no
       // longer gates on install state (every desk is present); it
       // denies only desks that do not exist ('sevaTrust'). Kept as a
-      // step so the pipeline's shape — presence → role → domain →
+      // step so the pipeline's shape — presence → role → family →
       // search — stays readable.
       const allowedForWorkspace = isModuleAllowed(activeWorkspace, m.id);
       if (!allowedForWorkspace) return false;
@@ -551,20 +557,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       if (!hasRole) return false;
 
-      // 3. Domain filter pill
-      if (selectedDomainFilter !== null && m.domain !== selectedDomainFilter) {
+      // 3. Family filter pill (Wave 1: families, not technical domains)
+      if (selectedFamilyFilter !== null && DESK_FAMILY[m.id] !== selectedFamilyFilter) {
         return false;
       }
 
-      // 4. Search term filter
+      // 4. Search term filter (the family label matches too, so
+      // searching "money" finds the whole Money family)
       if (!term) return true;
+      const fam = DESK_FAMILY[m.id];
+      const famLabel = fam ? t(DESK_FAMILIES.find((f) => f.id === fam)?.dictKey || '') : '';
       return (
-        m.name?.toLowerCase().includes(term) || 
-        m.domainTitle?.toLowerCase().includes(term) || 
-        m.id?.toLowerCase().includes(term)
+        m.name?.toLowerCase().includes(term) ||
+        m.domainTitle?.toLowerCase().includes(term) ||
+        m.id?.toLowerCase().includes(term) ||
+        famLabel.toLowerCase().includes(term)
       );
     });
-  }, [searchTerm, selectedDomainFilter, activeWorkspace, effectiveRole, checkPermission]);
+  }, [searchTerm, selectedFamilyFilter, activeWorkspace, effectiveRole, checkPermission]);
 
   // F3 (Test #3 finding #26): the drawer's "N of 73 Desks Shown" hid
   // ONE desk with no name and no reason — the Federation & Multi-Branch
@@ -597,22 +607,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
     return PLAN_PRICING[tier].name.toUpperCase();
   };
 
-  const domainGroups = useMemo(() => {
+  const familyGroups = useMemo(() => {
     // D-06: doors visible in this render — a door appears iff its
     // target desk survived the same filteredModules pipeline
-    // (taxonomy + RBAC + domain pill), and the door itself matches
+    // (taxonomy + RBAC + family pill), and the door itself matches
     // any active search term. The door adds no permission decision
     // of its own: the target desk's verdict IS the door's.
     const doors = doorsForVisibleDesks(filteredModules.map((m) => m.id)).filter((door) =>
       doorMatchesSearch(door, searchTerm),
     );
-    const groups: { domain: number; title: string; items: NavItem[] }[] = [];
-    for (let d = 1; d <= 7; d++) {
-      const items = filteredModules.filter((m) => m.domain === d);
+    // Wave 1: groups are the plain-language families (the Desk
+    // Directory's taxonomy), in the families' own order.
+    const groups: { id: DeskFamilyId; title: string; items: NavItem[] }[] = [];
+    for (const fam of DESK_FAMILIES) {
+      const items = filteredModules.filter((m) => DESK_FAMILY[m.id] === fam.id);
       if (items.length > 0) {
         groups.push({
-          domain: d,
-          title: items[0].domainTitle,
+          id: fam.id,
+          title: t(fam.dictKey),
           items: withDoors(items, doors),
         });
       }
@@ -646,24 +658,35 @@ export const Sidebar: React.FC<SidebarProps> = ({
     return label || item.name || item.id || 'Desk';
   };
 
-  const domainFilterPills = useMemo(() => {
-    const allPills = [
-      { label: 'All', domain: null },
-      { label: 'CRM', domain: 1 },
-      { label: 'Finance', domain: 2 },
-      { label: 'Rituals', domain: 3 },
-      { label: 'Desks', domain: 4 },
-      { label: 'Outreach', domain: 5 },
-      { label: 'Gov', domain: 6 },
-      { label: 'Life', domain: 7 },
+  // Family filter pills (Wave 1). A family's pill shows only when at
+  // least one of its desks survives the presence + role pipeline for
+  // this viewer — the same honesty the old domain pills approximated
+  // with per-role hand lists, now derived from the real verdicts so a
+  // pill can never promise an empty family.
+  const visibleFamilyIds = useMemo(() => {
+    const set = new Set<DeskFamilyId>();
+    for (const m of MODULE_CATALOG) {
+      if (m.id === 'federation' && (activeWorkspace?.branches?.length || 0) < 2) continue;
+      if (!isModuleAllowed(activeWorkspace, m.id)) continue;
+      if (
+        !isDeskVisibleForRole(m, effectiveRole, checkPermission, {
+          deskScope: myDeskScope,
+        })
+      )
+        continue;
+      const fam = DESK_FAMILY[m.id];
+      if (fam) set.add(fam);
+    }
+    return set;
+  }, [activeWorkspace, effectiveRole, checkPermission, myDeskScope]);
+
+  const familyFilterPills = useMemo(() => {
+    const allPills: { label: string; family: DeskFamilyId | null }[] = [
+      { label: 'All', family: null },
+      ...DESK_FAMILIES.map((f) => ({ label: t(f.dictKey), family: f.id as DeskFamilyId | null })),
     ];
-    return allPills.filter((p) => {
-      if (p.domain === null) return true;
-      if (effectiveRole === 'Priest' && (p.domain === 1 || p.domain === 2 || p.domain === 6)) return false;
-      if (effectiveRole === 'Accountant' && (p.domain === 1 || p.domain === 3 || p.domain === 6)) return false;
-      return true;
-    });
-  }, [effectiveRole]);
+    return allPills.filter((p) => p.family === null || visibleFamilyIds.has(p.family));
+  }, [visibleFamilyIds, t]);
 
   return (
     <>
@@ -816,12 +839,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 (whitespace-nowrap), so nothing truncates mid-word at
                 phone widths. */}
             <div className="flex items-center gap-1 overflow-x-auto no-scrollbar sb-strip pt-1 pb-0.5">
-              {domainFilterPills.map((pill, idx) => {
-                const isSelected = selectedDomainFilter === pill.domain;
+              {familyFilterPills.map((pill, idx) => {
+                const isSelected = selectedFamilyFilter === pill.family;
                 return (
                   <button
                     key={pill.label}
-                    onClick={() => setSelectedDomainFilter(pill.domain)}
+                    onClick={() => setSelectedFamilyFilter(pill.family)}
                     className={`min-h-[44px] inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-wide shrink-0 whitespace-nowrap transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-cta text-white font-black shadow-md shadow-saffron-700/20'
@@ -925,16 +948,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           )}
 
-          {domainGroups.map((group, idx) => {
-            const isDomainCollapsed = !searchTerm && collapsedDomains[group.domain];
+          {familyGroups.map((group, idx) => {
+            const isGroupCollapsed = !searchTerm && collapsedGroups[group.id];
 
             return (
-              <div key={group.domain} className={isCollapsed ? 'px-1.5' : 'px-3'}>
-                {/* Domain Header Accordion (Expanded Mode) */}
+              <div key={group.id} className={isCollapsed ? 'px-1.5' : 'px-3'}>
+                {/* Family Header Accordion (Expanded Mode) */}
                 {!isCollapsed ? (
                   <button
                     type="button"
-                    onClick={() => toggleDomain(group.domain)}
+                    onClick={() => toggleGroup(group.id)}
                     className="min-h-[44px] w-full flex items-center justify-between text-[11px] font-bold text-temple-400 hover:text-saffron-400 uppercase tracking-wider px-2 py-1 mb-1 rounded-lg transition-colors cursor-pointer"
                   >
                     <span className="truncate flex items-center gap-1.5">
@@ -945,15 +968,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       <span className="text-[10px] bg-temple-800 text-temple-400 px-1.5 py-0.2 rounded-md font-mono">
                         {group.items.length}
                       </span>
-                      <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isDomainCollapsed ? '-rotate-90' : 'rotate-0'}`} />
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isGroupCollapsed ? '-rotate-90' : 'rotate-0'}`} />
                     </div>
                   </button>
                 ) : (
                   <div className="my-2 border-t border-temple-800/80 mx-2" />
                 )}
 
-                {/* Items in Domain */}
-                {!isDomainCollapsed && (
+                {/* Items in Family */}
+                {!isGroupCollapsed && (
                   <ul className="space-y-1">
                     {group.items.map((item, idx) => (
                       <DeskRow

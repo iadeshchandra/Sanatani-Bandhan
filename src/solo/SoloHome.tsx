@@ -28,6 +28,8 @@ import { MyPassesShelf } from './MyPassesShelf';
 import { FollowedTemplesStrip } from './FollowedTemplesStrip';
 import { OfflineSevakStatus } from '../components/common/OfflineSevakStatus';
 import { SoloUsualRow } from './SoloUsualRow';
+import { TodaysSadhanaCard } from './TodaysSadhanaCard';
+import { TodayAttentionCard } from './TodayAttentionCard';
 import { openDanaSheet } from '../lib/danaSheet';
 import {
   ChatFirstRunHint,
@@ -259,6 +261,13 @@ export const SoloHome: React.FC<{ goTab: (t: 'sadhana' | 'panchang' | 'panjika' 
           usage (cold start: the starter set, plainly labelled). */}
       <OfflineSevakStatus variant="bar" />
       <SoloUsualRow goTab={goTab} />
+
+      {/* Wave 1: the daily hero (Calm pattern) in its never-moving
+          slot — the first content card of the Personal pillar, every
+          day — with the one-question attention card (Notion ×
+          Headspace) directly beneath it. */}
+      <TodaysSadhanaCard goTab={goTab} />
+      <TodayAttentionCard />
 
       {/* Wallet glance — spec §1: balance DIRECTLY below the home header.
           One Big Number (30px) + 4 quick actions; whole card taps → Wallet. */}

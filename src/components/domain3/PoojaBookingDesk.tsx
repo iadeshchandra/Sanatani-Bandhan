@@ -33,7 +33,12 @@ import { useAuthWorkspace } from '../../context/AuthWorkspaceContext';
 import { useData } from '../../context/DataContext';
 import { safeExternalUrl } from '../../lib/safeUrl';
 import { WindowedNotice } from '../common/WindowedNotice';
-import { Chip, DeskHero } from '../common/ui';
+import { Chip, DeskHero, StatusChip } from '../common/ui';
+
+/** Wave 1 (Monday pattern): the booking status flow for one-tap
+ *  advance on the staff roster card. Cancelled is deliberately NOT in
+ *  the flow — cancelling stays a deliberate act with its own button. */
+const BOOKING_STATUS_FLOW = ['Pending', 'Confirmed', 'In-Progress', 'Completed'] as const;
 import { useLanguage } from '../../context/LanguageContext';
 import { openPlanUpgrade } from '../../billing/PlanUpgradeFlow';
 import { PoojaBooking, PurohitProfile } from '../../types';
@@ -1212,19 +1217,9 @@ export const PoojaBookingDesk: React.FC = () => {
                         </div>
                       </div>
 
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border ${
-                          b.status === 'Completed'
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                            : b.status === 'Confirmed'
-                            ? 'bg-sky-50 text-sky-700 border-sky-200'
-                            : b.status === 'In-Progress'
-                            ? 'bg-amber-50 text-amber-700 border-amber-200 animate-pulse'
-                            : 'bg-stone-100 text-temple-600 border-stone-300'
-                        }`}
-                      >
-                        {b.status || 'Pending'}
-                      </span>
+                      {/* Wave 1: the shared StatusChip (one tone map
+                          for every desk) replaces the hand-rolled span. */}
+                      <StatusChip status={b.status || 'Pending'} />
                     </div>
 
                     <div className="space-y-1.5 text-xs text-temple-700">
@@ -1421,21 +1416,17 @@ const RosterBookingCard: React.FC<{
             </div>
           </div>
 
-          <span
-            className={`px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider ${
-              booking.status === 'Completed'
-                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                : booking.status === 'Confirmed'
-                ? 'bg-blue-950 text-sky-600 border border-sky-200'
-                : booking.status === 'In-Progress'
-                ? 'bg-amber-50 text-amber-700 border border-amber-200 animate-pulse'
-                : booking.status === 'Cancelled'
-                ? 'bg-rose-50 text-rose-600 border border-rose-200'
-                : 'bg-stone-100 text-temple-600 border border-stone-300'
-            }`}
-          >
-            {booking.status || 'Pending'}
-          </span>
+          {/* Wave 1: shared StatusChip + one-tap advance along the
+              booking flow (the chip is a button only while a next
+              status exists; Completed/Cancelled render plain). */}
+          <StatusChip
+            status={booking.status || 'Pending'}
+            flow={BOOKING_STATUS_FLOW}
+            onAdvance={(next) =>
+              onUpdateStatus(next as 'Confirmed' | 'Completed' | 'In-Progress')
+            }
+            advanceTitle={t('surfaces.common.advanceStatus')}
+          />
         </div>
 
         {/* Details */}
