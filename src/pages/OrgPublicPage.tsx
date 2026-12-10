@@ -391,6 +391,19 @@ export const OrgPublicPageView: React.FC<OrgPublicPageViewProps> = ({
           </section>
         )}
 
+        {/* RULES-FEATURES (F5): the crowd note — the institution's own
+            words about typical crowds, beside the darshan timings.
+            Free text only; never a computed crowd level. */}
+        {page.crowdNote && (
+          <section className="bg-amber-50 rounded-3xl shadow-sm border border-amber-200 p-6 mt-4">
+            <h2 className="text-sm font-black uppercase tracking-widest text-stone-900 flex items-center gap-2 mb-2">
+              <span aria-hidden>🪔</span>
+              {T('orgpublic_crowdnote_title', `A note from the ${templeWord}`, 'প্রতিষ্ঠানের একটি নোট', 'संस्था की ओर से एक नोट')}
+            </h2>
+            <p className="text-[15px] leading-relaxed text-stone-700 whitespace-pre-wrap">{page.crowdNote}</p>
+          </section>
+        )}
+
         {/* ------------------------- DAILY AARTI + REMIND ME ------------------------- */}
         {/* Devotees see the published schedule with one-tap gentle reminders;
             trustees manage it inline (same pattern as OrgEventManager). */}

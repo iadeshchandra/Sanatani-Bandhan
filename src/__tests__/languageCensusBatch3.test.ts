@@ -25,6 +25,10 @@
  *      "Treasury posting failed — record kept locally, retry
  *      later.", for the filing-failure path at those two desks) —
  *      taking the total to 7,933).
+ *      RULES-PROGRAMME FEATURES (2026-12-10) adds 73 — the
+ *      surfaces.rulesFeatures bucket (Ask Purohitji sessions,
+ *      sadhana mentor shares, Vivah allied pool) — taking the
+ *      total from 8,257 to 8,330.
  *   2. FULL PARITY: every language's leaf-path set is identical to en's.
  *   3. NO EMPTY LEAVES: every value is a non-empty string.
  *
@@ -138,9 +142,9 @@ for (const [code, frags] of Object.entries(FRAGMENTS)) {
 }
 
 describe('full-dictionary census (Batch 3)', () => {
-  it('every language carries exactly 8,257 leaves', () => {
+  it('every language carries exactly 8,330 leaves', () => {
     for (const [code, m] of Object.entries(perLang)) {
-      expect({ code, leaves: m.size }).toEqual({ code, leaves: 8257 });
+      expect({ code, leaves: m.size }).toEqual({ code, leaves: 8330 });
     }
   });
   it('every language has the identical leaf-path set as en', () => {

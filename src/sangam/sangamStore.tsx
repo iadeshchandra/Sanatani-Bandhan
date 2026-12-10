@@ -14,6 +14,7 @@ import { toCloudComment, mergeComments, nextCommentCount } from './comments';
 import { toCloudPost, toCloudPostEdit, toCloudCommentEdit, toCloudFollow, toCloudCircle, toCloudEvent, toCloudReport } from './serializers';
 import { applyPostEdit, applyCommentEdit, removeComment, removePost } from './edits';
 import { applyMyVolunteerships, extractVolunteerPostIds, volunteerPostIdFromRef } from './sevaKarma';
+import { cleanCharter, cleanJoinQuestions } from '../chat/groups/groupService';
 
 /* Sangam store — the community's shared memory.
  * =====================================================================
@@ -75,8 +76,12 @@ interface SangamContextType extends SangamState {
   followTarget: (followerUid: string, targetType: 'org' | 'purohit' | 'jyotish', targetId: string, targetName: string) => Promise<void>;
   unfollowTarget: (followId: string) => Promise<void>;
   isFollowing: (targetType: string, targetId: string) => boolean;
-  joinCircle: (circleId: string, uid: string) => Promise<void>;
-  createCircle: (uid: string, name: string, circleName: string, topic: string, description: string) => Promise<SangamCircle>;
+  /** RULES-FEATURES (F4): `answers` ride on the member doc as
+   *  `joinAnswers` when the circle asks join questions. */
+  joinCircle: (circleId: string, uid: string, answers?: string[]) => Promise<void>;
+  /** RULES-FEATURES (F4): optional join gate — charter (≤10 rules) +
+   *  up to 3 join questions, cleaned with the chat-group helpers. */
+  createCircle: (uid: string, name: string, circleName: string, topic: string, description: string, gate?: { charter?: string[]; joinQuestions?: string[] }) => Promise<SangamCircle>;
   rsvpEvent: (eventId: string, uid: string) => Promise<void>;
   /**
    * EVENTS P1 — set (or clear, with null) my RSVP state on an event.
@@ -515,7 +520,7 @@ export const SangamProvider: React.FC<{ uid: string; children: React.ReactNode }
   const isFollowing = useCallback((targetType: string, targetId: string) =>
     follows.some((f) => f.targetType === targetType && f.targetId === targetId), [follows]);
 
-  const joinCircle = useCallback(async (circleId: string, uid: string) => {
+  const joinCircle = useCallback(async (circleId: string, uid: string, answers?: string[]) => {
     let added = false;
     setCircles((prev) => prev.map((c) => {
       if (c.id !== circleId || (c.members || []).includes(uid)) return c;
@@ -524,7 +529,14 @@ export const SangamProvider: React.FC<{ uid: string; children: React.ReactNode }
     }));
     if (navigator.onLine) {
       try {
-        await setDoc(doc(db, 'sangamCircles', circleId, 'members', uid), { uid, at: serverTimestamp() });
+        // RULES-FEATURES (F4): the member-doc create is pinned to
+        // uid/at/joinAnswers — answers ride only when the gate asked.
+        const joinAnswers = (answers ?? []).map((a) => a.trim().slice(0, 300)).slice(0, 3);
+        await setDoc(doc(db, 'sangamCircles', circleId, 'members', uid), {
+          uid,
+          at: serverTimestamp(),
+          ...(joinAnswers.some((a) => a.length > 0) ? { joinAnswers } : {}),
+        });
         // Make memberCount true in the cloud too — only when this join
         // actually added the member (rules permit exactly +1).
         if (added) {
@@ -536,10 +548,17 @@ export const SangamProvider: React.FC<{ uid: string; children: React.ReactNode }
     }
   }, []);
 
-  const createCircle = useCallback(async (uid: string, name: string, circleName: string, topic: string, description: string) => {
+  const createCircle = useCallback(async (uid: string, name: string, circleName: string, topic: string, description: string, gate?: { charter?: string[]; joinQuestions?: string[] }) => {
+    // RULES-FEATURES (F4): clean the gate with the SAME helpers the
+    // chat-group create uses (one rule per line, ≤10 rules ≤120 chars;
+    // ≤3 questions ≤140 chars) so both gates behave identically.
+    const charter = cleanCharter(gate?.charter);
+    const joinQuestions = cleanJoinQuestions(gate?.joinQuestions);
     const c: SangamCircle = {
       id: rid('circle'), name: circleName.trim(), topic, description: description.trim(),
       creatorUid: uid, creatorName: name, memberCount: 1, members: [uid], createdAt: now(), localOnly: true,
+      ...(charter.length > 0 ? { charter } : {}),
+      ...(joinQuestions.length > 0 ? { joinQuestions } : {}),
     };
     setCircles((prev) => [c, ...prev]);
     // AUDIT FIX #1: raw circle carries id/members/localOnly which the whitelist rejects.

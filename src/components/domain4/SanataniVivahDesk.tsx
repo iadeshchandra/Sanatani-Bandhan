@@ -61,13 +61,22 @@ import {
   type VivahPrivateState,
 } from '../../lib/vivahPrivate';
 import { openVivahaPlanning } from '../../lib/vivahCeremonyBridge';
+import {
+  alliedCards,
+  buildPoolCard,
+  publishPoolCard,
+  subscribeOwnPoolCard,
+  subscribePool,
+  unpublishPoolCard,
+  type PoolCard,
+} from '../../lib/vivahPool';
 import { generateVivahBiodataPDF } from '../../lib/vivahBiodataPdf';
 import { VerificationBadges, EndorsementsBlock, GunaMilanCardView, ATTESTATION_LABEL_KEY } from './VivahUpgradePanels';
 
 const VU = 'surfaces.vivahUpgrade';
 
 export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isOnline?: boolean }) {
-  const { currentDevotee, activeWorkspace, effectiveRole, checkPermission } = useAuthWorkspace();
+  const { currentDevotee, activeWorkspace, effectiveRole, checkPermission, firebaseUser } = useAuthWorkspace();
   const { addNotification } = useNotifications();
   const { t, language } = useLanguage();
   const { checkGate } = usePlanGate();
@@ -140,6 +149,63 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
     prefMinAge: '', prefMaxAge: '', prefLocations: '', prefEducation: '', prefManglikOk: true, prefNiceToHave: '',
     openToAlliedInstitutions: false,
   });
+
+  /* RULES-FEATURES (F6): the cross-institution pool. A REAL
+   * (non-anonymous) account is required by the read rule; demo
+   * workspaces never touch the pool at all. */
+  const realAccount = !!firebaseUser && !firebaseUser.isAnonymous;
+  const [poolCards, setPoolCards] = useState<PoolCard[]>([]);
+  const [myPoolCard, setMyPoolCard] = useState<PoolCard | null>(null);
+  const [poolBusy, setPoolBusy] = useState(false);
+
+  useEffect(() => {
+    if (!realAccount || isDemo) return;
+    return subscribePool(setPoolCards);
+  }, [realAccount, isDemo]);
+
+  useEffect(() => {
+    if (!realAccount || isDemo || !operatedProfile?.uid) return;
+    return subscribeOwnPoolCard(operatedProfile.uid, setMyPoolCard);
+  }, [realAccount, isDemo, operatedProfile?.uid]);
+
+  const doPublishPool = async () => {
+    if (!operatedProfile || !firebaseUser || !workspaceId || poolBusy) return;
+    const card = buildPoolCard({
+      authUid: firebaseUser.uid,
+      profileId: operatedProfile.uid,
+      profile: operatedProfile as VivahProfileLike,
+      workspaceId,
+      workspaceName: activeWorkspace?.name || '',
+      now: Date.now(),
+      existingCreatedAt: myPoolCard?.createdAt,
+    });
+    if (!card) {
+      showToast(t('surfaces.rulesFeatures.publishNeedsFlag'), 'error');
+      return;
+    }
+    setPoolBusy(true);
+    try {
+      await publishPoolCard(card);
+      showToast(t('surfaces.rulesFeatures.publishedToast'), 'success');
+    } catch {
+      showToast(t('surfaces.rulesFeatures.poolFailed'), 'error');
+    } finally {
+      setPoolBusy(false);
+    }
+  };
+
+  const doUnpublishPool = async () => {
+    if (!operatedProfile || poolBusy) return;
+    setPoolBusy(true);
+    try {
+      await unpublishPoolCard(operatedProfile.uid);
+      showToast(t('surfaces.rulesFeatures.unpublishedToast'), 'success');
+    } catch {
+      showToast(t('surfaces.rulesFeatures.poolFailed'), 'error');
+    } finally {
+      setPoolBusy(false);
+    }
+  };
 
   useEffect(() => {
     if (workspaceId && currentUser?.id) {
@@ -951,6 +1017,41 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
               )}
             </div>
           )}
+
+          {/* RULES-FEATURES (F6): publish to the allied-institutions
+              pool. The profile's own openToAlliedInstitutions flag is
+              the consent — no flag, no publish, and the panel says so.
+              Only the candidate publishes their own card; a guardian
+              sees the honest note instead. Demo never writes. */}
+          {operatedProfile && !isDemo && (
+            <div className="bg-temple-50 border border-temple-200 rounded-2xl p-5 space-y-3">
+              <h4 className="text-sm font-black text-temple-800">{t('surfaces.rulesFeatures.poolPublishTitle')}</h4>
+              {myRelation === 'guardian' ? (
+                <p className="text-[11px] font-medium text-temple-500 leading-relaxed">{t('surfaces.rulesFeatures.publishNeedsCandidate')}</p>
+              ) : !operatedProfile.openToAlliedInstitutions ? (
+                <p className="text-[11px] font-medium text-temple-500 leading-relaxed">{t('surfaces.rulesFeatures.publishNeedsFlag')}</p>
+              ) : myPoolCard ? (
+                <>
+                  <p className="text-[11px] font-bold text-emerald-700 flex items-center gap-1.5">
+                    <ShieldCheck size={12} /> {t('surfaces.rulesFeatures.publishedTag')}
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <button type="button" onClick={() => void doPublishPool()} disabled={poolBusy} className="flex-1 py-3.5 bg-white hover:bg-temple-100 text-temple-800 border border-temple-300 rounded-2xl text-xs font-black uppercase tracking-widest transition-colors disabled:opacity-50">
+                      {t('surfaces.rulesFeatures.republishBtn')}
+                    </button>
+                    <button type="button" onClick={() => void doUnpublishPool()} disabled={poolBusy} className="flex-1 py-3.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-2xl text-xs font-black uppercase tracking-widest transition-colors disabled:opacity-50">
+                      {t('surfaces.rulesFeatures.unpublishBtn')}
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <button type="button" onClick={() => void doPublishPool()} disabled={poolBusy} className="w-full py-4 bg-cta hover:bg-cta-hover text-white rounded-2xl text-xs font-black uppercase tracking-widest shadow-md transition-all disabled:opacity-50">
+                  {t('surfaces.rulesFeatures.publishBtn')}
+                </button>
+              )}
+              <p className="text-[11px] font-medium text-temple-400 leading-relaxed">{t('surfaces.rulesFeatures.poolIntro')}</p>
+            </div>
+          )}
         </div>
       )}
 
@@ -1265,6 +1366,65 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
                     <span className="text-[9px] font-black uppercase tracking-widest bg-amber-100 text-amber-800 px-2 py-1 rounded border border-amber-200 shrink-0">{t(`${VU}.underReviewChip`)}</span>
                   </div>
                 ))}
+            </div>
+          )}
+
+          {/* RULES-FEATURES (F6): the allied-institutions pool —
+              discovery cards other institutions' candidates chose to
+              publish. The card carries NO contact path by
+              construction; connecting flows through the candidate's
+              home institution, exactly as local connections do.
+              Real accounts only (the read rule); demo never reads. */}
+          {!isDemo && (
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-lg font-black text-temple-900">{t('surfaces.rulesFeatures.poolTitle')}</h3>
+                <p className="text-xs font-medium text-temple-500 mt-1 leading-relaxed">{t('surfaces.rulesFeatures.poolIntro')}</p>
+              </div>
+              {!realAccount ? (
+                <p className="text-xs font-bold text-temple-500 bg-white border border-dashed border-temple-300 rounded-2xl px-5 py-4">{t('surfaces.rulesFeatures.poolSignIn')}</p>
+              ) : alliedCards(poolCards, workspaceId || '').length === 0 ? (
+                <p className="text-xs font-bold text-temple-500 bg-white border border-dashed border-temple-300 rounded-2xl px-5 py-4">{t('surfaces.rulesFeatures.poolEmpty')}</p>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  {alliedCards(poolCards, workspaceId || '').map((card) => (
+                    <div key={card.profileId} className="bg-white rounded-3xl border border-temple-200 shadow-sm overflow-hidden flex flex-col">
+                      <div className="h-48 bg-temple-100 relative overflow-hidden">
+                        {card.photoUrl ? (
+                          <img src={card.photoUrl} alt="" className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-temple-50 to-temple-200">
+                            <UserCircle size={56} className="text-temple-600" />
+                          </div>
+                        )}
+                      </div>
+                      <div className="p-5 flex-1 flex flex-col gap-2">
+                        <h4 className="text-lg font-black text-temple-900 tracking-tight">{card.displayName}</h4>
+                        <div className="space-y-1.5 text-sm text-temple-700">
+                          {card.ageBand && (
+                            <p className="font-bold">{card.ageBand}</p>
+                          )}
+                          {card.gotra && (
+                            <p className="flex items-center gap-2"><Star size={14} className="text-rose-500 shrink-0" /> <span className="font-bold">{t('surfaces.vivahDesk.gotraWord')}: <span className="text-temple-900">{card.gotra}</span></span></p>
+                          )}
+                          {(card.rashi || card.nakshatra) && (
+                            <p className="text-xs font-bold text-temple-500">{[card.rashi, card.nakshatra].filter(Boolean).join(' · ')}</p>
+                          )}
+                          {card.locationText && (
+                            <p className="flex items-center gap-2"><MapPin size={14} className="text-temple-500 shrink-0" /> <span className="font-bold">{card.locationText}</span></p>
+                          )}
+                        </div>
+                        {card.verifiedByOrgName && (
+                          <p className="text-[10px] font-bold text-emerald-700 flex items-center gap-1 mt-auto pt-2">
+                            <ShieldCheck size={12} className="shrink-0" />
+                            {t('surfaces.rulesFeatures.verifiedBy').replace('{name}', card.verifiedByOrgName)}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </div>

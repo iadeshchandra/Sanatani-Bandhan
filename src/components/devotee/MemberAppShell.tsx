@@ -19,6 +19,7 @@ import PersonalSadhanaDesk from '../domain5/PersonalSadhanaDesk';
 import SanataniVivahDesk from '../domain4/SanataniVivahDesk';
 import { PurohitMarketDesk } from '../domain3/PurohitMarketDesk';
 import PurohitPortalUnified from '../domain3/PurohitPortalUnified';
+import { AskPurohitjiSection } from '../purohit/AskPurohitji';
 import SanataniSocialFeed from './SanataniSocialFeed';
 import { MemberPollsSection } from './MemberPolls';
 import { MySealedBidsSection } from './MySealedBids';
@@ -175,8 +176,10 @@ export default function MemberAppShell() {
             </div>
           </div>
         );
-      case 'PUROHIT': 
-        return <div className="h-full overflow-y-auto custom-scrollbar sb-sos-clear"><PurohitPortalUnified hidePortalBottomNav /></div>;
+      case 'PUROHIT':
+        // RULES-FEATURES (F1): Ask Purohitji sits at the head of the
+        // Purohit tab, above the portal, in the same scroll container.
+        return <div className="h-full overflow-y-auto custom-scrollbar sb-sos-clear"><AskPurohitjiSection /><PurohitPortalUnified hidePortalBottomNav /></div>;
       case 'SADHANA': 
         return <div className="h-full overflow-hidden"><PersonalSadhanaDesk /></div>;
       case 'PORTAL': 

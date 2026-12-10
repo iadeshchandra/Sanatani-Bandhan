@@ -94,6 +94,9 @@ export async function syncOrgPage(ws: WorkspaceConfig): Promise<void> {
         phone: ws.phone || '',
         website: (ws as any).website || '',
         darshanTimings: (ws as any).darshanTimings || [],
+        // RULES-FEATURES (F5): the crowd note rides the same projection
+        // (it is in ORG_PUBLIC_FIELDS and the orgPages rules whitelist).
+        crowdNote: (ws as any).crowdNote || '',
         galleryUrls: (ws as any).galleryUrls || [],
         registrationNo: (ws as any).trustRegNumber || '',
         eightyGRegistered: !!(ws as any).trust80GRegistered,

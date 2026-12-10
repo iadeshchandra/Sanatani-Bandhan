@@ -14,8 +14,11 @@ import { Modal, T, useLocaleText } from '../../solo/ui';
 import {
   markGroupDelivered,
   markGroupRead,
+  pinGroupMessage,
   sendGroupMessage,
   setGroupTyping,
+  toggleGroupReaction,
+  unpinGroupMessage,
 } from './groupService';
 import type { GroupChat } from './types';
 import { isGroupOpen, markGroupOpen, useGroupMessages, useGroupTypingLabel } from './useGroups';
@@ -28,7 +31,14 @@ import { uploadFile } from '../../lib/fileVault';
 import { buildVoiceMeta, isValidVoiceMeta } from '../voice';
 import { groupTypeIcon, typingLabel, type GroupMessage, type GroupType } from './types';
 import { gt } from './i18n';
-import { buildReplySnapshot } from '../chatKit';
+import {
+  REACTION_EMOJIS,
+  buildPinSnapshot,
+  buildReplySnapshot,
+  hasReacted,
+  isPinned,
+  summarizeReactions,
+} from '../chatKit';
 import { useLanguage } from '../../context/LanguageContext';
 import type { ReplySnapshot } from '../types';
 
@@ -45,6 +55,36 @@ const GroupQuoteBlock: React.FC<{ replyTo: ReplySnapshot; mine: boolean }> = ({ 
     {replyTo.text && <span className="block truncate opacity-90">{replyTo.text}</span>}
   </div>
 );
+
+/** RULES-FEATURES (F3) — aggregate reaction chips under a group
+ *  bubble, mirroring the DM thread: counts only, never names. */
+const GroupReactionChips: React.FC<{
+  list: string[] | undefined;
+  uid: string;
+  onToggle: (emoji: string, mine: boolean) => void;
+}> = ({ list, uid, onToggle }) => {
+  const summary = summarizeReactions(list, uid);
+  if (summary.length === 0) return null;
+  return (
+    <div className="flex flex-wrap gap-1 mt-1">
+      {summary.map((r) => (
+        <button
+          key={r.emoji}
+          type="button"
+          onClick={() => onToggle(r.emoji, r.mine)}
+          aria-pressed={r.mine}
+          className={`min-h-[32px] px-2 rounded-full text-xs font-bold border transition-colors ${
+            r.mine
+              ? 'bg-amber-100 border-amber-400 text-amber-900'
+              : 'bg-white border-stone-200 text-stone-600 hover:border-amber-300'
+          }`}
+        >
+          {r.emoji} {r.count}
+        </button>
+      ))}
+    </div>
+  );
+};
 
 /* ------------------------------------------------------------------ */
 /* Message state                                                       */
@@ -172,9 +212,12 @@ export const GroupThread: React.FC<{
   const { messages, loading } = useGroupMessages(groupId);
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
-  // WAVE 3 (W3.3): reply target (groups get reply-to; reactions/pins on
-  // the group doc are field-pinned by rules — see wave3 NOTES flag).
+  // WAVE 3 (W3.3): reply target. RULES-FEATURES (F3): reactions/pins
+  // now ride on the group doc too (rules member branch allows exactly
+  // pinnedMessages + reactions), same chatKit as the DM thread.
   const [replyTarget, setReplyTarget] = useState<ReplySnapshot | null>(null);
+  const [paletteFor, setPaletteFor] = useState<string | null>(null);
+  const [pinNote, setPinNote] = useState('');
   const [blessingOpen, setBlessingOpen] = useState(false);
   const [voiceOpen, setVoiceOpen] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -285,6 +328,36 @@ export const GroupThread: React.FC<{
     }
   };
 
+  /* RULES-FEATURES (F3) — chat-kit actions on the group doc. All
+   * writes follow the DM thread's best-effort discipline: a failed
+   * reaction/pin never blocks the conversation. */
+  const doToggleReaction = async (m: GroupMessage, emoji: string) => {
+    const mine = hasReacted(group?.reactions?.[m.id], emoji, uid);
+    try {
+      await toggleGroupReaction(groupId, m.id, emoji, uid, mine);
+    } catch { /* best-effort — the chip simply stays as it was */ }
+    setPaletteFor(null);
+  };
+
+  const doPin = async (m: GroupMessage) => {
+    try {
+      const ok = await pinGroupMessage(
+        groupId,
+        buildPinSnapshot(m, m.senderName, uid, Date.now()),
+      );
+      if (!ok) {
+        setPinNote(t('surfaces.wave3.pinFull'));
+        setTimeout(() => setPinNote(''), 3000);
+      }
+    } catch { /* best-effort */ }
+  };
+
+  const doUnpin = async (messageId: string) => {
+    try {
+      await unpinGroupMessage(groupId, messageId);
+    } catch { /* best-effort */ }
+  };
+
   // Suppress unused-import warning for the registry helper used via effects.
   void isGroupOpen;
 
@@ -324,6 +397,36 @@ export const GroupThread: React.FC<{
           ⓘ
         </button>
       </div>
+
+      {/* RULES-FEATURES (F3): pinned messages strip — snapshots from
+          the group doc, so it renders fully offline. */}
+      {(group?.pinnedMessages?.length ?? 0) > 0 && (
+        <div className="shrink-0 bg-amber-50 border-b border-amber-200 px-4 py-2 space-y-1">
+          <div className="text-[10px] font-black uppercase tracking-widest text-amber-800">
+            📌 {t('surfaces.wave3.pinnedTitle')}
+          </div>
+          {group!.pinnedMessages!.map((p) => (
+            <div key={p.messageId} className="flex items-center gap-2 text-xs text-stone-700">
+              <span className="flex-1 min-w-0 truncate">
+                <span className="font-bold">{p.senderName}:</span> {p.text}
+              </span>
+              <button
+                type="button"
+                onClick={() => void doUnpin(p.messageId)}
+                aria-label={t('surfaces.wave3.unpin')}
+                className="shrink-0 min-w-[32px] min-h-[32px] rounded-lg text-stone-400 hover:text-rose-600 font-bold"
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+      {pinNote && (
+        <div className="shrink-0 bg-amber-100 border-b border-amber-200 px-4 py-1.5 text-xs font-bold text-amber-900">
+          {pinNote}
+        </div>
+      )}
 
       {/* Messages */}
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
@@ -435,18 +538,64 @@ export const GroupThread: React.FC<{
                         </div>
                       </div>
                     )}
-                    {/* WAVE 3 (W3.3): the quiet reply affordance on
-                        free-form messages. */}
+                    {/* WAVE 3 (W3.3) reply + RULES-FEATURES (F3)
+                        reaction chips, palette and pin — the same
+                        chat-kit row the DM thread carries, writing to
+                        the group doc. */}
                     {(m.kind === 'text' || m.kind === 'voice') && (
-                      <div className={`flex ${mine ? 'justify-end' : ''}`}>
-                        <button
-                          type="button"
-                          onClick={() => setReplyTarget(buildReplySnapshot(m, m.senderName))}
-                          className="min-h-[32px] px-2 rounded-lg text-[11px] font-bold text-stone-400 hover:text-amber-800 hover:bg-amber-50"
-                        >
-                          ↩ {t('surfaces.wave3.reply')}
-                        </button>
-                      </div>
+                      <>
+                        <GroupReactionChips
+                          list={group?.reactions?.[m.id]}
+                          uid={uid}
+                          onToggle={(emoji) => void doToggleReaction(m, emoji)}
+                        />
+                        <div className={`flex items-center gap-1 mt-0.5 ${mine ? 'justify-end' : ''}`}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setReplyTarget(buildReplySnapshot(m, m.senderName));
+                              setPaletteFor(null);
+                            }}
+                            className="min-h-[32px] px-2 rounded-lg text-[11px] font-bold text-stone-400 hover:text-amber-800 hover:bg-amber-50"
+                          >
+                            ↩ {t('surfaces.wave3.reply')}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setPaletteFor(paletteFor === m.id ? null : m.id)}
+                            aria-expanded={paletteFor === m.id}
+                            className="min-h-[32px] px-2 rounded-lg text-[11px] font-bold text-stone-400 hover:text-amber-800 hover:bg-amber-50"
+                          >
+                            🙏 {t('surfaces.wave3.react')}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void (isPinned(group?.pinnedMessages, m.id) ? doUnpin(m.id) : doPin(m))}
+                            className="min-h-[32px] px-2 rounded-lg text-[11px] font-bold text-stone-400 hover:text-amber-800 hover:bg-amber-50"
+                          >
+                            📌 {isPinned(group?.pinnedMessages, m.id) ? t('surfaces.wave3.unpin') : t('surfaces.wave3.pin')}
+                          </button>
+                        </div>
+                        {paletteFor === m.id && (
+                          <div className={`flex gap-1 mt-1 ${mine ? 'justify-end' : ''}`}>
+                            {REACTION_EMOJIS.map((emoji) => (
+                              <button
+                                key={emoji}
+                                type="button"
+                                onClick={() => void doToggleReaction(m, emoji)}
+                                aria-pressed={hasReacted(group?.reactions?.[m.id], emoji, uid)}
+                                className={`w-11 h-11 min-h-[44px] min-w-[44px] rounded-full text-xl border flex items-center justify-center transition-colors ${
+                                  hasReacted(group?.reactions?.[m.id], emoji, uid)
+                                    ? 'bg-amber-100 border-amber-400'
+                                    : 'bg-white border-stone-200 hover:border-amber-300'
+                                }`}
+                              >
+                                {emoji}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </>
                     )}
                   </div>
                 </div>

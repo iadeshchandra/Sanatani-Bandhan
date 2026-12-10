@@ -264,6 +264,9 @@ export interface TranslationSchema {
     // board structure, day-first social home, family book, My Tithi,
     // discovery saved lists.
     wave3?: { [key: string]: string };
+    // Rules Programme FEATURES (2026-12-10): Ask Purohitji sessions,
+    // sadhana mentor shares, Vivah allied pool (F1/F2/F6 UI strings).
+    rulesFeatures?: { [key: string]: string };
     panchangSolo?: { [key: string]: string };
     panchangDesk?: { [key: string]: string };
     landing?: { [key: string]: string };

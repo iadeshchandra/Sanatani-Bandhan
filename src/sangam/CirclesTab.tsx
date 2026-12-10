@@ -5,7 +5,9 @@ import { CreateGroupSheet } from '../chat/groups/CreateGroupSheet';
 import { JoinGroupSheet } from '../chat/groups/JoinGroupSheet';
 import { CommunitiesUmbrella } from './CommunitiesUmbrella';
 import { useToast } from '../context/ToastContext';
+import { useLanguage } from '../context/LanguageContext';
 import type { ChatParticipant } from '../chat/types';
+import type { SangamCircle } from './types';
 
 /* Satsang Circles — topic/devotion-based groups.
  * =====================================================================
@@ -26,6 +28,7 @@ const TOPICS = [
 export const CirclesTab: React.FC<{ author: AuthorInfo }> = ({ author }) => {
   const { circles, joinCircle, createCircle } = useSangam();
   const { tr } = useLocaleText();
+  const { t } = useLanguage();
   const { showToast } = useToast();
   const [topicFilter, setTopicFilter] = useState('all');
   const [createOpen, setCreateOpen] = useState(false);
@@ -33,6 +36,13 @@ export const CirclesTab: React.FC<{ author: AuthorInfo }> = ({ author }) => {
   const [name, setName] = useState('');
   const [topic, setTopic] = useState('bhajan');
   const [desc, setDesc] = useState('');
+  // RULES-FEATURES (F4): the create form's join gate + the join gate
+  // itself — the same charter/questions pattern as chat groups (W3.2).
+  const [charterText, setCharterText] = useState('');
+  const [questions, setQuestions] = useState<string[]>(['', '', '']);
+  const [gateCircle, setGateCircle] = useState<SangamCircle | null>(null);
+  const [gateAnswers, setGateAnswers] = useState<string[]>([]);
+  const [gateAgreed, setGateAgreed] = useState(false);
   const [groupCircle, setGroupCircle] = useState<{ id: string; name: string } | null>(null);
 
   const selfInfo: ChatParticipant = {
@@ -46,9 +56,31 @@ export const CirclesTab: React.FC<{ author: AuthorInfo }> = ({ author }) => {
 
   const doCreate = async () => {
     if (!name.trim()) return;
-    const n = name, t = topic, d = desc;
-    setName(''); setDesc(''); setTopic('bhajan'); setCreateOpen(false); // close immediately — sync is best-effort
-    await createCircle(author.uid, author.name, n, t, d);
+    const n = name, tp = topic, d = desc;
+    const gate = { charter: charterText.split('\n'), joinQuestions: questions };
+    setName(''); setDesc(''); setTopic('bhajan'); setCharterText(''); setQuestions(['', '', '']); setCreateOpen(false); // close immediately — sync is best-effort
+    await createCircle(author.uid, author.name, n, tp, d, gate);
+  };
+
+  /* RULES-FEATURES (F4): a circle carrying a charter and/or questions
+   * opens the gate first (charter shown BEFORE joining, answers ride
+   * on the member doc); a circle without a gate joins as always. */
+  const startJoin = (c: SangamCircle) => {
+    if ((c.charter?.length ?? 0) > 0 || (c.joinQuestions?.length ?? 0) > 0) {
+      setGateCircle(c);
+      setGateAnswers((c.joinQuestions ?? []).map(() => ''));
+      setGateAgreed(false);
+    } else {
+      void joinCircle(c.id, author.uid);
+    }
+  };
+
+  const submitGate = async () => {
+    if (!gateCircle) return;
+    const c = gateCircle;
+    const answers = gateAnswers;
+    setGateCircle(null);
+    await joinCircle(c.id, author.uid, answers);
   };
 
   return (
@@ -95,6 +127,11 @@ export const CirclesTab: React.FC<{ author: AuthorInfo }> = ({ author }) => {
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xl" aria-hidden>{topicMeta?.icon || '🪔'}</span>
                     <h3 className="font-extrabold text-stone-800">{c.name}</h3>
+                    {(c.charter?.length ?? 0) > 0 && (
+                      <span className="text-[11px] font-bold text-amber-800 bg-amber-100 border border-amber-200 rounded-full px-2 py-0.5" title={t('surfaces.wave3.charterTitle')}>
+                        📜 {t('surfaces.wave3.charterTitle')}
+                      </span>
+                    )}
                   </div>
                   <p className="text-sm text-stone-600 mt-1">{c.description}</p>
                   <div className="text-[11px] text-stone-500 mt-1.5">
@@ -102,7 +139,7 @@ export const CirclesTab: React.FC<{ author: AuthorInfo }> = ({ author }) => {
                   </div>
                 </div>
                 <div className="flex flex-col gap-2 shrink-0">
-                  <Btn variant={joined ? 'ghost' : 'primary'} onClick={() => !joined && joinCircle(c.id, author.uid)} disabled={joined} className="!px-3">
+                  <Btn variant={joined ? 'ghost' : 'primary'} onClick={() => !joined && startJoin(c)} disabled={joined} className="!px-3">
                     {joined ? `✓ ${tr('Joined', 'যোগ দিয়েছেন', 'जुड़े')}` : tr('Join', 'যোগ দিন', 'जुड़ें')}
                   </Btn>
                   {joined && (
@@ -157,7 +194,107 @@ export const CirclesTab: React.FC<{ author: AuthorInfo }> = ({ author }) => {
             <Field label={<T en="What is this circle for?" bn="এই বৃত্ত কীসের জন্য?" hi="यह मंडल किस लिए है?" />}>
               <textarea value={desc} onChange={(e) => setDesc(e.target.value)} rows={3} maxLength={300} className={inputCls} />
             </Field>
+            {/* RULES-FEATURES (F4) — the join gate: charter + questions,
+                optional; shown to every future joiner BEFORE they join.
+                Same fields and wording as the chat-group create (W3.2). */}
+            <div>
+              <label className="text-sm font-bold text-stone-800 block mb-1.5">
+                📜 {t('surfaces.wave3.charterLabel')}
+              </label>
+              <p className="text-xs text-stone-500 mb-2">{t('surfaces.wave3.charterHint')}</p>
+              <textarea
+                value={charterText}
+                onChange={(e) => setCharterText(e.target.value)}
+                placeholder={t('surfaces.wave3.charterPlaceholder')}
+                rows={4}
+                maxLength={1200}
+                className={inputCls}
+              />
+            </div>
+            <div>
+              <div className="text-sm font-bold text-stone-800 mb-1.5">
+                🙏 {t('surfaces.wave3.questionsLabel')}
+              </div>
+              <p className="text-xs text-stone-500 mb-2">{t('surfaces.wave3.questionsHint')}</p>
+              <div className="space-y-2">
+                {questions.map((q, i) => (
+                  <input
+                    key={i}
+                    value={q}
+                    onChange={(e) => setQuestions((prev) => prev.map((x, j) => (j === i ? e.target.value : x)))}
+                    placeholder={t('surfaces.wave3.questionPlaceholder').replace('{n}', String(i + 1))}
+                    maxLength={140}
+                    className={inputCls}
+                  />
+                ))}
+              </div>
+            </div>
             <Btn onClick={doCreate} disabled={!name.trim()} className="w-full">⭕ {tr('Create circle', 'বৃত্ত তৈরি করুন', 'मंडल बनाएं')}</Btn>
+          </div>
+        </Modal>
+      )}
+
+      {/* RULES-FEATURES (F4): the join gate — mirrors JoinGroupSheet's
+          gate step: charter first, then the circle's questions, then
+          the agreement. Answers ride on the member doc (joinAnswers). */}
+      {gateCircle && (
+        <Modal onClose={() => setGateCircle(null)} title={gateCircle.name}>
+          <div className="py-1">
+            <p className="text-sm text-stone-500 leading-relaxed">{t('surfaces.wave3.gateIntro')}</p>
+
+            {(gateCircle.charter?.length ?? 0) > 0 && (
+              <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+                <div className="text-xs font-black uppercase tracking-widest text-amber-800 mb-2">
+                  📜 {t('surfaces.wave3.charterTitle')}
+                </div>
+                <ol className="list-decimal ml-5 space-y-1.5 text-sm text-stone-700 leading-relaxed">
+                  {gateCircle.charter!.map((rule, i) => (
+                    <li key={i}>{rule}</li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
+            {(gateCircle.joinQuestions?.length ?? 0) > 0 && (
+              <div className="mt-4 space-y-3">
+                {gateCircle.joinQuestions!.map((q, i) => (
+                  <div key={i}>
+                    <label className="text-sm font-bold text-stone-800 block mb-1.5">{q}</label>
+                    <input
+                      value={gateAnswers[i] ?? ''}
+                      onChange={(e) => setGateAnswers((prev) => prev.map((a, j) => (j === i ? e.target.value : a)))}
+                      maxLength={300}
+                      className={inputCls}
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {(gateCircle.charter?.length ?? 0) > 0 && (
+              <label className="mt-4 flex items-start gap-3 rounded-2xl border border-stone-200 bg-white p-3.5 cursor-pointer min-h-[52px]">
+                <input
+                  type="checkbox"
+                  checked={gateAgreed}
+                  onChange={(e) => setGateAgreed(e.target.checked)}
+                  className="mt-0.5 w-5 h-5 accent-amber-700 shrink-0"
+                />
+                <span className="text-sm font-semibold text-stone-700 leading-relaxed">
+                  {t('surfaces.wave3.gateAgree')}
+                </span>
+              </label>
+            )}
+
+            <Btn
+              onClick={submitGate}
+              disabled={(gateCircle.charter?.length ?? 0) > 0 && !gateAgreed}
+              className="w-full mt-4"
+            >
+              {`${t('surfaces.wave3.gateJoin')} · ${gateCircle.name}`}
+            </Btn>
+            <Btn variant="ghost" onClick={() => setGateCircle(null)} className="w-full mt-2">
+              {t('surfaces.wave3.gateBack')}
+            </Btn>
           </div>
         </Modal>
       )}

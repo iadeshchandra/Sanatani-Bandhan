@@ -164,6 +164,13 @@ export interface SangamCircle {
   members?: string[];
   createdAt: number;
   localOnly?: boolean;
+  /** RULES-FEATURES (F4) — the circle's own rules charter (≤10 short
+   *  rules), shown BEFORE anyone joins. Rides the sangamCircles create
+   *  whitelist (rules programme added `charter` + `joinQuestions`). */
+  charter?: string[];
+  /** RULES-FEATURES (F4) — up to 3 questions asked at the join gate;
+   *  answers ride on the member doc (`joinAnswers`). */
+  joinQuestions?: string[];
 }
 
 /**

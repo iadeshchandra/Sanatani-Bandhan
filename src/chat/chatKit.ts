@@ -9,8 +9,11 @@
  * - Messages are immutable — a reply quote rides on the NEW message.
  * - Reactions + pins live on the DM/org THREAD doc (`chats/{id}`),
  *   whose update rule lets participants change any field except
- *   `participants`. Group chats pin their group-doc fields (tkDiff),
- *   so groups get reply-to only.
+ *   `participants`. Group chats carry the SAME two fields on the
+ *   GROUP doc (`chatGroups/{id}`) — the rules programme (2026-12)
+ *   added a member update branch pinned to exactly
+ *   `pinnedMessages` + `reactions` (pins ≤3, reactions a map), so
+ *   groups get the full kit too (see rules-features NOTES, F3).
  */
 import type { ChatMessage, PinnedMessageSnapshot, ReplySnapshot } from './types';
 

@@ -273,7 +273,12 @@ describe('surfaces + vibe dict completeness (en/hi/bn authored)', () => {
     // family book, My Tithi evening-before, discovery saved lists),
     // in all 10 languages. en/hi/bn authored; gu/kn/ml/mr/sa/ta/te
     // are careful drafts (proofread follow-up).
-    expect(keysOf(en).length).toBe(2786);
+    // RULES-PROGRAMME FEATURES (2026-12-10) raises the slice pin to
+    // 2859: +73 leaves — the surfaces.rulesFeatures bucket (Ask
+    // Purohitji sessions, sadhana mentor shares, Vivah allied pool),
+    // in all 10 languages. en/hi/bn authored; gu/kn/ml/mr/sa/ta/te
+    // are careful drafts (proofread follow-up).
+    expect(keysOf(en).length).toBe(2859);
     for (const bucket of Object.keys(en)) {
       for (const leaf of Object.keys(en[bucket])) {
         for (const dict of [en, hi, bn]) {

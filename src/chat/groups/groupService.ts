@@ -16,6 +16,8 @@
 import { db } from '../../firebase';
 import {
   addDoc,
+  arrayRemove,
+  arrayUnion,
   collection,
   deleteDoc,
   doc,
@@ -33,7 +35,8 @@ import {
   type QuerySnapshot,
   type Unsubscribe,
 } from 'firebase/firestore';
-import type { ChatParticipant, MessageKind } from '../types';
+import type { ChatParticipant, MessageKind, PinnedMessageSnapshot } from '../types';
+import { applyPin, reactionEntry, removePin } from '../chatKit';
 import {
   generateInviteCode,
   isGroupAdmin,
@@ -85,6 +88,13 @@ function toGroupChat(id: string, data: DocumentData): GroupChat {
     lastDeliveredAt: data.lastDeliveredAt ?? {},
     typing: data.typing ?? {},
     archivedBy: data.archivedBy ?? [],
+    reactions:
+      data.reactions && typeof data.reactions === 'object'
+        ? (data.reactions as Record<string, string[]>)
+        : undefined,
+    pinnedMessages: Array.isArray(data.pinnedMessages)
+      ? (data.pinnedMessages as GroupChat['pinnedMessages'])
+      : undefined,
   };
 }
 
@@ -497,8 +507,8 @@ export interface GroupSendMeta {
   /** Voice-note attachment payload. */
   voiceMeta?: GroupMessage['voiceMeta'];
   /** WAVE 3 (W3.3) — reply quote snapshot (rides at create; group
-   *  messages are immutable and the group doc is field-pinned, so
-   *  groups get reply-to only — reactions/pins need a rules change). */
+   *  messages stay immutable — reactions/pins live on the group doc,
+   *  see the RULES-FEATURES (F3) section below). */
   replyTo?: GroupMessage['replyTo'];
 }
 
@@ -572,6 +582,54 @@ export async function postSystemMessage(
     createdAt: now,
     readBy: [actorUid],
   });
+}
+
+/* ------------------------------------------------------------------ */
+/* RULES-FEATURES (F3) — reactions + pinned messages (group-doc)       */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Toggle my reaction on a group message. Mirrors chatService's DM
+ * writer exactly: reactions live on the group doc as
+ * `reactions.{messageId}` — an array of "emoji|uid" strings — written
+ * with arrayUnion/arrayRemove so two members reacting at once can
+ * never clobber each other. The rules' member branch allows a diff of
+ * exactly `pinnedMessages` + `reactions`; the dot-path write touches
+ * only `reactions`, so it fits. `mine` is the caller's current state
+ * (from the live group doc), making the write a single atomic step.
+ */
+export async function toggleGroupReaction(
+  groupId: string,
+  messageId: string,
+  emoji: string,
+  uid: string,
+  mine: boolean,
+): Promise<void> {
+  const entry = reactionEntry(emoji, uid);
+  await updateDoc(groupDoc(groupId), {
+    [`reactions.${messageId}`]: mine ? arrayRemove(entry) : arrayUnion(entry),
+  });
+}
+
+/**
+ * Pin a message snapshot on the group doc (≤3 — chatKit.applyPin
+ * decides). Returns false when nothing changed (already pinned / cap
+ * reached) so the UI can say so instead of pretending.
+ */
+export async function pinGroupMessage(groupId: string, snap: PinnedMessageSnapshot): Promise<boolean> {
+  const docSnap = await getDoc(groupDoc(groupId));
+  const current = (docSnap.data()?.pinnedMessages ?? []) as PinnedMessageSnapshot[];
+  const next = applyPin(current, snap);
+  if (next === current) return false;
+  await updateDoc(groupDoc(groupId), { pinnedMessages: next });
+  return true;
+}
+
+/** Remove one pin from the group doc. */
+export async function unpinGroupMessage(groupId: string, messageId: string): Promise<void> {
+  const docSnap = await getDoc(groupDoc(groupId));
+  const current = (docSnap.data()?.pinnedMessages ?? []) as PinnedMessageSnapshot[];
+  await updateDoc(groupDoc(groupId), { pinnedMessages: removePin(current, messageId) });
 }
 
 /** Mark a group read for one member. */

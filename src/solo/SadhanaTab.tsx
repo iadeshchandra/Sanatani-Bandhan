@@ -6,6 +6,7 @@ import { Card, T, Btn, Field, inputCls, Empty, useLocaleText } from './ui';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
 import { playSoftBell } from '../lib/sacredAudio';
+import { SadhanaShareCards } from './SadhanaShareCards';
 
 /* SadhanaTab — japa counter, vrata observances, personal sankalpa.
  * =====================================================================
@@ -226,6 +227,12 @@ export const SadhanaTab: React.FC = () => {
             <span className="text-amber-700 text-xl shrink-0" aria-hidden>→</span>
           </button>
         </Card>
+
+        {/* RULES-FEATURES (F2): mentor shares — consent-declared
+            category sharing + the Ashirvad note thread. Renders only
+            for a real signed-in account; the practice data itself
+            never leaves this device. */}
+        <SadhanaShareCards />
       </div>
     );
   };

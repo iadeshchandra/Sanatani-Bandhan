@@ -6,8 +6,8 @@
  *
  * PUBLIC/PRIVATE SPLIT (see src/lib/orgPublic.ts):
  *   - Workspace-doc fields (tagline, website, publicSlug, darshanTimings,
- *     galleryUrls, address, phone, pincode) are saved to `workspaces/{id}`
- *     then projected to `orgPages/{id}` via syncOrgPage().
+ *     crowdNote, galleryUrls, address, phone, pincode) are saved to
+ *     `workspaces/{id}` then projected to `orgPages/{id}` via syncOrgPage().
  *   - `upcomingEvents` is published content owned by the page itself — it is
  *     written DIRECTLY to `orgPages/{id}` (merge) so a re-sync never wipes
  *     trustee-published events.
@@ -92,6 +92,9 @@ export const OrgPublicProfileSection: React.FC<{ isAdmin: boolean }> = ({ isAdmi
   const [address, setAddress] = useState('');
   const [pincode, setPincode] = useState('');
   const [timings, setTimings] = useState<PublicTiming[]>([]);
+  // RULES-FEATURES (F5): the crowd note — the institution's own words
+  // about typical crowds, projected to orgPages via syncOrgPage.
+  const [crowdNote, setCrowdNote] = useState('');
   const [gallery, setGallery] = useState<string[]>([]);
   const [events, setEvents] = useState<PublicEventItem[]>([]);
   const [saving, setSaving] = useState(false);
@@ -109,6 +112,7 @@ export const OrgPublicProfileSection: React.FC<{ isAdmin: boolean }> = ({ isAdmi
     setAddress(ws.address || '');
     setPincode(ws.pincode || '');
     setTimings(Array.isArray(ws.darshanTimings) ? ws.darshanTimings : []);
+    setCrowdNote(typeof ws.crowdNote === 'string' ? ws.crowdNote : '');
     setGallery(Array.isArray(ws.galleryUrls) ? ws.galleryUrls.slice(0, MAX_GALLERY_IMAGES) : []);
     (async () => {
       try {
@@ -201,6 +205,7 @@ export const OrgPublicProfileSection: React.FC<{ isAdmin: boolean }> = ({ isAdmi
         website: website.trim(),
         publicSlug: cleanSlug,
         darshanTimings: cleanTimings,
+        crowdNote: crowdNote.trim().slice(0, 280),
         galleryUrls: gallery.slice(0, MAX_GALLERY_IMAGES),
         address: address.trim(),
         phone: phone.trim(),
@@ -365,6 +370,27 @@ export const OrgPublicProfileSection: React.FC<{ isAdmin: boolean }> = ({ isAdmi
               <Plus size={14} /> {T('orgpp_add_timing', 'Add timing', 'সময় যোগ করুন', 'समय जोड़ें')}
             </button>
           )}
+        </div>
+
+        {/* RULES-FEATURES (F5): crowd note — free text in the
+            institution's own words; shown on the public page beside
+            the darshan timings. Never a computed crowd level. */}
+        <div>
+          <label className={labelCls}>
+            {T('orgpp_crowdnote', 'Crowd note (your own words)', 'ভিড়ের নোট (নিজের ভাষায়)', 'भीड़ नोट (अपने शब्दों में)')}
+          </label>
+          <textarea
+            value={crowdNote}
+            disabled={!isAdmin}
+            onChange={(e) => setCrowdNote(e.target.value)}
+            placeholder={T('orgpp_crowdnote_ph', 'e.g. Saturdays are very crowded after 10 am — mornings are peaceful.', 'যেমন শনিবার সকাল ১০টার পর খুব ভিড় হয় — সকালটা শান্ত থাকে।', 'जैसे शनिवार को सुबह 10 बजे के बाद बहुत भीड़ होती है — सुबह शांत रहती है।')}
+            className={inputCls}
+            rows={3}
+            maxLength={280}
+          />
+          <p className="text-[11px] font-bold text-gray-400 mt-1.5">
+            {T('orgpp_crowdnote_hint', 'Shown on your public page near the darshan timings, exactly as you write it. Leave empty to hide.', 'আপনার পাবলিক পেজে দর্শনের সময়ের পাশে ঠিক যেভাবে লিখবেন সেভাবেই দেখা যাবে। লুকাতে খালি রাখুন।', 'आपके सार्वजनिक पेज पर दर्शन समय के पास ठीक वैसा ही दिखेगा जैसा आप लिखेंगे। छिपाने के लिए खाली छोड़ें।')}
+          </p>
         </div>
 
         {/* gallery */}

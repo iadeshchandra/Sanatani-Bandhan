@@ -107,7 +107,8 @@ export function toCloudFollow(f: SangamFollow): Record<string, unknown> {
 
 /**
  * sangamCircles create whitelist:
- * name, topic, description, creatorUid, creatorName, memberCount, createdAt
+ * name, topic, description, creatorUid, creatorName, memberCount, createdAt,
+ * charter, joinQuestions (RULES-FEATURES F4 — rules programme)
  */
 export function toCloudCircle(c: SangamCircle): Record<string, unknown> {
   return stripUndefined({
@@ -118,6 +119,8 @@ export function toCloudCircle(c: SangamCircle): Record<string, unknown> {
     creatorName: c.creatorName,
     memberCount: c.memberCount,
     createdAt: c.createdAt,
+    charter: c.charter && c.charter.length > 0 ? c.charter : undefined,
+    joinQuestions: c.joinQuestions && c.joinQuestions.length > 0 ? c.joinQuestions : undefined,
   });
 }
 

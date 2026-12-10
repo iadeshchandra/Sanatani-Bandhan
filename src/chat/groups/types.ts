@@ -9,7 +9,7 @@
  * for the Firestore rules `in` checks. Every read/write path filters
  * through isGroupMember().
  */
-import type { ChatMessage, ChatParticipant, MessageKind } from '../types';
+import type { ChatMessage, ChatParticipant, MessageKind, PinnedMessageSnapshot } from '../types';
 
 /** Group flavour — drives the icon, the default name hints, and the invite framing. */
 export type GroupType = 'family' | 'satsang' | 'temple' | 'yatra' | 'custom';
@@ -57,6 +57,13 @@ export interface GroupChat {
   /** uid -> typing boolean (ephemeral) */
   typing?: Record<string, boolean>;
   archivedBy?: string[];
+  /** RULES-FEATURES (F3) — reactions carried on the group doc, exactly
+   *  as chatKit models them for thread docs: messageId -> list of
+   *  "emoji|uid" entries. The rules' member update branch allows
+   *  members to change ONLY `pinnedMessages` + `reactions`. */
+  reactions?: Record<string, string[]>;
+  /** RULES-FEATURES (F3) — pinned message snapshots (≤3, chatKit). */
+  pinnedMessages?: PinnedMessageSnapshot[];
 }
 
 /** Group messages carry sender attribution — every bubble knows its voice. */
