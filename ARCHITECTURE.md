@@ -1164,3 +1164,16 @@ geometry only — no behaviour, data or rules changes.
 - **orgPages `crowdNote`:** trustee-published typical-crowd note; added to the rules whitelist and `ORG_PUBLIC_FIELDS` together; write permission unchanged.
 - **vivahPool/{profileId}:** owner-published discovery docs, opt-in flag required, 15 display-safe fields pinned by `VIVAH_POOL_FIELDS()` — no contact field is storable; reads need a real account. Home `vivah_profiles` stay tenant-locked.
 - Every new write requires a real signed-in account; demo/anonymous gain nothing. Contract: `src/lib/__tests__/rulesProgramme.contract.test.ts`.
+
+## Rules-programme features — the six halves (2026-12-10)
+
+Built on the rules programme that went live the same morning (owner-published via the Firebase Console after two CI read-back failures; discriminating probe: purohitSessions 200/404).
+
+- **F1 Ask Purohitji:** `lib/purohitSessions.ts` + `components/purohit/AskPurohitji.tsx` at the head of the PUROHIT tab. Sessions public-read; sign-in only at the Ask tap; purohit answers/hides. The public answered list uses the rules-provable query (hidden == false + answerText > ''); it needs the composite index (hidden, answerText) — Google's one-click create link was handed to the owner; until it exists the panel shows its honest empty state. Hiding an unanswered question settles answerText to '' in the same write (the rule demands a string).
+- **F2 Mentor shares:** `lib/sadhanaShares.ts` + `solo/SadhanaShareCards.tsx` at the foot of SadhanaTab. The share doc carries uids + categories only — no practice data, no names (names resolve from the public purohits directory). Consent = devotee create/revoke; the mentor's only write is one appended Ashirvad note with byUid == caller.
+- **F3 Group reactions/pins:** group doc carries reactions/pinnedMessages; groupService mirrors the DM writers; GroupThread reuses the kit UI and the surfaces.wave3 strings.
+- **F4 Circle gate:** charter + ≤3 questions at create (chat-gate helpers/wording); joining a gated circle answers first, written as joinAnswers on the member doc.
+- **F5 crowdNote:** trustee editor field → the same orgPage writer; the public page renders it verbatim beside Darshan Timings.
+- **F6 Vivah pool:** `lib/vivahPool.ts` builds exactly the 15 VIVAH_POOL_FIELDS and refuses without the profile's openToAlliedInstitutions flag; publish panel in MY_PROFILE (candidate-only; guardians see the honest note); allied browse queries openToAlliedInstitutions == true; unpublish deletes the doc. Contact still flows through the home institution.
+- **i18n:** +73 leaves × 10 (census 8,257 → 8,330; surfaces pin 2,786 → 2,859): bucket surfaces.rulesFeatures. en/hi/bn authored; the other 7 are drafts in the proofread queue.
+- **Files:** 33 paths. No rules change, no new collection beyond the rules programme's own, no seed file touched.

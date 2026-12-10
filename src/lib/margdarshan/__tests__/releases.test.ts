@@ -48,7 +48,7 @@ const allItems = RELEASES.flatMap((r) =>
 );
 
 describe("What's New — the seed entries", () => {
-  it('carries the shipped arc: 83 releases, 184 items', () => {
+  it('carries the shipped arc: 84 releases, 186 items', () => {
     // ACCOUNT INTEGRITY PHASE 2 (2026-12-02): +1 release, +2 items
     // (phone claim + family-link-by-phone restored).
     // MAKER–CHECKER PHASE 1 (2026-12-02): +1 release, +1 item (the
@@ -61,11 +61,11 @@ describe("What's New — the seed entries", () => {
     // PENDING-STAMP placeholder convention as above.
     // ACCOUNT INTEGRITY PHASE 3 (2026-12-06): +1 release, +2 items
     // (email linking sheet + Profile sign-in ways row).
-    expect(RELEASES).toHaveLength(83);
-    expect(allItems).toHaveLength(184);
+    expect(RELEASES).toHaveLength(84);
+    expect(allItems).toHaveLength(186);
     expect(
       RELEASES.reduce((n, r) => n + releaseItemCount(r), 0)
-    ).toBe(184);
+    ).toBe(186);
   });
 
   it('versions are unique, real-stamp shaped, and newest-first', () => {
