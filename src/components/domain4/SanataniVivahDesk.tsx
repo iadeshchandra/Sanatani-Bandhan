@@ -1724,7 +1724,7 @@ export default function SanataniVivahDesk({ isOnline = navigator.onLine }: { isO
             <DirectMessageChat 
               recipientId={activeChatProfile.uid}
               recipientName={activeChatProfile.name}
-              recipientPhone={activeChatProfile.phone || '919876543210'}
+              recipientPhone={activeChatProfile.phone || ''}
               contextType="VIVAH"
               onClose={() => setActiveChatProfile(null)}
             />

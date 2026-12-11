@@ -220,10 +220,12 @@ export const DirectMessageChat: React.FC<DirectMessageChatProps> = ({
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={handleWhatsApp} className="p-2 bg-green-50 text-green-600 hover:bg-green-100 rounded-xl transition-colors border border-green-200 shadow-sm flex items-center gap-1.5 px-3">
-            <MessageSquare size={14} />
-            <span className="text-[10px] font-black uppercase tracking-widest hidden sm:block">WhatsApp</span>
-          </button>
+          {recipientPhone && (
+            <button onClick={handleWhatsApp} className="p-2 bg-green-50 text-green-600 hover:bg-green-100 rounded-xl transition-colors border border-green-200 shadow-sm flex items-center gap-1.5 px-3">
+              <MessageSquare size={14} />
+              <span className="text-[10px] font-black uppercase tracking-widest hidden sm:block">WhatsApp</span>
+            </button>
+          )}
           {onClose && (
             <button onClick={onClose} className="p-2 bg-temple-100 text-temple-600 hover:bg-temple-200 rounded-xl transition-colors">
               <X size={16} />

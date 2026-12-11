@@ -1480,7 +1480,7 @@ export const SanataniSocialFeed: React.FC = () => {
             <DirectMessageChat 
               recipientId={activeChatUser.id}
               recipientName={activeChatUser.name}
-              recipientPhone="919876543210"
+              recipientPhone=""
               contextType="SOCIAL"
               onClose={() => setActiveChatUser(null)}
             />
