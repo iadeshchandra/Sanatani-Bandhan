@@ -26,6 +26,10 @@ jest.mock('firebase/firestore', () => ({
 
 jest.mock('../firebase', () => ({ db: {} }));
 
+// OrgPublicPage -> TransparencyBoard -> publishedAccountsStore reaches
+// src/lib/firebase (import.meta.env, unloadable under jest CJS).
+jest.mock('../lib/firebase', () => ({ db: {}, auth: {}, app: {}, storage: {} }));
+
 // OrgLogo pulls in orgBranding → idb-keyval (ESM, unloadable in jest);
 // the logo itself is not under test here.
 jest.mock('../components/common/OrgLogo', () => ({

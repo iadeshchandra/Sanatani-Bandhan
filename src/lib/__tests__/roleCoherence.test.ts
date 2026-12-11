@@ -244,8 +244,12 @@ describe('D4/D2 — source pins: mount guards and palette gates say the same thi
   });
 
   it('App.tsx: Accountant mounts Campaigns and Assets', () => {
+    // Blueprint B: campaigns is in AUDITOR_READ_DESKS, so the mount
+    // guard admits the read-only Auditor alongside the finance roles
+    // (nav and mount agree — deskVisibility.ts). Pin updated
+    // 2026-12-11 (defects batch triage).
     expect(app).toContain(
-      "checkPermission(['ACCOUNTANT', 'MANAGER', 'TRUSTEE']) ? <MandirCampaignsDesk />",
+      "checkPermission(['ACCOUNTANT', 'MANAGER', 'TRUSTEE', 'Auditor']) ? <MandirCampaignsDesk />",
     );
     expect(app).toContain(
       "checkPermission(['ACCOUNTANT', 'MANAGER', 'TRUSTEE']) ? <AssetInventoryDesk />",
@@ -253,7 +257,9 @@ describe('D4/D2 — source pins: mount guards and palette gates say the same thi
   });
 
   it('CommandPalette: desks are role-filtered through the shared helper', () => {
-    expect(palette).toContain('isDeskVisibleForRole(m, effectiveRole, checkPermission)');
+    // The helper gained a desk-scope options argument (Blueprint B
+    // member scope); the delegation law is unchanged.
+    expect(palette).toContain('isDeskVisibleForRole(m, effectiveRole, checkPermission, deskAccess)');
   });
 
   it('CommandPalette: quick actions are gated by the mount-guard sets', () => {
@@ -265,7 +271,7 @@ describe('D4/D2 — source pins: mount guards and palette gates say the same thi
 
   it('Sidebar: the role decision is delegated to the same shared helper (no second copy)', () => {
     expect(sidebar).toContain(
-      'isDeskVisibleForRole(m, effectiveRole, checkPermission)',
+      'isDeskVisibleForRole(m, effectiveRole, checkPermission, {',
     );
   });
 });

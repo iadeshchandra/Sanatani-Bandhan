@@ -15,6 +15,19 @@ jest.mock('firebase/firestore', () => ({
 
 let mockCurrentUser: { uid: string } | null = { uid: 'user-1' };
 
+// OfflineSyncManager imports src/lib/firebase (not src/firebase);
+// that module reads import.meta.env and cannot load under jest CJS.
+jest.mock('../src/lib/firebase', () => ({
+  db: { _type: 'MOCK_DB' },
+  auth: {
+    get currentUser() {
+      return mockCurrentUser;
+    }
+  },
+  app: {},
+  storage: {},
+}));
+
 jest.mock('../src/firebase', () => ({
   db: { _type: 'MOCK_DB' },
   auth: {

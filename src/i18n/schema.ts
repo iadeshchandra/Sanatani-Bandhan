@@ -385,6 +385,7 @@ export interface TranslationSchema {
     errExpiredActionCode: string;
     errInvalidActionCode: string;
     errQuotaExceeded: string;
+    errGoogleTimeout: string;
     errGeneric: string;
     identity: string;
     password: string;

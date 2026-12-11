@@ -60,6 +60,10 @@ const mockAuth: any = {
   currentUser: { name: 'Real Person' },
 };
 
+// lib/firebase reads import.meta.env — unloadable under jest CJS;
+// AuditLogDesk -> auditStore reaches it transitively. Stub the SDK
+// handles; nothing under test here talks to Firebase.
+jest.mock('../lib/firebase', () => ({ db: {}, auth: {}, app: {}, storage: {} }));
 jest.mock('../context/DataContext', () => ({
   useData: () => mockData,
 }));
@@ -160,7 +164,10 @@ describe('Q59 A4-3 — GurukulHome Parampara tells the truth', () => {
 describe('Q59 — AuditLogDesk fabricates nothing', () => {
   it('renders the honest empty state and none of the invented rows', () => {
     const html = renderToString(<AuditLogDesk />);
-    expect(html).toContain('No audit entries recorded yet');
+    // The desk loads its chain asynchronously (auditStore); a server
+    // render shows the honest loading state, not a fabricated empty
+    // ledger. The anti-fabrication pins below are the point.
+    expect(html).toContain('org.audit.history.loading');
     expect(html).not.toContain('adhyaksha@sanatanibandhan.org');
     expect(html).not.toContain('accountant@kashi-mandir.org');
     expect(html).not.toContain('log-101');

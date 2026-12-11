@@ -423,7 +423,7 @@ export const KpiGrid: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavi
           >
             <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.reservedSankalps')}</span>
             <div className="flex items-end justify-between mt-1">
-              <span className="text-2xl font-bold text-temple-900"><CountUp value={poojaBookings.length} /></span>
+              <span className="text-2xl font-bold text-temple-900"><CountUp value={collectionWindows.puja_bookings.total ?? poojaBookings.length} /></span>
               {/* F-DASH-5: a red "Active" pill on a zero count reads as an alert.
                   Zero-states stay quiet and neutral. */}
               {poojaBookings.length > 0 ? (
@@ -636,7 +636,7 @@ export const TrusteeDayBand: React.FC<{
           >
             <span className="text-[10px] font-bold text-temple-600 uppercase tracking-widest">{t('surfaces.roleHome.reservedSankalps')}</span>
             <div className="flex items-end justify-between mt-1">
-              <span className="text-2xl font-black text-temple-900 tnum"><CountUp value={poojaBookings.length} /></span>
+              <span className="text-2xl font-black text-temple-900 tnum"><CountUp value={collectionWindows.puja_bookings.total ?? poojaBookings.length} /></span>
               {/* F-DASH-5: a red "Active" pill on a zero count reads as an alert.
                   Zero-states stay quiet and neutral. */}
               {poojaBookings.length > 0 ? (

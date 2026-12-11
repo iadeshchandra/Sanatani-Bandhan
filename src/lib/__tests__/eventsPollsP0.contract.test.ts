@@ -11,6 +11,9 @@
  *   - public event counters move only with their RSVP records;
  *   - the clients write the shapes the rules expect, and the copy
  *     tells the truth about what the mechanisms do.
+ * Pins refreshed 2026-12-11 (defects batch triage): the rules
+ * diet rewrote these checks in helper form (uidIs / tkNewGet /
+ * resExpiresAtTs) with identical semantics.
  */
 import * as fs from 'fs';
 import * as path from 'path';
@@ -29,7 +32,7 @@ describe('P-L1: polls rules are scoped to the poll’s own workspace', () => {
   });
   it('the ballot box exists: one vote doc per voter, create-only, never editable', () => {
     expect(rules).toMatch(/match \/votes\/\{voterUid\}/);
-    expect(rules).toMatch(/allow create: if voterUid == request\.auth\.uid && pollBallotOk\(pollId\)/);
+    expect(rules).toMatch(/allow create: if uidIs\(voterUid\) && pollBallotOk\(pollId\);/);
     const votesBlock = rules.slice(rules.indexOf('match /votes/{voterUid}'));
     expect(votesBlock.slice(0, 900)).toMatch(/allow update, delete: if false/);
   });
@@ -40,7 +43,7 @@ describe('P-L1: polls rules are scoped to the poll’s own workspace', () => {
   });
   it('deadline conclusion is open to any member but rules-verified', () => {
     expect(rules).toMatch(/function pollAutoConcludeOk\(\)/);
-    expect(rules).toMatch(/request\.time >= resource\.data\.get\('expiresAtTs'\)/);
+    expect(rules).toMatch(/request\.time >= resExpiresAtTs\(\);/);
   });
   it('a poll with ballots can never be deleted (archive-only history)', () => {
     expect(rules).toMatch(/allow delete: if pollCommittee\(docWs\(\)\) && pollBaseTotal\(resource\.data\) == 0/);
@@ -58,7 +61,7 @@ describe('resolutions: dedicated rules-pinned block', () => {
   it('votes are pinned: own uid only, tally moves with the map, deadline frozen', () => {
     expect(rules).toMatch(/function resVoteOk\(\)/);
     expect(rules).toMatch(/newV\.diff\(oldV\)\.addedKeys\(\)\.hasOnly\(\[uid\]\)/);
-    expect(rules).toMatch(/request\.time < resource\.data\.get\('expiresAtTs'\)/);
+    expect(rules).toMatch(/request\.time < resExpiresAtTs\(\)\);/);
   });
   it('conclusion is recomputed by the rules (quorum + outcome)', () => {
     expect(rules).toMatch(/function resConcludeOk\(\)/);
@@ -99,8 +102,8 @@ describe('events: counters are anchored to real RSVP records', () => {
     expect(read('src/sangam/sangamStore.tsx')).toMatch(/writeBatch/);
   });
   it('L8: the official badge requires a matching org and its trustee', () => {
-    expect(rules).toMatch(/get\('isOfficial', false\) != true/);
-    expect(rules).toMatch(/isOrgTrustee\(request\.resource\.data\.get\('orgId', ''\)\)\)\)/);
+    expect(rules).toMatch(/tkNewGet\('isOfficial', false\) != true/);
+    expect(rules).toMatch(/isOrgTrustee\(reqOrgId\(\)\)\)/);
   });
 });
 

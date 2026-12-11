@@ -65,8 +65,12 @@ export const PanchayatPollingDesk: React.FC = () => {
       expiresAt: Date.now() + (deadlineDays * 24 * 60 * 60 * 1000)
     };
 
-    addResolution(newRes as Omit<TrusteeResolution, 'id'>);
-    showToast("Resolution Proposed Successfully", "success");
+    // Defects batch (2026-12-11): addResolution returns false when the
+    // quota gate refuses (it toasts the reason itself). The desk used
+    // to ignore that, claim success, close the form and discard the
+    // trustee's input. On refusal: stay open, keep the input, claim
+    // nothing. On acceptance the settle toast comes from DataContext.
+    if (!addResolution(newRes as Omit<TrusteeResolution, 'id'>)) return;
     setIsAddModalOpen(false);
     setTitle('');
     setDescription('');

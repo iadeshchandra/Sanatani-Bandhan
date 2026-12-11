@@ -77,6 +77,8 @@ export const ORG_PUBLIC_FIELDS = [
   'eightyGURN',
   'twelveARegistered',
   'verified',
+  'pinnedAarti',
+  'aartiSchedules',
   'crowdNote',
   'updatedAt',
 ] as const;

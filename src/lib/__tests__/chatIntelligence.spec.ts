@@ -167,14 +167,16 @@ describe('generateChatInsights', () => {
   });
 
   it('suggests a blessing when a festival is within 7 days and chats are recent', () => {
-    // Diwali / Kali Puja fall on 2026-11-08; NOW is 2026-11-05.
+    // NOW is 2026-11-05. The earliest festival inside the 7-day
+    // window is Dhanteras (2026-11-06), the opening of Diwali week —
+    // the blessing names it; Diwali itself falls on 2026-11-08.
     const out = generateChatInsights(
       'solo',
       snap({
         threads: [{ id: 't1', lastMessageAt: NOW.getTime() - 2 * DAY }],
       })
     );
-    const hit = out.find((i) => i.dedupeKey === 'chat:blessing:2026-11-08');
+    const hit = out.find((i) => i.dedupeKey === 'chat:blessing:2026-11-06');
     expect(hit).toBeDefined();
     expect(hit!.severity).toBe('info');
     expect(hit!.message.en).toMatch(/blessing card/i);

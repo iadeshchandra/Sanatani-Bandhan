@@ -6,7 +6,7 @@
  * no emoji). All popup failure modes render through the shared
  * friendlyAuthError mapper (lib/friendlyAuthError.ts), in-language.
  */
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { signInWithGoogle, GoogleAuthResult } from '../../lib/googleAuth';
 import { useLanguage } from '../../context/LanguageContext';
@@ -57,6 +57,24 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
 }) => {
   const { t } = useLanguage();
   const [busy, setBusy] = useState(false);
+  // Defects batch (2026-12-11): the popup promise can hang forever —
+  // when the user closes the Google popup and the browser/Firebase
+  // popup-close detection fails (observed twice on 2026-12-05), the
+  // promise never settles, `finally` never runs, and the button sat
+  // on "Connecting to Google…" until reload. Recovery is state-only:
+  // a watchdog (and a focus-return check — focus comes back to this
+  // window when the popup closes) resets `busy` and says so honestly.
+  // The attempt itself is NOT cancelled: if it settles late, its
+  // success/error still flows through the normal path exactly once.
+  const attemptRef = useRef(0);
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  const clearWatchdog = () => {
+    timersRef.current.forEach(clearTimeout);
+    timersRef.current = [];
+  };
+
+  useEffect(() => clearWatchdog, []);
 
   const label =
     mode === 'purohit'
@@ -72,6 +90,27 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
   const handleClick = async () => {
     if (busy || disabled) return;
     setBusy(true);
+    const attempt = ++attemptRef.current;
+    let recovered = false;
+    const recover = () => {
+      if (recovered || attemptRef.current !== attempt) return;
+      recovered = true;
+      setBusy(false);
+      onError?.(t('auth.errGoogleTimeout'));
+    };
+    // Hard watchdog: generous enough for account choice + password +
+    // 2-Step on a phone, finite enough that a hung popup frees the
+    // button without a reload.
+    timersRef.current.push(setTimeout(recover, 90_000));
+    // Focus-return: closing the popup hands focus back here. A short
+    // grace lets a settling promise win; a still-pending attempt
+    // after that is the hung-popup case. A false positive (user
+    // clicked this window while the popup is still open) only
+    // re-enables the button — the late settle still lands.
+    const onFocus = () => {
+      timersRef.current.push(setTimeout(recover, 5_000));
+    };
+    window.addEventListener('focus', onFocus, { once: true });
     try {
       const result = await signInWithGoogle();
       onSuccess(result);
@@ -84,7 +123,14 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
       onError?.(t(friendlyAuthErrorKey(err)));
       onAuthError?.(err);
     } finally {
-      setBusy(false);
+      window.removeEventListener('focus', onFocus);
+      // Only the CURRENT attempt owns the watchdog/busy state — a
+      // late settle from a recovered attempt must not disarm the
+      // retry the user already started.
+      if (attemptRef.current === attempt) {
+        clearWatchdog();
+        setBusy(false);
+      }
     }
   };
 

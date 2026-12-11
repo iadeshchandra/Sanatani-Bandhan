@@ -34,11 +34,14 @@ interface MajorFestival {
   label: string;
   /** Lowercase substrings matched against the festival's nameEn. */
   patterns: string[];
+  /** Substrings that disqualify a match (e.g. 'choti' — Choti Diwali
+   *  is Naraka Chaturdashi, not Diwali; defects batch 2026-12-11). */
+  exclude?: string[];
 }
 
 /** The festivals big enough to change notification behaviour. */
 export const MAJOR_FESTIVALS: MajorFestival[] = [
-  { key: 'diwali', label: 'Diwali / Deepavali', patterns: ['diwali', 'deepavali', 'kali puja'] },
+  { key: 'diwali', label: 'Diwali / Deepavali', patterns: ['diwali', 'deepavali', 'kali puja'], exclude: ['choti'] },
   {
     key: 'durga_puja',
     label: 'Durga Puja',
@@ -77,7 +80,7 @@ function daysBetween(aISO: string, bISO: string): number {
 
 function matchMajor(festival: PanjikaFestival): MajorFestival | null {
   const name = festival.nameEn.toLowerCase();
-  return MAJOR_FESTIVALS.find((m) => m.patterns.some((p) => name.includes(p))) ?? null;
+  return MAJOR_FESTIVALS.find((m) => m.patterns.some((p) => name.includes(p)) && !(m.exclude || []).some((x) => name.includes(x))) ?? null;
 }
 
 export interface FestivalPeriod {

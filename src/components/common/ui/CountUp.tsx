@@ -16,6 +16,12 @@ interface CountUpProps {
  * system companion). Respects `prefers-reduced-motion` by rendering the
  * final value instantly. Re-tweens from the current displayed value when
  * `value` changes. Cleans up its rAF on unmount.
+ *
+ * Defects batch (2026-12-11): the FIRST render shows the settled value,
+ * never a tween up from 0. On dashboard re-entry the Net Treasury card
+ * flashed ₹0 and counted through figures that were never the balance —
+ * a money figure must not display a wrong value, even briefly. The
+ * tween now serves only genuine value CHANGES after mount.
  */
 export const CountUp: React.FC<CountUpProps> = ({
   value,
@@ -24,8 +30,8 @@ export const CountUp: React.FC<CountUpProps> = ({
   className,
 }) => {
   const reduced = usePrefersReducedMotion();
-  const [display, setDisplay] = useState<number>(() => (reduced ? value : 0));
-  const fromRef = useRef<number>(0);
+  const [display, setDisplay] = useState<number>(value);
+  const fromRef = useRef<number>(value);
   const rafRef = useRef<number>(0);
 
   useEffect(() => {

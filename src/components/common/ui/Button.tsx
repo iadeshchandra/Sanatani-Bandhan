@@ -1,4 +1,6 @@
-import React from 'react';
+// Namespace import: React.forwardRef is dereferenced at module load;
+// a default import is undefined under CJS interop (jest/ts-jest).
+import * as React from 'react';
 import { Loader2 } from 'lucide-react';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';

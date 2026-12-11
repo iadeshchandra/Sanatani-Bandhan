@@ -26,8 +26,11 @@ export const L = (en: string, bn: string, hi: string): Lang3 => ({ en, bn, hi })
 /* ------------------------------------------------------------------ */
 
 /** Festival families the war-room plans around, in pick priority. */
-export const WAR_FESTIVAL_MATCHERS: Array<{ key: string; patterns: string[]; days: number }> = [
-  { key: 'diwali', patterns: ['diwali', 'deepavali', 'kali puja'], days: 5 },
+export const WAR_FESTIVAL_MATCHERS: Array<{ key: string; patterns: string[]; exclude?: string[]; days: number }> = [
+  // 'choti diwali' is Naraka Chaturdashi (the day BEFORE Diwali) — a
+  // substring match on 'diwali' made it the family head and shifted
+  // every Diwali countdown a day early (defects batch, 2026-12-11).
+  { key: 'diwali', patterns: ['diwali', 'deepavali', 'kali puja'], exclude: ['choti'], days: 5 },
   { key: 'durga_puja', patterns: ['durga puja', 'mahalaya', 'vijayadashami', 'dussehra', 'bijoya'], days: 2 },
   { key: 'navratri', patterns: ['navratri', 'navaratri'], days: 9 },
   { key: 'janmashtami', patterns: ['janmashtami', 'krishna janmashtami'], days: 2 },
@@ -162,7 +165,7 @@ export function pickWarFestivals(fromISO: string = todayISO(), limit = 3): WarFe
       const endDateISO = addDaysISO(f.date, m.days - 1);
       if (endDateISO < fromISO) continue; // span fully in the past
       const name = f.nameEn.toLowerCase();
-      if (m.patterns.some((p) => name.includes(p)) && (f.category === 'festival' || f.category === 'puja')) {
+      if (m.patterns.some((p) => name.includes(p)) && !(m.exclude || []).some((x) => name.includes(x)) && (f.category === 'festival' || f.category === 'puja')) {
         candidates.push({ m, f, endDateISO });
       }
     }

@@ -474,7 +474,12 @@ describe('NotificationCenter pipeline (mocked Firestore)', () => {
   });
 
   it('emit merges into an existing card and bumps the count', async () => {
-    const { center } = await setup({ recent: [candidate({ groupedCount: 2 })] });
+    // Candidate must sit inside the 30-minute grouping window of the
+    // REAL clock emit() reads — the fixture's fixed 2026-10-17 date
+    // aged out (defects batch, 2026-12-11).
+    const { center } = await setup({
+      recent: [candidate({ groupedCount: 2, createdAt: Date.now() - 10 * 60_000 })],
+    });
     (updateDoc as jest.Mock).mockResolvedValue(undefined);
     const res = await center.emit(baseEvent({ dedupeKey: 'fresh-key' }));
     expect(res.status).toBe('grouped');

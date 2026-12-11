@@ -9,6 +9,11 @@
  * No Firestore, no network, no DOM — hermetic by design.
  */
 
+// tr.tsx -> LanguageContext -> translationOverrides -> src/firebase
+// -> src/lib/firebase (import.meta.env, unloadable under jest CJS).
+// These tests are pure logic; stub the SDK handles.
+jest.mock('../lib/firebase', () => ({ db: {}, auth: {}, app: {}, storage: {} }));
+
 jest.mock('./growthService', () => ({
   getCampaign: jest.fn(),
   logInstall: jest.fn(() => Promise.resolve()),

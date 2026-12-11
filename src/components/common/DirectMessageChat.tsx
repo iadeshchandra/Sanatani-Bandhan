@@ -48,7 +48,11 @@ export const DirectMessageChat: React.FC<DirectMessageChatProps> = ({
   const [bypassWarned, setBypassWarned] = useState(false);
   const customPatternsRef = useRef<CustomPattern[] | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const [isRecipientOnline, setIsRecipientOnline] = useState(false);
+  // Defects batch (2026-12-11): tri-state — null means presence is
+  // UNKNOWN and nothing renders. The old fallback invented a random
+  // online/offline state (users.isOnline is written nowhere, so the
+  // invention was the only presence ever shown).
+  const [isRecipientOnline, setIsRecipientOnline] = useState<boolean | null>(null);
   const [isRecipientTyping, setIsRecipientTyping] = useState(false);
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const lastTypingTime = useRef<number>(0);
@@ -57,14 +61,12 @@ export const DirectMessageChat: React.FC<DirectMessageChatProps> = ({
 
   useEffect(() => {
     if (!recipientId) return;
-    // For prototype, simulate presence randomly or via user doc if exists
     const userRef = doc(db, 'users', recipientId);
     const unsubPresence = onSnapshot(userRef, (docSnap) => {
-      if (docSnap.exists() && docSnap.data().isOnline !== undefined) {
+      if (docSnap.exists() && typeof docSnap.data().isOnline === 'boolean') {
         setIsRecipientOnline(docSnap.data().isOnline);
       } else {
-        // Fallback simulation: Assume online for demo if active in last 10 mins
-        setIsRecipientOnline(Math.random() > 0.3); // 70% chance online for demo feel
+        setIsRecipientOnline(null);
       }
     }, (err) => console.warn("Firebase DM Chat sync (presence):", err.message));
     return () => unsubPresence();
@@ -205,14 +207,16 @@ export const DirectMessageChat: React.FC<DirectMessageChatProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="font-black text-temple-800 text-sm">{recipientName}</h3>
-              <div className="flex items-center gap-1">
-                <span className={`w-1.5 h-1.5 rounded-full ${isRecipientOnline ? 'bg-emerald-500 animate-pulse' : 'bg-temple-300'}`}></span>
-                <span className={`text-[9px] font-bold uppercase tracking-widest ${isRecipientOnline ? 'text-emerald-600' : 'text-temple-400'}`}>
-                  {isRecipientOnline
-                    ? trChat({ en: 'Online', bn: 'অনলাইন', hi: 'ऑनलाइन' })
-                    : trChat({ en: 'Offline', bn: 'অফলাইন', hi: 'ऑफ़लाइन' })}
-                </span>
-              </div>
+              {isRecipientOnline !== null && (
+                <div className="flex items-center gap-1">
+                  <span className={`w-1.5 h-1.5 rounded-full ${isRecipientOnline ? 'bg-emerald-500 animate-pulse' : 'bg-temple-300'}`}></span>
+                  <span className={`text-[9px] font-bold uppercase tracking-widest ${isRecipientOnline ? 'text-emerald-600' : 'text-temple-400'}`}>
+                    {isRecipientOnline
+                      ? trChat({ en: 'Online', bn: 'অনলাইন', hi: 'ऑनलाइन' })
+                      : trChat({ en: 'Offline', bn: 'অফলাইন', hi: 'ऑफ़लाइन' })}
+                  </span>
+                </div>
+              )}
             </div>
             <p className="text-[10px] font-bold text-emerald-600 flex items-center gap-1 uppercase tracking-widest mt-0.5">
               <CheckCircle2 size={10} /> {trChat({ en: 'Secure End-to-End Chat', bn: 'নিরাপদ এন্ড-টু-এন্ড চ্যাট', hi: 'सुरक्षित एंड-टू-एंड चैट' })}

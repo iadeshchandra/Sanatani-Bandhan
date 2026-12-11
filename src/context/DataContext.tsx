@@ -4357,7 +4357,15 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (isDemoWorkspace(wsId)) {
       showToast(`Resolution ${res.resolutionNumber} saved to governance ledger`, 'success');
     } else {
-      pushToFirestore('resolutions', id, newRes, undefined, () => {
+      // Defects batch (2026-12-11): a rejected write used to vanish into
+      // a console.warn while the optimistic row stayed and success had
+      // already been claimed. Mirror addDevotee (QUEUED #45): roll the
+      // row back and say so honestly; success only at settle.
+      pushToFirestore('resolutions', id, newRes, (err: any) => {
+        console.warn('[Firestore sync] resolution write rejected — rolling back:', err?.message || err);
+        setAllResolutions((prev) => prev.filter((r) => r.id !== id));
+        showToast(`Resolution ${res.resolutionNumber} could NOT be saved — please check the connection and try again.`, 'error', 'Not Saved');
+      }, () => {
         showToast(`Resolution ${res.resolutionNumber} saved to governance ledger`, 'success');
       });
     }
