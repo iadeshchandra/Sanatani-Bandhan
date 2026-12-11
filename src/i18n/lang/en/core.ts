@@ -2867,6 +2867,7 @@ export const core: CoreFragment = {
       errExpiredActionCode: "This link has expired. Please request a fresh one.",
       errInvalidActionCode: "This link is no longer valid. Please request a fresh one.",
       errQuotaExceeded: "The sign-in service is very busy right now. Please try again a little later.",
+      errGoogleTimeout: "Google sign-in did not finish. Please try again.",
       errGeneric: "Sign-in did not go through. Please try again — and reach out if it keeps happening.",
       identity: "Email, Phone, or ID",
       password: "Enter Password or PIN",
