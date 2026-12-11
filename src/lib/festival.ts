@@ -79,11 +79,25 @@ export function diffDays(fromISO: string, toISO: string): number {
   );
 }
 
-/** Tithi-aware display for a festival date. Pure + offline. */
+/**
+ * Tithi-aware display for a festival date. Pure + offline.
+ *
+ * The evaluation instant is FIXED at 12:00 UTC (17:30 IST / 18:00 BST —
+ * aparahna/pradosh in South Asia), never device-local noon. A festival's
+ * defining tithi is the one prevailing through its afternoon/evening
+ * (Diwali's Amavasya, Dussehra's Dashami, Shivaratri's Chaturdashi all
+ * begin late morning IST on the festival day), and a local-noon snapshot
+ * made this line timezone-dependent: Dhaka noon on Diwali 2026-11-08 fell
+ * 0.003° of elongation before Amavasya began, so the war-room read
+ * "Krishna Chaturdashi" for Diwali, while IST noon read Navami for
+ * Dussehra (tithi fix, 2026-12-11). A fixed reference instant also makes
+ * the line identical on every device, in every timezone.
+ */
 export function tithiLineFor(dateISO: string): string {
   try {
-    const t = drikTithiAt(new Date(dateISO + 'T12:00:00'));
-    const lm = drikLunarMonth(new Date(dateISO + 'T12:00:00'), 'purnimanta');
+    const at = new Date(dateISO + 'T12:00:00Z');
+    const t = drikTithiAt(at);
+    const lm = drikLunarMonth(at, 'purnimanta');
     return `${t.paksha} ${t.name} • ${lm.name}`;
   } catch {
     return '';
