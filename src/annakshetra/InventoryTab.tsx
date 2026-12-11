@@ -7,6 +7,9 @@ import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
 import { useToast } from '../context/ToastContext';
 import { Unit } from './types';
 import { confirmDialog } from '../components/common/ui/ConfirmDialog';
+import { useLanguage } from '../context/LanguageContext';
+import { fileOrPostPayout, type FileOrPostPayoutOutcome } from '../lib/fileOrPostPayout';
+import { resolveActorName } from '../bahikhata/bahikhataStore';
 
 /* Annakshetra One — kitchen inventory: staples with stock, low-stock
  * alerts, purchase entries. Purchases optionally post an expense to
@@ -19,7 +22,8 @@ export const InventoryTab: React.FC = () => {
   const wsCurrency = useWorkspaceCurrency();
   const { state, add, update, remove, recordPurchase } = useAnnakshetra();
   const { addTreasuryTransaction } = useData();
-  const { activeWorkspace } = useAuthWorkspace();
+  const { activeWorkspace, firebaseUser, effectiveRole } = useAuthWorkspace();
+  const { t } = useLanguage();
   const { showToast } = useToast();
   const { tr } = useLocaleText();
   const [showItem, setShowItem] = useState(false);
@@ -38,7 +42,7 @@ export const InventoryTab: React.FC = () => {
     showToast(tr('anna.inv.added', 'Item added', 'যোগ হয়েছে', 'जुड़ गया'), 'success');
   };
 
-  const submitBuy = (e: React.FormEvent, itemId: string) => {
+  const submitBuy = async (e: React.FormEvent, itemId: string) => {
     e.preventDefault();
     if (!(buyF.qty > 0) || !(buyF.amount >= 0)) { showToast(tr('anna.inv.needqty', 'Quantity and amount required', 'পরিমাণ ও টাকা দিন', 'मात्रा और राशि दें'), 'warning'); return; }
     const yyyymm = buyF.date.slice(0, 7).replace('-', '');
@@ -50,8 +54,9 @@ export const InventoryTab: React.FC = () => {
       receiptNo, paymentMode: buyF.paymentMode,
     });
     let treasuryTxId: string | undefined;
+    let filedForApproval = false;
     if (buyF.postTreasury) {
-      const ok = addTreasuryTransaction({
+      const tx: any = {
         workspaceId: activeWorkspace.id,
         date: new Date().toISOString(),
         type: 'Expense',
@@ -65,13 +70,44 @@ export const InventoryTab: React.FC = () => {
         purpose: `Kitchen purchase — ${rec.itemName}, ${buyF.qty} ${rec.unit}${buyF.vendor ? ` from ${buyF.vendor}` : ''} (${receiptNo}). Not 80G-eligible (operational expense).`,
         is80GEligible: false,
         taxReceiptIssued: false,
-      });
-      treasuryTxId = ok ? 'posted' : undefined;
+      };
+      // Maker–Checker (Phase 2 coverage): a kitchen purchase at/above
+      // the workspace threshold is FILED for a checker's approval
+      // instead of posting (shared desk-layer helper). The purchase
+      // and stock record stands in every outcome; only the treasury
+      // marker and the message differ.
+      let outcome: FileOrPostPayoutOutcome;
+      try {
+        outcome = await fileOrPostPayout({
+          tx,
+          actor: {
+            uid: firebaseUser?.uid || '',
+            name: resolveActorName([firebaseUser?.displayName], firebaseUser?.email || ''),
+            role: (effectiveRole as string) || '',
+          },
+          workspace: activeWorkspace as any,
+          workspaceId: activeWorkspace.id,
+          summary: `Payout · Kitchen (Annakshetra) · ${inr(Number(buyF.amount))}${buyF.vendor ? ` · ${buyF.vendor.trim()}` : ''}`,
+          post: () => addTreasuryTransaction(tx),
+        });
+      } catch (err) {
+        console.error(err);
+        setShowBuy(null);
+        setBuyF({ qty: 0, amount: 0, vendor: '', date: todayISO(), paymentMode: 'Cash', postTreasury: true });
+        showToast(t('org.access.approvals.decideFailed'), 'error');
+        return;
+      }
+      filedForApproval = outcome === 'filed';
+      treasuryTxId = outcome === 'posted' ? 'posted' : undefined;
     }
     if (treasuryTxId) update('purchases', rec.id, { treasuryTxId });
     setShowBuy(null);
     setBuyF({ qty: 0, amount: 0, vendor: '', date: todayISO(), paymentMode: 'Cash', postTreasury: true });
-    showToast(tr('anna.inv.buyadded', 'Purchase recorded — stock updated', 'ক্রয় রেকর্ড — মজুত বেড়েছে', 'खरीद दर्ज — स्टॉक बढ़ा'), 'success');
+    if (filedForApproval) {
+      showToast(t('org.access.approvals.payoutFiled'), 'success');
+    } else {
+      showToast(tr('anna.inv.buyadded', 'Purchase recorded — stock updated', 'ক্রয় রেকর্ড — মজুত বেড়েছে', 'खरीद दर्ज — स्टॉक बढ़ा'), 'success');
+    }
   };
 
   return (

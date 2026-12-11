@@ -17,6 +17,19 @@
  *                approval itself is never re-decided.
  *   cancel()   → maker-only withdrawal of a PENDING request.
  *
+ * Duplicate-filing / double-apply guard (Maker–Checker Phase 2):
+ * within this client, a second request() for the identical filing
+ * (same workspace, kind, payload digest and maker) while the first
+ * is still in flight joins the first instead of creating a twin —
+ * a double-tap can no longer file the same payout twice. Likewise
+ * a second apply of the same request while one is in flight (the
+ * decide-apply racing a retry tap) joins it, so the applier runs
+ * once. Both guards are in-flight only: a deliberate identical
+ * filing after the first settles is a new request, exactly as
+ * before. Cross-client duplicates cannot be told apart from two
+ * legitimate identical payouts without a rules-side claim field —
+ * that is Phase 3 (see maker-checker-design.md).
+ *
  * Every transition reports to Blueprint A's audit stream through
  * the injected sink (the singleton wires auditRecorder; tests wire
  * a capture array). Audit failures never break the lifecycle — the
@@ -101,6 +114,10 @@ const newRequestId = () =>
 export class ApprovalService {
   private readonly now: () => number;
   private readonly makeId: () => string;
+  /** In-flight filings, keyed workspace|kind|digest|maker. */
+  private readonly filingsInFlight = new Map<string, Promise<ApprovalRequestDoc>>();
+  /** In-flight applies, keyed by request id. */
+  private readonly appliesInFlight = new Map<string, Promise<boolean>>();
 
   constructor(
     private backend: ApprovalsBackend,
@@ -112,8 +129,37 @@ export class ApprovalService {
   }
 
   /** File a new PENDING request. The maker must hold a maker role
-   *  for the kind; the digest is computed here from the payload. */
-  async request(
+   *  for the kind; the digest is computed here from the payload.
+   *  A concurrent identical filing joins the in-flight one. */
+  request(
+    input: {
+      workspaceId: string;
+      workspaceName: string;
+      kind: ApprovalKind;
+      payload: Record<string, unknown>;
+      summary: string;
+      amount?: number;
+    },
+    actor: ApprovalActor
+  ): Promise<ApprovalRequestDoc> {
+    const key = [
+      input.workspaceId,
+      input.kind,
+      payloadDigest(input.payload),
+      actor.uid,
+    ].join('|');
+    const inFlight = this.filingsInFlight.get(key);
+    if (inFlight) return inFlight;
+    const filing = this.fileRequest(input, actor).finally(() => {
+      if (this.filingsInFlight.get(key) === filing) {
+        this.filingsInFlight.delete(key);
+      }
+    });
+    this.filingsInFlight.set(key, filing);
+    return filing;
+  }
+
+  private async fileRequest(
     input: {
       workspaceId: string;
       workspaceName: string;
@@ -234,7 +280,23 @@ export class ApprovalService {
     return claimed;
   }
 
-  private async applyClaimed(
+  private applyClaimed(
+    req: ApprovalRequestDoc,
+    actor: ApprovalActor,
+    applier: ApprovalApplier
+  ): Promise<boolean> {
+    const inFlight = this.appliesInFlight.get(req.id);
+    if (inFlight) return inFlight;
+    const applying = this.applyClaimedOnce(req, actor, applier).finally(() => {
+      if (this.appliesInFlight.get(req.id) === applying) {
+        this.appliesInFlight.delete(req.id);
+      }
+    });
+    this.appliesInFlight.set(req.id, applying);
+    return applying;
+  }
+
+  private async applyClaimedOnce(
     req: ApprovalRequestDoc,
     actor: ApprovalActor,
     applier: ApprovalApplier

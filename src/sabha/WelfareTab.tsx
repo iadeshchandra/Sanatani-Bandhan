@@ -8,6 +8,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { useData } from '../context/DataContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
 import { confirmDialog } from '../components/common/ui/ConfirmDialog';
+import { fileOrPostPayout, type FileOrPostPayoutOutcome } from '../lib/fileOrPostPayout';
+import { resolveActorName } from '../bahikhata/bahikhataStore';
 
 /* ------------------------------------------------------------------ */
 /* Welfare fund — member-emergency corpus. Contributions build it,     */
@@ -21,7 +23,7 @@ export const WelfareTab: React.FC = () => {
   const wsCurrency = useWorkspaceCurrency();
   const { state, add, update, remove } = useSabha();
   const { addTreasuryTransaction } = useData();
-  const { activeWorkspace } = useAuthWorkspace();
+  const { activeWorkspace, firebaseUser, effectiveRole } = useAuthWorkspace();
   const { showToast } = useToast();
   const { t } = useLanguage();
   const [forming, setForming] = useState(false);
@@ -47,10 +49,10 @@ export const WelfareTab: React.FC = () => {
     setForm({ ...emptyForm, date: todayISO() });
   };
 
-  const postToTreasury = (w: WelfareEntry) => {
+  const postToTreasury = async (w: WelfareEntry) => {
     if (w.treasuryTxId) { showToast(t('suites.sabha.common.toastAlreadyPosted'), 'warning'); return; }
     const who = w.memberId ? (state.members.find((m) => m.id === w.memberId)?.name || '') : '';
-    const ok = addTreasuryTransaction({
+    const tx: any = {
       workspaceId: activeWorkspace.id,
       date: new Date(w.date).toISOString(),
       type: w.kind === 'contribution' ? 'Income' : 'Expense',
@@ -62,8 +64,34 @@ export const WelfareTab: React.FC = () => {
       purpose: `Welfare fund ${w.kind}${w.purpose ? ` — ${w.purpose}` : ''}${who ? ` (${who})` : ''}`,
       is80GEligible: false, taxReceiptIssued: false,
       devoteeName: who || 'Sabha welfare',
-    });
-    if (ok) {
+    };
+    // Maker–Checker (Phase 2 coverage): a disbursement at/above the
+    // workspace threshold is FILED for a checker's approval instead
+    // of posting (shared desk-layer helper) — the entry is marked
+    // posted only when the voucher actually posts. Contributions
+    // (income) keep the direct path inside the same helper call.
+    let outcome: FileOrPostPayoutOutcome;
+    try {
+      outcome = await fileOrPostPayout({
+        tx,
+        actor: {
+          uid: firebaseUser?.uid || '',
+          name: resolveActorName([firebaseUser?.displayName], firebaseUser?.email || ''),
+          role: (effectiveRole as string) || '',
+        },
+        workspace: activeWorkspace as any,
+        workspaceId: activeWorkspace.id,
+        summary: `Payout · Welfare Fund · ${inr(w.amount)}${who ? ` · ${who}` : ''}`,
+        post: () => addTreasuryTransaction(tx),
+      });
+    } catch (err) {
+      console.error(err);
+      showToast(t('suites.sabha.common.toastPostFailed'), 'error');
+      return;
+    }
+    if (outcome === 'filed') {
+      showToast(t('org.access.approvals.payoutFiled'), 'success');
+    } else if (outcome === 'posted') {
       update('welfare', w.id, { treasuryTxId: 'posted' });
       showToast(t('suites.sabha.welfare.toastPosted'), 'success');
     } else {

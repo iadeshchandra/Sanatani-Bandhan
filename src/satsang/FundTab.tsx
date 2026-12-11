@@ -7,6 +7,8 @@ import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useData } from '../context/DataContext';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
+import { fileOrPostPayout, type FileOrPostPayoutOutcome } from '../lib/fileOrPostPayout';
+import { resolveActorName } from '../bahikhata/bahikhataStore';
 
 /* ------------------------------------------------------------------ */
 /* Small fund — voluntary contributions and expenses, with treasury   */
@@ -21,7 +23,7 @@ export const FundTab: React.FC = () => {
   const wsCurrency = useWorkspaceCurrency();
   const { state, add, update, remove } = useSatsang();
   const { addTreasuryTransaction } = useData();
-  const { activeWorkspace } = useAuthWorkspace();
+  const { activeWorkspace, firebaseUser, effectiveRole } = useAuthWorkspace();
   const { showToast } = useToast();
   const { t } = useLanguage();
   const [forming, setForming] = useState(false);
@@ -41,10 +43,10 @@ export const FundTab: React.FC = () => {
     setForm({ ...emptyForm, date: todayISO() });
   };
 
-  const postToTreasury = (f: FundEntry) => {
+  const postToTreasury = async (f: FundEntry) => {
     if (f.treasuryTxId) { showToast(t('suites.satsang.fund.toastAlreadyPosted'), 'warning'); return; }
     const who = f.memberId ? (state.members.find((m) => m.id === f.memberId)?.name || '') : '';
-    const ok = addTreasuryTransaction({
+    const tx: any = {
       workspaceId: activeWorkspace.id,
       date: new Date(f.date).toISOString(),
       type: f.kind === 'contribution' ? 'Income' : 'Expense',
@@ -57,8 +59,34 @@ export const FundTab: React.FC = () => {
       // Honest: 80G eligibility must be confirmed with the CA.
       is80GEligible: false, taxReceiptIssued: false,
       devoteeName: who || 'Satsang collection',
-    });
-    if (ok) {
+    };
+    // Maker–Checker (Phase 2 coverage): a fund expense at/above the
+    // workspace threshold is FILED for a checker's approval instead
+    // of posting (shared desk-layer helper) — the entry is marked
+    // posted only when the voucher actually posts. Contributions
+    // (income) keep the direct path inside the same helper call.
+    let outcome: FileOrPostPayoutOutcome;
+    try {
+      outcome = await fileOrPostPayout({
+        tx,
+        actor: {
+          uid: firebaseUser?.uid || '',
+          name: resolveActorName([firebaseUser?.displayName], firebaseUser?.email || ''),
+          role: (effectiveRole as string) || '',
+        },
+        workspace: activeWorkspace as any,
+        workspaceId: activeWorkspace.id,
+        summary: `Payout · Satsang Fund · ${inr(f.amount)}${who ? ` · ${who}` : ''}`,
+        post: () => addTreasuryTransaction(tx),
+      });
+    } catch (err) {
+      console.error(err);
+      showToast(t('suites.satsang.fund.toastPostFailed'), 'error');
+      return;
+    }
+    if (outcome === 'filed') {
+      showToast(t('org.access.approvals.payoutFiled'), 'success');
+    } else if (outcome === 'posted') {
       update('fund', f.id, { treasuryTxId: 'posted' });
       showToast(t('suites.satsang.fund.toastPosted'), 'success');
     } else {

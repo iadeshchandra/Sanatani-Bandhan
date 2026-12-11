@@ -231,6 +231,51 @@ describe('decide + apply', () => {
   });
 });
 
+describe('duplicate filing / double apply (Phase 2 in-flight guard)', () => {
+  it('a concurrent identical filing joins the in-flight one — one request created', async () => {
+    const { svc, backend, events } = setup();
+    let creates = 0;
+    const orig = backend.create.bind(backend);
+    backend.create = async (req) => { creates += 1; await orig(req); };
+    const [a, b] = await Promise.all([filePayout(svc), filePayout(svc)]);
+    expect(creates).toBe(1);
+    expect(a.id).toBe(b.id);
+    expect(events).toEqual(['approval.requested']);
+  });
+
+  it('a deliberate identical filing AFTER the first settles is a new request', async () => {
+    const { svc, backend } = setup();
+    let creates = 0;
+    const orig = backend.create.bind(backend);
+    backend.create = async (req) => { creates += 1; await orig(req); };
+    await filePayout(svc);
+    await filePayout(svc);
+    expect(creates).toBe(2);
+  });
+
+  it('concurrent retryApply of the same request applies exactly once', async () => {
+    const { svc, backend } = setup();
+    const req = await filePayout(svc);
+    const { applied: first } = await svc.decide(req, checker, true, async () => {
+      throw new Error('quota blocked');
+    });
+    expect(first).toBe(false);
+    const failed = backend.store.get(req.id)!;
+    let applied = 0;
+    const slowApplier = async () => {
+      await new Promise((r) => setTimeout(r, 10));
+      applied += 1;
+    };
+    const [r1, r2] = await Promise.all([
+      svc.retryApply(failed, checker, slowApplier),
+      svc.retryApply(failed, checker, slowApplier),
+    ]);
+    expect(r1).toBe(true);
+    expect(r2).toBe(true);
+    expect(applied).toBe(1);
+  });
+});
+
 describe('cancel', () => {
   it('the maker may cancel; a checker may not', async () => {
     const { svc, backend, events } = setup();
