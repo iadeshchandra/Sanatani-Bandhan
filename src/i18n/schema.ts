@@ -319,6 +319,10 @@ export interface TranslationSchema {
     // surfaces: the email-collision linking sheet + the Profile
     // tab's "Ways you sign in" row. Authored in all 10.
     accountLinking?: { [key: string]: string };
+    // ACCOUNT INTEGRITY PHASE 4 (2026-12-12) — self-service integrity
+    // card: state, unlink, DPDP erasure confirm. en/hi/bn authored;
+    // ta/te/mr/gu/kn/ml/sa careful drafts (proofread follow-up).
+    accountIntegrity?: { [key: string]: string };
     // BEST-SYSTEMS WAVE 1 (2026-12-07) — the design-system layer's
     // copy: the Needs Attention queue (needsAttention), shared member
     // picker + status advance (common), the Personal home's daily

@@ -278,7 +278,12 @@ describe('surfaces + vibe dict completeness (en/hi/bn authored)', () => {
     // Purohitji sessions, sadhana mentor shares, Vivah allied pool),
     // in all 10 languages. en/hi/bn authored; gu/kn/ml/mr/sa/ta/te
     // are careful drafts (proofread follow-up).
-    expect(keysOf(en).length).toBe(2859);
+    // ACCOUNT INTEGRITY PHASE 4 (2026-12-12) raises the slice pin to
+    // 2922: +63 leaves — the surfaces.accountIntegrity bucket
+    // (self-service state, unlink, DPDP erasure confirm), in all 10
+    // languages. en/hi/bn authored; gu/kn/ml/mr/sa/ta/te are careful
+    // drafts (proofread follow-up).
+    expect(keysOf(en).length).toBe(2922);
     for (const bucket of Object.keys(en)) {
       for (const leaf of Object.keys(en[bucket])) {
         for (const dict of [en, hi, bn]) {

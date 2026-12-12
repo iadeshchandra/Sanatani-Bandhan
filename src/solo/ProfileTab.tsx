@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { formatMoney } from '../lib/money';
 import { useSolo } from './SoloContext';
 import { isPhoneClaimConflict } from '../lib/phoneRegistry';
-import { linkedWays } from '../lib/accountLinking';
+import { AccountIntegrityCard } from '../components/account/AccountIntegrityCard';
 import { useSoloStore } from './soloStore';
 import { Card, T, Btn, Field, inputCls, useLocaleText } from './ui';
 import { useAuthWorkspace } from '../context/AuthWorkspaceContext';
@@ -119,11 +119,6 @@ export const ProfileTab: React.FC = () => {
   });
   const googlePhoto = ((firebaseUser as { photoURL?: string | null } | null)?.photoURL as string) || undefined;
   const avatarSrc = photo || googlePhoto;
-  // Account Integrity P3 — the ways this account signs in, read from
-  // the Auth user's provider list. Real sessions only (anonymous demo
-  // sessions have no ways); read-only — no unlink in Phase 3.
-  const signInWays =
-    firebaseUser && !firebaseUser.isAnonymous ? linkedWays(firebaseUser) : [];
   const monogram = (profile?.displayName || '?').trim().charAt(0).toUpperCase();
 
   const onPhotoPicked = (file: File | undefined) => {
@@ -512,30 +507,20 @@ export const ProfileTab: React.FC = () => {
           Family Circle sheet in the Safety section. */}
       <ProfileCompletenessCard />
 
-      {/* Account Integrity P3 — the ways this account signs in
-          (read-only). After a link, both ways list here. */}
-      {signInWays.length > 0 && (
-        <Card>
-          <h3 className="font-extrabold text-stone-900 mb-2">
-            <T k="surfaces.accountLinking.waysTitle" />
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {signInWays.map((providerId) => (
-              <span
-                key={providerId}
-                className="inline-flex items-center rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-bold text-stone-700"
-              >
-                {providerId === 'google.com' ? (
-                  <T k="surfaces.accountLinking.wayGoogle" />
-                ) : providerId === 'password' ? (
-                  <T k="surfaces.accountLinking.wayPassword" />
-                ) : (
-                  providerId
-                )}
-              </span>
-            ))}
-          </div>
-        </Card>
+      {/* Account Integrity P4 — self-service: integrity state, unlink,
+          DPDP erasure. Real sessions only; anonymous demo sessions
+          never see account controls. */}
+      {firebaseUser && !firebaseUser.isAnonymous && profile && (
+        <AccountIntegrityCard
+          user={firebaseUser}
+          universalId={profile.id}
+          displayName={profile.displayName || ''}
+          profilePhone={profile.phone}
+          onErased={() => {
+            exitSoloSession();
+            void logout();
+          }}
+        />
       )}
 
       {/* Edit details */}

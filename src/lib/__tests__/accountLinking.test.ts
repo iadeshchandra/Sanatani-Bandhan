@@ -131,3 +131,31 @@ describe('accountLinking — linkedWays', () => {
     expect(linkedWays(null)).toEqual([]);
   });
 });
+
+describe('accountLinking — redirect-return collisions (Phase 4)', () => {
+  it('a getRedirectResult collision carries email + pending credential like a popup one', () => {
+    const pending = { providerId: 'google.com' };
+    const err = {
+      code: 'auth/account-exists-with-different-credential',
+      customData: { email: 'devotee@example.com' },
+      credential: pending,
+    };
+    const collision = extractCollision(err);
+    expect(collision).toEqual({ email: 'devotee@example.com', pendingCredential: pending });
+    // The sheet's guard then demands a fresh sign-in as that email.
+    expect(canLink(fakeUser() as never, collision!.email)).toBe(true);
+    expect(canLink(fakeUser({ email: 'other@example.com' }) as never, collision!.email)).toBe(false);
+  });
+
+  it('accepts the err.email variant some SDK paths use', () => {
+    const err = {
+      code: 'auth/account-exists-with-different-credential',
+      email: 'devotee@example.com',
+      credential: null,
+    };
+    expect(extractCollision(err)).toEqual({
+      email: 'devotee@example.com',
+      pendingCredential: null,
+    });
+  });
+});

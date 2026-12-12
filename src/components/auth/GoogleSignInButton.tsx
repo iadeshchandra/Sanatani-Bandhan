@@ -8,7 +8,8 @@
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import { signInWithGoogle, GoogleAuthResult } from '../../lib/googleAuth';
+import { signInWithGoogle, signInWithGoogleRedirect, GoogleAuthResult } from '../../lib/googleAuth';
+import { shouldFallbackToRedirect } from '../../lib/accountIntegrity';
 import { useLanguage } from '../../context/LanguageContext';
 import { friendlyAuthErrorKey } from '../../lib/friendlyAuthError';
 
@@ -115,6 +116,20 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
       const result = await signInWithGoogle();
       onSuccess(result);
     } catch (err: any) {
+      // Account Integrity Phase 4: popup-blocked / in-app-webview
+      // environments cannot do popups at all — fall back to the
+      // redirect flow (whole page to Google and back;
+      // GoogleRedirectReturn consumes the result, collisions land in
+      // the same Phase 3 sheet). Popup-closed-by-user is NOT here:
+      // that is the person's choice, recovered by the watchdog above.
+      if (shouldFallbackToRedirect(err)) {
+        try {
+          await signInWithGoogleRedirect(mode);
+          return; // navigating away — no error to show
+        } catch {
+          /* redirect itself failed — fall through to the friendly error */
+        }
+      }
       // World-Readiness B4 (G-E2/G-E3): Google failures render through the
       // one shared friendlyAuthError mapper, in the user's language —
       // the old googleErrorMessage was English-only and its default

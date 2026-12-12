@@ -15,7 +15,7 @@
  * If it is not enabled, signInWithPopup throws `auth/operation-not-allowed`.
  * We surface a clear message AND a console warning pointing at the console.
  */
-import { signInWithPopup } from 'firebase/auth';
+import { getRedirectResult, signInWithPopup, signInWithRedirect, type User } from 'firebase/auth';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { auth, googleProvider, db } from '../firebase';
 
@@ -52,7 +52,71 @@ export async function signInWithGoogle(): Promise<GoogleAuthResult> {
     throw err;
   }
 
-  const fbUser = cred.user;
+  return finalizeGoogleUser(cred.user);
+}
+
+/**
+ * Account Integrity Phase 4 — redirect fallback. When the popup cannot
+ * open (blocked / in-app webview), the button calls this instead: the
+ * intent (which surface asked) is stashed in sessionStorage and the
+ * whole page navigates to Google. On return, `GoogleRedirectReturn`
+ * (mounted at the app root) consumes the result exactly once; a
+ * collision there opens the same Phase 3 linking sheet as a popup
+ * collision. The popup path above is untouched.
+ */
+export const GOOGLE_REDIRECT_INTENT_KEY = 'sb_google_redirect_intent';
+
+export interface GoogleRedirectIntent {
+  mode: string;
+  at: number;
+}
+
+export async function signInWithGoogleRedirect(mode: string): Promise<void> {
+  try {
+    window.sessionStorage.setItem(
+      GOOGLE_REDIRECT_INTENT_KEY,
+      JSON.stringify({ mode, at: Date.now() } satisfies GoogleRedirectIntent),
+    );
+  } catch {
+    /* storage unavailable — redirect still works, intent is advisory */
+  }
+  await signInWithRedirect(auth, googleProvider);
+}
+
+export function readGoogleRedirectIntent(): GoogleRedirectIntent | null {
+  try {
+    const raw = window.sessionStorage.getItem(GOOGLE_REDIRECT_INTENT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<GoogleRedirectIntent>;
+    return typeof parsed.mode === 'string'
+      ? { mode: parsed.mode, at: typeof parsed.at === 'number' ? parsed.at : 0 }
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+export function clearGoogleRedirectIntent(): void {
+  try {
+    window.sessionStorage.removeItem(GOOGLE_REDIRECT_INTENT_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+/**
+ * Consume a pending redirect result. Resolves null when no redirect
+ * was pending (the normal boot). Throws the raw Firebase error on a
+ * failed return — including the Phase 3 collision error, whose
+ * pending credential the linking sheet needs.
+ */
+export async function consumeGoogleRedirectResult(): Promise<GoogleAuthResult | null> {
+  const cred = await getRedirectResult(auth);
+  if (!cred) return null;
+  return finalizeGoogleUser(cred.user);
+}
+
+async function finalizeGoogleUser(fbUser: User): Promise<GoogleAuthResult> {
   const uid = fbUser.uid;
 
   // Identity-only doc. No `role` / `workspaceId` / `membership` keys — the

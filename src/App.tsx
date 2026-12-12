@@ -91,6 +91,7 @@ import { AskAiPage } from './pages/AskAiPage';
 import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PortalLogin } from './components/public/PortalLogin';
+import { GoogleRedirectReturn } from './components/auth/GoogleRedirectReturn';
 import AuthActionPage from './components/public/AuthActionPage';
 import { PreviewFrame } from './components/common/PreviewFrame';
 import { useToast } from './context/ToastContext';
@@ -1665,6 +1666,10 @@ export default function App() {
                             old FirstRunLanguageGate + LanguagePicker were
                             mounted nowhere and are deleted — do not
                             resurrect a second first-run gate. */}
+                        {/* Account Integrity Phase 4: consumes a Google
+                            redirect sign-in return (popup-blocked fallback);
+                            no-op on a normal boot. */}
+                        <GoogleRedirectReturn />
                         <NativeWelcomeSheet />
                         <TravelNudge />
                       </AppRouter>
